@@ -1,281 +1,521 @@
-<!doctype html>
-<html lang="fr"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Chinois niveau 1</title>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Mon Cahier Sonore de Chinois</title>
 <style>
-:root{--bg:#faf7ff;--card:#fff;--ink:#2a2140;--mut:#6b5f86;--p:#7c5cc4;--pl:#efe8fb;--ok:#2e9e6b;--ko:#d9534f;--hard:#fff3dc;--hardb:#e8a93a;--pk:#fdeef5;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17122a;--card:#241c3d;--ink:#f3eeff;--mut:#b9add6;--p:#a68bf0;--pl:#322856;--hard:#3b2f18;--pk:#3a2236}}
-:root[data-theme="dark"]{--bg:#17122a;--card:#241c3d;--ink:#f3eeff;--mut:#b9add6;--p:#a68bf0;--pl:#322856;--hard:#3b2f18;--pk:#3a2236}
-*{box-sizing:border-box}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font-family:"Nunito","Trebuchet MS",system-ui,sans-serif;min-height:100%}
-.zh{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
-main{max-width:560px;margin:0 auto;padding:12px 14px 40px}
-h1{font-size:1.25rem;margin:6px 0 10px;text-align:center}
-.nums{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:12px}
-.nums button{border:2px solid var(--pl);background:var(--card);color:var(--ink);font:inherit;font-weight:800;padding:9px 0;border-radius:12px;cursor:pointer}
-.nums button.empty{opacity:.45}
-.nums button[aria-pressed="true"]{background:var(--p);border-color:var(--p);color:#fff;opacity:1}
-nav{display:flex;gap:6px;background:var(--pl);padding:5px;border-radius:16px;margin-bottom:14px}
-nav button{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;font-weight:700;padding:10px 4px;border-radius:12px;cursor:pointer}
-nav button[aria-selected="true"]{background:var(--p);color:#fff}
-button:focus-visible{outline:3px solid var(--p);outline-offset:2px}
-.card{background:var(--card);border:2px solid var(--pl);border-radius:22px;padding:14px;margin-bottom:10px}
-.part{padding:8px 0;border-top:1px dashed var(--pl)}
-.part:first-of-type{border-top:0}
-.part.on{background:var(--pl);border-radius:14px;padding:8px}
-.part .zh{font-size:1.7rem;font-weight:700;display:block}
-.part .py{color:var(--p);font-weight:700;display:block}
-.part .fr{color:var(--mut);font-size:.9rem;font-style:italic;display:block}
-.btns{display:flex;gap:8px;margin-top:6px}
-.btns button,.big{border:0;border-radius:14px;font:inherit;font-weight:800;cursor:pointer}
-.btns button{flex:1;padding:10px 4px;background:var(--p);color:#fff}
-.btns button.fr{background:var(--pl);color:var(--ink)}
-.big{background:var(--p);color:#fff;font-size:1.05rem;padding:14px 18px;width:100%;margin:6px 0 12px}
-.chips{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.chip{background:var(--card);border:2px solid var(--pl);border-radius:16px;padding:8px;text-align:center}
-.chip .zh{font-size:1.6rem;font-weight:700;display:block}
-.chip small{display:block;color:var(--mut)}
-.chip b{color:var(--p)}
-.chip .btns button{font-size:.8rem;padding:8px 2px}
-h2{font-size:1.05rem;margin:16px 0 8px}
-.filters{display:flex;gap:6px;margin-bottom:10px}
-.filters button{flex:1;border:2px solid var(--pl);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 4px;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer}
-.filters button[aria-pressed="true"]{border-color:var(--p);background:var(--pl)}
-.flash{text-align:center;padding:18px}
-.flash.hard{background:var(--hard);border-color:var(--hardb)}
-.flash .e{font-size:3rem}
-.flash .zh{font-size:7rem;line-height:1.1;font-weight:700;margin:4px 0}
-.flash .py{font-size:1.8rem;color:var(--p);font-weight:800}
-.flash .fr{font-size:1.2rem;color:var(--mut)}
-.tag{display:inline-block;font-size:.8rem;font-weight:800;padding:3px 10px;border-radius:99px;background:var(--pl);margin-bottom:6px}
-.hard .tag{background:var(--hardb);color:#2a2140}
-.pager{display:flex;gap:8px;align-items:center}
-.pager button{flex:1;border:2px solid var(--pl);background:var(--card);color:var(--ink);border-radius:14px;padding:12px;font:inherit;font-weight:800;cursor:pointer}
-.pager span{color:var(--mut);font-weight:700}
-.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.choice{background:var(--card);border:3px solid var(--pl);border-radius:18px;padding:14px 0;font-size:3.4rem;font-weight:700;color:var(--ink);cursor:pointer}
-.choice.ok{border-color:var(--ok);background:rgba(46,158,107,.2)}
-.choice.ko{border-color:var(--ko);background:rgba(217,83,79,.2)}
-.score{text-align:center;font-size:1.3rem;margin:8px 0;min-height:1.6em}
-.msg{text-align:center;font-weight:800;min-height:1.5em}
-.empty-msg{text-align:center;color:var(--mut)}
-.note{color:var(--mut);font-size:.85rem;text-align:center;margin-top:14px}
-@media (prefers-reduced-motion:no-preference){.choice{transition:transform .12s}.choice:active{transform:scale(.95)}}
-</style></head>
-<body><main>
-<h1>Chinois niveau 1 🐼</h1>
-<div class="nums" id="nums"></div>
-<nav role="tablist">
-<button role="tab" data-t="song" aria-selected="true">🎵 Comptine</button>
-<button role="tab" data-t="chars" aria-selected="false">🔤 Caractères</button>
-<button role="tab" data-t="game" aria-selected="false">⭐ Jeu</button>
+:root{--bg:#FAF7F0;--carte:#FFFDF9;--texte:#2C2A29;--doux:#8A857F;--terra:#C86D51;--sauge:#6B8E78;--bord:#E6DFD3;--ok:#DCE8DF}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--texte);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Noto Sans SC",sans-serif;max-width:720px;margin:0 auto;padding:12px 14px 100px;user-select:none;-webkit-user-select:none}
+header{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+header select{flex:1;min-width:0;font-weight:600}
+.outils{display:flex;gap:6px}
+select{font-size:1rem;padding:9px 10px;border-radius:12px;border:1.5px solid var(--bord);background:var(--carte);color:var(--texte)}
+.btn-icone{background:var(--carte);border:1.5px solid var(--bord);border-radius:50%;width:44px;height:44px;font-size:1.25rem;cursor:pointer;flex-shrink:0}
+.btn-icone.on{background:var(--ok);border-color:var(--sauge)}
+.panneau{display:none;background:var(--carte);border:1.5px solid var(--bord);border-radius:16px;padding:12px;margin-bottom:14px;font-size:.9rem}
+.panneau.visible{display:block}
+.panneau select{width:100%;margin:6px 0 10px}
+.petit-btn{background:var(--sauge);color:#fff;border:none;border-radius:12px;padding:8px 14px;font-size:.95rem;cursor:pointer}
+.note{color:var(--doux);margin-top:10px;font-size:.85rem}
+.alerte{display:none;background:#FFF3E0;border:1px solid #FFCC80;color:#8D4900;padding:12px;border-radius:12px;font-size:.9rem;margin-bottom:14px}
+.section{display:none}.section.visible{display:block;animation:apparait .25s}
+@keyframes apparait{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+h2{font-size:1.1rem;text-align:center;font-weight:600;margin-bottom:6px}
+.barre{display:flex;gap:10px;justify-content:center;margin:6px 0 16px;flex-wrap:wrap}
+.gros-btn{background:var(--carte);border:2px solid var(--bord);border-radius:20px;padding:10px 14px;font-size:1.6rem;cursor:pointer;min-width:72px}
+.gros-btn small{display:block;font-size:.7rem;color:var(--doux);margin-top:2px}
+.gros-btn:active{transform:scale(.95)}
+/* Mots */
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.mot{background:var(--carte);border:1.5px solid var(--bord);border-radius:20px;padding:14px 8px 10px;text-align:center;cursor:pointer;transition:transform .15s,border-color .15s}
+.mot:active,.mot.joue{transform:scale(.95);border-color:var(--sauge);background:#fff}
+.emoji{font-size:2.6rem;line-height:1.2}
+.hanzi{font-size:2.8rem;line-height:1.25}
+.pinyin{color:var(--terra);font-weight:600;font-size:1rem}
+.fr{color:var(--doux);font-size:.85rem}
+body.cache-aide .pinyin,body.cache-aide .fr{display:none}
+/* Poème */
+.vers{background:var(--carte);border:1.5px solid var(--bord);border-radius:20px;padding:12px;margin-bottom:10px;text-align:center;cursor:pointer;transition:border-color .2s}
+.vers.actif{border-color:var(--terra);background:#fff}
+.vers .emoji{font-size:1.8rem}
+.vers .hanzi{font-size:2.2rem;letter-spacing:.06em}
+.vers .hanzi span{display:inline-block;transition:transform .15s,color .15s}
+.vers .hanzi span.allume{color:var(--terra);transform:scale(1.2) translateY(-2px)}
+.a-toi{display:none;position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--sauge);color:#fff;font-size:1.5rem;padding:14px 26px;border-radius:30px;z-index:15;animation:pulse 1s infinite}
+.a-toi.visible{display:block}
+@keyframes pulse{50%{transform:translateX(-50%) scale(1.08)}}
+/* Menu jeux */
+.menu-jeux{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tuile{background:var(--carte);border:2px solid var(--bord);border-radius:24px;padding:22px 8px;cursor:pointer}
+.tuile span{font-size:3.2rem;display:block}
+.tuile small{color:var(--doux);font-size:.85rem}
+.tuile:active{transform:scale(.96)}
+/* Jeu */
+.jeu-haut{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.points{display:flex;gap:7px}
+.points span{width:15px;height:15px;border-radius:50%;border:2px solid var(--sauge)}
+.points span.plein{background:var(--sauge)}
+.choix{display:grid;gap:12px;margin-top:16px}
+.choix.trois{grid-template-columns:repeat(3,1fr)}
+.carte-choix{background:var(--carte);border:2px solid var(--bord);border-radius:22px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .15s}
+.carte-choix:active{transform:scale(.94)}
+.carte-choix .hanzi{font-size:3rem}
+.emoji-geant{font-size:3.4rem}
+.bon{background:var(--ok)!important;border-color:var(--sauge)!important;animation:saute .5s}
+.carte-choix.faux{animation:secoue .4s;border-color:var(--terra)}
+@keyframes saute{50%{transform:scale(1.12)}}
+@keyframes secoue{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.panda{font-size:6.5rem;text-align:center;margin:14px 0 4px;line-height:1.1}
+.carte-choix.mange{animation:mange .7s forwards}
+@keyframes mange{to{transform:translateY(-170px) scale(.2);opacity:0}}
+.ciel{position:relative;height:62vh;overflow:hidden;border-radius:24px;background:linear-gradient(#FFFDF9,#EAF1EC);border:1.5px solid var(--bord);margin-top:10px}
+.bulle{position:absolute;bottom:-110px;width:82px;height:82px;border-radius:50%;border:2px solid rgba(107,142,120,.55);background:radial-gradient(circle at 30% 30%,#fff,rgba(220,232,223,.7));animation:monte linear infinite;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--texte)}
+.bulle .hanzi{font-size:2.3rem}
+.bulle.faux{border-color:var(--terra)}
+.bulle.pop{opacity:0;transition:opacity .35s;pointer-events:none}
+@keyframes monte{from{transform:translateY(0)}to{transform:translateY(calc(-62vh - 130px))}}
+.memory{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.carte-mem{aspect-ratio:3/4;border-radius:16px;border:2px solid var(--bord);background:var(--carte);cursor:pointer;font-size:1.6rem;color:var(--texte)}
+.carte-mem .face{display:none}
+.carte-mem.ouverte .face{display:inline}
+.carte-mem.ouverte .dos{display:none}
+.carte-mem .dos{opacity:.45}
+.carte-mem .face.hanzi{font-size:2.3rem}
+.carte-mem .face.emoji-geant{font-size:2.5rem}
+.carte-mem.trouvee{background:var(--ok);border-color:var(--sauge);animation:saute .5s}
+.vers-cache{background:var(--carte);border:1.5px solid var(--bord);border-radius:20px;padding:16px;text-align:center;margin-top:12px}
+.vers-cache .hanzi{font-size:2.4rem}
+.trou{color:var(--terra);display:inline-block}
+.rempli{animation:saute .5s}
+/* Album */
+.album{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.case{aspect-ratio:1;border-radius:50%;border:2px dashed var(--bord);display:flex;align-items:center;justify-content:center;font-size:2.4rem}
+.case.pleine{border-style:solid;background:var(--carte);cursor:pointer}
+.case.pleine:active{animation:saute .4s}
+/* Récompense */
+.recompense{position:fixed;inset:0;background:rgba(250,247,240,.97);display:none;flex-direction:column;align-items:center;justify-content:center;z-index:20}
+.recompense.visible{display:flex}
+.sticker{font-size:8rem;animation:arrive .8s}
+.bravo{font-size:2.4rem;margin:10px 0 24px;color:var(--terra)}
+@keyframes arrive{0%{transform:scale(0) rotate(-30deg)}60%{transform:scale(1.2) rotate(8deg)}100%{transform:scale(1)}}
+/* Navigation */
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--carte);border-top:1.5px solid var(--bord);display:flex;justify-content:center;padding:6px 0 calc(6px + env(safe-area-inset-bottom));z-index:10}
+nav button{flex:1;max-width:170px;background:none;border:none;font-size:1.9rem;padding:6px 0;cursor:pointer;border-radius:14px;opacity:.45}
+nav button.active{opacity:1;background:var(--bg)}
+</style>
+</head>
+<body>
+
+<header>
+  <select id="choix-lecon" aria-label="Leçon"></select>
+  <div class="outils">
+    <button class="btn-icone" id="btn-lent" title="Voix lente">🐢</button>
+    <button class="btn-icone on" id="btn-aide" title="Afficher pinyin et français">👁️</button>
+    <button class="btn-icone" id="btn-reglages" title="Réglages">⚙️</button>
+  </div>
+</header>
+
+<div id="reglages" class="panneau">
+  <b>Voix chinoise</b>
+  <select id="choix-voix"></select>
+  <button id="test-voix" class="petit-btn">🔊 Tester la voix</button>
+  <p class="note">Pour une voix plus agréable : sur iPhone, Réglages › Accessibilité › Contenu énoncé › Voix › Chinois, puis téléchargez une voix « améliorée » ou « premium ». Sur Android : Paramètres › Synthèse vocale › Google › installer les données vocales chinoises. Ensuite, rechargez la page et choisissez la voix ici.</p>
+</div>
+
+<div id="alerte-voix" class="alerte">⚠️ Aucune voix chinoise trouvée sur cet appareil. Installez une voix chinoise (Mandarin) dans les réglages du téléphone (voir ⚙️).</div>
+
+<!-- MOTS -->
+<section id="mots" class="section visible">
+  <div class="barre"><button class="gros-btn" onclick="tousLesMots()">▶️<small>Tous les mots</small></button></div>
+  <div class="grille" id="grille-mots"></div>
+</section>
+
+<!-- POÈME -->
+<section id="poeme" class="section">
+  <h2 id="titre-poeme"></h2>
+  <div class="barre">
+    <button class="gros-btn" onclick="toutEcouter()">▶️<small>Écouter</small></button>
+    <button class="gros-btn" onclick="repeteApresMoi()">🗣️<small>Répète</small></button>
+    <button class="gros-btn" onclick="lancerJeu('cache')">🧩<small>Mot caché</small></button>
+    <button class="gros-btn" onclick="stopTout()">⏹️<small>Stop</small></button>
+  </div>
+  <div id="liste-vers"></div>
+</section>
+
+<!-- MENU DES JEUX -->
+<section id="jeux" class="section">
+  <div class="menu-jeux">
+    <button class="tuile" onclick="lancerJeu('ecoute')"><span>👂</span><small>Écoute et touche</small></button>
+    <button class="tuile" onclick="lancerJeu('panda')"><span>🐼</span><small>Nourris le panda</small></button>
+    <button class="tuile" onclick="lancerJeu('memory')"><span>🃏</span><small>Memory</small></button>
+    <button class="tuile" onclick="lancerJeu('bulles')"><span>🫧</span><small>Les bulles</small></button>
+    <button class="tuile" onclick="lancerJeu('cache')"><span>🧩</span><small>Mot caché du poème</small></button>
+  </div>
+</section>
+
+<!-- UN JEU EN COURS -->
+<section id="jeu" class="section">
+  <div class="jeu-haut">
+    <button class="btn-icone" onclick="aller('jeux')">⬅️</button>
+    <div id="points" class="points"></div>
+    <button class="btn-icone" onclick="rejouerSon()">🔊</button>
+  </div>
+  <div id="zone-jeu"></div>
+</section>
+
+<!-- ALBUM -->
+<section id="album" class="section">
+  <h2>📒 Mon album</h2>
+  <div id="grille-album" class="album"></div>
+</section>
+
+<div id="a-toi" class="a-toi">🎤 À toi !</div>
+
+<div id="recompense" class="recompense">
+  <div class="sticker" id="sticker"></div>
+  <div class="bravo">很棒！</div>
+  <div class="barre">
+    <button class="gros-btn" onclick="rejouer()">🔁</button>
+    <button class="gros-btn" onclick="fermerRecompense()">🏠</button>
+  </div>
+</div>
+
+<nav>
+  <button data-s="mots" class="active">🔤</button>
+  <button data-s="poeme">📜</button>
+  <button data-s="jeux">🎲</button>
+  <button data-s="album">📒</button>
 </nav>
-<section id="song"></section>
-<section id="chars" hidden></section>
-<section id="game" hidden></section>
-<p class="note" id="note"></p>
-</main>
+
 <script>
-/* ===== À METTRE À JOUR : une fiche par numéro (1 à 14) =====
-   Chaque vers est coupé en 2 parties. g=1 : révision ; g=2 : à bien travailler. */
-const D={
-1:{t:"雪花|xuěhuā|Les flocons de neige",l:`一片一片又一片，|Yī piàn yī piàn yòu yī piàn,|Un flocon, un flocon, et encore un flocon,
-两片三片四五片。|Liǎng piàn sān piàn sì wǔ piàn.|Deux flocons, trois flocons, quatre ou cinq flocons.
-六片七片八九片，|Liù piàn qī piàn bā jiǔ piàn,|Six flocons, sept flocons, huit ou neuf flocons,
-落入水中看不见。|Luò rù shuǐ zhōng kàn bù jiàn.|Tombés dans l’eau, on ne les voit plus.`,
-v:"片|piàn|flocon, tranche;又|yòu|encore;两|liǎng|deux;落|luò|tomber;入|rù|entrer;水|shuǐ|eau;中|zhōng|dans;看不见|kàn bù jiàn|on ne voit pas",
-c:"一|yī|un;二|èr|deux;三|sān|trois;四|sì|quatre;五|wǔ|cinq;六|liù|six;七|qī|sept;八|bā|huit;九|jiǔ|neuf;十|shí|dix"},
-2:{t:"大小多少|Dà xiǎo duō shǎo|Grand, petit, beaucoup, peu",l:`一个大，|Yí gè dà,|Un grand,
-一个小，|yí gè xiǎo,|un petit,
-一只老虎一只猫。|Yì zhī lǎohǔ yì zhī māo.|Un tigre et un chat.
-一个多，|Yí gè duō,|Beaucoup,
-一个少，|yí gè shǎo,|peu,
-一群大雁一只鸟。|Yì qún dàyàn yì zhī niǎo.|Une volée d’oies sauvages et un oiseau.
-数一数，|Shǔ yi shǔ,|Compte bien,
-瞧一瞧，|qiáo yi qiáo,|regarde bien,
-大小多少记得牢。|Dà xiǎo duō shǎo jì de láo.|Retiens bien grand, petit, beaucoup et peu.`,
-v:"大|dà|grand;小|xiǎo|petit;多|duō|beaucoup;少|shǎo|peu",
-c:"人|rén|personne, être humain;口|kǒu|bouche;头|tóu|tête;手|shǒu|main;心|xīn|cœur;大|dà|grand;中|zhōng|milieu, centre;小|xiǎo|petit;多|duō|beaucoup, nombreux;少|shǎo|peu"},
-3:{t:"悯农|Mǐn nóng|Compassion pour les paysans (李绅 Lǐ Shēn)",l:`锄禾日当午，|Chú hé rì dāng wǔ,|Sarclant les pousses sous le soleil de midi,
-汗滴禾下土。|Hàn dī hé xià tǔ.|La sueur tombe sur la terre aux pieds des plants.
-谁知盘中餐，|Shéi zhī pán zhōng cān,|Qui sait que ce repas dans l’assiette,
-粒粒皆辛苦。|Lì lì jiē xīn kǔ.|Chaque grain est le fruit d’un dur labeur ?`,
-v:"水中|shuǐ zhōng|dans l’eau;火苗|huǒ miáo|petite flamme;大米|dà mǐ|riz décortiqué, riz blanc",
-c:"山|shān|montagne;石|shí|pierre, roche;木|mù|bois, arbre;水|shuǐ|eau;火|huǒ|feu;田|tián|champ, rizière;土|tǔ|terre, sol;禾|hé|céréale, jeune plant;苗|miáo|pousse, semis;米|mǐ|riz"},
-4:{t:"太阳、地球、月亮|Tài yáng, dì qiú, yuè liang|Le soleil, la Terre, la lune",l:`太阳大，|Tài yáng dà,|Le soleil est grand,
-地球小，|dì qiú xiǎo,|la Terre est petite,
-地球绕着太阳跑。|Dì qiú rào zhe tài yáng pǎo.|La Terre tourne (court) autour du soleil.
-地球大，|Dì qiú dà,|La Terre est grande,
-月亮小，|yuè liang xiǎo,|la lune est petite,
-月亮绕着地球跑。|Yuè liang rào zhe dì qiú pǎo.|La lune tourne (court) autour de la Terre.`,
-v:"太阳|tài yáng|soleil;地球|dì qiú|Terre;月亮|yuè liang|lune;大|dà|grand;小|xiǎo|petit;绕|rào|tourner autour de;着|zhe|particule (action en cours);跑|pǎo|courir",
-c:"日|rì|soleil, jour;月|yuè|lune, mois;明|míng|brillant, clair;太|tài|trop, très (dans tàiyáng : soleil);阳|yáng|soleil, principe masculin;星|xīng|étoile;光|guāng|lumière;亮|liàng|lumineux, brillant;天|tiān|ciel, journée;地|dì|terre, sol"},
-5:{t:"交朋友|Jiāo péngyou|Se faire des amis",l:`男孩伸左手，|Nánhái shēn zuǒshǒu,|Le garçon tend la main gauche,
-女孩伸右手。|nǚhái shēn yòushǒu.|la fille tend la main droite.
-左手拉右手，|Zuǒshǒu lā yòushǒu,|La main gauche tient la main droite,
-右手拉左手。|yòushǒu lā zuǒshǒu.|la main droite tient la main gauche.
-大家手拉手，|Dàjiā shǒu lā shǒu,|Tout le monde se donne la main,
-做个好朋友。|zuò gè hǎo péngyou.|pour être de bons amis.`,
-v:"男孩|nánhái|garçon;女孩|nǚhái|fille;伸|shēn|tendre;左手|zuǒshǒu|main gauche;右手|yòushǒu|main droite;拉|lā|tenir, tirer;大家|dàjiā|tout le monde;朋友|péngyou|ami",
-c:"女|nǚ|femme, fille;子|zǐ|enfant, fils;好|hǎo|bon, bien;男|nán|homme, garçon;力|lì|force;左|zuǒ|gauche;右|yòu|droite;孩|hái|enfant;朋|péng|ami (dans péngyou);友|yǒu|ami"},
-6:{t:"两只小羊|Liǎng zhī xiǎo yáng|Deux petits moutons",l:`左边来了一只小白羊，|Zuǒbiān lái le yī zhī xiǎo bái yáng,|Un petit mouton blanc est venu de la gauche,
-右边来了一只小黑羊，|Yòubiān lái le yī zhī xiǎo hēi yáng,|Un petit mouton noir est venu de la droite,
-一起走到小桥上。|yīqǐ zǒu dào xiǎo qiáo shàng.|et ils ont marché ensemble sur un petit pont.
-小白羊不让小黑羊，|Xiǎo bái yáng bù ràng xiǎo hēi yáng,|Le petit mouton blanc ne laisse pas passer le petit mouton noir,
-小黑羊不让小白羊。|xiǎo hēi yáng bù ràng xiǎo bái yáng.|et le petit mouton noir ne laisse pas passer le petit mouton blanc.
-噗通一声掉到水中央。|Pūtōng yī shēng diào dào shuǐ zhōngyāng.|Plouf ! Ils sont tous les deux tombés au milieu de l’eau.`,
-v:"左边|zuǒbiān|gauche;右边|yòubiān|droite;白|bái|blanc;黑|hēi|noir;羊|yáng|mouton;桥|qiáo|pont;走|zǒu|marcher;水|shuǐ|eau",
-c:"马|mǎ|cheval;牛|niú|vache, bœuf;羊|yáng|mouton, chèvre;鱼|yú|poisson;虫|chóng|insecte, ver;鸟|niǎo|oiseau;白|bái|blanc;黑|hēi|noir;儿|ér|enfant, fils;只|zhī|seulement / classificateur des animaux"},
-7:{t:"春晓|Chūn xiǎo|Aube de printemps (孟浩然 Mèng Hàorán)",l:`春眠不觉晓，|Chūn mián bù jué xiǎo,|Au printemps, on dort profondément sans sentir venir l’aube,
-处处闻啼鸟。|Chù chù wén tí niǎo.|Partout, on entend le chant des oiseaux.
-夜来风雨声，|Yè lái fēng yǔ shēng,|La nuit passée, il y a eu le bruit du vent et de la pluie,
-花落知多少。|Huā luò zhī duō shǎo.|Combien de fleurs sont-elles tombées ?`,
-v:"月亮|yuèliang|la lune;花朵|huāduǒ|les fleurs;小草|xiǎocǎo|l’herbe tendre",
-c:"风|fēng|vent;云|yún|nuage;雨|yǔ|pluie;雪|xuě|neige;电|diàn|électricité, éclair;闪|shǎn|éclair, briller;朵|duǒ|classificateur (fleurs, nuages);花|huā|fleur;草|cǎo|herbe;春|chūn|printemps"},
-8:{t:"春天的颜色|Chūntiān de yánsè|Les couleurs du printemps",l:`小草说，|Xiǎocǎo shuō,|La petite herbe dit
-春天是绿色的。|chūntiān shì lǜsè de.|que le printemps est vert.
-花儿说，|Huār shuō,|Les fleurs disent
-春天是红色的。|chūntiān shì hóngsè de.|que le printemps est rouge.
-小鸟说，|Xiǎoniǎo shuō,|Le petit oiseau dit
-春天是黄色的。|chūntiān shì huángsè de.|que le printemps est jaune.
-妈妈说，|Māma shuō,|Maman dit
-春天是五颜六色的。|chūntiān shì wǔyán-liùsè de.|que le printemps est multicolore.
-小朋友说，|Xiǎopéngyǒu shuō,|Les enfants disent :
-我爱春天。|wǒ ài chūntiān.|« J’aime le printemps. »`,
-v:"绿叶|lǜ yè|feuilles vertes;红花|hóng huā|fleurs rouges;黄花|huáng huā|fleurs jaunes;…色的|… sè de|de couleur…;爸爸说|bàba shuō|papa dit;妈妈说|māma shuō|maman dit",
-c:"树|shù|arbre;叶|yè|feuille;绿|lǜ|vert;红|hóng|rouge;黄|huáng|jaune;色|sè|couleur;爸|bà|papa;妈|mā|maman;说|shuō|parler, dire;的|de|particule de possession"},
-9:{t:"小洋房|Xiǎo yángfáng|La petite maison (de style occidental)",l:`三层小洋房，|Sān céng xiǎo yángfáng,|Une petite maison à trois étages,
-分为上中下。|fēn wéi shàng zhōng xià.|divisée en haut, milieu et bas.
-下面住爷奶，|Xiàmiàn zhù yé nǎi,|En bas habitent grand-père et grand-mère,
-中间住爸妈。|zhōngjiān zhù bà mā.|au milieu habitent papa et maman.
-我住最上面，|Wǒ zhù zuì shàngmiàn,|J’habite tout en haut,
-开心一个家。|kāixīn yí gè jiā.|quelle joyeuse famille.`,
-v:"洋房|yángfáng|maison occidentale;层|céng|étage;上|shàng|haut;中|zhōng|milieu;下|xià|bas;家|jiā|famille, foyer",
-c:"上|shàng|sur, haut, monter;下|xià|sous, bas, descendre;面|miàn|visage, surface, nouilles;个|gè|classificateur général;房|fáng|maison, pièce;爷|yé|grand-père (paternel);奶|nǎi|grand-mère (paternelle), lait;我|wǒ|je, moi;开|kāi|ouvrir, conduire;家|jiā|famille, maison"},
-10:{t:"分果果|Fēn guǒguo|Partager les fruits",l:`哥哥和弟弟，|Gēge hé dìdi,|Le grand frère et le petit frère
-坐下分果果。|zuò xià fēn guǒguo.|s’assoient pour partager les fruits.
-弟弟说：|Dìdi shuō :|Le petit frère dit :
-“大的给哥哥，|« Dà de gěi gēge,|« Les gros sont pour grand frère,
-小的留给我。”|xiǎo de liú gěi wǒ. »|les petits restent pour moi. »
-姐姐和妹妹，|Jiějie hé mèimei,|La grande sœur et la petite sœur
-坐下过家家。|zuò xià guò jiājiā.|s’assoient pour jouer à la dînette.
-妹妹说：|Mèimei shuō :|La petite sœur dit :
-“你来做妈妈，|« Nǐ lái zuò māma,|« Tu fais la maman,
-我来做宝宝。”|wǒ lái zuò bǎobao. »|et moi je fais le bébé. »`,
-v:"哥哥|gēge|grand frère;弟弟|dìdi|petit frère;果果|guǒguo|fruit;大|dà|grand;小|xiǎo|petit;姐姐|jiějie|grande sœur;妹妹|mèimei|petite sœur;妈妈|māma|maman",
-c:"哥|gē|grand frère;弟|dì|petit frère;姐|jiě|grande sœur;妹|mèi|petite sœur;果|guǒ|fruit;来|lái|venir;去|qù|aller;坐|zuò|s’asseoir;和|hé|et, avec;宝|bǎo|trésor, bébé"},
-11:{t:"上学校|Shàng xuéxiào|Aller à l’école",l:`太阳当空照，|Tàiyáng dāngkōng zhào,|Le soleil brille haut dans le ciel,
-花儿对我笑。|huār duì wǒ xiào.|les fleurs me sourient.
-小鸟说：|Xiǎoniǎo shuō :|Le petit oiseau dit :
-“早早早，|« Zǎo zǎo zǎo,|« Bonjour, bonjour, bonjour,
-你为什么背上小书包？”|nǐ wèishénme bēishàng xiǎo shūbāo ? »|pourquoi portes-tu un petit cartable sur le dos ? »
-我对小鸟说：|Wǒ duì xiǎoniǎo shuō :|Je réponds au petit oiseau :
-“我是小学生，|« Wǒ shì xiǎoxuéshēng,|« Je suis un élève de l’école primaire,
-我去上学校。”|wǒ qù shàng xuéxiào. »|je vais à l’école. »`,
-v:"太阳|tàiyáng|soleil;小鸟|xiǎoniǎo|petit oiseau;早|zǎo|tôt, bonjour;书包|shūbāo|cartable;小学生|xiǎoxuéshēng|écolier;学校|xuéxiào|école;笑|xiào|sourire;背|bēi|porter sur le dos",
-c:"书|shū|livre;包|bāo|sac, paquet;笑|xiào|rire, sourire;早|zǎo|tôt, matin;你|nǐ|tu, toi;学|xué|étudier, apprendre;生|shēng|naître, élève, vie;是|shì|être;什|shén|quoi (dans shénme);么|me|suffixe interrogatif (dans shénme)"},
-12:{t:"小书包|Xiǎo shūbāo|Le petit cartable",l:`我有一个小书包，|Wǒ yǒu yī gè xiǎo shūbāo,|J’ai un petit cartable,
-什么都想往里装。|Shénme dōu xiǎng wǎng lǐ zhuāng.|Je veux tout mettre à l’intérieur.
-书本剪刀笔和尺，|Shūběn jiǎndāo bǐ hé chǐ,|Des livres, des ciseaux, des stylos et une règle,
-挤得包包开口笑。|Jǐ de bāobao kāikǒu xiào.|C’est tellement serré que le sac en rit à gorge déployée (il est grand ouvert).
-背上我的小书包，|Bēi shàng wǒ de xiǎo shūbāo,|Je mets mon petit cartable sur mon dos,
-早早上学不迟到。|Zǎozǎo shàngxué bù chídào.|Je vais à l’école très tôt pour ne pas être en retard.`,
-v:"书包|shūbāo|cartable;书本|shūběn|livres;剪刀|jiǎndāo|ciseaux;笔|bǐ|stylo, crayon;尺|chǐ|règle;背|bēi|porter sur le dos;上学|shàngxué|aller à l’école;迟到|chídào|être en retard",
-c:"哭|kū|pleurer;有|yǒu|avoir, il y a;看|kàn|regarder, lire;里|lǐ|dedans, à l’intérieur;画|huà|dessiner, peinture;笔|bǐ|stylo, pinceau;本|běn|cahier, racine;刀|dāo|couteau;尺|chǐ|règle (pour mesurer);剪|jiǎn|couper (avec des ciseaux)"},
-13:{t:"画|Huà|Peinture (王维 Wáng Wéi)",l:`远看山有色，|Yuǎn kàn shān yǒu sè,|De loin, on voit que la montagne a des couleurs,
-近听水无声。|Jìn tīng shuǐ wú shēng.|De près, on écoute, mais l’eau n’a aucun bruit.
-春去花还在，|Chūn qù huā hái zài,|Le printemps est parti, pourtant les fleurs sont toujours là,
-人来鸟不惊。|Rén lái niǎo bù jīng.|Un homme approche, mais les oiseaux ne s’effraient pas.`,
-v:"远|yuǎn|loin;近|jìn|près;山|shān|montagne;水|shuǐ|eau;花|huā|fleur;鸟|niǎo|oiseau;人|rén|homme;听|tīng|écouter",
-c:"在|zài|être (à un endroit), en train de;不|bù|ne… pas (négation);远|yuǎn|loin;近|jìn|proche;听|tīng|écouter;见|jiàn|voir, rencontrer;会|huì|savoir (faire), pouvoir;读|dú|lire (à voix haute);古|gǔ|ancien;诗|shī|poème"},
-14:{t:"洗手歌|Xǐ shǒu gē|La chanson du lavage des mains",l:`自来水，清又清，|Zì lái shuǐ, qīng yòu qīng,|L’eau du robinet est limpide et claire,
-小朋友，爱干净。|Xiǎo péng yǒu, ài gān jìng.|Les petits enfants aiment la propreté.
-伸出小手洗一洗，|Shēn chū xiǎo shǒu xǐ yi xǐ,|Tendez vos petites mains pour les laver un peu,
-看谁洗得最干净。|Kàn shuí xǐ de zuì gān jìng.|Voyons qui se les lave le plus proprement.
-吃饭前，要洗手，|Chī fàn qián, yào xǐ shǒu,|Avant de manger, il faut se laver les mains,
-讲卫生，不得病。|Jiǎng wèi shēng, bù dé bìng.|En respectant l’hygiène, on ne tombe pas malade.`,
-v:"自来水|zìláishuǐ|eau du robinet;干净|gānjìng|propre;手|shǒu|main;洗|xǐ|laver;饭|fàn|repas;前|qián|avant;卫生|wèishēng|hygiène;病|bìng|maladie",
-c:"自|zì|soi-même;洗|xǐ|laver;干|gān|sec / faire;卫|wèi|protéger, hygiène;病|bìng|maladie;发|fā|envoyer, émettre / cheveux;舌|shé|langue (organe);脸|liǎn|visage;目|mù|œil;耳|ěr|oreille"}
+// =========================================================================
+// ZONE DES DONNÉES : une leçon = 10 caractères + 1 poème (toutes les 2 semaines)
+// Pour chaque mot : hanzi, pinyin, fr, emoji.
+// Champ "audio" facultatif (ex. audio: "sons/da.mp3") : sera utilisé pour les vraies voix.
+// =========================================================================
+const LECONS = [
+  {
+    titre: "Leçon exemple",
+    mots: [
+      { hanzi: "大", pinyin: "dà",   fr: "Grand",    emoji: "🐘" },
+      { hanzi: "小", pinyin: "xiǎo", fr: "Petit",    emoji: "🐭" },
+      { hanzi: "山", pinyin: "shān", fr: "Montagne", emoji: "⛰️" },
+      { hanzi: "水", pinyin: "shuǐ", fr: "Eau",      emoji: "💧" },
+      { hanzi: "日", pinyin: "rì",   fr: "Soleil",   emoji: "☀️" },
+      { hanzi: "月", pinyin: "yuè",  fr: "Lune",     emoji: "🌙" },
+      { hanzi: "火", pinyin: "huǒ",  fr: "Feu",      emoji: "🔥" },
+      { hanzi: "木", pinyin: "mù",   fr: "Arbre",    emoji: "🌳" }
+    ],
+    poeme: {
+      titre: "春晓 · Le réveil du printemps",
+      lignes: [
+        { hanzi: "春眠不觉晓，", pinyin: "Chūn mián bù jué xiǎo,", fr: "Au sommeil du printemps, on ne sent pas venir l'aube,", emoji: "😴🌅" },
+        { hanzi: "处处闻啼鸟。", pinyin: "Chù chù wén tí niǎo.",   fr: "Partout on entend chanter les oiseaux.",              emoji: "🐦🎶" },
+        { hanzi: "夜来风雨声，", pinyin: "Yè lái fēng yǔ shēng,",  fr: "La nuit, il y a eu le bruit du vent et de la pluie,", emoji: "🌙🌧️" },
+        { hanzi: "花落知多少。", pinyin: "Huā luò zhī duō shǎo.",  fr: "Qui sait combien de fleurs sont tombées ?",          emoji: "🌸🍃" }
+      ]
+    }
+  }
+];
+
+const AUTOCOLLANTS = ["🐼","🐯","🐰","🦊","🐸","🐢","🐙","🦋","🐳","🦉","🐨","🦁","🐧","🐞","🦄","🐲","🍑","🥟","🏮","🎋","🌸","🌙","⭐","🎈"];
+
+// =========================================================================
+// MOTEUR (pas besoin de modifier en dessous)
+// =========================================================================
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('lpt_' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('lpt_' + k, JSON.stringify(v)); } catch (e) {} }
 };
-const FICHES={};
-const P=(x,sep)=>x.trim().split(sep).map(y=>{const a=y.split("|");return{c:a[0],p:a[1],f:a[2],e:""}});
-for(const n in D){const d=D[n],t=d.t.split("|");
-FICHES[n]={title:{c:t[0],p:t[1],f:t[2]},lines:P(d.l,"\n").map(x=>[x]),vocab:P(d.v,";"),chars:P(d.c,";")}}
+const etat = { lecon: store.get('lecon', 0), lent: false, aide: store.get('aide', true), album: store.get('album', []) };
+if (etat.lecon >= LECONS.length) etat.lecon = 0;
+const L = () => LECONS[etat.lecon];
+const hasard = a => a[Math.floor(Math.random() * a.length)];
+const melanger = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const estHanzi = c => /[\u4e00-\u9fff]/.test(c);
+const aSynthese = 'speechSynthesis' in window;
 
-/* ============================================================ */
+// ---------- Voix ----------
+let voixZh = null, voixFr = null, jeton = 0, audioEnCours = null;
+function scoreVoix(v) {
+  const n = v.name.toLowerCase(); let s = 0;
+  if (/natural|neural|premium|enhanced|amélior|online/.test(n)) s += 4;
+  if (/google/.test(n)) s += 3;
+  if (/xiaoxiao|xiaoyi|yunxi|tingting|ting-ting|meijia|lili|yu-shu|lanlan|yaoyao|huihui|amélie|thomas|audrey/.test(n)) s += 2;
+  if (/zh[-_]cn/i.test(v.lang)) s += 1;
+  return s;
+}
+function chargerVoix() {
+  if (!aSynthese) return;
+  const toutes = speechSynthesis.getVoices();
+  let zh = toutes.filter(v => /^zh[-_]cn|^cmn/i.test(v.lang));
+  if (!zh.length) zh = toutes.filter(v => /^zh/i.test(v.lang) && !/hk|yue/i.test(v.lang));
+  zh.sort((a, b) => scoreVoix(b) - scoreVoix(a));
+  const choisie = store.get('voix', null);
+  voixZh = zh.find(v => v.name === choisie) || zh[0] || null;
+  voixFr = toutes.filter(v => /^fr/i.test(v.lang)).sort((a, b) => scoreVoix(b) - scoreVoix(a))[0] || null;
+  const sel = document.getElementById('choix-voix');
+  sel.innerHTML = zh.length ? zh.map(v => `<option ${v === voixZh ? 'selected' : ''}>${v.name}</option>`).join('') : '<option>Aucune voix chinoise</option>';
+  document.getElementById('alerte-voix').style.display = (toutes.length && !zh.length) ? 'block' : 'none';
+}
+function parler(texte, lang = 'zh', fin) {
+  const mon = ++jeton; let fini = false;
+  const finir = () => { if (fini || mon !== jeton) return; fini = true; if (fin) fin(); };
+  if (audioEnCours) { audioEnCours.pause(); audioEnCours = null; }
+  if (!aSynthese) { setTimeout(finir, 800); return; }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(texte);
+  u.lang = lang === 'zh' ? 'zh-CN' : 'fr-FR';
+  const v = lang === 'zh' ? voixZh : voixFr; if (v) u.voice = v;
+  u.rate = lang === 'zh' ? (etat.lent ? 0.55 : 0.85) : 1;
+  u.pitch = 1.1;
+  u.onend = finir; u.onerror = finir;
+  speechSynthesis.speak(u);
+  setTimeout(finir, 1500 + texte.length * (lang === 'zh' ? 650 : 90) / u.rate); // sécurité si le téléphone oublie de signaler la fin
+}
+function jouer(item, fin) {
+  if (item.audio) {
+    const mon = ++jeton;
+    if (aSynthese) speechSynthesis.cancel();
+    if (audioEnCours) audioEnCours.pause();
+    const a = new Audio(item.audio);
+    a.playbackRate = etat.lent ? 0.75 : 1;
+    a.onended = () => { if (mon === jeton && fin) fin(); };
+    a.play().catch(() => parler(item.hanzi, 'zh', fin));
+    audioEnCours = a; return;
+  }
+  parler(item.hanzi, 'zh', fin);
+}
+function jouerLigne(l, fin) { jouer({ hanzi: l.hanzi.replace(/[，。！？、,.!?]/g, ' '), audio: l.audio }, fin); }
+function stopTout() { jeton++; arreterKaraoke(); if (aSynthese) speechSynthesis.cancel(); if (audioEnCours) audioEnCours.pause(); }
 
-const $=s=>document.querySelector(s);
-let cur=5,voice=null,playing=false;
-const F=()=>FICHES[cur];
+// ---------- Petits sons ----------
+let ctxAudio = null;
+function bip(notes) {
+  try {
+    ctxAudio = ctxAudio || new (window.AudioContext || window.webkitAudioContext)();
+    notes.forEach(([f, t, d]) => {
+      const o = ctxAudio.createOscillator(), g = ctxAudio.createGain(), t0 = ctxAudio.currentTime + t;
+      o.type = 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.15, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + d);
+      o.connect(g).connect(ctxAudio.destination); o.start(t0); o.stop(t0 + d + 0.05);
+    });
+  } catch (e) {}
+}
+const sonBravo = () => bip([[660, 0, .18], [880, .12, .3]]);
+const sonOups = () => bip([[290, 0, .25]]);
 
-function pickVoice(){const v=speechSynthesis.getVoices();voice=v.find(x=>/^zh[-_]CN/i.test(x.lang))||v.find(x=>/^zh/i.test(x.lang))||null;
-$("#note").textContent=("speechSynthesis" in window)?(voice?"":"Aucune voix chinoise trouvée sur cet appareil : ajoute-la dans les réglages de langue du téléphone."):"Le son n’est pas disponible sur ce navigateur."}
-if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
-function say(t,done){if(!("speechSynthesis" in window)){done&&done();return}
-speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="zh-CN";u.rate=.7;if(voice)u.voice=voice;
-u.onend=()=>done&&done();u.onerror=()=>done&&done();speechSynthesis.speak(u)}
-function sayFr(t,done){if(!("speechSynthesis" in window)){done&&done();return}
-speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="fr-FR";u.rate=.9;
-const v=speechSynthesis.getVoices().find(x=>/^fr/i.test(x.lang));if(v)u.voice=v;
-u.onend=()=>done&&done();u.onerror=()=>done&&done();speechSynthesis.speak(u)}
+// ---------- Navigation ----------
+function aller(id) {
+  stopTout();
+  document.querySelectorAll('.section').forEach(s => s.classList.toggle('visible', s.id === id));
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('active', b.dataset.s === id || (id === 'jeu' && b.dataset.s === 'jeux')));
+  window.scrollTo(0, 0);
+  if (id === 'album') rendreAlbum();
+}
 
-/* Numéros 1 à 14 */
-function drawNums(){$("#nums").innerHTML=Array.from({length:14},(_,i)=>i+1).map(n=>
-`<button data-n="${n}" aria-pressed="${n===cur}" class="${FICHES[n]?"":"empty"}">${n}</button>`).join("");
-document.querySelectorAll(".nums button").forEach(b=>b.onclick=()=>{cur=+b.dataset.n;idx=0;filt=0;playing=false;
-if("speechSynthesis" in window)speechSynthesis.cancel();drawAll()})}
-function drawAll(){drawNums();drawSong();drawChars();if(!$("#game").hidden)newRound()}
-const none=()=>`<div class="card empty-msg">La fiche ${cur} n’est pas encore ajoutée 🌱</div>`;
+// ---------- Mots ----------
+function rendreMots() {
+  const g = document.getElementById('grille-mots'); g.innerHTML = '';
+  L().mots.forEach(m => {
+    const d = document.createElement('div'); d.className = 'mot';
+    d.innerHTML = `<div class="emoji">${m.emoji || '❔'}</div><div class="hanzi">${m.hanzi}</div><div class="pinyin">${m.pinyin}</div><div class="fr">${m.fr}</div>`;
+    d.onclick = () => { jouer(m); d.classList.add('joue'); setTimeout(() => d.classList.remove('joue'), 450); };
+    g.appendChild(d);
+  });
+}
+function tousLesMots() {
+  const cartes = [...document.querySelectorAll('#grille-mots .mot')]; let i = 0;
+  const suivant = () => {
+    if (i >= cartes.length) return;
+    const c = cartes[i]; c.classList.add('joue'); c.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    jouer(L().mots[i], () => { c.classList.remove('joue'); i++; setTimeout(suivant, 500); });
+  };
+  suivant();
+}
 
-/* Onglets */
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
-document.querySelectorAll("nav button").forEach(x=>x.setAttribute("aria-selected",x===b));
-["song","chars","game"].forEach(id=>$("#"+id).hidden=id!==b.dataset.t);
-playing=false;if("speechSynthesis" in window)speechSynthesis.cancel();if(b.dataset.t==="game")newRound()});
+// ---------- Poème (karaoké) ----------
+let karaokeTimer = null, karaokeActif = false;
+function rendrePoeme() {
+  const p = L().poeme, z = document.getElementById('liste-vers');
+  document.getElementById('titre-poeme').textContent = p ? p.titre : 'Pas de poème';
+  if (!p) { z.innerHTML = ''; return; }
+  z.innerHTML = p.lignes.map((l, i) => `<div class="vers" data-i="${i}"><div class="emoji">${l.emoji || ''}</div><div class="hanzi">${[...l.hanzi].map(c => estHanzi(c) ? `<span class="c">${c}</span>` : `<span>${c}</span>`).join('')}</div><div class="pinyin">${l.pinyin}</div><div class="fr">${l.fr}</div></div>`).join('');
+  z.querySelectorAll('.vers').forEach(v => v.onclick = () => { stopTout(); karaokeActif = true; karaokeLigne(+v.dataset.i, arreterKaraoke); });
+}
+function arreterKaraoke() {
+  karaokeActif = false; clearInterval(karaokeTimer);
+  document.querySelectorAll('.vers').forEach(v => v.classList.remove('actif'));
+  document.querySelectorAll('.vers span.allume').forEach(s => s.classList.remove('allume'));
+  document.getElementById('a-toi').classList.remove('visible');
+}
+function karaokeLigne(i, fin) {
+  const el = document.querySelectorAll('.vers')[i], spans = [...el.querySelectorAll('span.c')];
+  el.classList.add('actif'); el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  let k = 0; clearInterval(karaokeTimer);
+  const pas = etat.lent ? 650 : 420;
+  const allumer = () => { if (k < spans.length) spans[k++].classList.add('allume'); else clearInterval(karaokeTimer); };
+  setTimeout(() => { if (!karaokeActif) return; allumer(); karaokeTimer = setInterval(allumer, pas); }, 250);
+  jouerLigne(L().poeme.lignes[i], () => {
+    clearInterval(karaokeTimer); spans.forEach(s => s.classList.add('allume'));
+    setTimeout(() => { el.classList.remove('actif'); spans.forEach(s => s.classList.remove('allume')); if (karaokeActif && fin) fin(); }, 500);
+  });
+}
+function toutEcouter() {
+  stopTout(); if (!L().poeme) return; karaokeActif = true;
+  const n = L().poeme.lignes.length; let i = 0;
+  const suivant = () => { if (!karaokeActif) return; karaokeLigne(i, () => { i++; if (i < n) setTimeout(suivant, 350); else arreterKaraoke(); }); };
+  suivant();
+}
+function repeteApresMoi() {
+  stopTout(); if (!L().poeme) return; karaokeActif = true;
+  const lignes = L().poeme.lignes; let i = 0;
+  const suivant = () => {
+    if (!karaokeActif) return;
+    karaokeLigne(i, () => {
+      const at = document.getElementById('a-toi'); at.classList.add('visible');
+      const nb = [...lignes[i].hanzi].filter(estHanzi).length;
+      setTimeout(() => { at.classList.remove('visible'); i++; if (i < lignes.length && karaokeActif) setTimeout(suivant, 300); else arreterKaraoke(); }, 1200 + nb * (etat.lent ? 800 : 600));
+    });
+  };
+  parler("Écoute, puis répète après moi.", 'fr', () => { if (karaokeActif) setTimeout(suivant, 200); });
+}
 
-/* Comptine */
-function drawSong(){const f=F();if(!f){$("#song").innerHTML=none();return}
-$("#song").innerHTML=`<div class="card" style="text-align:center"><div class="zh" style="font-size:2.4rem;font-weight:800">${f.title.c}</div>
-<div style="color:var(--p);font-weight:800">${f.title.p}</div><div style="color:var(--mut)">« ${f.title.f} »</div></div>
-<button class="big" id="all">🔊 Écouter toute la comptine</button>
-<div class="card">${f.lines.map((l,i)=>l.map((p,k)=>`<div class="part" data-i="${i}" data-k="${k}"><span class="zh">${p.c}</span><span class="py">${p.p}</span><span class="fr">${p.f}</span>
-<div class="btns"><button data-a="z" data-i="${i}" data-k="${k}">🔊 Écouter</button><button class="fr" data-a="f" data-i="${i}" data-k="${k}">🇫🇷 Traduction</button></div></div>`).join("")).join("")}</div>
-<h2>Les mots de la comptine</h2><div class="chips">${f.vocab.map((v,i)=>`<div class="chip"><span style="font-size:1.8rem">${v.e}</span><span class="zh">${v.c}</span><b>${v.p}</b><small>${v.f}</small>
-<div class="btns"><button data-v="${i}" data-a="z">🔊</button><button class="fr" data-v="${i}" data-a="f">🇫🇷</button></div></div>`).join("")}</div>`;
-document.querySelectorAll("#song .part .btns button").forEach(b=>b.onclick=()=>{playing=false;const p=f.lines[+b.dataset.i][+b.dataset.k];
-mark(+b.dataset.i,+b.dataset.k);(b.dataset.a==="z"?say:sayFr)(b.dataset.a==="z"?p.c:p.f,()=>mark(-1,-1))});
-document.querySelectorAll("#song .chip button").forEach(b=>b.onclick=()=>{const v=f.vocab[+b.dataset.v];(b.dataset.a==="z"?say:sayFr)(b.dataset.a==="z"?v.c:v.f)});
-$("#all").onclick=()=>{playing=true;const seq=f.lines.map((l,i)=>({p:l[0],i,k:0}));
-(function go(n){if(!playing||n>=seq.length){mark(-1,-1);playing=false;return}mark(seq[n].i,seq[n].k);say(seq[n].p.c,()=>setTimeout(()=>go(n+1),400))})(0)}}
-function mark(i,k){document.querySelectorAll("#song .part").forEach(d=>d.classList.toggle("on",+d.dataset.i===i&&+d.dataset.k===k))}
+// ---------- Jeux ----------
+const jeu = { type: null, score: 0, total: 5, cible: null, ligne: null, bloque: false };
+let derniereCible = null;
+function lancerJeu(type) {
+  jeu.type = type; jeu.score = 0; jeu.total = type === 'cache' ? 4 : 5;
+  if (type === 'cache' && !L().poeme) return;
+  aller('jeu');
+  if (type === 'memory') return memory();
+  question(true);
+}
+function points() { document.getElementById('points').innerHTML = Array.from({ length: jeu.total }, (_, i) => `<span class="${i < jeu.score ? 'plein' : ''}"></span>`).join(''); }
+function tirage(n) {
+  const mots = L().mots; let cible;
+  do { cible = hasard(mots); } while (mots.length > 1 && cible === derniereCible);
+  derniereCible = cible;
+  return { cible, choix: melanger([cible, ...melanger(mots.filter(m => m !== cible)).slice(0, n - 1)]) };
+}
+const CONSIGNES = { ecoute: "Écoute, et touche le bon dessin.", panda: "Donne au panda le bon caractère.", bulles: "Éclate la bonne bulle !" };
+function question(premiere) {
+  points();
+  if (jeu.type === 'cache') return questionCache(premiere);
+  const t = jeu.type, zone = document.getElementById('zone-jeu');
+  const { cible, choix } = tirage(t === 'bulles' ? 4 : 3);
+  jeu.cible = cible; jeu.bloque = false;
+  if (t === 'ecoute') {
+    zone.innerHTML = `<div class="choix trois" style="margin-top:40px">${choix.map((m, i) => `<button class="carte-choix" data-i="${i}"><span class="emoji-geant">${m.emoji || '❔'}</span></button>`).join('')}</div>`;
+  } else if (t === 'panda') {
+    zone.innerHTML = `<div class="panda" id="panda">🐼</div><div class="choix trois">${choix.map((m, i) => `<button class="carte-choix" data-i="${i}"><span class="hanzi">${m.hanzi}</span></button>`).join('')}</div>`;
+  } else {
+    zone.innerHTML = `<div class="ciel">${choix.map((m, i) => `<button class="bulle" data-i="${i}" style="left:${4 + i * 24}%;animation-duration:${7 + Math.random() * 3}s;animation-delay:-${(Math.random() * 6).toFixed(1)}s"><span class="hanzi">${m.hanzi}</span></button>`).join('')}</div>`;
+  }
+  zone.querySelectorAll('[data-i]').forEach(b => b.onclick = () => repondre(choix[+b.dataset.i], b));
+  const dire = () => jouer(cible);
+  if (premiere) parler(CONSIGNES[t], 'fr', () => setTimeout(dire, 250)); else setTimeout(dire, 500);
+}
+function repondre(m, btn) {
+  if (jeu.bloque) return;
+  if (m === jeu.cible) {
+    jeu.bloque = true; jeu.score++; points(); sonBravo(); btn.classList.add('bon');
+    if (jeu.type === 'panda') { document.getElementById('panda').textContent = '😋'; btn.classList.add('mange'); }
+    if (jeu.type === 'bulles') btn.classList.add('pop');
+    setTimeout(() => jouer(m), 350);
+    setTimeout(() => { if (jeu.score >= jeu.total) recompense(); else question(false); }, 1800);
+  } else {
+    sonOups(); btn.classList.add('faux'); setTimeout(() => btn.classList.remove('faux'), 500);
+    if (jeu.type === 'panda') { const p = document.getElementById('panda'); p.textContent = '🙈'; setTimeout(() => p.textContent = '🐼', 900); }
+    setTimeout(() => jouer(jeu.cible), 600);
+  }
+}
+function memory() {
+  const mots = melanger(L().mots).slice(0, Math.min(4, L().mots.length));
+  jeu.total = mots.length; jeu.score = 0; points();
+  const cartes = melanger(mots.flatMap(m => [{ m, face: 'emoji' }, { m, face: 'hanzi' }]));
+  const zone = document.getElementById('zone-jeu');
+  zone.innerHTML = `<div class="memory">${cartes.map((c, i) => `<button class="carte-mem" data-i="${i}"><span class="dos">🏮</span><span class="face ${c.face === 'hanzi' ? 'hanzi' : 'emoji-geant'}">${c.face === 'hanzi' ? c.m.hanzi : (c.m.emoji || '❔')}</span></button>`).join('')}</div>`;
+  let ouvertes = [], bloque = false;
+  zone.querySelectorAll('.carte-mem').forEach(b => b.onclick = () => {
+    if (bloque || b.classList.contains('ouverte')) return;
+    const c = cartes[+b.dataset.i]; b.classList.add('ouverte'); jouer(c.m); ouvertes.push({ b, c });
+    if (ouvertes.length === 2) {
+      const [x, y] = ouvertes; ouvertes = [];
+      if (x.c.m === y.c.m) {
+        x.b.classList.add('trouvee'); y.b.classList.add('trouvee'); setTimeout(sonBravo, 300);
+        jeu.score++; points(); if (jeu.score >= jeu.total) setTimeout(recompense, 1400);
+      } else {
+        bloque = true; setTimeout(() => { x.b.classList.remove('ouverte'); y.b.classList.remove('ouverte'); bloque = false; }, 1300);
+      }
+    }
+  });
+  parler("Retrouve les paires : le dessin et son caractère.", 'fr');
+}
+function questionCache(premiere) {
+  const lignes = L().poeme.lignes, ligne = hasard(lignes), chars = [...ligne.hanzi];
+  const k = hasard(chars.map((c, j) => estHanzi(c) ? j : -1).filter(j => j >= 0)), bon = chars[k];
+  const pool = [...new Set(lignes.flatMap(l => [...l.hanzi]).filter(c => estHanzi(c) && c !== bon))];
+  const choix = melanger([bon, ...melanger(pool).slice(0, 2)]);
+  jeu.cible = bon; jeu.ligne = ligne; jeu.bloque = false;
+  const zone = document.getElementById('zone-jeu');
+  zone.innerHTML = `<div class="vers-cache"><div class="emoji">${ligne.emoji || ''}</div><div class="hanzi">${chars.map((c, j) => j === k ? '<span class="trou">◯</span>' : c).join('')}</div></div><div class="choix trois">${choix.map((c, j) => `<button class="carte-choix" data-j="${j}"><span class="hanzi">${c}</span></button>`).join('')}</div>`;
+  zone.querySelectorAll('[data-j]').forEach(b => b.onclick = () => {
+    if (jeu.bloque) return;
+    if (choix[+b.dataset.j] === bon) {
+      jeu.bloque = true; jeu.score++; points(); sonBravo(); b.classList.add('bon');
+      const t = zone.querySelector('.trou'); t.textContent = bon; t.classList.add('rempli');
+      setTimeout(() => jouerLigne(ligne), 400);
+      setTimeout(() => { if (jeu.score >= jeu.total) recompense(); else question(false); }, 2600 + chars.length * 300);
+    } else {
+      sonOups(); b.classList.add('faux'); setTimeout(() => b.classList.remove('faux'), 500);
+      setTimeout(() => jouerLigne(ligne), 500);
+    }
+  });
+  const dire = () => jouerLigne(ligne);
+  if (premiere) parler("Écoute le poème. Quel caractère manque ?", 'fr', () => setTimeout(dire, 250)); else setTimeout(dire, 500);
+}
+function rejouerSon() {
+  if (jeu.type === 'cache' && jeu.ligne) jouerLigne(jeu.ligne);
+  else if (jeu.type === 'memory') parler("Retrouve les paires : le dessin et son caractère.", 'fr');
+  else if (jeu.cible) jouer(jeu.cible);
+}
 
-/* Caractères */
-let filt=0,idx=0;
-const list=()=>F().chars.filter(c=>filt===0||c.g===filt);
-function drawChars(){if(!F()){$("#chars").innerHTML=none();return}const L=list();if(idx>=L.length)idx=0;const c=L[idx];
-$("#chars").innerHTML=`<div class="card flash"><div class="zh">${c.c}</div><div class="py">${c.p}</div><div class="fr">${c.f}</div></div>
-<div class="btns" style="margin-bottom:12px"><button id="hear">🔊 Écouter</button><button class="fr" id="tr">🇫🇷 Traduction</button></div>
-<div class="pager"><button id="prev" aria-label="Précédent">◀</button><span>${idx+1} / ${L.length}</span><button id="next" aria-label="Suivant">▶</button></div>`;
-document.querySelectorAll(".filters button").forEach(b=>b.onclick=()=>{filt=+b.dataset.f;idx=0;drawChars()});
-$("#hear").onclick=()=>say(c.c);$("#tr").onclick=()=>sayFr(c.f);
-$("#prev").onclick=()=>{idx=(idx-1+L.length)%L.length;drawChars()};$("#next").onclick=()=>{idx=(idx+1)%L.length;drawChars()}}
+// ---------- Récompenses et album ----------
+function recompense() {
+  const s = hasard(AUTOCOLLANTS); etat.album.push(s); store.set('album', etat.album);
+  document.getElementById('sticker').textContent = s;
+  document.getElementById('recompense').classList.add('visible');
+  bip([[523, 0, .15], [659, .12, .15], [784, .24, .15], [1047, .36, .45]]);
+  setTimeout(() => parler('很棒！', 'zh', () => parler('Bravo ! Un nouvel autocollant pour ton album.', 'fr')), 700);
+}
+function fermerRecompense() { document.getElementById('recompense').classList.remove('visible'); aller('jeux'); }
+function rejouer() { document.getElementById('recompense').classList.remove('visible'); lancerJeu(jeu.type); }
+function rendreAlbum() {
+  const n = Math.max(12, Math.ceil((etat.album.length + 1) / 12) * 12);
+  const g = document.getElementById('grille-album');
+  g.innerHTML = Array.from({ length: n }, (_, i) => etat.album[i] ? `<div class="case pleine">${etat.album[i]}</div>` : '<div class="case"></div>').join('');
+}
 
-/* Jeu : les caractères à bien travailler reviennent 3 fois plus souvent */
-let score=0,target=null,locked=false;
-function newRound(){if(!F()){$("#game").innerHTML=none();return}locked=false;const C=F().chars;
-const pool=[];C.forEach(c=>{for(let k=0;k<(c.g===2?3:1);k++)pool.push(c)});
-let t;do{t=pool[Math.floor(Math.random()*pool.length)]}while(t===target&&C.length>1);target=t;
-const ch=[t,...C.filter(c=>c!==t).sort(()=>Math.random()-.5).slice(0,2)].sort(()=>Math.random()-.5);
-$("#game").innerHTML=`<div class="score">${"⭐".repeat(Math.min(score,12))||"Écoute et trouve le bon caractère !"}</div>
-<button class="big" id="hear2">🔊 Écouter le mot</button>
-<div class="choices">${ch.map(c=>`<button class="choice zh" data-c="${c.c}">${c.c}</button>`).join("")}</div><p class="msg" id="msg"></p>`;
-$("#hear2").onclick=()=>say(t.c);
-document.querySelectorAll(".choice").forEach(b=>b.onclick=()=>{if(locked)return;
-if(b.dataset.c===t.c){locked=true;b.classList.add("ok");score++;$("#msg").textContent=`Bravo ! ${t.e} ${t.p} = ${t.f}`;say(t.c,()=>setTimeout(newRound,700))}
-else{b.classList.add("ko");$("#msg").textContent="Essaie encore !"}});
-setTimeout(()=>say(t.c),300)}
-
-drawAll();
-</script></body></html>
+// ---------- Démarrage ----------
+function rendreLecons() {
+  const s = document.getElementById('choix-lecon');
+  s.innerHTML = LECONS.map((l, i) => `<option value="${i}" ${i === etat.lecon ? 'selected' : ''}>${l.titre}</option>`).join('');
+  s.onchange = () => { etat.lecon = +s.value; store.set('lecon', etat.lecon); rendreMots(); rendrePoeme(); };
+}
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => aller(b.dataset.s));
+document.getElementById('btn-lent').onclick = e => { etat.lent = !etat.lent; e.currentTarget.classList.toggle('on', etat.lent); };
+const btnAide = document.getElementById('btn-aide');
+function majAide() { document.body.classList.toggle('cache-aide', !etat.aide); btnAide.classList.toggle('on', etat.aide); }
+btnAide.onclick = () => { etat.aide = !etat.aide; store.set('aide', etat.aide); majAide(); };
+document.getElementById('btn-reglages').onclick = () => document.getElementById('reglages').classList.toggle('visible');
+document.getElementById('choix-voix').onchange = e => { store.set('voix', e.target.value); chargerVoix(); };
+document.getElementById('test-voix').onclick = () => parler('你好！我们一起学中文吧！');
+if (aSynthese) { speechSynthesis.onvoiceschanged = chargerVoix; chargerVoix(); setTimeout(chargerVoix, 800); }
+majAide(); rendreLecons(); rendreMots(); rendrePoeme();
+</script>
+</body>
+</html>
