@@ -205,9 +205,11 @@ nav button.active{opacity:1;background:var(--bg)}
 <div id="reglages" class="panneau">
   <b>Consignes des jeux</b>
   <div class="choix-consignes"><button class="petit-btn" data-c="fr">🇫🇷 en français</button><button class="petit-btn" data-c="en">🇬🇧 en anglais</button><button class="petit-btn" data-c="zh">🇨🇳 en chinois</button></div>
+  <br><b>Traduction des mots</b>
+  <div class="choix-consignes choix-trad"><button class="petit-btn" data-t="fr">🇫🇷 en français</button><button class="petit-btn" data-t="zh">🇨🇳 en chinois</button></div>
   <br><button id="maj-appli" class="petit-btn">🔄 Mettre à jour l'appli</button>
   <br><button class="petit-btn" style="margin-top:14px" onclick="ouvrirParents()">👪 Pour les parents</button>
-  <p class="note" id="version-appli">Version du 10/12, 16h15</p>
+  <p class="note" id="version-appli">Version du 10/12, 16h30</p>
 </div>
 
 <section id="mots" class="section visible">
@@ -319,7 +321,7 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem('anglais_' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem('anglais_' + k, JSON.stringify(v)); } catch (e) {} }
 };
-const etat = { lecon: store.get('lecon', 0), lent: false, consignes: store.get('consignes', 'fr'), rapide: store.get('rapide', false), aide: store.get('aide', true), album: store.get('album', []), miel: store.get('miel', 0), badges: store.get('badges', {}), source: store.get('source', 'mots') };
+const etat = { lecon: store.get('lecon', 0), lent: false, consignes: store.get('consignes', 'fr'), rapide: store.get('rapide', false), aide: store.get('aide', true), album: store.get('album', []), miel: store.get('miel', 0), badges: store.get('badges', {}), source: store.get('source', 'mots'), trad: store.get('trad', 'fr') };
 const L = () => LECONS[etat.lecon];
 const hasard = a => a[Math.floor(Math.random() * a.length)];
 const melanger = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -407,8 +409,8 @@ function parler(texte, lang = 'en', fin) {
 const dit = m => m.lettre ? `${m.lettre}, ${m.en}` : m.en;
 function jouer(item, fin) { parler(dit(item), 'en', fin); }
 // Toujours : anglais, puis français
-// La traduction après l'anglais : en chinois si le parent a choisi 🇨🇳, sinon en français
-const enChinois = () => etat.consignes === 'zh';
+// La traduction écrite et dite après l'anglais : celle choisie dans ⚙️ « Traduction des mots »
+const enChinois = () => etat.trad === 'zh';
 function traduire(item, fin) { if (enChinois() && item.zh) parler(item.zh, 'zh', fin); else parler(item.fr, 'fr', fin); }
 const trad = item => (enChinois() && item.zh) ? item.zh : (item.fr || '');
 function jouerAvecFr(item, fin) {
@@ -1120,8 +1122,11 @@ function majVitesse() { btnLent.classList.toggle('on', etat.lent); btnRapide.cla
 btnLent.onclick = () => { etat.lent = !etat.lent; if (etat.lent) etat.rapide = false; majVitesse(); };
 btnRapide.onclick = () => { etat.rapide = !etat.rapide; if (etat.rapide) etat.lent = false; majVitesse(); };
 majVitesse();
-function majConsignes() { document.querySelectorAll('.choix-consignes .petit-btn').forEach(b => b.classList.toggle('on', b.dataset.c === etat.consignes)); store.set('consignes', etat.consignes); }
-document.querySelectorAll('.choix-consignes .petit-btn').forEach(b => b.onclick = () => { etat.consignes = b.dataset.c; majConsignes(); rendreMots(); rendrePoeme(); parler('Bravo !', 'fr'); });
+function majConsignes() { document.querySelectorAll('.choix-consignes .petit-btn[data-c]').forEach(b => b.classList.toggle('on', b.dataset.c === etat.consignes)); store.set('consignes', etat.consignes); }
+document.querySelectorAll('.choix-consignes .petit-btn[data-c]').forEach(b => b.onclick = () => { etat.consignes = b.dataset.c; majConsignes(); parler('Bravo !', 'fr'); });
+function majTrad() { document.querySelectorAll('.choix-trad .petit-btn').forEach(b => b.classList.toggle('on', b.dataset.t === etat.trad)); store.set('trad', etat.trad); }
+document.querySelectorAll('.choix-trad .petit-btn').forEach(b => b.onclick = () => { etat.trad = b.dataset.t; majTrad(); rendreMots(); rendrePoeme(); if (document.getElementById('ecrire').classList.contains('visible')) rendreEcrire(); });
+majTrad();
 majConsignes();
 const btnAide = document.getElementById('btn-aide');
 function majAide() { document.body.classList.toggle('cache-aide', !etat.aide); btnAide.classList.toggle('on', etat.aide); }
