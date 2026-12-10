@@ -150,7 +150,7 @@ nav button.active{opacity:1;background:var(--bg)}
   <b>Consignes des jeux</b>
   <div class="choix-consignes"><button class="petit-btn" data-c="fr">🇫🇷 en français</button><button class="petit-btn" data-c="zh">🇨🇳 en chinois</button></div>
   <br><button id="maj-appli" class="petit-btn">🔄 Mettre à jour l'appli</button>
-  <p class="note" id="version-appli">Version du 10/12, 13h15</p>
+  <p class="note" id="version-appli">Version du 10/12, 13h20</p>
   <div hidden><button id="test-voix"></button><select id="choix-voix"></select><button id="test-voix-fr"></button><select id="choix-voix-fr"></select></div>
 </div>
 
@@ -193,7 +193,7 @@ nav button.active{opacity:1;background:var(--bg)}
   <div class="jeu-haut">
     <button class="btn-icone" onclick="aller('jeux')">⬅️</button>
     <div id="points" class="points"></div>
-    <button class="btn-icone" onclick="rejouerSon()">🔊</button>
+    <div style="display:flex;gap:6px"><button class="btn-icone" id="btn-consigne" onclick="direConsigne()" title="Réécouter la consigne">❓</button><button class="btn-icone" onclick="rejouerSon()" title="Réécouter le mot">🔊</button></div>
   </div>
   <div id="zone-jeu"></div>
 </section>
@@ -797,7 +797,7 @@ const NIVEAUX = {
   memory: { titre: '🃏 Memory', desc: ['3 paires (6 cartes)', '4 paires (8 cartes)', 'les caractères d\'un côté, les dessins de l\'autre'] }
 };
 function choisirNiveau(type) {
-  stopTout(); aller('jeu'); jeu.type = null; jeu.cible = null;
+  stopTout(); aller('jeu'); jeu.type = null; jeu.cible = null; jeu.consigne = null;
   document.getElementById('points').innerHTML = '';
   const n = NIVEAUX[type], icones = ['🌱', '🌿', '🌳'];
   document.getElementById('zone-jeu').innerHTML = `<h2>${n.titre}</h2><div class="niveaux">${n.desc.map((d, k) =>
@@ -837,6 +837,7 @@ function question(premiere) {
   zone.querySelectorAll('[data-i]').forEach(b => b.onclick = () => repondre(choix[+b.dataset.i], b));
   const dire = () => jouer(cible);
   const consigne = t === 'panda' ? (jeu.niveau === 2 ? "Donne au panda le bon caractère." : "Écoute, et donne au panda le bon dessin.") : CONSIGNES[t];
+  jeu.consigne = consigne;
   if (premiere) parler(consigne, 'fr', () => setTimeout(dire, 250)); else setTimeout(dire, 500);
 }
 function repondre(m, btn) {
@@ -892,7 +893,8 @@ function memory() {
       }
     });
   });
-  parler("Retrouve les paires : le dessin et son caractère.", 'fr');
+  jeu.consigne = "Retrouve les paires : le dessin et son caractère.";
+  parler(jeu.consigne, 'fr');
 }
 function questionCache(premiere) {
   const lignes = L().poeme.lignes, ligne = hasard(lignes), chars = [...ligne.hanzi];
@@ -918,8 +920,10 @@ function questionCache(premiere) {
     }
   });
   const dire = () => jouerLigneAvecFr(ligne);
-  if (premiere) parler("Écoute le poème. Quel caractère manque ?", 'fr', () => setTimeout(dire, 250)); else setTimeout(dire, 500);
+  jeu.consigne = "Écoute le poème. Quel caractère manque ?";
+  if (premiere) parler(jeu.consigne, 'fr', () => setTimeout(dire, 250)); else setTimeout(dire, 500);
 }
+function direConsigne() { if (jeu.consigne) { stopTout(); parler(jeu.consigne, 'fr'); } }
 function rejouerSon() {
   if (jeu.type === 'cache' && jeu.ligne) jouerLigneAvecFr(jeu.ligne);
   else if (jeu.type === 'memory') parler("Retrouve les paires : le dessin et son caractère.", 'fr');
