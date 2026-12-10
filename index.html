@@ -841,7 +841,7 @@ function repondre(m, btn) {
   }
 }
 function memory() {
-  const niv = jeu.niveau || 2, nbPaires = niv === 1 ? 3 : niv === 2 ? 4 : 5;
+  const niv = jeu.niveau || 2, nbPaires = niv === 1 ? 3 : 4;
   const mots = melanger(L().mots).slice(0, Math.min(nbPaires, L().mots.length));
   jeu.total = mots.length; jeu.score = 0; points();
   const bouton = (c, i) => `<button class="carte-mem" data-i="${i}"><span class="dos">🏮</span><span class="face ${c.face === 'hanzi' ? 'hanzi' : 'emoji-geant'}">${c.face === 'hanzi' ? c.m.hanzi : (c.m.emoji || '❔')}</span></button>`;
