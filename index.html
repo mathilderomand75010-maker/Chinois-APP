@@ -93,6 +93,11 @@ body.cache-aide .pinyin,body.cache-aide .fr{display:none}
 @keyframes monte{from{transform:translateY(0)}to{transform:translateY(calc(-62vh - 130px))}}
 .memory{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
 .carte-mem{aspect-ratio:3/4;border-radius:16px;border:2px solid var(--bord);background:var(--carte);cursor:pointer;font-size:1.6rem;color:var(--texte)}
+.memory.trois-col{grid-template-columns:repeat(3,1fr)}
+.memory-cotes{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:12px}
+.memory-cotes>div{display:grid;gap:8px}
+.memory-cotes .carte-mem{aspect-ratio:auto;height:96px;min-height:0;font-size:2rem}
+.cote-titre{text-align:center;font-size:1.3rem;color:var(--doux)}
 .carte-mem .face{display:none}
 .carte-mem.ouverte .face{display:inline}
 .carte-mem.ouverte .dos{display:none}
@@ -176,7 +181,7 @@ nav button.active{opacity:1;background:var(--bg)}
 <section id="jeux" class="section">
   <div class="menu-jeux">
     <button class="tuile" onclick="choisirNiveauEcoute()"><span>🐼</span><small>Nourris le panda</small></button>
-    <button class="tuile" onclick="lancerJeu('memory')"><span>🃏</span><small>Memory</small></button>
+    <button class="tuile" onclick="choisirNiveau('memory')"><span>🃏</span><small>Memory</small></button>
     <button class="tuile" onclick="lancerJeu('bulles')"><span>🫧</span><small>Les bulles</small></button>
     <button class="tuile" onclick="lancerJeu('cache')"><span>🧩</span><small>Mot caché du poème</small></button>
   </div>
@@ -771,14 +776,18 @@ function repeteApresMoi() {
 const jeu = { type: null, score: 0, total: 5, cible: null, ligne: null, bloque: false };
 let derniereCible = null;
 // « Écoute et touche » : 3 niveaux (1 = dessin + caractère, 2 = caractère seul, 3 = dessin seul)
-function choisirNiveauEcoute() {
+const NIVEAUX = {
+  panda: { titre: '🐼 Nourris le panda', desc: ['le dessin et le caractère', 'le caractère seul', 'le dessin seul'] },
+  memory: { titre: '🃏 Memory', desc: ['3 paires (6 cartes)', '4 paires (8 cartes)', 'les caractères d\'un côté, les dessins de l\'autre'] }
+};
+function choisirNiveau(type) {
   stopTout(); aller('jeu'); jeu.type = null; jeu.cible = null;
   document.getElementById('points').innerHTML = '';
-  document.getElementById('zone-jeu').innerHTML = `<h2>🐼 Nourris le panda</h2><div class="niveaux">
-    <button class="tuile" onclick="jeu.niveau=1;lancerJeu('panda')"><span>🌱</span><div><b>Niveau 1</b><small>le dessin et le caractère</small></div></button>
-    <button class="tuile" onclick="jeu.niveau=2;lancerJeu('panda')"><span>🌿</span><div><b>Niveau 2</b><small>le caractère seul</small></div></button>
-    <button class="tuile" onclick="jeu.niveau=3;lancerJeu('panda')"><span>🌳</span><div><b>Niveau 3</b><small>le dessin seul</small></div></button></div>`;
+  const n = NIVEAUX[type], icones = ['🌱', '🌿', '🌳'];
+  document.getElementById('zone-jeu').innerHTML = `<h2>${n.titre}</h2><div class="niveaux">${n.desc.map((d, k) =>
+    `<button class="tuile" onclick="jeu.niveau=${k + 1};lancerJeu('${type}')"><span>${icones[k]}</span><div><b>Niveau ${k + 1}</b><small>${d}</small></div></button>`).join('')}</div>`;
 }
+const choisirNiveauEcoute = () => choisirNiveau('panda');
 function lancerJeu(type) {
   jeu.type = type; jeu.score = 0; jeu.total = type === 'cache' ? 4 : 5;
   if (type === 'cache' && !L().poeme) return;
@@ -832,11 +841,20 @@ function repondre(m, btn) {
   }
 }
 function memory() {
-  const mots = melanger(L().mots).slice(0, Math.min(4, L().mots.length));
+  const niv = jeu.niveau || 2, nbPaires = niv === 1 ? 3 : niv === 2 ? 4 : 5;
+  const mots = melanger(L().mots).slice(0, Math.min(nbPaires, L().mots.length));
   jeu.total = mots.length; jeu.score = 0; points();
-  const cartes = melanger(mots.flatMap(m => [{ m, face: 'emoji' }, { m, face: 'hanzi' }]));
+  const bouton = (c, i) => `<button class="carte-mem" data-i="${i}"><span class="dos">🏮</span><span class="face ${c.face === 'hanzi' ? 'hanzi' : 'emoji-geant'}">${c.face === 'hanzi' ? c.m.hanzi : (c.m.emoji || '❔')}</span></button>`;
   const zone = document.getElementById('zone-jeu');
-  zone.innerHTML = `<div class="memory">${cartes.map((c, i) => `<button class="carte-mem" data-i="${i}"><span class="dos">🏮</span><span class="face ${c.face === 'hanzi' ? 'hanzi' : 'emoji-geant'}">${c.face === 'hanzi' ? c.m.hanzi : (c.m.emoji || '❔')}</span></button>`).join('')}</div>`;
+  let cartes;
+  if (niv === 3) {
+    const gauche = melanger(mots).map(m => ({ m, face: 'hanzi' })), droite = melanger(mots).map(m => ({ m, face: 'emoji' }));
+    cartes = gauche.concat(droite);
+    zone.innerHTML = `<div class="memory-cotes"><div><div class="cote-titre">字</div>${gauche.map((c, i) => bouton(c, i)).join('')}</div><div><div class="cote-titre">🖼️</div>${droite.map((c, i) => bouton(c, i + gauche.length)).join('')}</div></div>`;
+  } else {
+    cartes = melanger(mots.flatMap(m => [{ m, face: 'emoji' }, { m, face: 'hanzi' }]));
+    zone.innerHTML = `<div class="memory${niv === 1 ? ' trois-col' : ''}">${cartes.map(bouton).join('')}</div>`;
+  }
   let ouvertes = [], bloque = false;
   zone.querySelectorAll('.carte-mem').forEach(b => b.onclick = () => {
     if (bloque || b.classList.contains('ouverte')) return;
