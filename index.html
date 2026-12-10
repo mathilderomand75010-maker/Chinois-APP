@@ -952,7 +952,12 @@ document.getElementById('maj-appli').onclick = async () => {
   } catch (e) {}
   location.replace(location.pathname + '?maj=' + Date.now());
 };
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator) {
+  // Mise à jour automatique : quand une nouvelle version est installée, la page se recharge toute seule.
+  const avaitControleur = !!navigator.serviceWorker.controller; let recharge = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (avaitControleur && !recharge) { recharge = true; location.reload(); } });
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => {});
+}
 </script>
 </body>
 </html>
