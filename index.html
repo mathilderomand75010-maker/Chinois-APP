@@ -4,10 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Petit Panda">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icone-192.png">
 <meta name="theme-color" content="#FAF7F0">
-<title>Mon Cahier Sonore de Chinois</title>
+<title>Petit Panda Chinois</title>
 <style>
 :root{--bg:#FAF7F0;--carte:#FFFDF9;--texte:#2C2A29;--doux:#8A857F;--terra:#C86D51;--sauge:#6B8E78;--bord:#E6DFD3;--ok:#DCE8DF;--rouge:#C0392B;--rouge-fond:#F6D5CC}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -78,6 +79,7 @@ body.cache-aide .pinyin,body.cache-aide .fr{display:none}
 .carte-choix .emoji-moyen{font-size:2.4rem;line-height:1.1;display:block}
 .carte-choix:has(.emoji-moyen){flex-direction:column;gap:4px}
 .niveaux{display:grid;gap:14px;margin-top:20px}
+.dessin{height:1em;width:auto;vertical-align:-.12em;pointer-events:none;-webkit-user-drag:none}
 .choix-car{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}
 .choix-car button{font-size:1.5rem;width:48px;height:48px;border-radius:12px;border:2px solid var(--bord);background:var(--carte);color:var(--texte);cursor:pointer;position:relative}
 .choix-car button.active{border-color:var(--terra);background:#fff}
@@ -190,7 +192,7 @@ nav button.active{opacity:1;background:var(--bg)}
   <br><button class="petit-btn" style="margin-top:14px" onclick="ouvrirParents()">👪 Pour les parents</button>
   <br><button id="raz-recompenses" class="petit-btn" style="margin-top:14px" onclick="remettreAZero()">🧹 Remettre les récompenses à zéro</button>
   <p class="note" id="raz-info"></p>
-  <p class="note" id="version-appli">Version du 10/12, 15h10</p>
+  <p class="note" id="version-appli">Version du 10/12, 15h30</p>
   <div hidden><button id="test-voix"></button><select id="choix-voix"></select><button id="test-voix-fr"></button><select id="choix-voix-fr"></select></div>
 </div>
 
@@ -365,13 +367,13 @@ const LECONS = [
       { hanzi:"光", pinyin:"guāng", fr:"la lumière", emoji:"🔦" },
       { hanzi:"亮", pinyin:"liàng", fr:"lumineux", emoji:"✨" },
       { hanzi:"天", pinyin:"tiān", fr:"le ciel", emoji:"🌤️" },
-      { hanzi:"地", pinyin:"dì", fr:"la terre, le sol", emoji:"🌍" }
+      { hanzi:"地", pinyin:"dì", fr:"la terre, le sol", emoji:"🌐" }
     ],
     poeme: { titre: "太阳、地球、月亮 · Le soleil, la Terre, la lune", lignes: [
-      { hanzi:"太阳大，地球小，", pinyin:"Tàiyáng dà, dìqiú xiǎo,", fr:"Le soleil est grand, la Terre est petite,", emoji:"☀️🌍" },
-      { hanzi:"地球绕着太阳跑。", pinyin:"Dìqiú rào zhe tàiyáng pǎo.", fr:"La Terre tourne autour du soleil.", emoji:"🌍🔄☀️" },
-      { hanzi:"地球大，月亮小，", pinyin:"Dìqiú dà, yuèliang xiǎo,", fr:"La Terre est grande, la lune est petite,", emoji:"🌍🌙" },
-      { hanzi:"月亮绕着地球跑。", pinyin:"Yuèliang rào zhe dìqiú pǎo.", fr:"La lune tourne autour de la Terre.", emoji:"🌙🔄🌍" }
+      { hanzi:"太阳大，地球小，", pinyin:"Tàiyáng dà, dìqiú xiǎo,", fr:"Le soleil est grand, la Terre est petite,", emoji:"☀️🌐" },
+      { hanzi:"地球绕着太阳跑。", pinyin:"Dìqiú rào zhe tàiyáng pǎo.", fr:"La Terre tourne autour du soleil.", emoji:"🌐🔄☀️" },
+      { hanzi:"地球大，月亮小，", pinyin:"Dìqiú dà, yuèliang xiǎo,", fr:"La Terre est grande, la lune est petite,", emoji:"🌐🌙" },
+      { hanzi:"月亮绕着地球跑。", pinyin:"Yuèliang rào zhe dìqiú pǎo.", fr:"La lune tourne autour de la Terre.", emoji:"🌙🔄🌐" }
     ]}
   },
   { titre: "交朋友 · Se faire des amis",
@@ -390,7 +392,7 @@ const LECONS = [
     poeme: { titre: "交朋友 · Se faire des amis", lignes: [
       { hanzi:"男孩伸左手，女孩伸右手。", pinyin:"Nánhái shēn zuǒshǒu, nǚhái shēn yòushǒu.", fr:"Le garçon tend la main gauche, la fille tend la main droite.", emoji:"👦✋👧" },
       { hanzi:"左手拉右手，右手拉左手。", pinyin:"Zuǒshǒu lā yòushǒu, yòushǒu lā zuǒshǒu.", fr:"La main gauche tient la main droite, la main droite tient la main gauche.", emoji:"🤝" },
-      { hanzi:"大家手拉手，做个好朋友。", pinyin:"Dàjiā shǒu lā shǒu, zuò gè hǎo péngyou.", fr:"Tout le monde se donne la main, pour être de bons amis.", emoji:"🧑‍🤝‍🧑❤️" }
+      { hanzi:"大家手拉手，做个好朋友。", pinyin:"Dàjiā shǒu lā shǒu, zuò gè hǎo péngyou.", fr:"Tout le monde se donne la main, pour être de bons amis.", emoji:"🤗❤️" }
     ]}
   },
   { titre: "两只小羊 · Deux petits moutons",
@@ -477,7 +479,7 @@ const LECONS = [
     mots: [
       { hanzi:"哥", pinyin:"gē", fr:"le grand frère", emoji:"🧑" },
       { hanzi:"弟", pinyin:"dì", fr:"le petit frère", emoji:"👦" },
-      { hanzi:"姐", pinyin:"jiě", fr:"la grande sœur", emoji:"👱‍♀️" },
+      { hanzi:"姐", pinyin:"jiě", fr:"la grande sœur", emoji:"👩‍🦰" },
       { hanzi:"妹", pinyin:"mèi", fr:"la petite sœur", emoji:"👧" },
       { hanzi:"果", pinyin:"guǒ", fr:"le fruit", emoji:"🍎" },
       { hanzi:"来", pinyin:"lái", fr:"venir", emoji:"🛬" },
@@ -489,7 +491,7 @@ const LECONS = [
     poeme: { titre: "分果果 · Partager les fruits", lignes: [
       { hanzi:"哥哥和弟弟，坐下分果果。", pinyin:"Gēge hé dìdi, zuò xià fēn guǒguo.", fr:"Le grand frère et le petit frère s'assoient pour partager les fruits.", emoji:"🧑👦🍎" },
       { hanzi:"弟弟说：“大的给哥哥，小的留给我。”", pinyin:"Dìdi shuō : « Dà de gěi gēge, xiǎo de liú gěi wǒ. »", fr:"Le petit frère dit : « Les gros sont pour grand frère, les petits restent pour moi. »", emoji:"🍎🍒" },
-      { hanzi:"姐姐和妹妹，坐下过家家。", pinyin:"Jiějie hé mèimei, zuò xià guò jiājiā.", fr:"La grande sœur et la petite sœur s'assoient pour jouer à la dînette.", emoji:"👱‍♀️👧🍽️" },
+      { hanzi:"姐姐和妹妹，坐下过家家。", pinyin:"Jiějie hé mèimei, zuò xià guò jiājiā.", fr:"La grande sœur et la petite sœur s'assoient pour jouer à la dînette.", emoji:"👩‍🦰👧🍽️" },
       { hanzi:"妹妹说：“你来做妈妈，我来做宝宝。”", pinyin:"Mèimei shuō : « Nǐ lái zuò māma, wǒ lái zuò bǎobao. »", fr:"La petite sœur dit : « Tu fais la maman, et moi je fais le bébé. »", emoji:"👩🍼" }
     ]}
   },
@@ -685,12 +687,12 @@ const VOCAB = [
   [{"hanzi": "片", "pinyin": "piàn", "fr": "le flocon", "emoji": "❄️"}, {"hanzi": "又", "pinyin": "yòu", "fr": "encore", "emoji": "🔁"}, {"hanzi": "两", "pinyin": "liǎng", "fr": "deux", "emoji": "✌️"}, {"hanzi": "落", "pinyin": "luò", "fr": "tomber", "emoji": "🍂"}, {"hanzi": "入", "pinyin": "rù", "fr": "entrer", "emoji": "🚪"}, {"hanzi": "水", "pinyin": "shuǐ", "fr": "l'eau", "emoji": "💧"}, {"hanzi": "中", "pinyin": "zhōng", "fr": "dans", "emoji": "📥"}, {"hanzi": "看不见", "pinyin": "kàn bù jiàn", "fr": "on ne voit pas", "emoji": "🙈"}],
   [{"hanzi": "大", "pinyin": "dà", "fr": "grand", "emoji": "🐘"}, {"hanzi": "小", "pinyin": "xiǎo", "fr": "petit", "emoji": "🐭"}, {"hanzi": "多", "pinyin": "duō", "fr": "beaucoup", "emoji": "🍇"}, {"hanzi": "少", "pinyin": "shǎo", "fr": "peu", "emoji": "🤏"}],
   [{"hanzi": "水中", "pinyin": "shuǐ zhōng", "fr": "dans l'eau", "emoji": "🌊"}, {"hanzi": "火苗", "pinyin": "huǒ miáo", "fr": "la petite flamme", "emoji": "🕯️"}, {"hanzi": "大米", "pinyin": "dà mǐ", "fr": "le riz blanc", "emoji": "🍚"}],
-  [{"hanzi": "太阳", "pinyin": "tài yáng", "fr": "le soleil", "emoji": "☀️"}, {"hanzi": "地球", "pinyin": "dì qiú", "fr": "la Terre", "emoji": "🌍"}, {"hanzi": "月亮", "pinyin": "yuè liang", "fr": "la lune", "emoji": "🌙"}, {"hanzi": "大", "pinyin": "dà", "fr": "grand", "emoji": "🐘"}, {"hanzi": "小", "pinyin": "xiǎo", "fr": "petit", "emoji": "🐭"}, {"hanzi": "绕", "pinyin": "rào", "fr": "tourner autour", "emoji": "🔄"}, {"hanzi": "着", "pinyin": "zhe", "fr": "en train de", "emoji": "⏳"}, {"hanzi": "跑", "pinyin": "pǎo", "fr": "courir", "emoji": "🏃"}],
-  [{"hanzi": "男孩", "pinyin": "nán hái", "fr": "le garçon", "emoji": "👦"}, {"hanzi": "女孩", "pinyin": "nǚ hái", "fr": "la fille", "emoji": "👧"}, {"hanzi": "伸", "pinyin": "shēn", "fr": "tendre", "emoji": "🫴"}, {"hanzi": "左手", "pinyin": "zuǒ shǒu", "fr": "la main gauche", "emoji": "🤚"}, {"hanzi": "右手", "pinyin": "yòu shǒu", "fr": "la main droite", "emoji": "✋"}, {"hanzi": "拉", "pinyin": "lā", "fr": "tenir, tirer", "emoji": "🤝"}, {"hanzi": "大家", "pinyin": "dà jiā", "fr": "tout le monde", "emoji": "👨‍👩‍👧‍👦"}, {"hanzi": "朋友", "pinyin": "péng you", "fr": "l'ami", "emoji": "🧑‍🤝‍🧑"}],
+  [{"hanzi": "太阳", "pinyin": "tài yáng", "fr": "le soleil", "emoji": "☀️"}, {"hanzi": "地球", "pinyin": "dì qiú", "fr": "la Terre", "emoji": "🌐"}, {"hanzi": "月亮", "pinyin": "yuè liang", "fr": "la lune", "emoji": "🌙"}, {"hanzi": "大", "pinyin": "dà", "fr": "grand", "emoji": "🐘"}, {"hanzi": "小", "pinyin": "xiǎo", "fr": "petit", "emoji": "🐭"}, {"hanzi": "绕", "pinyin": "rào", "fr": "tourner autour", "emoji": "🔄"}, {"hanzi": "着", "pinyin": "zhe", "fr": "en train de", "emoji": "⏳"}, {"hanzi": "跑", "pinyin": "pǎo", "fr": "courir", "emoji": "🏃"}],
+  [{"hanzi": "男孩", "pinyin": "nán hái", "fr": "le garçon", "emoji": "👦"}, {"hanzi": "女孩", "pinyin": "nǚ hái", "fr": "la fille", "emoji": "👧"}, {"hanzi": "伸", "pinyin": "shēn", "fr": "tendre", "emoji": "🫴"}, {"hanzi": "左手", "pinyin": "zuǒ shǒu", "fr": "la main gauche", "emoji": "🤚"}, {"hanzi": "右手", "pinyin": "yòu shǒu", "fr": "la main droite", "emoji": "✋"}, {"hanzi": "拉", "pinyin": "lā", "fr": "tenir, tirer", "emoji": "🤝"}, {"hanzi": "大家", "pinyin": "dà jiā", "fr": "tout le monde", "emoji": "🙌"}, {"hanzi": "朋友", "pinyin": "péng you", "fr": "l'ami", "emoji": "🤗"}],
   [{"hanzi": "左边", "pinyin": "zuǒ biān", "fr": "à gauche", "emoji": "⬅️"}, {"hanzi": "右边", "pinyin": "yòu biān", "fr": "à droite", "emoji": "➡️"}, {"hanzi": "白", "pinyin": "bái", "fr": "blanc", "emoji": "⚪"}, {"hanzi": "黑", "pinyin": "hēi", "fr": "noir", "emoji": "⚫"}, {"hanzi": "羊", "pinyin": "yáng", "fr": "le mouton", "emoji": "🐑"}, {"hanzi": "桥", "pinyin": "qiáo", "fr": "le pont", "emoji": "🌉"}, {"hanzi": "走", "pinyin": "zǒu", "fr": "marcher", "emoji": "🚶"}, {"hanzi": "水", "pinyin": "shuǐ", "fr": "l'eau", "emoji": "💧"}],
   [{"hanzi": "月亮", "pinyin": "yuè liang", "fr": "la lune", "emoji": "🌙"}, {"hanzi": "花朵", "pinyin": "huā duǒ", "fr": "les fleurs", "emoji": "🌸"}, {"hanzi": "小草", "pinyin": "xiǎo cǎo", "fr": "l'herbe tendre", "emoji": "🌱"}],
   [{"hanzi": "绿叶", "pinyin": "lǜ yè", "fr": "les feuilles vertes", "emoji": "🍃"}, {"hanzi": "红花", "pinyin": "hóng huā", "fr": "les fleurs rouges", "emoji": "🌹"}, {"hanzi": "黄花", "pinyin": "huáng huā", "fr": "les fleurs jaunes", "emoji": "🌼"}, {"hanzi": "…色的", "pinyin": "sè de", "fr": "de couleur…", "emoji": "🎨"}, {"hanzi": "爸爸说", "pinyin": "bà ba shuō", "fr": "papa dit", "emoji": "👨💬"}, {"hanzi": "妈妈说", "pinyin": "mā ma shuō", "fr": "maman dit", "emoji": "👩💬"}],
-  [{"hanzi": "洋房", "pinyin": "yáng fáng", "fr": "la maison", "emoji": "🏡"}, {"hanzi": "层", "pinyin": "céng", "fr": "l'étage", "emoji": "🏢"}, {"hanzi": "上", "pinyin": "shàng", "fr": "en haut", "emoji": "⬆️"}, {"hanzi": "中", "pinyin": "zhōng", "fr": "au milieu", "emoji": "⏺️"}, {"hanzi": "下", "pinyin": "xià", "fr": "en bas", "emoji": "⬇️"}, {"hanzi": "家", "pinyin": "jiā", "fr": "la famille, la maison", "emoji": "👨‍👩‍👧"}],
+  [{"hanzi": "洋房", "pinyin": "yáng fáng", "fr": "la maison", "emoji": "🏡"}, {"hanzi": "层", "pinyin": "céng", "fr": "l'étage", "emoji": "🏢"}, {"hanzi": "上", "pinyin": "shàng", "fr": "en haut", "emoji": "⬆️"}, {"hanzi": "中", "pinyin": "zhōng", "fr": "au milieu", "emoji": "🎯"}, {"hanzi": "下", "pinyin": "xià", "fr": "en bas", "emoji": "⬇️"}, {"hanzi": "家", "pinyin": "jiā", "fr": "la famille, la maison", "emoji": "🏡"}],
   [{"hanzi": "哥哥", "pinyin": "gē ge", "fr": "le grand frère", "emoji": "👦"}, {"hanzi": "弟弟", "pinyin": "dì di", "fr": "le petit frère", "emoji": "👶"}, {"hanzi": "果果", "pinyin": "guǒ guo", "fr": "le fruit", "emoji": "🍎"}, {"hanzi": "大", "pinyin": "dà", "fr": "grand", "emoji": "🐘"}, {"hanzi": "小", "pinyin": "xiǎo", "fr": "petit", "emoji": "🐭"}, {"hanzi": "姐姐", "pinyin": "jiě jie", "fr": "la grande sœur", "emoji": "👧"}, {"hanzi": "妹妹", "pinyin": "mèi mei", "fr": "la petite sœur", "emoji": "🧒"}, {"hanzi": "妈妈", "pinyin": "mā ma", "fr": "la maman", "emoji": "👩"}],
   [{"hanzi": "太阳", "pinyin": "tài yáng", "fr": "le soleil", "emoji": "☀️"}, {"hanzi": "小鸟", "pinyin": "xiǎo niǎo", "fr": "le petit oiseau", "emoji": "🐦"}, {"hanzi": "早", "pinyin": "zǎo", "fr": "tôt, bonjour", "emoji": "🌅"}, {"hanzi": "书包", "pinyin": "shū bāo", "fr": "le cartable", "emoji": "🎒"}, {"hanzi": "小学生", "pinyin": "xiǎo xué shēng", "fr": "l'écolier", "emoji": "🧑‍🎓"}, {"hanzi": "学校", "pinyin": "xué xiào", "fr": "l'école", "emoji": "🏫"}, {"hanzi": "笑", "pinyin": "xiào", "fr": "sourire", "emoji": "😊"}, {"hanzi": "背", "pinyin": "bēi", "fr": "porter sur le dos", "emoji": "🐌"}],
   [{"hanzi": "书包", "pinyin": "shū bāo", "fr": "le cartable", "emoji": "🎒"}, {"hanzi": "书本", "pinyin": "shū běn", "fr": "les livres", "emoji": "📚"}, {"hanzi": "剪刀", "pinyin": "jiǎn dāo", "fr": "les ciseaux", "emoji": "✂️"}, {"hanzi": "笔", "pinyin": "bǐ", "fr": "le crayon", "emoji": "✏️"}, {"hanzi": "尺", "pinyin": "chǐ", "fr": "la règle", "emoji": "📏"}, {"hanzi": "背", "pinyin": "bēi", "fr": "porter sur le dos", "emoji": "🐌"}, {"hanzi": "上学", "pinyin": "shàng xué", "fr": "aller à l'école", "emoji": "🚸"}, {"hanzi": "迟到", "pinyin": "chí dào", "fr": "être en retard", "emoji": "⏰"}],
@@ -719,6 +721,15 @@ function noterRate(m, rate) {
   rates[m.hanzi] = Math.max(0, (rates[m.hanzi] || 0) + (rate ? 2 : -1));
   if (!rates[m.hanzi]) delete rates[m.hanzi];
   store.set('rates', rates);
+}
+// Dessins 3D (Fluent Emoji de Microsoft, licence MIT) : images/<code>.webp, sinon l'emoji du téléphone
+const IMAGES = new Set(['1f305', '1f308', '1f309', '1f30a', '1f310', '1f319', '1f31e', '1f324', '1f327', '1f329', '1f32c', '1f331', '1f333', '1f335', '1f337', '1f338', '1f339', '1f33c', '1f33e', '1f33f', '1f342', '1f343', '1f347', '1f34e', '1f351', '1f352', '1f35a', '1f35c', '1f37c', '1f37d', '1f388', '1f38b', '1f392', '1f393', '1f3a7', '1f3a8', '1f3af', '1f3b6', '1f3c3', '1f3e0', '1f3e1', '1f3e2', '1f3eb', '1f3ee', '1f3fa', '1f40c', '1f411', '1f418', '1f419', '1f41b', '1f41e', '1f41f', '1f422', '1f423', '1f426', '1f427', '1f428', '1f42d', '1f42e', '1f42f', '1f430', '1f431', '1f432', '1f433', '1f434', '1f438', '1f43c', '1f43e', '1f440', '1f441', '1f442', '1f444', '1f445', '1f44d', '1f466', '1f467', '1f468', '1f469', '1f469-200d-1f9b0', '1f474', '1f475', '1f476', '1f487', '1f490', '1f4a1', '1f4a6', '1f4a7', '1f4aa', '1f4ac', '1f4cd', '1f4cf', '1f4d2', '1f4d6', '1f4da', '1f4dc', '1f4e5', '1f4e6', '1f501', '1f504', '1f50d', '1f513', '1f517', '1f51f', '1f522', '1f525', '1f526', '1f52a', '1f52d', '1f534', '1f56f', '1f58a', '1f5bc', '1f5e3', '1f604', '1f606', '1f60a', '1f60b', '1f622', '1f632', '1f634', '1f642', '1f648', '1f64b', '1f64c', '1f69c', '1f6aa', '1f6ab', '1f6b0', '1f6b6', '1f6b8', '1f6e1', '1f6eb', '1f6ec', '1f7e1', '1f7e2', '1f7eb', '1f90f', '1f912', '1f917', '1f91a', '1f91d', '1f932', '1f95f', '1f981', '1f984', '1f989', '1f98a', '1f98b', '1f9cd', '1f9d1', '1f9d1-200d-1f393', '1f9d2', '1f9d4', '1f9e0', '1f9f4', '1f9fc', '1fa91', '1fa9e', '1faa8', '1fab5', '1fabf', '1fac2', '1faf4', '1faf5', '23ee', '23f0', '23f3', '2600', '2601', '26a1', '26aa', '26ab', '26f0', '2702', '2705', '270b', '270c', '270f', '2728', '2744', '2753', '2754', '2764', '2795', '27a1', '2b05', '2b06', '2b07', '2b50', '31-20e3', '32-20e3', '33-20e3', '34-20e3', '35-20e3', '36-20e3', '37-20e3', '38-20e3', '39-20e3']);
+const segEmoji = typeof Intl !== 'undefined' && Intl.Segmenter ? new Intl.Segmenter() : null;
+const codeEmoji = g => [...g].map(c => c.codePointAt(0)).filter(c => c !== 0xfe0f).map(c => c.toString(16)).join('-');
+function dessin(txt) {
+  if (!txt) return '';
+  const gs = segEmoji ? [...segEmoji.segment(txt)].map(x => x.segment) : [...txt];
+  return gs.map(g => { const h = codeEmoji(g); return IMAGES.has(h) ? `<img class="dessin" src="images/${h}.webp" alt="${g}" draggable="false">` : g; }).join('');
 }
 function trouverMot(c) {
   for (const l of LECONS) { const m = l.mots.find(x => x.hanzi === c); if (m) return m; }
@@ -770,7 +781,7 @@ function remplirGrille(id, liste) {
   const g = document.getElementById(id); g.innerHTML = '';
   liste.forEach(m => {
     const d = document.createElement('div'); d.className = 'mot';
-    d.innerHTML = `<div class="emoji">${m.emoji || '❔'}</div><div class="hanzi">${m.hanzi}</div><div class="pinyin">${m.pinyin}</div><div class="fr">${m.fr}</div>
+    d.innerHTML = `<div class="emoji">${dessin(m.emoji || '❔')}</div><div class="hanzi">${m.hanzi}</div><div class="pinyin">${m.pinyin}</div><div class="fr">${m.fr}</div>
       <div class="langues"><button class="btn-langue" data-l="zh" aria-label="Écouter en chinois">🇨🇳<small>中文</small></button><button class="btn-langue" data-l="fr" aria-label="Écouter en français">🇫🇷<small>français</small></button></div>`;
     const allume = el => { el.classList.add('joue'); setTimeout(() => el.classList.remove('joue'), 450); };
     d.onclick = () => { jouerAvecFr(m); allume(d); };
@@ -866,7 +877,7 @@ function rendrePoeme() {
   const p = L().poeme, z = document.getElementById('liste-vers');
   document.getElementById('titre-poeme').textContent = p ? p.titre : 'Pas de poème';
   if (!p) { z.innerHTML = ''; return; }
-  z.innerHTML = p.lignes.map((l, i) => `<div class="vers" data-i="${i}"><div class="emoji">${l.emoji || ''}</div><div class="hanzi">${[...l.hanzi].map(c => estHanzi(c) ? `<span class="c">${c}</span>` : `<span>${c}</span>`).join('')}</div><div class="pinyin">${l.pinyin}</div><div class="fr">${l.fr}</div>
+  z.innerHTML = p.lignes.map((l, i) => `<div class="vers" data-i="${i}"><div class="emoji">${dessin(l.emoji || '')}</div><div class="hanzi">${[...l.hanzi].map(c => estHanzi(c) ? `<span class="c">${c}</span>` : `<span>${c}</span>`).join('')}</div><div class="pinyin">${l.pinyin}</div><div class="fr">${l.fr}</div>
     <div class="langues"><button class="btn-langue" data-l="zh" aria-label="Écouter le vers en chinois">🇨🇳<small>中文</small></button><button class="btn-langue" data-l="fr" aria-label="Écouter en français">🇫🇷<small>français</small></button></div></div>`).join('');
   z.querySelectorAll('.vers').forEach(v => {
     const l = p.lignes[+v.dataset.i];
@@ -1062,10 +1073,10 @@ function question(premiere) {
   jeu.cible = cible; jeu.bloque = false;
   if (t === 'ecoute' || t === 'panda') {
     const n = jeu.niveau || 2;
-    const carte = m => n === 1 ? `<span class="emoji-moyen">${m.emoji || '❔'}</span><span class="hanzi">${m.hanzi}</span>` : n === 2 ? `<span class="hanzi">${m.hanzi}</span>` : `<span class="emoji-geant">${m.emoji || '❔'}</span>`;
-    zone.innerHTML = `<div class="panda" id="panda">🐼</div><div class="choix trois">${choix.map((m, i) => `<button class="carte-choix" data-i="${i}">${carte(m)}</button>`).join('')}</div>`;
+    const carte = m => n === 1 ? `<span class="emoji-moyen">${dessin(m.emoji || '❔')}</span><span class="hanzi">${m.hanzi}</span>` : n === 2 ? `<span class="hanzi">${m.hanzi}</span>` : `<span class="emoji-geant">${dessin(m.emoji || '❔')}</span>`;
+    zone.innerHTML = `<div class="panda" id="panda">${dessin('🐼')}</div><div class="choix trois">${choix.map((m, i) => `<button class="carte-choix" data-i="${i}">${carte(m)}</button>`).join('')}</div>`;
   } else {
-    const nb = jeu.niveau || 2, contenu = m => nb === 1 ? `<span class="emoji-bulle">${m.emoji || '❔'}</span><span class="hanzi">${m.hanzi}</span>` : nb === 2 ? `<span class="hanzi">${m.hanzi}</span>` : `<span class="emoji-bulle">${m.emoji || '❔'}</span>`;
+    const nb = jeu.niveau || 2, contenu = m => nb === 1 ? `<span class="emoji-bulle">${dessin(m.emoji || '❔')}</span><span class="hanzi">${m.hanzi}</span>` : nb === 2 ? `<span class="hanzi">${m.hanzi}</span>` : `<span class="emoji-bulle">${dessin(m.emoji || '❔')}</span>`;
     zone.innerHTML = `<div class="ciel">${choix.map((m, i) => `<button class="bulle${nb === 1 ? ' double' : ''}" data-i="${i}" style="left:${4 + i * 24}%;animation-duration:${7 + Math.random() * 3}s;animation-delay:-${(Math.random() * 6).toFixed(1)}s">${contenu(m)}</button>`).join('')}</div>`;
   }
   zone.querySelectorAll('[data-i]').forEach(b => b.onclick = () => repondre(choix[+b.dataset.i], b));
@@ -1082,14 +1093,14 @@ function repondre(m, btn) {
   if (m === jeu.cible) {
     jeu.score++; points(); sonBravo(); btn.classList.add('bon');
     if (jeu.premierEssai) { gagnerBambou(btn); noterRate(m, false); }
-    if (panda) { panda.textContent = '😋'; btn.classList.add('mange'); }
+    if (panda) { panda.innerHTML = dessin('😋'); btn.classList.add('mange'); }
     if (jeu.type === 'bulles') btn.classList.add('pop');
     setTimeout(() => jouerAvecFr(m, suite), 300);
   } else {
     sonOups(); btn.classList.add('faux'); if (jeu.premierEssai) noterRate(jeu.cible, true); jeu.premierEssai = false;
-    if (panda) panda.textContent = '🙈';
+    if (panda) panda.innerHTML = dessin('🙈');
     setTimeout(() => parler(ERREUR, 'fr', () => jouerAvecFr(m, () => parler('Écoute encore.', 'fr', () => {
-      btn.classList.remove('faux'); if (panda) panda.textContent = '🐼';
+      btn.classList.remove('faux'); if (panda) panda.innerHTML = dessin('🐼');
       jeu.bloque = false; jouer(jeu.cible);
     }))), 300);
   }
@@ -1098,7 +1109,7 @@ function memory() {
   const niv = jeu.niveau || 2, nbPaires = niv === 1 ? 3 : 4;
   const mots = melanger(motsJeu()).slice(0, Math.min(nbPaires, motsJeu().length));
   jeu.total = mots.length; jeu.score = 0; points();
-  const bouton = (c, i) => `<button class="carte-mem" data-i="${i}"><span class="dos">🏮</span><span class="face ${c.face === 'hanzi' ? 'hanzi' : 'emoji-geant'}">${c.face === 'hanzi' ? c.m.hanzi : (c.m.emoji || '❔')}</span></button>`;
+  const bouton = (c, i) => `<button class="carte-mem" data-i="${i}"><span class="dos">${dessin('🏮')}</span><span class="face ${c.face === 'hanzi' ? 'hanzi' : 'emoji-geant'}">${c.face === 'hanzi' ? c.m.hanzi : dessin(c.m.emoji || '❔')}</span></button>`;
   const zone = document.getElementById('zone-jeu');
   let cartes;
   if (niv === 3) {
@@ -1166,7 +1177,7 @@ function questionCache(premiere) {
   jeu.cible = bon; jeu.ligne = null; jeu.unite = unite; jeu.bloque = false; jeu.premierEssai = true;
   const zone = document.getElementById('zone-jeu');
   const texte = unite.blocs.map((b, n) => `<span class="ligne-poeme">${[...b].map((c, j) => n === kb && j === k ? '<span class="trou">◯</span>' : c).join('')}</span>`).join('');
-  zone.innerHTML = `<div class="vers-cache${unite.entier ? ' entier' : ''}"><div class="emoji">${unite.emoji}</div><div class="hanzi">${texte}</div>${unite.entier ? `<div class="fr">${unite.frs.join('<br>')}</div>` : `<div class="fr">${unite.fr}</div>`}
+  zone.innerHTML = `<div class="vers-cache${unite.entier ? ' entier' : ''}"><div class="emoji">${dessin(unite.emoji)}</div><div class="hanzi">${texte}</div>${unite.entier ? `<div class="fr">${unite.frs.join('<br>')}</div>` : `<div class="fr">${unite.fr}</div>`}
     <div class="langues"><button class="btn-langue" data-l="zh" aria-label="Écouter en chinois">🇨🇳<small>中文</small></button><button class="btn-langue" data-l="fr" aria-label="Écouter en français">🇫🇷<small>français</small></button></div></div>
     <div class="choix trois">${choix.map((c, j) => `<button class="carte-choix" data-j="${j}"><span class="hanzi">${c}</span></button>`).join('')}</div>`;
   zone.querySelectorAll('.btn-langue').forEach(b => b.onclick = () => { stopTout(); if (b.dataset.l === 'zh') unite.zh(); else unite.frv(); });
@@ -1222,7 +1233,7 @@ function recompense() {
   const nouveauBadge = niv > ancien;
   if (nouveauBadge) { etat.badges[cle] = niv; store.set('badges', etat.badges); }
   const grandi = stade(etat.bambous) > avantStade;
-  document.getElementById('sticker').textContent = grandi ? '🐼' : s;
+  document.getElementById('sticker').innerHTML = dessin(grandi ? '🐼' : s);
   document.getElementById('bilan').innerHTML = [
     `🎋 <b>+${jeu.bambousPartie || 0}</b> bambous (total ${etat.bambous})`,
     grandi ? `🐼 Ton panda a grandi : <b>${STADES[stade(etat.bambous)].nom}</b> !` : '',
@@ -1268,7 +1279,7 @@ function rendreAlbum() {
   rendreParents();
   const b = etat.bambous, k = stade(b), st = STADES[k], suivant = STADES[k + 1];
   const pct = suivant ? Math.round(100 * (b - st.min) / (suivant.min - st.min)) : 100;
-  document.getElementById('mon-panda').innerHTML = `<div class="gros-panda" style="font-size:${st.taille}rem">🐼</div>
+  document.getElementById('mon-panda').innerHTML = `<div class="gros-panda" style="font-size:${st.taille}rem">${dessin('🐼')}</div>
     <div class="nom-stade">${st.nom}</div>
     <div class="jauge"><span style="width:${pct}%"></span></div>
     <div class="note">🎋 ${b} bambous${suivant ? ` · encore ${suivant.min - b} pour devenir « ${suivant.nom} »` : ' · ton panda est au maximum !'}</div>`;
@@ -1277,7 +1288,7 @@ function rendreAlbum() {
     return `<div class="badge${n ? '' : ' vide'}"><span class="med">${n ? MEDAILLES[n] : '🏅'}</span><span>${l.nom ? l.nom : 'Leçon ' + (i + 1)}<br><small>${l.nom ? l.de : l.titre.split(' · ')[0]}</small></span></div>`;
   }).join('');
   const n = Math.max(12, Math.ceil((etat.album.length + 1) / 12) * 12);
-  document.getElementById('grille-album').innerHTML = Array.from({ length: n }, (_, i) => etat.album[i] ? `<div class="case pleine">${etat.album[i]}</div>` : '<div class="case"></div>').join('');
+  document.getElementById('grille-album').innerHTML = Array.from({ length: n }, (_, i) => etat.album[i] ? `<div class="case pleine">${dessin(etat.album[i])}</div>` : '<div class="case"></div>').join('');
 }
 
 // ---------- Démarrage ----------
