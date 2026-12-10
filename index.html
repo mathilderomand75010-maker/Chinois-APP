@@ -42,6 +42,9 @@ h2{font-size:1.1rem;text-align:center;font-weight:600;margin-bottom:6px}
 .langues{display:flex;gap:6px;justify-content:center;margin-top:8px}
 .btn-langue{flex:1;max-width:64px;background:var(--bg);border:1.5px solid var(--bord);border-radius:14px;padding:5px 0 3px;font-size:1.5rem;line-height:1.1;cursor:pointer;color:var(--texte)}
 .btn-langue small{display:block;font-size:.65rem;color:var(--doux)}
+.btn-langue.rec{background:var(--rouge-fond);border-color:var(--rouge);animation:saute 1s infinite}
+.parents .voix-txt{font-size:1.2rem;max-width:40%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.parents .rate button + button{margin-left:0}
 .btn-langue:active,.btn-langue.joue{transform:scale(.92);border-color:var(--sauge);background:#fff}
 .emoji{font-size:2.6rem;line-height:1.2}
 .hanzi{font-size:2.8rem;line-height:1.25}
@@ -191,7 +194,7 @@ nav button.active{opacity:1;background:var(--bg)}
   <div class="choix-consignes"><button class="petit-btn" data-c="fr">🇫🇷 en français</button><button class="petit-btn" data-c="zh">🇨🇳 en chinois</button></div>
   <br><button id="maj-appli" class="petit-btn">🔄 Mettre à jour l'appli</button>
   <br><button class="petit-btn" style="margin-top:14px" onclick="ouvrirParents()">👪 Pour les parents</button>
-  <p class="note" id="version-appli">Version du 10/12, 15h45</p>
+  <p class="note" id="version-appli">Version du 10/12, 16h00</p>
   <div hidden><button id="test-voix"></button><select id="choix-voix"></select><button id="test-voix-fr"></button><select id="choix-voix-fr"></select></div>
 </div>
 
@@ -736,7 +739,7 @@ function trouverMot(c) {
   for (const l of LECONS) { const m = l.mots.find(x => x.hanzi === c); if (m) return m; }
   return { hanzi: c };
 }
-function stopTout() { jeton++; if (typeof morceauxActif !== 'undefined' && morceauxActif) { morceauxActif = false; document.querySelectorAll('.allume-m').forEach(c => c.classList.remove('allume-m')); document.getElementById('a-toi').classList.remove('visible'); } arreterKaraoke(); if (aSynthese) speechSynthesis.cancel(); if (audioEnCours) audioEnCours.pause(); }
+function stopTout() { jeton++; if (typeof enreg !== 'undefined' && enreg) arreterEnreg(); if (typeof morceauxActif !== 'undefined' && morceauxActif) { morceauxActif = false; document.querySelectorAll('.allume-m').forEach(c => c.classList.remove('allume-m')); document.getElementById('a-toi').classList.remove('visible'); } arreterKaraoke(); if (aSynthese) speechSynthesis.cancel(); if (audioEnCours) audioEnCours.pause(); }
 
 // ---------- Petits sons ----------
 let ctxAudio = null;
@@ -783,7 +786,7 @@ function remplirGrille(id, liste) {
   liste.forEach(m => {
     const d = document.createElement('div'); d.className = 'mot';
     d.innerHTML = `<div class="emoji">${dessin(m.emoji || '❔')}</div><div class="hanzi">${m.hanzi}</div><div class="pinyin">${m.pinyin}</div><div class="fr">${m.fr}</div>
-      <div class="langues"><button class="btn-langue" data-l="zh" aria-label="Écouter en chinois">🇨🇳<small>中文</small></button><button class="btn-langue" data-l="fr" aria-label="Écouter en français">🇫🇷<small>français</small></button></div>`;
+      <div class="langues"><button class="btn-langue" data-l="zh" aria-label="Écouter en chinois">🇨🇳<small>中文</small></button><button class="btn-langue" data-l="fr" aria-label="Écouter en français">🇫🇷<small>français</small></button><button class="btn-langue micro" data-micro="${m.hanzi}" aria-label="M'enregistrer">🎤<small>moi</small></button></div>`;
     const allume = el => { el.classList.add('joue'); setTimeout(() => el.classList.remove('joue'), 450); };
     d.onclick = () => { jouerAvecFr(m); allume(d); };
     d.querySelectorAll('.btn-langue').forEach(b => b.onclick = e => {
@@ -837,7 +840,7 @@ function rendreMorceaux() {
   morceauxPoeme().forEach(m => {
     const d = document.createElement('div'); d.className = 'mot';
     d.innerHTML = `<div class="hanzi">${m.hanzi}</div><div class="pinyin">${m.pinyin}</div><div class="fr">${m.fr}</div>
-      <div class="langues"><button class="btn-langue" data-l="zh" aria-label="Écouter en chinois">🇨🇳<small>中文</small></button><button class="btn-langue" data-l="fr" aria-label="Écouter en français">🇫🇷<small>français</small></button></div>`;
+      <div class="langues"><button class="btn-langue" data-l="zh" aria-label="Écouter en chinois">🇨🇳<small>中文</small></button><button class="btn-langue" data-l="fr" aria-label="Écouter en français">🇫🇷<small>français</small></button><button class="btn-langue micro" data-micro="${m.hanzi}" aria-label="M'enregistrer">🎤<small>moi</small></button></div>`;
     const allume = el => { el.classList.add('joue'); setTimeout(() => el.classList.remove('joue'), 450); };
     d.onclick = () => { stopTout(); jouerAvecFr(m); allume(d); };
     d.querySelectorAll('.btn-langue').forEach(b => b.onclick = e => {
@@ -879,7 +882,7 @@ function rendrePoeme() {
   document.getElementById('titre-poeme').textContent = p ? p.titre : 'Pas de poème';
   if (!p) { z.innerHTML = ''; return; }
   z.innerHTML = p.lignes.map((l, i) => `<div class="vers" data-i="${i}"><div class="emoji">${dessin(l.emoji || '')}</div><div class="hanzi">${[...l.hanzi].map(c => estHanzi(c) ? `<span class="c">${c}</span>` : `<span>${c}</span>`).join('')}</div><div class="pinyin">${l.pinyin}</div><div class="fr">${l.fr}</div>
-    <div class="langues"><button class="btn-langue" data-l="zh" aria-label="Écouter le vers en chinois">🇨🇳<small>中文</small></button><button class="btn-langue" data-l="fr" aria-label="Écouter en français">🇫🇷<small>français</small></button></div></div>`).join('');
+    <div class="langues"><button class="btn-langue" data-l="zh" aria-label="Écouter le vers en chinois">🇨🇳<small>中文</small></button><button class="btn-langue" data-l="fr" aria-label="Écouter en français">🇫🇷<small>français</small></button><button class="btn-langue micro" data-micro="${l.hanzi}" aria-label="M'enregistrer">🎤<small>moi</small></button></div></div>`).join('');
   z.querySelectorAll('.vers').forEach(v => {
     const l = p.lignes[+v.dataset.i];
     v.onclick = () => { stopTout(); karaokeActif = true; karaokeLigne(+v.dataset.i, arreterKaraoke); };
@@ -1009,6 +1012,86 @@ function remettreAZero() {
   setTimeout(() => { info.textContent = ''; }, 4000);
   if (document.getElementById('album').classList.contains('visible')) rendreAlbum();
   if (document.getElementById('ecrire').classList.contains('visible')) rendreEcrire();
+}
+
+// ---------- Je m'enregistre (micro du téléphone, gardé sur le téléphone, sans internet) ----------
+var enreg = null;
+const MICRO = '🎤<small>moi</small>';
+function ouvrirDB() {
+  return new Promise((ok, ko) => {
+    const r = indexedDB.open('petitpanda-voix', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('voix', { keyPath: 'cle' });
+    r.onsuccess = () => ok(r.result); r.onerror = () => ko(r.error);
+  });
+}
+async function dbFaire(mode, f) {
+  const db = await ouvrirDB();
+  return new Promise((ok, ko) => {
+    const tx = db.transaction('voix', mode), req = f(tx.objectStore('voix'));
+    tx.oncomplete = () => ok(req && req.result); tx.onerror = () => ko(tx.error);
+  });
+}
+const sauverVoix = v => dbFaire('readwrite', st => st.put(v));
+const toutesVoix = () => dbFaire('readonly', st => st.getAll());
+const effacerVoix = cle => dbFaire('readwrite', st => st.delete(cle));
+function jouerBlob(blob, fin) {
+  stopTout();
+  const u = URL.createObjectURL(blob), a = new Audio(u);
+  a.onended = () => { URL.revokeObjectURL(u); if (fin) fin(); };
+  audioEnCours = a; a.play().catch(() => { if (fin) fin(); });
+}
+function infoMicro(btn, texte) {
+  const d = document.createElement('div'); d.className = 'plus-bambou'; d.textContent = texte;
+  const r = btn.getBoundingClientRect(); d.style.left = Math.max(8, r.left - 60) + 'px'; d.style.top = (r.top - 10) + 'px';
+  document.body.appendChild(d); setTimeout(() => d.remove(), 2500);
+}
+async function basculerMicro(btn) {
+  if (enreg) { arreterEnreg(); return; }
+  stopTout();
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) { infoMicro(btn, 'Micro indisponible'); return; }
+  let flux;
+  try { flux = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+  catch (e) { infoMicro(btn, 'Micro refusé'); return; }
+  const type = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'].find(t => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) || '';
+  const rec = new MediaRecorder(flux, type ? { mimeType: type } : undefined), bouts = [], texte = btn.dataset.micro, lecon = etat.lecon;
+  rec.ondataavailable = e => { if (e.data && e.data.size) bouts.push(e.data); };
+  rec.onstop = async () => {
+    flux.getTracks().forEach(t => t.stop());
+    btn.classList.remove('rec'); btn.innerHTML = MICRO; enreg = null;
+    const blob = new Blob(bouts, { type: rec.mimeType || type || 'audio/mp4' });
+    if (!blob.size) return;
+    try { await sauverVoix({ cle: texte, texte, lecon, date: Date.now(), blob }); } catch (e) {}
+    // d'abord sa voix, puis le modèle pour comparer
+    jouerBlob(blob, () => setTimeout(() => jouerLigne({ hanzi: texte }), 400));
+  };
+  enreg = { rec, btn, minuteur: setTimeout(arreterEnreg, 10000) };
+  btn.classList.add('rec'); btn.innerHTML = '⏹️<small>stop</small>';
+  rec.start();
+}
+function arreterEnreg() {
+  if (!enreg) return;
+  clearTimeout(enreg.minuteur);
+  if (enreg.rec.state !== 'inactive') enreg.rec.stop();
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-micro]'); if (!b) return;
+  e.stopPropagation(); e.preventDefault(); basculerMicro(b);
+}, true);
+async function rendreVoixParents() {
+  const z = document.getElementById('voix-parents'); if (!z) return;
+  let liste = [];
+  try { liste = (await toutesVoix()) || []; } catch (e) {}
+  liste.sort((a, b) => b.date - a.date);
+  if (!liste.length) { z.innerHTML = '<p class="note">Aucun enregistrement pour l\'instant. L\'enfant peut s\'enregistrer avec 🎤 sur les mots et dans le poème.</p>'; return; }
+  const quand = d => new Date(d).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  z.innerHTML = liste.map((v, k) => `<div class="rate"><span class="hanzi voix-txt">${v.texte}</span><span><small>${LECONS[v.lecon] ? (LECONS[v.lecon].nom || 'Leçon ' + (v.lecon + 1)) : ''} · ${quand(v.date)}</small></span>
+    <button data-v="${k}" data-a="moi" aria-label="Écouter l'enfant">▶️</button><button data-v="${k}" data-a="modele" aria-label="Écouter le modèle">🔊</button><button data-v="${k}" data-a="eff" aria-label="Effacer">🗑️</button></div>`).join('');
+  z.querySelectorAll('button[data-v]').forEach(b => b.onclick = async () => {
+    const v = liste[+b.dataset.v];
+    if (b.dataset.a === 'moi') jouerBlob(v.blob);
+    else if (b.dataset.a === 'modele') jouerLigne({ hanzi: v.texte });
+    else { await effacerVoix(v.cle); rendreVoixParents(); }
+  });
 }
 
 // ---------- Jeux ----------
@@ -1271,10 +1354,13 @@ function rendreParents() {
   document.getElementById('contenu-parents').innerHTML = `
     <h4>Par leçon : badge, bambous gagnés, caractères écrits</h4>
     <table>${lignes}</table>
+    <h4>🎤 Ses enregistrements</h4>
+    <div id="voix-parents"></div>
     <h4>Les mots qui posent problème</h4>
     ${top.length ? top.map((m, k) => `<div class="rate"><span class="hanzi">${m.hanzi}</span><span><b>${m.pinyin || ''}</b> ${m.fr || ''}</span><button data-k="${k}" aria-label="Écouter">🔊</button></div>`).join('')
       : '<p class="note">Rien pour l\'instant : les erreurs des jeux du panda et des bulles s\'afficheront ici.</p>'}`;
-  document.querySelectorAll('#contenu-parents .rate button').forEach(b => b.onclick = () => jouerAvecFr(top[+b.dataset.k]));
+  document.querySelectorAll('#contenu-parents .rate button[data-k]').forEach(b => b.onclick = () => jouerAvecFr(top[+b.dataset.k]));
+  rendreVoixParents();
 }
 function rendreAlbum() {
   rendreParents();
