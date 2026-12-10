@@ -209,7 +209,7 @@ nav button.active{opacity:1;background:var(--bg)}
   <div class="choix-consignes choix-trad"><button class="petit-btn" data-t="fr">🇫🇷 en français</button><button class="petit-btn" data-t="zh">🇨🇳 en chinois</button></div>
   <br><button id="maj-appli" class="petit-btn">🔄 Mettre à jour l'appli</button>
   <br><button class="petit-btn" style="margin-top:14px" onclick="ouvrirParents()">👪 Pour les parents</button>
-  <p class="note" id="version-appli">Version du 10/12, 16h30</p>
+  <p class="note" id="version-appli">Version du 10/12, 16h45</p>
 </div>
 
 <section id="mots" class="section visible">
@@ -510,7 +510,8 @@ function remplirGrille(id, liste) {
     d.innerHTML = `<div class="emoji">${dessin(m.emoji || '❔')}</div>${m.lettre ? `<div class="lettre-geante">${m.lettre} ${m.lettre.toLowerCase()}</div>` : ''}<div class="hanzi${long(m.en)}">${m.en}</div><div class="fr">${trad(m)}</div>
       ${BOUTONS_LANGUES(dit(m))}`;
     const allume = el => { el.classList.add('joue'); setTimeout(() => el.classList.remove('joue'), 450); };
-    d.onclick = () => { jouerAvecFr(m); allume(d); };
+    // toucher la carte : seulement l'anglais ; la traduction se choisit avec 🇫🇷 ou 🇨🇳
+    d.onclick = () => { stopTout(); jouer(m); allume(d); };
     d.querySelectorAll('.btn-langue[data-l]').forEach(b => b.onclick = e => {
       e.stopPropagation(); allume(b);
       if (b.dataset.l === 'en') jouer(m); else if (b.dataset.l === 'zh') parler(m.zh, 'zh'); else parler(m.fr, 'fr');
@@ -524,7 +525,7 @@ function lireGrille(sel, liste) {
   const suivant = () => {
     if (i >= cartes.length) return;
     const c = cartes[i]; c.classList.add('joue'); c.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    jouerAvecFr(liste[i], () => { c.classList.remove('joue'); i++; setTimeout(suivant, 500); });
+    jouer(liste[i], () => { c.classList.remove('joue'); i++; setTimeout(suivant, 700); });
   };
   suivant();
 }
@@ -545,7 +546,7 @@ function rendreMorceaux() {
     d.innerHTML = `<div class="hanzi${long(m.en)}">${m.en}</div><div class="fr">${trad(m)}</div>
       ${BOUTONS_LANGUES(m.en)}`;
     const allume = el => { el.classList.add('joue'); setTimeout(() => el.classList.remove('joue'), 450); };
-    d.onclick = () => { stopTout(); jouerAvecFr(m); allume(d); };
+    d.onclick = () => { stopTout(); parler(m.en, 'en'); allume(d); };
     d.querySelectorAll('.btn-langue[data-l]').forEach(b => b.onclick = e => {
       e.stopPropagation(); stopTout(); allume(b);
       if (b.dataset.l === 'en') parler(m.en, 'en'); else if (b.dataset.l === 'zh') parler(m.zh, 'zh'); else parler(m.fr, 'fr');
@@ -589,7 +590,7 @@ function rendrePoeme() {
     ${BOUTONS_LANGUES(l.en)}</div>`).join('');
   z.querySelectorAll('.vers').forEach(v => {
     const l = p.lignes[+v.dataset.i];
-    v.onclick = () => { stopTout(); karaokeActif = true; karaokeLigne(+v.dataset.i, arreterKaraoke); };
+    v.onclick = () => { stopTout(); karaokeActif = true; karaokeLigne(+v.dataset.i, arreterKaraoke, true); };
     v.querySelectorAll('.btn-langue[data-l]').forEach(b => b.onclick = e => {
       e.stopPropagation(); stopTout(); b.classList.add('joue'); setTimeout(() => b.classList.remove('joue'), 450);
       if (b.dataset.l === 'en') jouerLigne(l); else if (b.dataset.l === 'zh') parler(l.zh, 'zh'); else parler(l.fr, 'fr');
