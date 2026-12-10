@@ -89,6 +89,9 @@ body.cache-aide .pinyin,body.cache-aide .fr{display:none}
 .ciel{position:relative;height:62vh;overflow:hidden;border-radius:24px;background:linear-gradient(#FFFDF9,#EAF1EC);border:1.5px solid var(--bord);margin-top:10px}
 .bulle{position:absolute;bottom:-110px;width:82px;height:82px;border-radius:50%;border:2px solid rgba(107,142,120,.55);background:radial-gradient(circle at 30% 30%,#fff,rgba(220,232,223,.7));animation:monte linear infinite;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--texte)}
 .bulle .hanzi{font-size:1.9rem}
+.bulle .emoji-bulle{font-size:2.2rem;line-height:1}
+.bulle.double{flex-direction:column;width:84px;height:84px}
+.bulle.double .emoji-bulle{font-size:1.6rem}.bulle.double .hanzi{font-size:1.5rem;line-height:1.1}
 .bulle.pop{opacity:0;transition:opacity .35s;pointer-events:none}
 @keyframes monte{from{transform:translateY(0)}to{transform:translateY(calc(-62vh - 130px))}}
 .memory{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
@@ -183,7 +186,7 @@ nav button.active{opacity:1;background:var(--bg)}
   <div class="menu-jeux">
     <button class="tuile" onclick="choisirNiveauEcoute()"><span>🐼</span><small>Nourris le panda</small></button>
     <button class="tuile" onclick="choisirNiveau('memory')"><span>🃏</span><small>Memory</small></button>
-    <button class="tuile" onclick="lancerJeu('bulles')"><span>🫧</span><small>Les bulles</small></button>
+    <button class="tuile" onclick="choisirNiveau('bulles')"><span>🫧</span><small>Les bulles</small></button>
     <button class="tuile" onclick="lancerJeu('cache')"><span>🧩</span><small>Mot caché du poème</small></button>
   </div>
 </section>
@@ -781,6 +784,7 @@ let derniereCible = null;
 // « Écoute et touche » : 3 niveaux (1 = dessin + caractère, 2 = caractère seul, 3 = dessin seul)
 const NIVEAUX = {
   panda: { titre: '🐼 Nourris le panda', desc: ['le dessin et le caractère', 'le caractère seul', 'le dessin seul'] },
+  bulles: { titre: '🫧 Les bulles', desc: ['le dessin et le caractère', 'le caractère seul', 'le dessin seul'] },
   memory: { titre: '🃏 Memory', desc: ['3 paires (6 cartes)', '4 paires (8 cartes)', 'les caractères d\'un côté, les dessins de l\'autre'] }
 };
 function choisirNiveau(type) {
@@ -818,7 +822,8 @@ function question(premiere) {
     const carte = m => n === 1 ? `<span class="emoji-moyen">${m.emoji || '❔'}</span><span class="hanzi">${m.hanzi}</span>` : n === 2 ? `<span class="hanzi">${m.hanzi}</span>` : `<span class="emoji-geant">${m.emoji || '❔'}</span>`;
     zone.innerHTML = `<div class="panda" id="panda">🐼</div><div class="choix trois">${choix.map((m, i) => `<button class="carte-choix" data-i="${i}">${carte(m)}</button>`).join('')}</div>`;
   } else {
-    zone.innerHTML = `<div class="ciel">${choix.map((m, i) => `<button class="bulle" data-i="${i}" style="left:${4 + i * 24}%;animation-duration:${7 + Math.random() * 3}s;animation-delay:-${(Math.random() * 6).toFixed(1)}s"><span class="hanzi">${m.hanzi}</span></button>`).join('')}</div>`;
+    const nb = jeu.niveau || 2, contenu = m => nb === 1 ? `<span class="emoji-bulle">${m.emoji || '❔'}</span><span class="hanzi">${m.hanzi}</span>` : nb === 2 ? `<span class="hanzi">${m.hanzi}</span>` : `<span class="emoji-bulle">${m.emoji || '❔'}</span>`;
+    zone.innerHTML = `<div class="ciel">${choix.map((m, i) => `<button class="bulle${nb === 1 ? ' double' : ''}" data-i="${i}" style="left:${4 + i * 24}%;animation-duration:${7 + Math.random() * 3}s;animation-delay:-${(Math.random() * 6).toFixed(1)}s">${contenu(m)}</button>`).join('')}</div>`;
   }
   zone.querySelectorAll('[data-i]').forEach(b => b.onclick = () => repondre(choix[+b.dataset.i], b));
   const dire = () => jouer(cible);
