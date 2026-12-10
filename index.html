@@ -121,9 +121,9 @@ nav button.active{opacity:1;background:var(--bg)}
   <b>Voix chinoise</b>
   <select id="choix-voix"></select>
   <button id="test-voix" class="petit-btn">🔊 Tester la voix</button>
-  <br><br><b>Voix française</b>
-  <select id="choix-voix-fr"></select>
+  <br><br><b>Voix française</b> : intégrée à l'appli, rien à installer.
   <button id="test-voix-fr" class="petit-btn">🔊 Tester la voix</button>
+  <select id="choix-voix-fr" hidden></select>
   <p class="note">Pour une voix plus agréable : sur iPhone, Réglages › Accessibilité › Contenu énoncé › Voix › Chinois (puis Français), et téléchargez une voix « améliorée » ou « premium ». Sur Android : Paramètres › Synthèse vocale › Google › installer les données vocales chinoises et françaises. Rechargez ensuite la page et choisissez la voix ici.</p>
 </div>
 
@@ -499,6 +499,26 @@ const ERREUR = "Oups, tu t'es trompée. Ça, c'est :";
 
 // ---------- Voix ----------
 let voixZh = null, voixFr = null, jeton = 0, audioEnCours = null;
+// Voix intégrées : fichiers audio dans le dossier sons/ (voix gratuite Piper « siwis », licence CC BY 4.0)
+const SONS = new Set(["fr_00c54f5b", "fr_018ddf87", "fr_03cb0a02", "fr_06793463", "fr_08925dda", "fr_0b519041", "fr_0dd785ed", "fr_10245a03", "fr_10ed750a", "fr_11a4c25e", "fr_11aa3aeb", "fr_11b57d04", "fr_135a76f2", "fr_178a41e4", "fr_17f92b3b", "fr_1c0a0213", "fr_1f312d57", "fr_1fdbd282", "fr_21233bc3", "fr_266e1c3e", "fr_284b2e9e", "fr_28bb4392", "fr_2a75ec1d", "fr_2b2ea003", "fr_2c1a9645", "fr_314ee39c", "fr_316938db", "fr_329fccb3", "fr_33de4151", "fr_33ff58a8", "fr_341e8585", "fr_36c3806b", "fr_374bf683", "fr_377380b4", "fr_3864ac8f", "fr_39aaaf11", "fr_39bc8b8e", "fr_3afa6322", "fr_3b69f338", "fr_3c83ba71", "fr_3cc5bdfb", "fr_3e1137f1", "fr_408bf95f", "fr_40d0b2e9", "fr_415522f4", "fr_41f60775", "fr_43acb81c", "fr_4476d533", "fr_459a604c", "fr_48374022", "fr_49c4a0a6", "fr_4ab91ced", "fr_4ac9f741", "fr_4b4e3688", "fr_4d8294ad", "fr_4ec42fe7", "fr_505e0967", "fr_50920c57", "fr_50a86ff2", "fr_50c1b3f7", "fr_50ee0b7e", "fr_529eaeb4", "fr_55058a62", "fr_55499efb", "fr_55dbc1c6", "fr_56b58869", "fr_56cd6916", "fr_57051574", "fr_571b463b", "fr_5aa23057", "fr_5ecb16c4", "fr_604c205c", "fr_6122c5e1", "fr_61433a5a", "fr_61b823a6", "fr_623f8521", "fr_6317569f", "fr_643e98a8", "fr_64b134eb", "fr_652eb148", "fr_666f1129", "fr_6747e850", "fr_6776b5f9", "fr_69e21d4e", "fr_6a4b8c11", "fr_6be89e2c", "fr_715f4734", "fr_71f6006f", "fr_72c3458b", "fr_739dabb3", "fr_757e3b3d", "fr_7586e89d", "fr_7679d3e1", "fr_79a38758", "fr_79fde299", "fr_7b573661", "fr_7c425e2d", "fr_7e4a8a15", "fr_7ea5514f", "fr_819df8bc", "fr_846f12f2", "fr_85bd60a9", "fr_8932f19f", "fr_8a83e6a1", "fr_8c948ef3", "fr_92423e3b", "fr_92ae6d46", "fr_95bf9eb3", "fr_975998a2", "fr_9a52d03e", "fr_9ade7efd", "fr_9c3f2b4c", "fr_9ca55681", "fr_a010d137", "fr_a125cdb1", "fr_a1554e3d", "fr_a210a877", "fr_a596c1ec", "fr_a8ec2984", "fr_a91ccb79", "fr_a93407ce", "fr_a9920218", "fr_aab8afe5", "fr_ab980b93", "fr_ac47a6dc", "fr_ada208d5", "fr_afb6f453", "fr_b010e2d3", "fr_b0e98c94", "fr_b20421c5", "fr_b260b0f1", "fr_b26b7c0d", "fr_b5615072", "fr_b5c76c3e", "fr_b6b64f74", "fr_b70e7308", "fr_b79c01d7", "fr_b7c6907f", "fr_b7d223e5", "fr_b83e2bc8", "fr_b8c0e85a", "fr_b9f8ac53", "fr_ba8e8071", "fr_bb26f5b2", "fr_bc06a611", "fr_bd7e13c7", "fr_bff64e63", "fr_c03e4721", "fr_c0e63991", "fr_c4ee889d", "fr_c52a1c0b", "fr_c5623cc1", "fr_c68728d6", "fr_c919e4a1", "fr_c94b0e4b", "fr_c96079ac", "fr_c97d15c1", "fr_ca3007ab", "fr_cee20ef2", "fr_cf1fe076", "fr_d018c27f", "fr_d03cd237", "fr_d0ce144f", "fr_d608dafe", "fr_d6a1987c", "fr_d7912e5e", "fr_dac748c0", "fr_dad7b190", "fr_dbb9ee13", "fr_dbe4a039", "fr_dec379e7", "fr_df48b304", "fr_df928ba4", "fr_e0837f46", "fr_e089e768", "fr_e0a23dc6", "fr_e139593e", "fr_e182582b", "fr_e21046d8", "fr_e262949a", "fr_e27dcc13", "fr_e362a822", "fr_e3dba1d4", "fr_e3e3fcf8", "fr_e58ca0ea", "fr_e59199ae", "fr_e6496026", "fr_e8353b42", "fr_e9793d0e", "fr_ea9e83d4", "fr_eabd8007", "fr_ebf3dba3", "fr_ec8df06d", "fr_ef387edd", "fr_f069c6e0", "fr_f0cbb669", "fr_f24d1c39", "fr_f3257ef4", "fr_f3b88cf0", "fr_f4c20a1d", "fr_f507cf1e", "fr_f5f000c6", "fr_f5f68388", "fr_f7531317", "fr_fc05bc5d", "fr_fc72ce05", "fr_fd87f089", "fr_fda2c649", "fr_fe698346", "fr_fefbaf06"]);
+function cleSon(texte, lang) {
+  let x = 0x811c9dc5;
+  for (let i = 0; i < texte.length; i++) { x ^= texte.charCodeAt(i); x = Math.imul(x, 0x01000193) >>> 0; }
+  return lang + '_' + x.toString(16).padStart(8, '0');
+}
+const lecteur = new Audio();
+function jouerFichier(src, vitesse, fin, secours) {
+  const mon = ++jeton; let fini = false;
+  const finir = () => { if (fini || mon !== jeton) return; fini = true; if (fin) fin(); };
+  if (aSynthese) speechSynthesis.cancel();
+  lecteur.pause();
+  lecteur.onended = finir;
+  lecteur.onerror = () => { if (mon === jeton && !fini) { fini = true; secours(); } };
+  lecteur.src = src;
+  lecteur.playbackRate = vitesse;
+  audioEnCours = lecteur;
+  lecteur.play().catch(() => { if (mon === jeton && !fini) { fini = true; secours(); } });
+}
 function scoreVoix(v) {
   const n = v.name.toLowerCase(); let s = 0;
   if (/natural|neural|premium|enhanced|amélior|online/.test(n)) s += 4;
@@ -524,6 +544,11 @@ function chargerVoix() {
   document.getElementById('alerte-voix').style.display = (toutes.length && !zh.length) ? 'block' : 'none';
 }
 function parler(texte, lang = 'zh', fin) {
+  const cle = cleSon(texte, lang);
+  if (SONS.has(cle)) { jouerFichier('sons/' + cle + '.mp3', lang === 'zh' && etat.lent ? 0.75 : 1, fin, () => parlerSynthese(texte, lang, fin)); return; }
+  parlerSynthese(texte, lang, fin);
+}
+function parlerSynthese(texte, lang, fin) {
   const mon = ++jeton; let fini = false;
   const finir = () => { if (fini || mon !== jeton) return; fini = true; if (fin) fin(); };
   if (audioEnCours) { audioEnCours.pause(); audioEnCours = null; }
@@ -539,16 +564,7 @@ function parler(texte, lang = 'zh', fin) {
   setTimeout(finir, 1500 + texte.length * (lang === 'zh' ? 650 : 90) / u.rate);
 }
 function jouer(item, fin) {
-  if (item.audio) {
-    const mon = ++jeton;
-    if (aSynthese) speechSynthesis.cancel();
-    if (audioEnCours) audioEnCours.pause();
-    const a = new Audio(item.audio);
-    a.playbackRate = etat.lent ? 0.75 : 1;
-    a.onended = () => { if (mon === jeton && fin) fin(); };
-    a.play().catch(() => parler(item.hanzi, 'zh', fin));
-    audioEnCours = a; return;
-  }
+  if (item.audio) { jouerFichier(item.audio, etat.lent ? 0.75 : 1, fin, () => parlerSynthese(item.hanzi, 'zh', fin)); return; }
   parler(item.hanzi, 'zh', fin);
 }
 // Toujours : chinois, puis français
