@@ -147,18 +147,11 @@ nav button.active{opacity:1;background:var(--bg)}
 </header>
 
 <div id="reglages" class="panneau">
-  <b>Voix chinoise</b> : intégrée à l'appli, rien à installer.
-  <button id="test-voix" class="petit-btn">🔊 Tester la voix</button>
-  <select id="choix-voix" hidden></select>
-  <br><br><b>Voix française</b> : intégrée à l'appli, rien à installer.
-  <button id="test-voix-fr" class="petit-btn">🔊 Tester la voix</button>
-  <select id="choix-voix-fr" hidden></select>
-  <br><br><b>Consignes des jeux</b>
+  <b>Consignes des jeux</b>
   <div class="choix-consignes"><button class="petit-btn" data-c="fr">🇫🇷 en français</button><button class="petit-btn" data-c="zh">🇨🇳 en chinois</button></div>
   <br><button id="maj-appli" class="petit-btn">🔄 Mettre à jour l'appli</button>
-  <p class="note">À utiliser si un son ou une page n'a pas changé : l'appli efface sa mémoire et se recharge. L'album est conservé. Il faut internet.</p>
-  <p class="note">L'appli marche aussi sans internet : ouvrez-la une fois avec internet, puis ajoutez-la à l'écran d'accueil (Safari : bouton Partager › « Sur l'écran d'accueil »).</p>
-  <p class="note">Voix : chinois par Microsoft Azure (Xiaoxiao) ; français par Microsoft Azure (Vivienne).</p>
+  <p class="note" id="version-appli">Version du 10/12, 13h15</p>
+  <div hidden><button id="test-voix"></button><select id="choix-voix"></select><button id="test-voix-fr"></button><select id="choix-voix-fr"></select></div>
 </div>
 
 <div id="alerte-voix" class="alerte">⚠️ Aucune voix chinoise trouvée sur cet appareil. Installez une voix chinoise (Mandarin) dans les réglages du téléphone (voir ⚙️).</div>
