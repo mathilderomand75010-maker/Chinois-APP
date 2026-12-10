@@ -135,6 +135,8 @@ nav button.active{opacity:1;background:var(--bg)}
   <br><br><b>Voix française</b> : intégrée à l'appli, rien à installer.
   <button id="test-voix-fr" class="petit-btn">🔊 Tester la voix</button>
   <select id="choix-voix-fr" hidden></select>
+  <br><br><button id="maj-appli" class="petit-btn">🔄 Mettre à jour l'appli</button>
+  <p class="note">À utiliser si un son ou une page n'a pas changé : l'appli efface sa mémoire et se recharge. L'album est conservé. Il faut internet.</p>
   <p class="note">L'appli marche aussi sans internet : ouvrez-la une fois avec internet, puis ajoutez-la à l'écran d'accueil (Safari : bouton Partager › « Sur l'écran d'accueil »).</p>
   <p class="note">Voix : chinois par Microsoft Azure (Xiaoxiao) ; français par Microsoft Azure (Vivienne).</p>
 </div>
@@ -910,6 +912,13 @@ document.getElementById('test-voix-fr').onclick = () => parler('Bonjour ! On app
 document.getElementById('test-voix').onclick = () => parler('你好！我们一起学中文吧！');
 if (aSynthese) { speechSynthesis.onvoiceschanged = chargerVoix; chargerVoix(); setTimeout(chargerVoix, 800); }
 majAide(); rendreLecons(); rendreMots(); rendrePoeme();
+document.getElementById('maj-appli').onclick = async () => {
+  try {
+    if ('serviceWorker' in navigator) for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister();
+    if (window.caches) for (const k of await caches.keys()) await caches.delete(k);
+  } catch (e) {}
+  location.replace(location.pathname + '?maj=' + Date.now());
+};
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
