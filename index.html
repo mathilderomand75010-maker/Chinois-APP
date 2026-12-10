@@ -114,6 +114,9 @@ body.cache-aide .pinyin,body.cache-aide .fr{display:none}
 .vers-cache{background:var(--carte);border:1.5px solid var(--bord);border-radius:20px;padding:16px;text-align:center;margin-top:12px}
 .vers-cache .hanzi{font-size:2.1rem}
 .vers-cache .fr{margin-top:6px}
+.vers-cache.entier .hanzi{font-size:1.8rem;line-height:1.5}
+.vers-cache.entier .ligne-poeme{display:block}
+.vers-cache .langues{margin-top:10px}
 .trou{color:var(--terra);display:inline-block}
 .rempli{animation:saute .5s}
 .album{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
@@ -150,7 +153,7 @@ nav button.active{opacity:1;background:var(--bg)}
   <b>Consignes des jeux</b>
   <div class="choix-consignes"><button class="petit-btn" data-c="fr">🇫🇷 en français</button><button class="petit-btn" data-c="zh">🇨🇳 en chinois</button></div>
   <br><button id="maj-appli" class="petit-btn">🔄 Mettre à jour l'appli</button>
-  <p class="note" id="version-appli">Version du 10/12, 13h20</p>
+  <p class="note" id="version-appli">Version du 10/12, 13h25</p>
   <div hidden><button id="test-voix"></button><select id="choix-voix"></select><button id="test-voix-fr"></button><select id="choix-voix-fr"></select></div>
 </div>
 
@@ -174,7 +177,7 @@ nav button.active{opacity:1;background:var(--bg)}
   <div class="barre">
     <button class="gros-btn" onclick="toutEcouter()">▶️<small>Écouter</small></button>
     <button class="gros-btn" onclick="repeteApresMoi()">🗣️<small>Répète</small></button>
-    <button class="gros-btn" onclick="lancerJeu('cache')">🧩<small>Mot caché</small></button>
+    <button class="gros-btn" onclick="choisirNiveau('cache')">🧩<small>Mot caché</small></button>
     <button class="gros-btn" onclick="stopTout()">⏹️<small>Stop</small></button>
   </div>
   <div id="liste-vers"></div>
@@ -185,7 +188,7 @@ nav button.active{opacity:1;background:var(--bg)}
     <button class="tuile" onclick="choisirNiveauEcoute()"><span>🐼</span><small>Nourris le panda</small></button>
     <button class="tuile" onclick="choisirNiveau('memory')"><span>🃏</span><small>Memory</small></button>
     <button class="tuile" onclick="choisirNiveau('bulles')"><span>🫧</span><small>Les bulles</small></button>
-    <button class="tuile" onclick="lancerJeu('cache')"><span>🧩</span><small>Mot caché du poème</small></button>
+    <button class="tuile" onclick="choisirNiveau('cache')"><span>🧩</span><small>Mot caché du poème</small></button>
   </div>
 </section>
 
@@ -794,6 +797,7 @@ let derniereCible = null;
 const NIVEAUX = {
   panda: { titre: '🐼 Nourris le panda', desc: ['le dessin et le caractère', 'le caractère seul', 'le dessin seul'] },
   bulles: { titre: '🫧 Les bulles', desc: ['le dessin et le caractère', 'le caractère seul', 'le dessin seul'] },
+  cache: { titre: '🧩 Mot caché du poème', desc: ['un petit morceau', 'un vers', 'deux vers à la suite'] },
   memory: { titre: '🃏 Memory', desc: ['3 paires (6 cartes)', '4 paires (8 cartes)', 'les caractères d\'un côté, les dessins de l\'autre'] }
 };
 function choisirNiveau(type) {
@@ -896,14 +900,43 @@ function memory() {
   jeu.consigne = "Retrouve les paires : le dessin et son caractère.";
   parler(jeu.consigne, 'fr');
 }
+// Mot caché : niveau 1 = un petit morceau, 2 = un vers, 3 = le poème entier
+function enchainer(actions, fin) { let k = 0; const suivant = () => k < actions.length ? actions[k++](suivant) : (fin && fin()); suivant(); }
 function questionCache(premiere) {
-  const lignes = L().poeme.lignes, ligne = hasard(lignes), chars = [...ligne.hanzi];
+  const niv = jeu.niveau || 2, lignes = L().poeme.lignes;
+  const nettoie = h => h.replace(/[，。！？、：；“”「」《》,.!?:;"]/g, ' ');
+  let unite;
+  if (niv === 1) {
+    const ms = morceauxPoeme().filter(m => [...m.hanzi].length >= 2);
+    const m = hasard(ms.length ? ms : morceauxPoeme());
+    const l = lignes.find(x => (MORCEAUX[x.hanzi] || []).some(y => y[0] === m.hanzi)) || {};
+    unite = { blocs: [m.hanzi], emoji: l.emoji || '', fr: m.fr,
+      zh: f => parler(m.hanzi, 'zh', f), frv: f => parler(m.fr, 'fr', f), dire: f => jouerAvecFr(m, f) };
+  } else if (niv === 2) {
+    const l = hasard(lignes);
+    unite = { blocs: [l.hanzi], emoji: l.emoji || '', fr: l.fr,
+      zh: f => jouerLigne(l, f), frv: f => parler(l.fr, 'fr', f), dire: f => jouerLigneAvecFr(l, f) };
+  } else {
+    // deux vers qui vont ensemble (1-2, 3-4, 5-6…)
+    const debuts = lignes.length < 2 ? [0] : [...Array(Math.ceil(lignes.length / 2)).keys()].map(x => Math.min(x * 2, lignes.length - 2));
+    const d = hasard(debuts), extrait = lignes.slice(d, d + 2), kTrou = Math.floor(Math.random() * extrait.length);
+    unite = { blocs: extrait.map(x => x.hanzi), ligneTrou: kTrou, emoji: extrait.map(x => x.emoji || '').join(' '), entier: true,
+      frs: extrait.map(x => x.fr),
+      zh: f => enchainer(extrait.map(x => n => jouerLigne(x, () => setTimeout(n, 250))), f),
+      frv: f => enchainer(extrait.map(x => n => parler(x.fr, 'fr', () => setTimeout(n, 200))), f),
+      dire: f => enchainer(extrait.map(x => n => jouerLigneAvecFr(x, () => setTimeout(n, 300))), f) };
+  }
+  const kb = unite.entier ? unite.ligneTrou : 0, chars = [...unite.blocs[kb]];
   const k = hasard(chars.map((c, j) => estHanzi(c) ? j : -1).filter(j => j >= 0)), bon = chars[k];
   const pool = [...new Set(lignes.flatMap(l => [...l.hanzi]).filter(c => estHanzi(c) && c !== bon))];
   const choix = melanger([bon, ...melanger(pool).slice(0, 2)]);
-  jeu.cible = bon; jeu.ligne = ligne; jeu.bloque = false;
+  jeu.cible = bon; jeu.ligne = null; jeu.unite = unite; jeu.bloque = false;
   const zone = document.getElementById('zone-jeu');
-  zone.innerHTML = `<div class="vers-cache"><div class="emoji">${ligne.emoji || ''}</div><div class="hanzi">${chars.map((c, j) => j === k ? '<span class="trou">◯</span>' : c).join('')}</div><div class="fr">${ligne.fr}</div></div><div class="choix trois">${choix.map((c, j) => `<button class="carte-choix" data-j="${j}"><span class="hanzi">${c}</span></button>`).join('')}</div>`;
+  const texte = unite.blocs.map((b, n) => `<span class="ligne-poeme">${[...b].map((c, j) => n === kb && j === k ? '<span class="trou">◯</span>' : c).join('')}</span>`).join('');
+  zone.innerHTML = `<div class="vers-cache${unite.entier ? ' entier' : ''}"><div class="emoji">${unite.emoji}</div><div class="hanzi">${texte}</div>${unite.entier ? `<div class="fr">${unite.frs.join('<br>')}</div>` : `<div class="fr">${unite.fr}</div>`}
+    <div class="langues"><button class="btn-langue" data-l="zh" aria-label="Écouter en chinois">🇨🇳<small>中文</small></button><button class="btn-langue" data-l="fr" aria-label="Écouter en français">🇫🇷<small>français</small></button></div></div>
+    <div class="choix trois">${choix.map((c, j) => `<button class="carte-choix" data-j="${j}"><span class="hanzi">${c}</span></button>`).join('')}</div>`;
+  zone.querySelectorAll('.btn-langue').forEach(b => b.onclick = () => { stopTout(); if (b.dataset.l === 'zh') unite.zh(); else unite.frv(); });
   zone.querySelectorAll('[data-j]').forEach(b => b.onclick = () => {
     if (jeu.bloque) return;
     jeu.bloque = true;
@@ -911,21 +944,20 @@ function questionCache(premiere) {
     if (c === bon) {
       jeu.score++; points(); sonBravo(); b.classList.add('bon');
       const t = zone.querySelector('.trou'); t.textContent = bon; t.classList.add('rempli');
-      setTimeout(() => parler('Bravo !', 'fr', () => jouerLigneAvecFr(ligne, suite)), 300);
+      setTimeout(() => parler('Bravo !', 'fr', () => unite.dire(suite)), 300);
     } else {
       sonOups(); b.classList.add('faux');
       setTimeout(() => parler(ERREUR, 'fr', () => jouerAvecFr(trouverMot(c), () => parler('Écoute encore.', 'fr', () => {
-        b.classList.remove('faux'); jeu.bloque = false; jouerLigne(ligne);
+        b.classList.remove('faux'); jeu.bloque = false; unite.dire();
       }))), 300);
     }
   });
-  const dire = () => jouerLigneAvecFr(ligne);
   jeu.consigne = "Écoute le poème. Quel caractère manque ?";
-  if (premiere) parler(jeu.consigne, 'fr', () => setTimeout(dire, 250)); else setTimeout(dire, 500);
+  if (premiere) parler(jeu.consigne, 'fr', () => setTimeout(() => unite.dire(), 250)); else setTimeout(() => unite.dire(), 500);
 }
 function direConsigne() { if (jeu.consigne) { stopTout(); parler(jeu.consigne, 'fr'); } }
 function rejouerSon() {
-  if (jeu.type === 'cache' && jeu.ligne) jouerLigneAvecFr(jeu.ligne);
+  if (jeu.type === 'cache' && jeu.unite) jeu.unite.dire();
   else if (jeu.type === 'memory') parler("Retrouve les paires : le dessin et son caractère.", 'fr');
   else if (jeu.cible) jouer(jeu.cible);
 }
