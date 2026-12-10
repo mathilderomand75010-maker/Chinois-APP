@@ -178,7 +178,7 @@ nav button.active{opacity:1;background:var(--bg)}
   <b>Consignes des jeux</b>
   <div class="choix-consignes"><button class="petit-btn" data-c="fr">🇫🇷 en français</button><button class="petit-btn" data-c="zh">🇨🇳 en chinois</button></div>
   <br><button id="maj-appli" class="petit-btn">🔄 Mettre à jour l'appli</button>
-  <p class="note" id="version-appli">Version du 10/12, 14h15</p>
+  <p class="note" id="version-appli">Version du 10/12, 14h30</p>
   <div hidden><button id="test-voix"></button><select id="choix-voix"></select><button id="test-voix-fr"></button><select id="choix-voix-fr"></select></div>
 </div>
 
@@ -572,7 +572,6 @@ const store = {
   set(k, v) { try { localStorage.setItem('lpt_' + k, JSON.stringify(v)); } catch (e) {} }
 };
 const etat = { lecon: store.get('lecon', 0), lent: false, consignes: store.get('consignes', 'fr'), rapide: store.get('rapide', false), aide: store.get('aide', true), album: store.get('album', []), bambous: store.get('bambous', 0), badges: store.get('badges', {}), source: store.get('source', 'car') };
-if (etat.lecon >= LECONS.length) etat.lecon = 0;
 const L = () => LECONS[etat.lecon];
 const hasard = a => a[Math.floor(Math.random() * a.length)];
 const melanger = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -682,7 +681,29 @@ const VOCAB = [
   [{"hanzi": "远", "pinyin": "yuǎn", "fr": "loin", "emoji": "🔭"}, {"hanzi": "近", "pinyin": "jìn", "fr": "près", "emoji": "🔍"}, {"hanzi": "山", "pinyin": "shān", "fr": "la montagne", "emoji": "⛰️"}, {"hanzi": "水", "pinyin": "shuǐ", "fr": "l'eau", "emoji": "💧"}, {"hanzi": "花", "pinyin": "huā", "fr": "la fleur", "emoji": "🌸"}, {"hanzi": "鸟", "pinyin": "niǎo", "fr": "l'oiseau", "emoji": "🐦"}, {"hanzi": "人", "pinyin": "rén", "fr": "la personne", "emoji": "🧍"}, {"hanzi": "听", "pinyin": "tīng", "fr": "écouter", "emoji": "👂"}],
   [{"hanzi": "自来水", "pinyin": "zì lái shuǐ", "fr": "l'eau du robinet", "emoji": "🚰"}, {"hanzi": "干净", "pinyin": "gān jìng", "fr": "propre", "emoji": "✨"}, {"hanzi": "手", "pinyin": "shǒu", "fr": "la main", "emoji": "✋"}, {"hanzi": "洗", "pinyin": "xǐ", "fr": "laver", "emoji": "🧼"}, {"hanzi": "饭", "pinyin": "fàn", "fr": "le repas", "emoji": "🍚"}, {"hanzi": "前", "pinyin": "qián", "fr": "avant", "emoji": "⏮️"}, {"hanzi": "卫生", "pinyin": "wèi shēng", "fr": "l'hygiène", "emoji": "🧴"}, {"hanzi": "病", "pinyin": "bìng", "fr": "la maladie", "emoji": "🤒"}]
 ];
-const VOC = () => VOCAB[etat.lecon] || [];
+// Révisions pour les vacances (zone C) : elles s'ajoutent à la fin du menu, après la leçon 14
+const REVISIONS = [['Révision 1', [0, 1, 2]], ['Révision 2', [3, 4, 5]], ['Révision 3', [6, 7, 8]], ['Révision 4', [9, 10, 11]], ['Révision générale', [...Array(14).keys()]]];
+const NB_LECONS = LECONS.length;
+(() => {
+  const uniq = arr => { const v = new Set(); return arr.filter(m => !v.has(m.hanzi) && v.add(m.hanzi)); };
+  REVISIONS.forEach(([nom, ls]) => {
+    const de = `leçons ${ls[0] + 1} à ${ls[ls.length - 1] + 1}`;
+    LECONS.push({ nom, de, revision: ls, titre: `${nom} · ${de}`,
+      mots: uniq(ls.flatMap(i => LECONS[i].mots)),
+      vocab: uniq(ls.flatMap(i => VOCAB[i] || [])),
+      poeme: { titre: `📜 Les poèmes des ${de}`, lignes: ls.flatMap(i => LECONS[i].poeme ? LECONS[i].poeme.lignes : []) } });
+  });
+})();
+if (etat.lecon >= LECONS.length) etat.lecon = 0;
+const VOC = () => L().vocab || VOCAB[etat.lecon] || [];
+// En révision, les mots ratés reviennent plus souvent
+const rates = store.get('rates', {});
+function noterRate(m, rate) {
+  if (!m || !m.hanzi) return;
+  rates[m.hanzi] = Math.max(0, (rates[m.hanzi] || 0) + (rate ? 2 : -1));
+  if (!rates[m.hanzi]) delete rates[m.hanzi];
+  store.set('rates', rates);
+}
 function trouverMot(c) {
   for (const l of LECONS) { const m = l.mots.find(x => x.hanzi === c); if (m) return m; }
   return { hanzi: c };
@@ -986,7 +1007,14 @@ function motsJeu() {
 function choisirSource(type, src) { etat.source = src; store.set('source', src); choisirNiveau(type); }
 function tirage(n) {
   const mots = motsJeu(); let cible;
-  do { cible = hasard(mots); } while (mots.length > 1 && cible === derniereCible);
+  const tirer = () => {
+    if (!L().revision) return hasard(mots);
+    const poids = mots.map(m => 1 + Math.min(rates[m.hanzi] || 0, 6));
+    let r = Math.random() * poids.reduce((a, b) => a + b, 0);
+    for (let i = 0; i < mots.length; i++) { r -= poids[i]; if (r < 0) return mots[i]; }
+    return mots[mots.length - 1];
+  };
+  do { cible = tirer(); } while (mots.length > 1 && cible === derniereCible);
   derniereCible = cible;
   return { cible, choix: melanger([cible, ...melanger(mots.filter(m => m !== cible)).slice(0, n - 1)]) };
 }
@@ -1018,12 +1046,12 @@ function repondre(m, btn) {
   const panda = document.getElementById('panda');
   if (m === jeu.cible) {
     jeu.score++; points(); sonBravo(); btn.classList.add('bon');
-    if (jeu.premierEssai) gagnerBambou(btn);
+    if (jeu.premierEssai) { gagnerBambou(btn); noterRate(m, false); }
     if (panda) { panda.textContent = '😋'; btn.classList.add('mange'); }
     if (jeu.type === 'bulles') btn.classList.add('pop');
     setTimeout(() => jouerAvecFr(m, suite), 300);
   } else {
-    sonOups(); btn.classList.add('faux'); jeu.premierEssai = false;
+    sonOups(); btn.classList.add('faux'); if (jeu.premierEssai) noterRate(jeu.cible, true); jeu.premierEssai = false;
     if (panda) panda.textContent = '🙈';
     setTimeout(() => parler(ERREUR, 'fr', () => jouerAvecFr(m, () => parler('Écoute encore.', 'fr', () => {
       btn.classList.remove('faux'); if (panda) panda.textContent = '🐼';
@@ -1183,7 +1211,7 @@ function rendreAlbum() {
     <div class="note">🎋 ${b} bambous${suivant ? ` · encore ${suivant.min - b} pour devenir « ${suivant.nom} »` : ' · ton panda est au maximum !'}</div>`;
   document.getElementById('grille-badges').innerHTML = LECONS.map((l, i) => {
     const n = etat.badges[String(i)] || 0;
-    return `<div class="badge${n ? '' : ' vide'}"><span class="med">${n ? MEDAILLES[n] : '🏅'}</span><span>Leçon ${i + 1}<br><small>${l.titre.split(' · ')[0]}</small></span></div>`;
+    return `<div class="badge${n ? '' : ' vide'}"><span class="med">${n ? MEDAILLES[n] : '🏅'}</span><span>${l.nom ? l.nom : 'Leçon ' + (i + 1)}<br><small>${l.nom ? l.de : l.titre.split(' · ')[0]}</small></span></div>`;
   }).join('');
   const n = Math.max(12, Math.ceil((etat.album.length + 1) / 12) * 12);
   document.getElementById('grille-album').innerHTML = Array.from({ length: n }, (_, i) => etat.album[i] ? `<div class="case pleine">${etat.album[i]}</div>` : '<div class="case"></div>').join('');
@@ -1192,7 +1220,7 @@ function rendreAlbum() {
 // ---------- Démarrage ----------
 function rendreLecons() {
   const s = document.getElementById('choix-lecon');
-  s.innerHTML = LECONS.map((l, i) => `<option value="${i}">Leçon ${i + 1} · ${l.titre}</option>`).join('');
+  s.innerHTML = LECONS.map((l, i) => `<option value="${i}">${l.nom ? '🔁 ' + l.titre : `Leçon ${i + 1} · ${l.titre}`}</option>`).join('');
   s.value = etat.lecon;
   s.onchange = () => changerLecon(+s.value);
 }
