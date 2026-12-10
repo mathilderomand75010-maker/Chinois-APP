@@ -189,7 +189,7 @@
   "phrases": [],
   "poeme": {
    "titre": "🎶 The ABC Song",
-   "origine": "traditionnelle",
+   "origine": "livre p.19",
    "lignes": [
     {
      "en": "A B C D E F G,",
@@ -222,8 +222,8 @@
      ]
     },
     {
-     "en": "Q R S, T U V,",
-     "fr": "Q R S, T U V,",
+     "en": "Q R S T U V,",
+     "fr": "Q R S T U V,",
      "emoji": "🔤",
      "morceaux": [
       [
@@ -257,8 +257,8 @@
      "emoji": "😊",
      "morceaux": [
       [
-       "Now I know",
-       "Maintenant je connais"
+       "now I know",
+       "maintenant je connais"
       ],
       [
        "my ABCs",
@@ -267,13 +267,13 @@
      ]
     },
     {
-     "en": "Next time won't you sing with me?",
-     "fr": "La prochaine fois, tu chantes avec moi ?",
+     "en": "Next time won't you sing with me!",
+     "fr": "La prochaine fois, chante avec moi !",
      "emoji": "🎶",
      "morceaux": [
       [
-       "Next time",
-       "La prochaine fois"
+       "next time",
+       "la prochaine fois"
       ],
       [
        "sing with me",
@@ -388,8 +388,8 @@
    }
   ],
   "poeme": {
-   "titre": "🎶 Ten Little Fingers",
-   "origine": "traditionnelle",
+   "titre": "🎶 Ten Little Fingers Song",
+   "origine": "livre p.20",
    "lignes": [
     {
      "en": "One little, two little, three little fingers,",
@@ -449,17 +449,55 @@
      ]
     },
     {
-     "en": "Ten little fingers on my hands!",
-     "fr": "Dix petits doigts sur mes mains !",
-     "emoji": "🔟✋",
+     "en": "Ten fingers on my hands.",
+     "fr": "Dix doigts sur mes mains.",
+     "emoji": "🔟🖐️",
      "morceaux": [
       [
-       "ten little fingers",
-       "dix petits doigts"
+       "ten fingers",
+       "dix doigts"
       ],
       [
        "on my hands",
        "sur mes mains"
+      ]
+     ]
+    },
+    {
+     "en": "Ten little, nine little, eight little fingers,",
+     "fr": "Dix petits, neuf petits, huit petits doigts,",
+     "emoji": "🔟9️⃣8️⃣",
+     "morceaux": [
+      [
+       "ten little",
+       "dix petits"
+      ]
+     ]
+    },
+    {
+     "en": "Seven little, six little, five little fingers,",
+     "fr": "Sept petits, six petits, cinq petits doigts,",
+     "emoji": "7️⃣6️⃣5️⃣",
+     "morceaux": []
+    },
+    {
+     "en": "Four little, three little, two little fingers,",
+     "fr": "Quatre petits, trois petits, deux petits doigts,",
+     "emoji": "4️⃣3️⃣2️⃣",
+     "morceaux": []
+    },
+    {
+     "en": "One finger on my hand.",
+     "fr": "Un doigt sur ma main.",
+     "emoji": "☝️",
+     "morceaux": [
+      [
+       "one finger",
+       "un doigt"
+      ],
+      [
+       "on my hand",
+       "sur ma main"
       ]
      ]
     }
@@ -558,68 +596,318 @@
    }
   ],
   "poeme": {
-   "titre": "🎶 Rainbow Colours",
-   "origine": "comptine de l'appli",
+   "titre": "🎶 Rainbow Colours Song",
+   "origine": "livre p.21",
    "lignes": [
     {
-     "en": "Red and orange, yellow and green,",
-     "fr": "Rouge et orange, jaune et vert,",
+     "en": "Tell me, tell me, what do you see?",
+     "fr": "Dis-moi, dis-moi, qu'est-ce que tu vois ?",
+     "emoji": "👀❓",
+     "morceaux": [
+      [
+       "tell me",
+       "dis-moi"
+      ],
+      [
+       "what do you see",
+       "qu'est-ce que tu vois"
+      ]
+     ]
+    },
+    {
+     "en": "I see an apple, and it's red!",
+     "fr": "Je vois une pomme, et c'est rouge !",
+     "emoji": "🍎🔴",
+     "morceaux": [
+      [
+       "I see an apple",
+       "je vois une pomme"
+      ],
+      [
+       "and it's red",
+       "et c'est rouge"
+      ]
+     ]
+    },
+    {
+     "en": "Tell me, tell me, what do you see?",
+     "fr": "Dis-moi, dis-moi, qu'est-ce que tu vois ?",
+     "emoji": "👀❓",
+     "morceaux": [
+      [
+       "tell me",
+       "dis-moi"
+      ],
+      [
+       "what do you see",
+       "qu'est-ce que tu vois"
+      ]
+     ]
+    },
+    {
+     "en": "I see a carrot, and it's orange!",
+     "fr": "Je vois une carotte, et c'est orange !",
+     "emoji": "🥕🟠",
+     "morceaux": [
+      [
+       "I see a carrot",
+       "je vois une carotte"
+      ],
+      [
+       "and it's orange",
+       "et c'est orange"
+      ]
+     ]
+    },
+    {
+     "en": "Tell me, tell me, what do you see?",
+     "fr": "Dis-moi, dis-moi, qu'est-ce que tu vois ?",
+     "emoji": "👀❓",
+     "morceaux": [
+      [
+       "tell me",
+       "dis-moi"
+      ],
+      [
+       "what do you see",
+       "qu'est-ce que tu vois"
+      ]
+     ]
+    },
+    {
+     "en": "I see a lemon, and it's yellow!",
+     "fr": "Je vois un citron, et c'est jaune !",
+     "emoji": "🍋🟡",
+     "morceaux": [
+      [
+       "I see a lemon",
+       "je vois un citron"
+      ],
+      [
+       "and it's yellow",
+       "et c'est jaune"
+      ]
+     ]
+    },
+    {
+     "en": "Tell me, tell me, what do you see?",
+     "fr": "Dis-moi, dis-moi, qu'est-ce que tu vois ?",
+     "emoji": "👀❓",
+     "morceaux": [
+      [
+       "tell me",
+       "dis-moi"
+      ],
+      [
+       "what do you see",
+       "qu'est-ce que tu vois"
+      ]
+     ]
+    },
+    {
+     "en": "I see a frog, and it's green!",
+     "fr": "Je vois une grenouille, et c'est vert !",
+     "emoji": "🐸🟢",
+     "morceaux": [
+      [
+       "I see a frog",
+       "je vois une grenouille"
+      ],
+      [
+       "and it's green",
+       "et c'est vert"
+      ]
+     ]
+    },
+    {
+     "en": "Rainbow colours everywhere,",
+     "fr": "Les couleurs de l'arc-en-ciel partout,",
+     "emoji": "🌈",
+     "morceaux": [
+      [
+       "rainbow colours",
+       "les couleurs de l'arc-en-ciel"
+      ],
+      [
+       "everywhere",
+       "partout"
+      ]
+     ]
+    },
+    {
+     "en": "Red, orange, yellow, green,",
+     "fr": "Rouge, orange, jaune, vert,",
      "emoji": "🔴🟠🟡🟢",
      "morceaux": [
       [
-       "red and orange",
-       "rouge et orange"
+       "red, orange",
+       "rouge, orange"
       ],
       [
-       "yellow and green",
-       "jaune et vert"
+       "yellow, green",
+       "jaune, vert"
       ]
      ]
     },
     {
-     "en": "Blue and purple, the rainbow is seen!",
-     "fr": "Bleu et violet, voici l'arc-en-ciel !",
-     "emoji": "🔵🟣🌈",
+     "en": "Rainbow colours everywhere,",
+     "fr": "Les couleurs de l'arc-en-ciel partout,",
+     "emoji": "🌈",
+     "morceaux": []
+    },
+    {
+     "en": "Blue, purple, pink!",
+     "fr": "Bleu, violet, rose !",
+     "emoji": "🔵🟣🩷",
      "morceaux": [
       [
-       "blue and purple",
-       "bleu et violet"
-      ],
-      [
-       "the rainbow",
-       "l'arc-en-ciel"
+       "blue, purple, pink",
+       "bleu, violet, rose"
       ]
      ]
     },
     {
-     "en": "Pink and brown, black and white,",
-     "fr": "Rose et marron, noir et blanc,",
-     "emoji": "🩷🟤⚫⚪",
+     "en": "Tell me, tell me, what do you see?",
+     "fr": "Dis-moi, dis-moi, qu'est-ce que tu vois ?",
+     "emoji": "👀❓",
      "morceaux": [
       [
-       "pink and brown",
-       "rose et marron"
+       "tell me",
+       "dis-moi"
       ],
       [
-       "black and white",
-       "noir et blanc"
+       "what do you see",
+       "qu'est-ce que tu vois"
       ]
      ]
     },
     {
-     "en": "I love colours, shining bright!",
-     "fr": "J'aime les couleurs qui brillent !",
-     "emoji": "🎨✨",
+     "en": "I see a fish, and it's blue!",
+     "fr": "Je vois un poisson, et c'est bleu !",
+     "emoji": "🐟🔵",
      "morceaux": [
       [
-       "I love colours",
-       "j'aime les couleurs"
+       "I see a fish",
+       "je vois un poisson"
       ],
       [
-       "shining bright",
-       "qui brillent fort"
+       "and it's blue",
+       "et c'est bleu"
       ]
      ]
+    },
+    {
+     "en": "Tell me, tell me, what do you see?",
+     "fr": "Dis-moi, dis-moi, qu'est-ce que tu vois ?",
+     "emoji": "👀❓",
+     "morceaux": [
+      [
+       "tell me",
+       "dis-moi"
+      ],
+      [
+       "what do you see",
+       "qu'est-ce que tu vois"
+      ]
+     ]
+    },
+    {
+     "en": "I see a flower, and it's purple!",
+     "fr": "Je vois une fleur, et c'est violet !",
+     "emoji": "🌸🟣",
+     "morceaux": [
+      [
+       "I see a flower",
+       "je vois une fleur"
+      ],
+      [
+       "and it's purple",
+       "et c'est violet"
+      ]
+     ]
+    },
+    {
+     "en": "Tell me, tell me, what do you see?",
+     "fr": "Dis-moi, dis-moi, qu'est-ce que tu vois ?",
+     "emoji": "👀❓",
+     "morceaux": [
+      [
+       "tell me",
+       "dis-moi"
+      ],
+      [
+       "what do you see",
+       "qu'est-ce que tu vois"
+      ]
+     ]
+    },
+    {
+     "en": "I see a flamingo, and it's pink!",
+     "fr": "Je vois un flamant rose, et c'est rose !",
+     "emoji": "🦩🩷",
+     "morceaux": [
+      [
+       "I see a flamingo",
+       "je vois un flamant rose"
+      ],
+      [
+       "and it's pink",
+       "et c'est rose"
+      ]
+     ]
+    },
+    {
+     "en": "Rainbow colours everywhere,",
+     "fr": "Les couleurs de l'arc-en-ciel partout,",
+     "emoji": "🌈",
+     "morceaux": [
+      [
+       "rainbow colours",
+       "les couleurs de l'arc-en-ciel"
+      ],
+      [
+       "everywhere",
+       "partout"
+      ]
+     ]
+    },
+    {
+     "en": "Red, orange, yellow, green,",
+     "fr": "Rouge, orange, jaune, vert,",
+     "emoji": "🔴🟠🟡🟢",
+     "morceaux": [
+      [
+       "red, orange",
+       "rouge, orange"
+      ],
+      [
+       "yellow, green",
+       "jaune, vert"
+      ]
+     ]
+    },
+    {
+     "en": "Rainbow colours everywhere,",
+     "fr": "Les couleurs de l'arc-en-ciel partout,",
+     "emoji": "🌈",
+     "morceaux": []
+    },
+    {
+     "en": "Blue, purple, pink!",
+     "fr": "Bleu, violet, rose !",
+     "emoji": "🔵🟣🩷",
+     "morceaux": [
+      [
+       "blue, purple, pink",
+       "bleu, violet, rose"
+      ]
+     ]
+    },
+    {
+     "en": "Red, orange, yellow, green, blue, purple, pink!",
+     "fr": "Rouge, orange, jaune, vert, bleu, violet, rose !",
+     "emoji": "🌈",
+     "morceaux": []
     }
    ]
   }
@@ -704,27 +992,33 @@
    }
   ],
   "poeme": {
-   "titre": "🎶 This Is My Family",
-   "origine": "comptine de l'appli",
+   "titre": "🎶 This Is My Great Family",
+   "origine": "livre p.22",
    "lignes": [
     {
-     "en": "This is my mother, this is my father,",
-     "fr": "Voici ma mère, voici mon père,",
-     "emoji": "👩👨",
+     "en": "This is my great family. Mother, father, me.",
+     "fr": "Voici ma super famille. Maman, papa, moi.",
+     "emoji": "👩👨🧒",
      "morceaux": [
       [
-       "this is my mother",
-       "voici ma mère"
+       "this is my great family",
+       "voici ma super famille"
       ],
       [
-       "this is my father",
-       "voici mon père"
+       "mother, father, me",
+       "maman, papa, moi"
       ]
      ]
     },
     {
-     "en": "This is my sister, this is my brother,",
-     "fr": "Voici ma sœur, voici mon frère,",
+     "en": "This is my great family. Mother, father, me.",
+     "fr": "Voici ma super famille. Maman, papa, moi.",
+     "emoji": "👩👨🧒",
+     "morceaux": []
+    },
+    {
+     "en": "This is my sister. This is my brother.",
+     "fr": "Voici ma sœur. Voici mon frère.",
      "emoji": "👧👦",
      "morceaux": [
       [
@@ -738,34 +1032,25 @@
      ]
     },
     {
-     "en": "Grandmother, grandfather, aunt and uncle,",
-     "fr": "Grand-mère, grand-père, tante et oncle,",
-     "emoji": "👵👴🧔",
+     "en": "Grandmother, grandfather, aunt, uncle, cousin.",
+     "fr": "Grand-mère, grand-père, tante, oncle, cousin.",
+     "emoji": "👵👴👩🧔🧒",
      "morceaux": [
       [
        "grandmother, grandfather",
        "grand-mère, grand-père"
       ],
       [
-       "aunt and uncle",
-       "tante et oncle"
+       "aunt, uncle, cousin",
+       "tante, oncle, cousin"
       ]
      ]
     },
     {
-     "en": "I love my family!",
-     "fr": "J'aime ma famille !",
-     "emoji": "❤️👨‍👩‍👧‍👦",
-     "morceaux": [
-      [
-       "I love",
-       "j'aime"
-      ],
-      [
-       "my family",
-       "ma famille"
-      ]
-     ]
+     "en": "This is my great family. Mother, father, me.",
+     "fr": "Voici ma super famille. Maman, papa, moi.",
+     "emoji": "👩👨🧒",
+     "morceaux": []
     }
    ]
   }
@@ -868,12 +1153,12 @@
    }
   ],
   "poeme": {
-   "titre": "🎶 Old MacDonald",
-   "origine": "traditionnelle",
+   "titre": "🎶 Old MacDonald Song",
+   "origine": "livre p.23",
    "lignes": [
     {
-     "en": "Old MacDonald had a farm,",
-     "fr": "Le vieux MacDonald avait une ferme,",
+     "en": "Old MacDonald had a farm. E-I-E-I-O.",
+     "fr": "Le vieux MacDonald avait une ferme. I-A-I-A-O.",
      "emoji": "👴🚜",
      "morceaux": [
       [
@@ -883,14 +1168,7 @@
       [
        "had a farm",
        "avait une ferme"
-      ]
-     ]
-    },
-    {
-     "en": "E-I-E-I-O!",
-     "fr": "I-A-I-A-O !",
-     "emoji": "🎶",
-     "morceaux": [
+      ],
       [
        "E-I-E-I-O",
        "I-A-I-A-O"
@@ -898,48 +1176,55 @@
      ]
     },
     {
-     "en": "And on his farm he had a cow,",
-     "fr": "Et dans sa ferme il avait une vache,",
-     "emoji": "🐮",
+     "en": "And on that farm he had a pig. E-I-E-I-O.",
+     "fr": "Et dans cette ferme il avait un cochon. I-A-I-A-O.",
+     "emoji": "🐷",
      "morceaux": [
       [
-       "on his farm",
-       "dans sa ferme"
+       "on that farm",
+       "dans cette ferme"
       ],
       [
-       "he had a cow",
-       "il avait une vache"
+       "he had a pig",
+       "il avait un cochon"
       ]
      ]
     },
     {
-     "en": "With a moo moo here and a moo moo there,",
-     "fr": "Avec un meuh meuh ici et un meuh meuh là,",
-     "emoji": "🐮👈👉",
+     "en": "With an oink oink here, and an oink oink there.",
+     "fr": "Avec un groin groin ici, et un groin groin là.",
+     "emoji": "🐷👈👉",
      "morceaux": [
       [
-       "a moo moo here",
-       "un meuh meuh ici"
+       "an oink oink here",
+       "un groin groin ici"
       ],
       [
-       "a moo moo there",
-       "un meuh meuh là"
+       "an oink oink there",
+       "un groin groin là"
       ]
      ]
     },
     {
-     "en": "Here a moo, there a moo, everywhere a moo moo,",
-     "fr": "Ici un meuh, là un meuh, partout des meuh meuh,",
-     "emoji": "🐮🐮🐮",
+     "en": "Here an oink, there an oink,",
+     "fr": "Ici un groin, là un groin,",
+     "emoji": "🐷🐷",
      "morceaux": [
       [
-       "here a moo",
-       "ici un meuh"
+       "here an oink",
+       "ici un groin"
       ],
       [
-       "there a moo",
-       "là un meuh"
-      ],
+       "there an oink",
+       "là un groin"
+      ]
+     ]
+    },
+    {
+     "en": "Everywhere an oink oink.",
+     "fr": "Partout des groin groin.",
+     "emoji": "🐷🐷🐷",
+     "morceaux": [
       [
        "everywhere",
        "partout"
@@ -947,19 +1232,10 @@
      ]
     },
     {
-     "en": "Old MacDonald had a farm, E-I-E-I-O!",
-     "fr": "Le vieux MacDonald avait une ferme, I-A-I-A-O !",
+     "en": "Old MacDonald had a farm. E-I-E-I-O.",
+     "fr": "Le vieux MacDonald avait une ferme. I-A-I-A-O.",
      "emoji": "👴🚜",
-     "morceaux": [
-      [
-       "had a farm",
-       "avait une ferme"
-      ],
-      [
-       "E-I-E-I-O",
-       "I-A-I-A-O"
-      ]
-     ]
+     "morceaux": []
     }
    ]
   }
@@ -1068,17 +1344,72 @@
    }
   ],
   "poeme": {
-   "titre": "🎶 I Eat Fruit",
-   "origine": "comptine de l'appli",
+   "titre": "🎶 I Eat Fruit Song",
+   "origine": "livre p.24",
    "lignes": [
     {
-     "en": "I eat apples, I eat pears,",
-     "fr": "Je mange des pommes, je mange des poires,",
-     "emoji": "🍎🍐",
+     "en": "I eat fruit (I eat fruit), every single day!",
+     "fr": "Je mange des fruits (je mange des fruits), tous les jours !",
+     "emoji": "🍎🍐🍒",
      "morceaux": [
+      [
+       "I eat fruit",
+       "je mange des fruits"
+      ],
+      [
+       "every single day",
+       "tous les jours"
+      ]
+     ]
+    },
+    {
+     "en": "Mondays, Tuesdays, Wednesdays, Thursdays, Fridays, Saturdays, Sundays!",
+     "fr": "Le lundi, le mardi, le mercredi, le jeudi, le vendredi, le samedi, le dimanche !",
+     "emoji": "📅",
+     "morceaux": [
+      [
+       "Mondays, Tuesdays",
+       "le lundi, le mardi"
+      ],
+      [
+       "Wednesdays, Thursdays",
+       "le mercredi, le jeudi"
+      ],
+      [
+       "Fridays, Saturdays, Sundays",
+       "le vendredi, le samedi, le dimanche"
+      ]
+     ]
+    },
+    {
+     "en": "Mondays I eat apples.",
+     "fr": "Le lundi, je mange des pommes.",
+     "emoji": "🍎",
+     "morceaux": [
+      [
+       "Mondays",
+       "le lundi"
+      ],
       [
        "I eat apples",
        "je mange des pommes"
+      ]
+     ]
+    },
+    {
+     "en": "(Mondays I eat apples.)",
+     "fr": "(Le lundi, je mange des pommes.)",
+     "emoji": "🍎",
+     "morceaux": []
+    },
+    {
+     "en": "Tuesdays I eat pears.",
+     "fr": "Le mardi, je mange des poires.",
+     "emoji": "🍐",
+     "morceaux": [
+      [
+       "Tuesdays",
+       "le mardi"
       ],
       [
        "I eat pears",
@@ -1087,49 +1418,154 @@
      ]
     },
     {
-     "en": "Cherries, mangoes, yum yum yum!",
-     "fr": "Des cerises, des mangues, miam miam miam !",
-     "emoji": "🍒🥭😋",
+     "en": "(Tuesdays I eat pears.)",
+     "fr": "(Le mardi, je mange des poires.)",
+     "emoji": "🍐",
+     "morceaux": []
+    },
+    {
+     "en": "Wednesdays I eat cherries.",
+     "fr": "Le mercredi, je mange des cerises.",
+     "emoji": "🍒",
      "morceaux": [
       [
-       "cherries, mangoes",
-       "des cerises, des mangues"
+       "Wednesdays",
+       "le mercredi"
       ],
       [
-       "yum yum yum",
-       "miam miam miam"
+       "I eat cherries",
+       "je mange des cerises"
       ]
      ]
     },
     {
-     "en": "Bananas, oranges, grapes and more,",
-     "fr": "Des bananes, des oranges, du raisin et plus encore,",
-     "emoji": "🍌🍊🍇",
+     "en": "(Wednesdays I eat cherries.)",
+     "fr": "(Le mercredi, je mange des cerises.)",
+     "emoji": "🍒",
+     "morceaux": []
+    },
+    {
+     "en": "Thursdays I don't care!",
+     "fr": "Le jeudi, ça m'est égal !",
+     "emoji": "🤷",
      "morceaux": [
       [
-       "bananas, oranges",
-       "des bananes, des oranges"
+       "Thursdays",
+       "le jeudi"
       ],
       [
-       "grapes and more",
-       "du raisin et plus encore"
+       "I don't care",
+       "ça m'est égal"
       ]
      ]
     },
     {
-     "en": "I eat fruit, I love fruit!",
-     "fr": "Je mange des fruits, j'aime les fruits !",
-     "emoji": "🍉❤️",
+     "en": "(Thursdays I don't care!)",
+     "fr": "(Le jeudi, ça m'est égal !)",
+     "emoji": "🤷",
+     "morceaux": []
+    },
+    {
+     "en": "Naa, naa, na-na-na-naaa!",
+     "fr": "Na, na, na-na-na-naa !",
+     "emoji": "🎶",
+     "morceaux": []
+    },
+    {
+     "en": "I eat fruit (I eat fruit), every single day!",
+     "fr": "Je mange des fruits (je mange des fruits), tous les jours !",
+     "emoji": "🍎🍐🍒",
+     "morceaux": []
+    },
+    {
+     "en": "Mondays, Tuesdays, Wednesdays, Thursdays, Fridays, Saturdays, Sundays!",
+     "fr": "Le lundi, le mardi, le mercredi, le jeudi, le vendredi, le samedi, le dimanche !",
+     "emoji": "📅",
+     "morceaux": []
+    },
+    {
+     "en": "Fridays I eat mangoes.",
+     "fr": "Le vendredi, je mange des mangues.",
+     "emoji": "🥭",
      "morceaux": [
       [
-       "I eat fruit",
-       "je mange des fruits"
+       "Fridays",
+       "le vendredi"
       ],
       [
-       "I love fruit",
-       "j'aime les fruits"
+       "I eat mangoes",
+       "je mange des mangues"
       ]
      ]
+    },
+    {
+     "en": "(Fridays I eat mangoes.)",
+     "fr": "(Le vendredi, je mange des mangues.)",
+     "emoji": "🥭",
+     "morceaux": []
+    },
+    {
+     "en": "Saturdays some grapes.",
+     "fr": "Le samedi, un peu de raisin.",
+     "emoji": "🍇",
+     "morceaux": [
+      [
+       "Saturdays",
+       "le samedi"
+      ],
+      [
+       "some grapes",
+       "un peu de raisin"
+      ]
+     ]
+    },
+    {
+     "en": "(Saturdays some grapes.)",
+     "fr": "(Le samedi, un peu de raisin.)",
+     "emoji": "🍇",
+     "morceaux": []
+    },
+    {
+     "en": "Sundays I eat berries.",
+     "fr": "Le dimanche, je mange des baies.",
+     "emoji": "🫐",
+     "morceaux": [
+      [
+       "Sundays",
+       "le dimanche"
+      ],
+      [
+       "I eat berries",
+       "je mange des baies"
+      ]
+     ]
+    },
+    {
+     "en": "(Sundays I eat berries.)",
+     "fr": "(Le dimanche, je mange des baies.)",
+     "emoji": "🫐",
+     "morceaux": []
+    },
+    {
+     "en": "I think that fruits are great!",
+     "fr": "Je trouve que les fruits, c'est super !",
+     "emoji": "😋",
+     "morceaux": [
+      [
+       "I think",
+       "je trouve"
+      ],
+      [
+       "fruits are great",
+       "les fruits, c'est super"
+      ]
+     ]
+    },
+    {
+     "en": "(I think that fruits are great!)",
+     "fr": "(Je trouve que les fruits, c'est super !)",
+     "emoji": "😋",
+     "morceaux": []
     }
    ]
   }
@@ -1213,12 +1649,12 @@
   ],
   "phrases": [],
   "poeme": {
-   "titre": "🎶 Head, Shoulders, Knees and Toes",
-   "origine": "traditionnelle",
+   "titre": "🎶 Head, Shoulders, Knees and Toes Song",
+   "origine": "livre p.25",
    "lignes": [
     {
-     "en": "Head, shoulders, knees and toes, knees and toes,",
-     "fr": "Tête, épaules, genoux et orteils, genoux et orteils,",
+     "en": "Head, shoulders, knees and toes, knees and toes.",
+     "fr": "Tête, épaules, genoux et orteils, genoux et orteils.",
      "emoji": "🧑🤷🧎🦶",
      "morceaux": [
       [
@@ -1232,14 +1668,14 @@
      ]
     },
     {
-     "en": "Head, shoulders, knees and toes, knees and toes,",
-     "fr": "Tête, épaules, genoux et orteils, genoux et orteils,",
+     "en": "Head, shoulders, knees and toes, knees and toes.",
+     "fr": "Tête, épaules, genoux et orteils, genoux et orteils.",
      "emoji": "🧑🤷🧎🦶",
      "morceaux": []
     },
     {
-     "en": "And eyes and ears and mouth and nose,",
-     "fr": "Et les yeux, les oreilles, la bouche et le nez,",
+     "en": "And eyes and ears and mouth and nose.",
+     "fr": "Et les yeux, les oreilles, la bouche et le nez.",
      "emoji": "👀👂👄👃",
      "morceaux": [
       [
@@ -1253,8 +1689,8 @@
      ]
     },
     {
-     "en": "Head, shoulders, knees and toes, knees and toes!",
-     "fr": "Tête, épaules, genoux et orteils, genoux et orteils !",
+     "en": "Head, shoulders, knees and toes, knees and toes.",
+     "fr": "Tête, épaules, genoux et orteils, genoux et orteils.",
      "emoji": "🧑🤷🧎🦶",
      "morceaux": []
     }
@@ -1384,73 +1820,84 @@
   ],
   "poeme": {
    "titre": "🎶 How's the Weather?",
-   "origine": "comptine de l'appli",
+   "origine": "livre p.26",
    "lignes": [
     {
-     "en": "How's the weather, how's the weather today?",
-     "fr": "Quel temps fait-il, quel temps fait-il aujourd'hui ?",
-     "emoji": "🌦️❓",
+     "en": "How's the weather? It's sunny. It's sunny today.",
+     "fr": "Quel temps fait-il ? Il fait soleil. Il fait soleil aujourd'hui.",
+     "emoji": "☀️",
      "morceaux": [
       [
        "how's the weather",
        "quel temps fait-il"
       ],
       [
-       "today",
-       "aujourd'hui"
-      ]
-     ]
-    },
-    {
-     "en": "It's sunny, it's sunny, let's go out and play!",
-     "fr": "Il fait soleil, il fait soleil, allons jouer dehors !",
-     "emoji": "☀️😊",
-     "morceaux": [
-      [
        "it's sunny",
        "il fait soleil"
       ],
       [
-       "let's go out and play",
-       "allons jouer dehors"
+       "it's sunny today",
+       "il fait soleil aujourd'hui"
       ]
      ]
     },
     {
-     "en": "It's cloudy, it's rainy, it's windy, it's snowy,",
-     "fr": "Il y a des nuages, il pleut, il y a du vent, il neige,",
-     "emoji": "☁️🌧️💨❄️",
+     "en": "How's the weather? It's rainy. It's rainy today.",
+     "fr": "Quel temps fait-il ? Il pleut. Il pleut aujourd'hui.",
+     "emoji": "🌧️",
+     "morceaux": [
+      [
+       "it's rainy",
+       "il pleut"
+      ],
+      [
+       "it's rainy today",
+       "il pleut aujourd'hui"
+      ]
+     ]
+    },
+    {
+     "en": "How's the weather? It's snowy. It's snowy today.",
+     "fr": "Quel temps fait-il ? Il neige. Il neige aujourd'hui.",
+     "emoji": "❄️",
+     "morceaux": [
+      [
+       "it's snowy",
+       "il neige"
+      ],
+      [
+       "it's snowy today",
+       "il neige aujourd'hui"
+      ]
+     ]
+    },
+    {
+     "en": "How's the weather? It's cloudy. It's cloudy today.",
+     "fr": "Quel temps fait-il ? Il y a des nuages. Il y a des nuages aujourd'hui.",
+     "emoji": "☁️",
      "morceaux": [
       [
        "it's cloudy",
        "il y a des nuages"
       ],
       [
-       "it's rainy",
-       "il pleut"
-      ],
+       "it's cloudy today",
+       "il y a des nuages aujourd'hui"
+      ]
+     ]
+    },
+    {
+     "en": "How's the weather? It's windy. It's windy today.",
+     "fr": "Quel temps fait-il ? Il y a du vent. Il y a du vent aujourd'hui.",
+     "emoji": "💨",
+     "morceaux": [
       [
        "it's windy",
        "il y a du vent"
       ],
       [
-       "it's snowy",
-       "il neige"
-      ]
-     ]
-    },
-    {
-     "en": "Look up, look up, there's a rainbow!",
-     "fr": "Regarde en haut, regarde, il y a un arc-en-ciel !",
-     "emoji": "👀🌈",
-     "morceaux": [
-      [
-       "look up",
-       "regarde en haut"
-      ],
-      [
-       "there's a rainbow",
-       "il y a un arc-en-ciel"
+       "it's windy today",
+       "il y a du vent aujourd'hui"
       ]
      ]
     }
@@ -1555,27 +2002,74 @@
    }
   ],
   "poeme": {
-   "titre": "🎶 Feelings",
-   "origine": "comptine de l'appli",
+   "titre": "🎶 Feelings and Emotions",
+   "origine": "livre p.27",
    "lignes": [
     {
-     "en": "When I'm happy, I smile, I smile,",
-     "fr": "Quand je suis content, je souris, je souris,",
-     "emoji": "😊",
+     "en": "What do you do when you're happy?",
+     "fr": "Que fais-tu quand tu es content ?",
+     "emoji": "😄❓",
+     "morceaux": [
+      [
+       "what do you do",
+       "que fais-tu"
+      ],
+      [
+       "when you're happy",
+       "quand tu es content"
+      ]
+     ]
+    },
+    {
+     "en": "When I'm happy, I laugh.",
+     "fr": "Quand je suis content, je ris.",
+     "emoji": "😄",
      "morceaux": [
       [
        "when I'm happy",
        "quand je suis content"
       ],
       [
-       "I smile",
-       "je souris"
+       "I laugh",
+       "je ris"
       ]
      ]
     },
     {
-     "en": "When I'm sad, I cry, I cry,",
-     "fr": "Quand je suis triste, je pleure, je pleure,",
+     "en": "When I'm happy happy happy, I laugh laugh laugh.",
+     "fr": "Quand je suis content, content, content, je ris.",
+     "emoji": "😄",
+     "morceaux": []
+    },
+    {
+     "en": "Ha ha ha ha ha!",
+     "fr": "Ha ha ha ha ha !",
+     "emoji": "😄",
+     "morceaux": [
+      [
+       "Ha ha ha ha ha",
+       "Ha ha ha ha ha"
+      ]
+     ]
+    },
+    {
+     "en": "What do you do when you're sad?",
+     "fr": "Que fais-tu quand tu es triste ?",
+     "emoji": "😢❓",
+     "morceaux": [
+      [
+       "what do you do",
+       "que fais-tu"
+      ],
+      [
+       "when you're sad",
+       "quand tu es triste"
+      ]
+     ]
+    },
+    {
+     "en": "When I'm sad, I cry.",
+     "fr": "Quand je suis triste, je pleure.",
      "emoji": "😢",
      "morceaux": [
       [
@@ -1589,34 +2083,151 @@
      ]
     },
     {
-     "en": "When I'm angry, I stamp my feet,",
-     "fr": "Quand je suis en colère, je tape des pieds,",
-     "emoji": "😠🦶",
+     "en": "When I'm sad sad sad, I cry cry cry.",
+     "fr": "Quand je suis triste, triste, triste, je pleure.",
+     "emoji": "😢",
+     "morceaux": []
+    },
+    {
+     "en": "Boo hoo hoo hoo hoo!",
+     "fr": "Bouh hou hou hou hou !",
+     "emoji": "😢",
+     "morceaux": [
+      [
+       "Boo hoo hoo hoo hoo",
+       "Bouh hou hou hou hou"
+      ]
+     ]
+    },
+    {
+     "en": "What do you do when you're angry?",
+     "fr": "Que fais-tu quand tu es en colère ?",
+     "emoji": "😠❓",
+     "morceaux": [
+      [
+       "what do you do",
+       "que fais-tu"
+      ],
+      [
+       "when you're angry",
+       "quand tu es en colère"
+      ]
+     ]
+    },
+    {
+     "en": "When I'm angry, I stomp my feet.",
+     "fr": "Quand je suis en colère, je tape des pieds.",
+     "emoji": "😠",
      "morceaux": [
       [
        "when I'm angry",
        "quand je suis en colère"
       ],
       [
-       "I stamp my feet",
+       "I stomp my feet",
        "je tape des pieds"
       ]
      ]
     },
     {
-     "en": "When I'm sleepy, I say good night!",
-     "fr": "Quand j'ai sommeil, je dis bonne nuit !",
-     "emoji": "😴🌙",
+     "en": "When I'm angry angry angry, I stomp stomp stomp my feet.",
+     "fr": "Quand je suis en colère, en colère, en colère, je tape des pieds.",
+     "emoji": "😠",
+     "morceaux": []
+    },
+    {
+     "en": "Stomp stomp stomp stomp stomp!",
+     "fr": "Boum boum boum boum boum !",
+     "emoji": "😠",
+     "morceaux": [
+      [
+       "Stomp stomp stomp stomp stomp",
+       "Boum boum boum boum boum"
+      ]
+     ]
+    },
+    {
+     "en": "What do you do when you're hungry?",
+     "fr": "Que fais-tu quand tu es affamé ?",
+     "emoji": "😋❓",
+     "morceaux": [
+      [
+       "what do you do",
+       "que fais-tu"
+      ],
+      [
+       "when you're hungry",
+       "quand tu es affamé"
+      ]
+     ]
+    },
+    {
+     "en": "When I'm hungry, I eat a snack.",
+     "fr": "Quand je suis affamé, je mange un goûter.",
+     "emoji": "😋",
+     "morceaux": [
+      [
+       "when I'm hungry",
+       "quand je suis affamé"
+      ],
+      [
+       "I eat a snack",
+       "je mange un goûter"
+      ]
+     ]
+    },
+    {
+     "en": "When I'm hungry hungry hungry, I eat eat eat a snack.",
+     "fr": "Quand je suis affamé, affamé, affamé, je mange un goûter.",
+     "emoji": "😋",
+     "morceaux": []
+    },
+    {
+     "en": "Yum yum yum yum yum!",
+     "fr": "Miam miam miam miam miam !",
+     "emoji": "😋",
+     "morceaux": [
+      [
+       "Yum yum yum yum yum",
+       "Miam miam miam miam miam"
+      ]
+     ]
+    },
+    {
+     "en": "What do you do when you're sleepy?",
+     "fr": "Que fais-tu quand tu es fatigué ?",
+     "emoji": "😴❓",
+     "morceaux": [
+      [
+       "what do you do",
+       "que fais-tu"
+      ],
+      [
+       "when you're sleepy",
+       "quand tu es fatigué"
+      ]
+     ]
+    },
+    {
+     "en": "When I'm sleepy, I go to sleep.",
+     "fr": "Quand je suis fatigué, je vais dormir.",
+     "emoji": "😴",
      "morceaux": [
       [
        "when I'm sleepy",
-       "quand j'ai sommeil"
+       "quand je suis fatigué"
       ],
       [
-       "good night",
-       "bonne nuit"
+       "I go to sleep",
+       "je vais dormir"
       ]
      ]
+    },
+    {
+     "en": "When I'm sleepy sleepy sleepy, I go go go to sleep.",
+     "fr": "Quand je suis fatigué, fatigué, fatigué, je vais dormir.",
+     "emoji": "😴",
+     "morceaux": []
     }
    ]
   }
@@ -1707,72 +2318,97 @@
    }
   ],
   "poeme": {
-   "titre": "🎶 Days of the Week",
-   "origine": "comptine de l'appli",
+   "titre": "🎶 Days of the Week Song",
+   "origine": "livre p.28",
    "lignes": [
     {
-     "en": "Monday, Tuesday, Wednesday,",
-     "fr": "Lundi, mardi, mercredi,",
-     "emoji": "1️⃣2️⃣3️⃣",
+     "en": "Days of the week.",
+     "fr": "Les jours de la semaine.",
+     "emoji": "📅",
      "morceaux": [
       [
-       "Monday",
-       "lundi"
-      ],
-      [
-       "Tuesday",
-       "mardi"
-      ],
-      [
-       "Wednesday",
-       "mercredi"
+       "days of the week",
+       "les jours de la semaine"
       ]
      ]
     },
     {
-     "en": "Thursday, Friday too,",
-     "fr": "Jeudi, vendredi aussi,",
+     "en": "Days of the week.",
+     "fr": "Les jours de la semaine.",
+     "emoji": "📅",
+     "morceaux": []
+    },
+    {
+     "en": "There's Sunday and there's Monday,",
+     "fr": "Il y a dimanche et il y a lundi,",
+     "emoji": "7️⃣1️⃣",
+     "morceaux": [
+      [
+       "there's Sunday",
+       "il y a dimanche"
+      ],
+      [
+       "and there's Monday",
+       "et il y a lundi"
+      ]
+     ]
+    },
+    {
+     "en": "There's Tuesday and there's Wednesday,",
+     "fr": "Il y a mardi et il y a mercredi,",
+     "emoji": "2️⃣3️⃣",
+     "morceaux": [
+      [
+       "there's Tuesday",
+       "il y a mardi"
+      ],
+      [
+       "and there's Wednesday",
+       "et il y a mercredi"
+      ]
+     ]
+    },
+    {
+     "en": "There's Thursday and there's Friday,",
+     "fr": "Il y a jeudi et il y a vendredi,",
      "emoji": "4️⃣5️⃣",
      "morceaux": [
       [
-       "Thursday",
-       "jeudi"
+       "there's Thursday",
+       "il y a jeudi"
       ],
       [
-       "Friday too",
-       "vendredi aussi"
+       "and there's Friday",
+       "et il y a vendredi"
       ]
      ]
     },
     {
-     "en": "Saturday and Sunday,",
-     "fr": "Samedi et dimanche,",
-     "emoji": "6️⃣7️⃣",
+     "en": "And then there's Saturday.",
+     "fr": "Et puis il y a samedi.",
+     "emoji": "6️⃣",
      "morceaux": [
       [
-       "Saturday",
-       "samedi"
+       "and then",
+       "et puis"
       ],
       [
-       "and Sunday",
-       "et dimanche"
+       "there's Saturday",
+       "il y a samedi"
       ]
      ]
     },
     {
-     "en": "Seven days for me and you!",
-     "fr": "Sept jours pour moi et toi !",
-     "emoji": "7️⃣🧸",
-     "morceaux": [
-      [
-       "seven days",
-       "sept jours"
-      ],
-      [
-       "for me and you",
-       "pour moi et toi"
-      ]
-     ]
+     "en": "Days of the week.",
+     "fr": "Les jours de la semaine.",
+     "emoji": "📅",
+     "morceaux": []
+    },
+    {
+     "en": "Days of the week.",
+     "fr": "Les jours de la semaine.",
+     "emoji": "📅",
+     "morceaux": []
     }
    ]
   }
