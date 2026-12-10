@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+# Traductions en chinois (pour les parents qui parlent chinois). Ajoute le champ "zh" dans outils/lecons.json.
+import json, os, re, sys
+ICI = os.path.dirname(os.path.abspath(__file__))
+ZH = {
+ "apple": "苹果", "boy": "男孩", "cat": "猫", "dog": "狗", "egg": "鸡蛋", "flower": "花", "girl": "女孩", "hat": "帽子",
+ "ice cream": "冰淇淋", "joy": "快乐", "kite": "风筝", "lion": "狮子", "mango": "芒果", "nose": "鼻子", "octopus": "章鱼",
+ "pig": "猪", "queen": "女王", "rabbit": "兔子", "sun": "太阳", "turtle": "乌龟", "umbrella": "雨伞", "volcano": "火山",
+ "watermelon": "西瓜", "X-ray": "X光", "yoga": "瑜伽", "zebra": "斑马",
+ "Now I know my ABCs,": "现在我会字母歌了，", "now I know": "现在我会", "my ABCs": "我的字母",
+ "Next time won't you sing with me!": "下次和我一起唱吧！", "next time": "下次", "sing with me": "和我一起唱",
+ "W X, Y and Z.": "W X，Y 和 Z。", "Y and Z": "Y 和 Z",
+ "one": "一", "two": "二", "three": "三", "four": "四", "five": "五", "six": "六", "seven": "七", "eight": "八", "nine": "九", "ten": "十",
+ "How old are you?": "你几岁了？", "I am five years old.": "我五岁了。", "How many books are there?": "有几本书？",
+ "There are eight books.": "有八本书。", "Count your fingers!": "数一数你的手指！", "I have ten fingers.": "我有十根手指。",
+ "One little, two little, three little fingers,": "一根，两根，三根小手指，", "one little": "一根", "two little": "两根", "three little fingers": "三根小手指",
+ "Four little, five little, six little fingers,": "四根，五根，六根小手指，", "four little": "四根", "five little": "五根", "six little fingers": "六根小手指",
+ "Seven little, eight little, nine little fingers,": "七根，八根，九根小手指，", "seven little": "七根", "eight little": "八根", "nine little fingers": "九根小手指",
+ "Ten fingers on my hands.": "我的手上有十根手指。", "ten fingers": "十根手指", "on my hands": "在我的手上",
+ "Ten little, nine little, eight little fingers,": "十根，九根，八根小手指，", "ten little": "十根",
+ "Seven little, six little, five little fingers,": "七根，六根，五根小手指，", "Four little, three little, two little fingers,": "四根，三根，两根小手指，",
+ "One finger on my hand.": "我的手上有一根手指。", "one finger": "一根手指", "on my hand": "在我的手上",
+ "red": "红色", "orange": "橙色", "yellow": "黄色", "green": "绿色", "blue": "蓝色", "purple": "紫色", "pink": "粉色", "brown": "棕色", "white": "白色", "black": "黑色",
+ "What colour is the sky?": "天空是什么颜色？", "It's blue.": "是蓝色的。", "What is your favorite colour?": "你最喜欢什么颜色？", "My favorite colour is red.": "我最喜欢红色。",
+ "Tell me, tell me, what do you see?": "告诉我，告诉我，你看到了什么？", "tell me": "告诉我", "what do you see": "你看到了什么",
+ "I see an apple, and it's red!": "我看到一个苹果，它是红色的！", "I see an apple": "我看到一个苹果", "and it's red": "它是红色的",
+ "I see a carrot, and it's orange!": "我看到一根胡萝卜，它是橙色的！", "I see a carrot": "我看到一根胡萝卜", "and it's orange": "它是橙色的",
+ "I see a lemon, and it's yellow!": "我看到一个柠檬，它是黄色的！", "I see a lemon": "我看到一个柠檬", "and it's yellow": "它是黄色的",
+ "I see a frog, and it's green!": "我看到一只青蛙，它是绿色的！", "I see a frog": "我看到一只青蛙", "and it's green": "它是绿色的",
+ "Rainbow colours everywhere,": "到处都是彩虹的颜色，", "rainbow colours": "彩虹的颜色", "everywhere": "到处都是",
+ "Red, orange, yellow, green,": "红，橙，黄，绿，", "red, orange": "红，橙", "yellow, green": "黄，绿",
+ "Blue, purple, pink!": "蓝，紫，粉！", "blue, purple, pink": "蓝，紫，粉",
+ "I see a fish, and it's blue!": "我看到一条鱼，它是蓝色的！", "I see a fish": "我看到一条鱼", "and it's blue": "它是蓝色的",
+ "I see a flower, and it's purple!": "我看到一朵花，它是紫色的！", "I see a flower": "我看到一朵花", "and it's purple": "它是紫色的",
+ "I see a flamingo, and it's pink!": "我看到一只火烈鸟，它是粉色的！", "I see a flamingo": "我看到一只火烈鸟", "and it's pink": "它是粉色的",
+ "Red, orange, yellow, green, blue, purple, pink!": "红，橙，黄，绿，蓝，紫，粉！",
+ "mother": "妈妈", "father": "爸爸", "brother": "哥哥，弟弟", "sister": "姐姐，妹妹", "grandfather": "爷爷，外公", "grandmother": "奶奶，外婆",
+ "aunt": "阿姨，姑姑", "uncle": "叔叔，舅舅", "cousin": "表哥，堂姐", "family": "家人",
+ "I love my family!": "我爱我的家人！", "My family is small.": "我的家很小。",
+ "This is my great family. Mother, father, me.": "这是我温暖的大家庭。妈妈，爸爸，我。", "this is my great family": "这是我温暖的大家庭", "mother, father, me": "妈妈，爸爸，我",
+ "This is my sister. This is my brother.": "这是我的姐姐。这是我的哥哥。", "this is my sister": "这是我的姐姐", "this is my brother": "这是我的哥哥",
+ "Grandmother, grandfather, aunt, uncle, cousin.": "奶奶，爷爷，阿姨，叔叔，表哥。", "grandmother, grandfather": "奶奶，爷爷", "aunt, uncle, cousin": "阿姨，叔叔，表哥",
+ "bird": "鸟", "cow": "奶牛", "horse": "马", "duck": "鸭子", "sheep": "羊", "chicken": "鸡",
+ "The cat says \"meow\".": "小猫喵喵叫。", "A rabbit likes to hop!": "兔子喜欢跳！", "I see a bird flying in the sky.": "我看到一只鸟在天上飞。",
+ "What is your favorite animal?": "你最喜欢什么动物？", "My favorite animal is a rabbit.": "我最喜欢兔子。",
+ "Old MacDonald had a farm. E-I-E-I-O.": "老麦克唐纳有个农场。咿呀咿呀哟。", "Old MacDonald": "老麦克唐纳", "had a farm": "有个农场", "E-I-E-I-O": "咿呀咿呀哟",
+ "And on that farm he had a pig. E-I-E-I-O.": "农场里面有一只猪。咿呀咿呀哟。", "on that farm": "农场里面", "he had a pig": "有一只猪",
+ "With an oink oink here, and an oink oink there.": "这里哼哼，那里哼哼。", "an oink oink here": "这里哼哼", "an oink oink there": "那里哼哼",
+ "Here an oink, there an oink,": "这里哼，那里哼，", "here an oink": "这里哼", "there an oink": "那里哼",
+ "Everywhere an oink oink.": "到处都在哼哼。",
+ "pear": "梨", "cherry": "樱桃", "grapes": "葡萄", "berries": "浆果", "strawberry": "草莓", "banana": "香蕉",
+ "What fruit do you like?": "你喜欢什么水果？", "I like cherries and bananas.": "我喜欢樱桃和香蕉。", "What colour are strawberries?": "草莓是什么颜色？",
+ "They are red.": "它们是红色的。", "Which fruit tastes sweet?": "哪种水果是甜的？", "Which fruit tastes sour?": "哪种水果是酸的？",
+ "I eat fruit (I eat fruit), every single day!": "我吃水果（我吃水果），每一天！", "I eat fruit": "我吃水果", "every single day": "每一天",
+ "Mondays, Tuesdays, Wednesdays, Thursdays, Fridays, Saturdays, Sundays!": "星期一，星期二，星期三，星期四，星期五，星期六，星期天！",
+ "Mondays, Tuesdays": "星期一，星期二", "Wednesdays, Thursdays": "星期三，星期四", "Fridays, Saturdays, Sundays": "星期五，星期六，星期天",
+ "Mondays I eat apples.": "星期一我吃苹果。", "Mondays": "星期一", "I eat apples": "我吃苹果",
+ "Tuesdays I eat pears.": "星期二我吃梨。", "Tuesdays": "星期二", "I eat pears": "我吃梨",
+ "Wednesdays I eat cherries.": "星期三我吃樱桃。", "Wednesdays": "星期三", "I eat cherries": "我吃樱桃",
+ "Thursdays I don't care!": "星期四我不在乎！", "Thursdays": "星期四", "I don't care": "我不在乎",
+ "Naa, naa, na-na-na-naaa!": "啦，啦，啦啦啦啦！",
+ "Fridays I eat mangoes.": "星期五我吃芒果。", "Fridays": "星期五", "I eat mangoes": "我吃芒果",
+ "Saturdays some grapes.": "星期六吃些葡萄。", "Saturdays": "星期六", "some grapes": "一些葡萄",
+ "Sundays I eat berries.": "星期天我吃浆果。", "Sundays": "星期天", "I eat berries": "我吃浆果",
+ "I think that fruits are great!": "我觉得水果真棒！", "I think": "我觉得", "fruits are great": "水果真棒",
+ "head": "头", "eyes": "眼睛", "ears": "耳朵", "mouth": "嘴巴", "shoulder": "肩膀", "hand": "手", "finger": "手指", "arm": "手臂", "leg": "腿", "knee": "膝盖", "toe": "脚趾",
+ "Head, shoulders, knees and toes, knees and toes.": "头，肩膀，膝盖，脚趾，膝盖，脚趾。", "head, shoulders": "头，肩膀", "knees and toes": "膝盖和脚趾",
+ "And eyes and ears and mouth and nose.": "还有眼睛，耳朵，嘴巴和鼻子。", "eyes and ears": "眼睛和耳朵", "mouth and nose": "嘴巴和鼻子",
+ "sunny": "晴天", "cloudy": "多云", "rainy": "下雨", "windy": "刮风", "stormy": "暴风雨", "snowy": "下雪", "foggy": "有雾", "hot": "热", "cold": "冷", "rainbow": "彩虹",
+ "What is the weather like?": "天气怎么样？", "It's sunny.": "是晴天。", "It's cloudy.": "是多云。", "It's rainy.": "在下雨。", "It's windy.": "在刮风。",
+ "It's stormy.": "有暴风雨。", "It's snowy.": "在下雪。", "It's foggy.": "有雾。", "How's the weather? It's sunny today.": "天气怎么样？今天是晴天。",
+ "How's the weather? It's sunny. It's sunny today.": "天气怎么样？是晴天。今天是晴天。", "how's the weather": "天气怎么样", "it's sunny": "是晴天", "it's sunny today": "今天是晴天",
+ "How's the weather? It's rainy. It's rainy today.": "天气怎么样？在下雨。今天在下雨。", "it's rainy": "在下雨", "it's rainy today": "今天在下雨",
+ "How's the weather? It's snowy. It's snowy today.": "天气怎么样？在下雪。今天在下雪。", "it's snowy": "在下雪", "it's snowy today": "今天在下雪",
+ "How's the weather? It's cloudy. It's cloudy today.": "天气怎么样？是多云。今天是多云。", "it's cloudy": "是多云", "it's cloudy today": "今天是多云",
+ "How's the weather? It's windy. It's windy today.": "天气怎么样？在刮风。今天在刮风。", "it's windy": "在刮风", "it's windy today": "今天在刮风",
+ "happy": "开心", "sad": "难过", "angry": "生气", "hungry": "饿", "sleepy": "困", "tired": "累", "surprised": "惊讶", "fine": "很好",
+ "How are you?": "你好吗？", "I am fine, thank you.": "我很好，谢谢。", "I am tired, I want to go to sleep.": "我累了，我想睡觉。",
+ "Surprised, thank you for the surprise party.": "好惊喜，谢谢你们的惊喜派对。", "I am hungry, when will we eat?": "我饿了，我们什么时候吃饭？",
+ "What do you do when you're happy?": "你开心的时候做什么？", "what do you do": "你做什么", "when you're happy": "你开心的时候",
+ "When I'm happy, I laugh.": "我开心的时候，我就笑。", "when I'm happy": "我开心的时候", "I laugh": "我笑",
+ "When I'm happy happy happy, I laugh laugh laugh.": "我开心开心开心的时候，我就笑笑笑。", "Ha ha ha ha ha!": "哈哈哈哈哈！", "Ha ha ha ha ha": "哈哈哈哈哈",
+ "What do you do when you're sad?": "你难过的时候做什么？", "when you're sad": "你难过的时候",
+ "When I'm sad, I cry.": "我难过的时候，我就哭。", "when I'm sad": "我难过的时候", "I cry": "我哭",
+ "When I'm sad sad sad, I cry cry cry.": "我难过难过难过的时候，我就哭哭哭。", "Boo hoo hoo hoo hoo!": "呜呜呜呜呜！", "Boo hoo hoo hoo hoo": "呜呜呜呜呜",
+ "What do you do when you're angry?": "你生气的时候做什么？", "when you're angry": "你生气的时候",
+ "When I'm angry, I stomp my feet.": "我生气的时候，我就跺脚。", "when I'm angry": "我生气的时候", "I stomp my feet": "我跺脚",
+ "When I'm angry angry angry, I stomp my feet.": "我生气生气生气的时候，我就跺脚。", "Stomp stomp stomp stomp stomp!": "咚咚咚咚咚！", "Stomp stomp stomp stomp stomp": "咚咚咚咚咚",
+ "What do you do when you're hungry?": "你饿的时候做什么？", "when you're hungry": "你饿的时候",
+ "When I'm hungry, I eat a snack.": "我饿的时候，我就吃点心。", "when I'm hungry": "我饿的时候", "I eat a snack": "我吃点心",
+ "When I'm hungry hungry hungry, I eat a snack.": "我饿饿饿的时候，我就吃点心。", "Yum yum yum yum yum!": "好吃好吃真好吃！", "Yum yum yum yum yum": "好吃好吃真好吃",
+ "What do you do when you're sleepy?": "你困的时候做什么？", "when you're sleepy": "你困的时候",
+ "When I'm sleepy, I go to sleep.": "我困的时候，我就去睡觉。", "when I'm sleepy": "我困的时候", "I go to sleep": "我去睡觉",
+ "When I'm sleepy sleepy sleepy, I go to sleep.": "我困困困的时候，我就去睡觉。",
+ "Monday": "星期一", "Tuesday": "星期二", "Wednesday": "星期三", "Thursday": "星期四", "Friday": "星期五", "Saturday": "星期六", "Sunday": "星期天",
+ "day": "天", "week": "星期",
+ "What day is it today?": "今天星期几？", "It's Friday.": "今天星期五。", "The weekend is Saturday and Sunday.": "周末是星期六和星期天。",
+ "The day after Monday is Tuesday.": "星期一的后一天是星期二。",
+ "Days of the week.": "一个星期的每一天。", "days of the week": "一个星期的每一天",
+ "There's Sunday and there's Monday,": "有星期天，有星期一，", "there's Sunday": "有星期天", "and there's Monday": "还有星期一",
+ "There's Tuesday and there's Wednesday,": "有星期二，有星期三，", "there's Tuesday": "有星期二", "and there's Wednesday": "还有星期三",
+ "There's Thursday and there's Friday,": "有星期四，有星期五，", "there's Thursday": "有星期四", "and there's Friday": "还有星期五",
+ "And then there's Saturday.": "然后是星期六。", "and then": "然后", "there's Saturday": "是星期六",
+}
+def zh(en):
+    if en in ZH: return ZH[en]
+    m = re.fullmatch(r'\((.*)\)', en)
+    if m and m.group(1) in ZH: return '（' + ZH[m.group(1)].rstrip('。！') + '）'
+    if re.fullmatch(r'[A-Z ,.]+', en): return en  # les lettres de l'alphabet
+    return None
+p = os.path.join(ICI, 'lecons.json')
+lecons = json.load(open(p, encoding='utf-8'))
+manque = []
+for l in lecons:
+    for m in l['mots'] + l.get('phrases', []) + l['poeme']['lignes']:
+        m['zh'] = zh(m['en']) or manque.append(m['en']) or ''
+    for v in l['poeme']['lignes']:
+        v['morceaux'] = [[a, f, zh(a) or manque.append(a) or ''] for a, f, *_ in v['morceaux']]
+if manque: sys.exit('Pas de chinois pour : ' + ' | '.join(sorted(set(manque))))
+json.dump(lecons, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+print('chinois ajouté')
