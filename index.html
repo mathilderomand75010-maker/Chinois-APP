@@ -514,6 +514,7 @@ function cleSon(texte, lang) {
   for (let i = 0; i < texte.length; i++) { x ^= texte.charCodeAt(i); x = Math.imul(x, 0x01000193) >>> 0; }
   return lang + '_' + x.toString(16).padStart(8, '0');
 }
+const VERSION_SONS = 2; // à augmenter quand on refait des sons
 const lecteur = new Audio();
 function jouerFichier(src, vitesse, fin, secours) {
   const mon = ++jeton; let fini = false;
@@ -553,7 +554,7 @@ function chargerVoix() {
 }
 function parler(texte, lang = 'zh', fin) {
   const cle = cleSon(texte, lang);
-  if (SONS.has(cle)) { jouerFichier('sons/' + cle + '.mp3', lang === 'zh' && etat.lent ? 0.75 : 1, fin, () => parlerSynthese(texte, lang, fin)); return; }
+  if (SONS.has(cle)) { jouerFichier('sons/' + cle + '.mp3?v=' + VERSION_SONS, lang === 'zh' && etat.lent ? 0.75 : 1, fin, () => parlerSynthese(texte, lang, fin)); return; }
   parlerSynthese(texte, lang, fin);
 }
 function parlerSynthese(texte, lang, fin) {
