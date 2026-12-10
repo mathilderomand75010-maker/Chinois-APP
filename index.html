@@ -144,7 +144,8 @@ body.cache-aide .pinyin,body.cache-aide .fr{display:none}
 .carte-panda .nom-stade{font-weight:600;font-size:1.1rem;margin-top:4px}
 .jauge{height:14px;border-radius:8px;background:var(--bord);overflow:hidden;margin:10px 6px 4px}
 .jauge span{display:block;height:100%;background:var(--sauge);border-radius:8px}
-.parents{margin:26px 0 10px;background:var(--carte);border:1.5px solid var(--bord);border-radius:16px;padding:10px 14px}
+.zone-raz{text-align:center;margin-top:26px}
+.parents{margin:14px 0 10px;background:var(--carte);border:1.5px solid var(--bord);border-radius:16px;padding:10px 14px}
 .parents summary{font-weight:700;cursor:pointer;font-size:1.05rem;padding:4px 0}
 .parents h4{margin:14px 0 6px;color:var(--sauge);font-size:.95rem}
 .parents table{width:100%;border-collapse:collapse;font-size:.85rem}
@@ -190,9 +191,7 @@ nav button.active{opacity:1;background:var(--bg)}
   <div class="choix-consignes"><button class="petit-btn" data-c="fr">🇫🇷 en français</button><button class="petit-btn" data-c="zh">🇨🇳 en chinois</button></div>
   <br><button id="maj-appli" class="petit-btn">🔄 Mettre à jour l'appli</button>
   <br><button class="petit-btn" style="margin-top:14px" onclick="ouvrirParents()">👪 Pour les parents</button>
-  <br><button id="raz-recompenses" class="petit-btn" style="margin-top:14px" onclick="remettreAZero()">🧹 Remettre les récompenses à zéro</button>
-  <p class="note" id="raz-info"></p>
-  <p class="note" id="version-appli">Version du 10/12, 15h30</p>
+  <p class="note" id="version-appli">Version du 10/12, 15h45</p>
   <div hidden><button id="test-voix"></button><select id="choix-voix"></select><button id="test-voix-fr"></button><select id="choix-voix-fr"></select></div>
 </div>
 
@@ -262,6 +261,8 @@ nav button.active{opacity:1;background:var(--bg)}
   <div id="grille-badges" class="badges"></div>
   <h3 class="sous-titre">⭐ Mes autocollants</h3>
   <div id="grille-album" class="album"></div>
+  <div class="zone-raz"><button id="raz-recompenses" class="petit-btn" onclick="remettreAZero()">🧹 Remettre les récompenses à zéro</button>
+  <p class="note" id="raz-info"></p></div>
   <details class="parents" id="parents">
     <summary>👪 Pour les parents</summary>
     <div id="contenu-parents"></div>
