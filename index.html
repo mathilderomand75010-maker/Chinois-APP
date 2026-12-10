@@ -35,6 +35,10 @@ h2{font-size:1.1rem;text-align:center;font-weight:600;margin-bottom:6px}
 .grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
 .mot{background:var(--carte);border:1.5px solid var(--bord);border-radius:20px;padding:14px 8px 10px;text-align:center;cursor:pointer;transition:transform .15s,border-color .15s}
 .mot:active,.mot.joue{transform:scale(.95);border-color:var(--sauge);background:#fff}
+.langues{display:flex;gap:6px;justify-content:center;margin-top:8px}
+.btn-langue{flex:1;max-width:64px;background:var(--bg);border:1.5px solid var(--bord);border-radius:14px;padding:5px 0 3px;font-size:1.5rem;line-height:1.1;cursor:pointer;color:var(--texte)}
+.btn-langue small{display:block;font-size:.65rem;color:var(--doux)}
+.btn-langue:active,.btn-langue.joue{transform:scale(.92);border-color:var(--sauge);background:#fff}
 .emoji{font-size:2.6rem;line-height:1.2}
 .hanzi{font-size:2.8rem;line-height:1.25}
 .pinyin{color:var(--terra);font-weight:600;font-size:1rem}
@@ -624,8 +628,14 @@ function rendreMots() {
   const g = document.getElementById('grille-mots'); g.innerHTML = '';
   L().mots.forEach(m => {
     const d = document.createElement('div'); d.className = 'mot';
-    d.innerHTML = `<div class="emoji">${m.emoji || '❔'}</div><div class="hanzi">${m.hanzi}</div><div class="pinyin">${m.pinyin}</div><div class="fr">${m.fr}</div>`;
-    d.onclick = () => { jouerAvecFr(m); d.classList.add('joue'); setTimeout(() => d.classList.remove('joue'), 450); };
+    d.innerHTML = `<div class="emoji">${m.emoji || '❔'}</div><div class="hanzi">${m.hanzi}</div><div class="pinyin">${m.pinyin}</div><div class="fr">${m.fr}</div>
+      <div class="langues"><button class="btn-langue" data-l="zh" aria-label="Écouter en chinois">🇨🇳<small>中文</small></button><button class="btn-langue" data-l="fr" aria-label="Écouter en français">🇫🇷<small>français</small></button></div>`;
+    const allume = el => { el.classList.add('joue'); setTimeout(() => el.classList.remove('joue'), 450); };
+    d.onclick = () => { jouerAvecFr(m); allume(d); };
+    d.querySelectorAll('.btn-langue').forEach(b => b.onclick = e => {
+      e.stopPropagation(); allume(b);
+      if (b.dataset.l === 'zh') jouer(m); else parler(m.fr, 'fr');
+    });
     g.appendChild(d);
   });
 }
