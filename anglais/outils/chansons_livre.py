@@ -29,8 +29,8 @@ def emotion(adj, fr_adj, geste, fr_geste, emo, bruit, fr_bruit):
             (f"When I'm {adj} {adj} {adj}, I {geste_triple(geste)}.", f"Quand je suis {fr_adj}, {fr_adj}, {fr_adj}, je {fr_geste}.", emo, [])] + \
            ([(bruit, fr_bruit, emo, [[bruit.rstrip('!'), fr_bruit.rstrip(' !')]])] if bruit else [])
 def geste_triple(g):
-    m = g.split(' ', 1)
-    return ' '.join([m[0]] * 3) + (' ' + m[1] if len(m) > 1 else '')
+    # le livre ne répète que les gestes d'un seul mot (laugh laugh laugh, cry cry cry)
+    return ' '.join([g] * 3) if ' ' not in g else g
 CHANSONS = {
 1: ("The ABC Song", [
   ("A B C D E F G,", "A B C D E F G,", "🔤", [["A B C D", "A B C D"], ["E F G", "E F G"]]),

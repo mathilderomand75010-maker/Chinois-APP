@@ -8,182 +8,208 @@
     "fr": "pomme",
     "emoji": "🍎",
     "semaine": 1,
-    "lettre": "A"
+    "lettre": "A",
+    "zh": "苹果"
    },
    {
     "en": "boy",
     "fr": "garçon",
     "emoji": "👦",
     "semaine": 1,
-    "lettre": "B"
+    "lettre": "B",
+    "zh": "男孩"
    },
    {
     "en": "cat",
     "fr": "chat",
     "emoji": "🐱",
     "semaine": 1,
-    "lettre": "C"
+    "lettre": "C",
+    "zh": "猫"
    },
    {
     "en": "dog",
     "fr": "chien",
     "emoji": "🐶",
     "semaine": 1,
-    "lettre": "D"
+    "lettre": "D",
+    "zh": "狗"
    },
    {
     "en": "egg",
     "fr": "œuf",
     "emoji": "🥚",
     "semaine": 1,
-    "lettre": "E"
+    "lettre": "E",
+    "zh": "鸡蛋"
    },
    {
     "en": "flower",
     "fr": "fleur",
     "emoji": "🌼",
     "semaine": 1,
-    "lettre": "F"
+    "lettre": "F",
+    "zh": "花"
    },
    {
     "en": "girl",
     "fr": "fille",
     "emoji": "👧",
     "semaine": 1,
-    "lettre": "G"
+    "lettre": "G",
+    "zh": "女孩"
    },
    {
     "en": "hat",
     "fr": "chapeau",
     "emoji": "🎩",
     "semaine": 2,
-    "lettre": "H"
+    "lettre": "H",
+    "zh": "帽子"
    },
    {
     "en": "ice cream",
     "fr": "glace",
     "emoji": "🍦",
     "semaine": 2,
-    "lettre": "I"
+    "lettre": "I",
+    "zh": "冰淇淋"
    },
    {
     "en": "joy",
     "fr": "joie",
     "emoji": "😄",
     "semaine": 2,
-    "lettre": "J"
+    "lettre": "J",
+    "zh": "快乐"
    },
    {
     "en": "kite",
     "fr": "cerf-volant",
     "emoji": "🪁",
     "semaine": 2,
-    "lettre": "K"
+    "lettre": "K",
+    "zh": "风筝"
    },
    {
     "en": "lion",
     "fr": "lion",
     "emoji": "🦁",
     "semaine": 2,
-    "lettre": "L"
+    "lettre": "L",
+    "zh": "狮子"
    },
    {
     "en": "mango",
     "fr": "mangue",
     "emoji": "🥭",
     "semaine": 2,
-    "lettre": "M"
+    "lettre": "M",
+    "zh": "芒果"
    },
    {
     "en": "nose",
     "fr": "nez",
     "emoji": "👃",
     "semaine": 2,
-    "lettre": "N"
+    "lettre": "N",
+    "zh": "鼻子"
    },
    {
     "en": "octopus",
     "fr": "pieuvre",
     "emoji": "🐙",
     "semaine": 3,
-    "lettre": "O"
+    "lettre": "O",
+    "zh": "章鱼"
    },
    {
     "en": "pig",
     "fr": "cochon",
     "emoji": "🐷",
     "semaine": 3,
-    "lettre": "P"
+    "lettre": "P",
+    "zh": "猪"
    },
    {
     "en": "queen",
     "fr": "reine",
     "emoji": "👸",
     "semaine": 3,
-    "lettre": "Q"
+    "lettre": "Q",
+    "zh": "女王"
    },
    {
     "en": "rabbit",
     "fr": "lapin",
     "emoji": "🐰",
     "semaine": 3,
-    "lettre": "R"
+    "lettre": "R",
+    "zh": "兔子"
    },
    {
     "en": "sun",
     "fr": "soleil",
     "emoji": "☀️",
     "semaine": 3,
-    "lettre": "S"
+    "lettre": "S",
+    "zh": "太阳"
    },
    {
     "en": "turtle",
     "fr": "tortue",
     "emoji": "🐢",
     "semaine": 3,
-    "lettre": "T"
+    "lettre": "T",
+    "zh": "乌龟"
    },
    {
     "en": "umbrella",
     "fr": "parapluie",
     "emoji": "☂️",
     "semaine": 4,
-    "lettre": "U"
+    "lettre": "U",
+    "zh": "雨伞"
    },
    {
     "en": "volcano",
     "fr": "volcan",
     "emoji": "🌋",
     "semaine": 4,
-    "lettre": "V"
+    "lettre": "V",
+    "zh": "火山"
    },
    {
     "en": "watermelon",
     "fr": "pastèque",
     "emoji": "🍉",
     "semaine": 4,
-    "lettre": "W"
+    "lettre": "W",
+    "zh": "西瓜"
    },
    {
     "en": "X-ray",
     "fr": "radiographie",
     "emoji": "🩻",
     "semaine": 4,
-    "lettre": "X"
+    "lettre": "X",
+    "zh": "X光"
    },
    {
     "en": "yoga",
     "fr": "yoga",
     "emoji": "🧘",
     "semaine": 4,
-    "lettre": "Y"
+    "lettre": "Y",
+    "zh": "瑜伽"
    },
    {
     "en": "zebra",
     "fr": "zèbre",
     "emoji": "🦓",
     "semaine": 4,
-    "lettre": "Z"
+    "lettre": "Z",
+    "zh": "斑马"
    }
   ],
   "phrases": [],
@@ -198,13 +224,16 @@
      "morceaux": [
       [
        "A B C D",
+       "A B C D",
        "A B C D"
       ],
       [
        "E F G",
+       "E F G",
        "E F G"
       ]
-     ]
+     ],
+     "zh": "A B C D E F G,"
     },
     {
      "en": "H I J K L M N O P,",
@@ -213,13 +242,16 @@
      "morceaux": [
       [
        "H I J K",
+       "H I J K",
        "H I J K"
       ],
       [
        "L M N O P",
+       "L M N O P",
        "L M N O P"
       ]
-     ]
+     ],
+     "zh": "H I J K L M N O P,"
     },
     {
      "en": "Q R S T U V,",
@@ -228,13 +260,16 @@
      "morceaux": [
       [
        "Q R S",
+       "Q R S",
        "Q R S"
       ],
       [
        "T U V",
+       "T U V",
        "T U V"
       ]
-     ]
+     ],
+     "zh": "Q R S T U V,"
     },
     {
      "en": "W X, Y and Z.",
@@ -243,13 +278,16 @@
      "morceaux": [
       [
        "W X",
+       "W X",
        "W X"
       ],
       [
        "Y and Z",
-       "Y et Z"
+       "Y et Z",
+       "Y 和 Z"
       ]
-     ]
+     ],
+     "zh": "W X，Y 和 Z。"
     },
     {
      "en": "Now I know my ABCs,",
@@ -258,13 +296,16 @@
      "morceaux": [
       [
        "now I know",
-       "maintenant je connais"
+       "maintenant je connais",
+       "现在我会"
       ],
       [
        "my ABCs",
-       "mon alphabet"
+       "mon alphabet",
+       "我的字母"
       ]
-     ]
+     ],
+     "zh": "现在我会字母歌了，"
     },
     {
      "en": "Next time won't you sing with me!",
@@ -273,13 +314,16 @@
      "morceaux": [
       [
        "next time",
-       "la prochaine fois"
+       "la prochaine fois",
+       "下次"
       ],
       [
        "sing with me",
-       "chante avec moi"
+       "chante avec moi",
+       "和我一起唱"
       ]
-     ]
+     ],
+     "zh": "下次和我一起唱吧！"
     }
    ]
   }
@@ -292,61 +336,71 @@
     "en": "one",
     "fr": "un",
     "emoji": "1️⃣",
-    "semaine": 5
+    "semaine": 5,
+    "zh": "一"
    },
    {
     "en": "two",
     "fr": "deux",
     "emoji": "2️⃣",
-    "semaine": 5
+    "semaine": 5,
+    "zh": "二"
    },
    {
     "en": "three",
     "fr": "trois",
     "emoji": "3️⃣",
-    "semaine": 5
+    "semaine": 5,
+    "zh": "三"
    },
    {
     "en": "four",
     "fr": "quatre",
     "emoji": "4️⃣",
-    "semaine": 5
+    "semaine": 5,
+    "zh": "四"
    },
    {
     "en": "five",
     "fr": "cinq",
     "emoji": "5️⃣",
-    "semaine": 6
+    "semaine": 6,
+    "zh": "五"
    },
    {
     "en": "six",
     "fr": "six",
     "emoji": "6️⃣",
-    "semaine": 6
+    "semaine": 6,
+    "zh": "六"
    },
    {
     "en": "seven",
     "fr": "sept",
     "emoji": "7️⃣",
-    "semaine": 6
+    "semaine": 6,
+    "zh": "七"
    },
    {
     "en": "eight",
     "fr": "huit",
     "emoji": "8️⃣",
-    "semaine": 7
+    "semaine": 7,
+    "zh": "八"
    },
    {
     "en": "nine",
     "fr": "neuf",
     "emoji": "9️⃣",
-    "semaine": 7
+    "semaine": 7,
+    "zh": "九"
    },
    {
     "en": "ten",
     "fr": "dix",
     "emoji": "🔟",
-    "semaine": 7
+    "semaine": 7,
+    "zh": "十"
    }
   ],
   "phrases": [
@@ -354,37 +408,43 @@
     "en": "How old are you?",
     "fr": "Quel âge as-tu ?",
     "emoji": "🎂❓",
-    "semaine": 5
+    "semaine": 5,
+    "zh": "你几岁了？"
    },
    {
     "en": "I am five years old.",
     "fr": "J'ai cinq ans.",
     "emoji": "🎂5️⃣",
-    "semaine": 5
+    "semaine": 5,
+    "zh": "我五岁了。"
    },
    {
     "en": "How many books are there?",
     "fr": "Combien y a-t-il de livres ?",
     "emoji": "📚❓",
-    "semaine": 6
+    "semaine": 6,
+    "zh": "有几本书？"
    },
    {
     "en": "There are eight books.",
     "fr": "Il y a huit livres.",
     "emoji": "📚8️⃣",
-    "semaine": 6
+    "semaine": 6,
+    "zh": "有八本书。"
    },
    {
     "en": "Count your fingers!",
     "fr": "Compte tes doigts !",
     "emoji": "🖐️🖐️",
-    "semaine": 7
+    "semaine": 7,
+    "zh": "数一数你的手指！"
    },
    {
     "en": "I have ten fingers.",
     "fr": "J'ai dix doigts.",
     "emoji": "🔟🖐️",
-    "semaine": 7
+    "semaine": 7,
+    "zh": "我有十根手指。"
    }
   ],
   "poeme": {
@@ -398,17 +458,21 @@
      "morceaux": [
       [
        "one little",
-       "un petit"
+       "un petit",
+       "一根"
       ],
       [
        "two little",
-       "deux petits"
+       "deux petits",
+       "两根"
       ],
       [
        "three little fingers",
-       "trois petits doigts"
+       "trois petits doigts",
+       "三根小手指"
       ]
-     ]
+     ],
+     "zh": "一根，两根，三根小手指，"
     },
     {
      "en": "Four little, five little, six little fingers,",
@@ -417,17 +481,21 @@
      "morceaux": [
       [
        "four little",
-       "quatre petits"
+       "quatre petits",
+       "四根"
       ],
       [
        "five little",
-       "cinq petits"
+       "cinq petits",
+       "五根"
       ],
       [
        "six little fingers",
-       "six petits doigts"
+       "six petits doigts",
+       "六根小手指"
       ]
-     ]
+     ],
+     "zh": "四根，五根，六根小手指，"
     },
     {
      "en": "Seven little, eight little, nine little fingers,",
@@ -436,17 +504,21 @@
      "morceaux": [
       [
        "seven little",
-       "sept petits"
+       "sept petits",
+       "七根"
       ],
       [
        "eight little",
-       "huit petits"
+       "huit petits",
+       "八根"
       ],
       [
        "nine little fingers",
-       "neuf petits doigts"
+       "neuf petits doigts",
+       "九根小手指"
       ]
-     ]
+     ],
+     "zh": "七根，八根，九根小手指，"
     },
     {
      "en": "Ten fingers on my hands.",
@@ -455,13 +527,16 @@
      "morceaux": [
       [
        "ten fingers",
-       "dix doigts"
+       "dix doigts",
+       "十根手指"
       ],
       [
        "on my hands",
-       "sur mes mains"
+       "sur mes mains",
+       "在我的手上"
       ]
-     ]
+     ],
+     "zh": "我的手上有十根手指。"
     },
     {
      "en": "Ten little, nine little, eight little fingers,",
@@ -470,21 +545,25 @@
      "morceaux": [
       [
        "ten little",
-       "dix petits"
+       "dix petits",
+       "十根"
       ]
-     ]
+     ],
+     "zh": "十根，九根，八根小手指，"
     },
     {
      "en": "Seven little, six little, five little fingers,",
      "fr": "Sept petits, six petits, cinq petits doigts,",
      "emoji": "7️⃣6️⃣5️⃣",
-     "morceaux": []
+     "morceaux": [],
+     "zh": "七根，六根，五根小手指，"
     },
     {
      "en": "Four little, three little, two little fingers,",
      "fr": "Quatre petits, trois petits, deux petits doigts,",
      "emoji": "4️⃣3️⃣2️⃣",
-     "morceaux": []
+     "morceaux": [],
+     "zh": "四根，三根，两根小手指，"
     },
     {
      "en": "One finger on my hand.",
@@ -493,13 +572,16 @@
      "morceaux": [
       [
        "one finger",
-       "un doigt"
+       "un doigt",
+       "一根手指"
       ],
       [
        "on my hand",
-       "sur ma main"
+       "sur ma main",
+       "在我的手上"
       ]
-     ]
+     ],
+     "zh": "我的手上有一根手指。"
     }
    ]
   }
@@ -512,61 +594,71 @@
     "en": "red",
     "fr": "rouge",
     "emoji": "🔴",
-    "semaine": 8
+    "semaine": 8,
+    "zh": "红色"
    },
    {
     "en": "orange",
     "fr": "orange",
     "emoji": "🟠",
-    "semaine": 8
+    "semaine": 8,
+    "zh": "橙色"
    },
    {
     "en": "yellow",
     "fr": "jaune",
     "emoji": "🟡",
-    "semaine": 8
+    "semaine": 8,
+    "zh": "黄色"
    },
    {
     "en": "green",
     "fr": "vert",
     "emoji": "🟢",
-    "semaine": 8
+    "semaine": 8,
+    "zh": "绿色"
    },
    {
     "en": "blue",
     "fr": "bleu",
     "emoji": "🔵",
-    "semaine": 8
+    "semaine": 8,
+    "zh": "蓝色"
    },
    {
     "en": "purple",
     "fr": "violet",
     "emoji": "🟣",
-    "semaine": 9
+    "semaine": 9,
+    "zh": "紫色"
    },
    {
     "en": "pink",
     "fr": "rose",
     "emoji": "🩷",
-    "semaine": 9
+    "semaine": 9,
+    "zh": "粉色"
    },
    {
     "en": "brown",
     "fr": "marron",
     "emoji": "🟤",
-    "semaine": 9
+    "semaine": 9,
+    "zh": "棕色"
    },
    {
     "en": "white",
     "fr": "blanc",
     "emoji": "⚪",
-    "semaine": 9
+    "semaine": 9,
+    "zh": "白色"
    },
    {
     "en": "black",
     "fr": "noir",
     "emoji": "⚫",
-    "semaine": 9
+    "semaine": 9,
+    "zh": "黑色"
    }
   ],
   "phrases": [
@@ -574,25 +666,29 @@
     "en": "What colour is the sky?",
     "fr": "De quelle couleur est le ciel ?",
     "emoji": "🌤️❓",
-    "semaine": 8
+    "semaine": 8,
+    "zh": "天空是什么颜色？"
    },
    {
     "en": "It's blue.",
     "fr": "Il est bleu.",
     "emoji": "🔵",
-    "semaine": 8
+    "semaine": 8,
+    "zh": "是蓝色的。"
    },
    {
     "en": "What is your favorite colour?",
     "fr": "Quelle est ta couleur préférée ?",
     "emoji": "🎨❓",
-    "semaine": 9
+    "semaine": 9,
+    "zh": "你最喜欢什么颜色？"
    },
    {
     "en": "My favorite colour is red.",
     "fr": "Ma couleur préférée est le rouge.",
     "emoji": "❤️🔴",
-    "semaine": 9
+    "semaine": 9,
+    "zh": "我最喜欢红色。"
    }
   ],
   "poeme": {
@@ -606,13 +702,16 @@
      "morceaux": [
       [
        "tell me",
-       "dis-moi"
+       "dis-moi",
+       "告诉我"
       ],
       [
        "what do you see",
-       "qu'est-ce que tu vois"
+       "qu'est-ce que tu vois",
+       "你看到了什么"
       ]
-     ]
+     ],
+     "zh": "告诉我，告诉我，你看到了什么？"
     },
     {
      "en": "I see an apple, and it's red!",
@@ -621,13 +720,16 @@
      "morceaux": [
       [
        "I see an apple",
-       "je vois une pomme"
+       "je vois une pomme",
+       "我看到一个苹果"
       ],
       [
        "and it's red",
-       "et c'est rouge"
+       "et c'est rouge",
+       "它是红色的"
       ]
-     ]
+     ],
+     "zh": "我看到一个苹果，它是红色的！"
     },
     {
      "en": "Tell me, tell me, what do you see?",
@@ -636,13 +738,16 @@
      "morceaux": [
       [
        "tell me",
-       "dis-moi"
+       "dis-moi",
+       "告诉我"
       ],
       [
        "what do you see",
-       "qu'est-ce que tu vois"
+       "qu'est-ce que tu vois",
+       "你看到了什么"
       ]
-     ]
+     ],
+     "zh": "告诉我，告诉我，你看到了什么？"
     },
     {
      "en": "I see a carrot, and it's orange!",
@@ -651,13 +756,16 @@
      "morceaux": [
       [
        "I see a carrot",
-       "je vois une carotte"
+       "je vois une carotte",
+       "我看到一根胡萝卜"
       ],
       [
        "and it's orange",
-       "et c'est orange"
+       "et c'est orange",
+       "它是橙色的"
       ]
-     ]
+     ],
+     "zh": "我看到一根胡萝卜，它是橙色的！"
     },
     {
      "en": "Tell me, tell me, what do you see?",
@@ -666,13 +774,16 @@
      "morceaux": [
       [
        "tell me",
-       "dis-moi"
+       "dis-moi",
+       "告诉我"
       ],
       [
        "what do you see",
-       "qu'est-ce que tu vois"
+       "qu'est-ce que tu vois",
+       "你看到了什么"
       ]
-     ]
+     ],
+     "zh": "告诉我，告诉我，你看到了什么？"
     },
     {
      "en": "I see a lemon, and it's yellow!",
@@ -681,13 +792,16 @@
      "morceaux": [
       [
        "I see a lemon",
-       "je vois un citron"
+       "je vois un citron",
+       "我看到一个柠檬"
       ],
       [
        "and it's yellow",
-       "et c'est jaune"
+       "et c'est jaune",
+       "它是黄色的"
       ]
-     ]
+     ],
+     "zh": "我看到一个柠檬，它是黄色的！"
     },
     {
      "en": "Tell me, tell me, what do you see?",
@@ -696,13 +810,16 @@
      "morceaux": [
       [
        "tell me",
-       "dis-moi"
+       "dis-moi",
+       "告诉我"
       ],
       [
        "what do you see",
-       "qu'est-ce que tu vois"
+       "qu'est-ce que tu vois",
+       "你看到了什么"
       ]
-     ]
+     ],
+     "zh": "告诉我，告诉我，你看到了什么？"
     },
     {
      "en": "I see a frog, and it's green!",
@@ -711,13 +828,16 @@
      "morceaux": [
       [
        "I see a frog",
-       "je vois une grenouille"
+       "je vois une grenouille",
+       "我看到一只青蛙"
       ],
       [
        "and it's green",
-       "et c'est vert"
+       "et c'est vert",
+       "它是绿色的"
       ]
-     ]
+     ],
+     "zh": "我看到一只青蛙，它是绿色的！"
     },
     {
      "en": "Rainbow colours everywhere,",
@@ -726,13 +846,16 @@
      "morceaux": [
       [
        "rainbow colours",
-       "les couleurs de l'arc-en-ciel"
+       "les couleurs de l'arc-en-ciel",
+       "彩虹的颜色"
       ],
       [
        "everywhere",
-       "partout"
+       "partout",
+       "到处都是"
       ]
-     ]
+     ],
+     "zh": "到处都是彩虹的颜色，"
     },
     {
      "en": "Red, orange, yellow, green,",
@@ -741,19 +864,23 @@
      "morceaux": [
       [
        "red, orange",
-       "rouge, orange"
+       "rouge, orange",
+       "红，橙"
       ],
       [
        "yellow, green",
-       "jaune, vert"
+       "jaune, vert",
+       "黄，绿"
       ]
-     ]
+     ],
+     "zh": "红，橙，黄，绿，"
     },
     {
      "en": "Rainbow colours everywhere,",
      "fr": "Les couleurs de l'arc-en-ciel partout,",
      "emoji": "🌈",
-     "morceaux": []
+     "morceaux": [],
+     "zh": "到处都是彩虹的颜色，"
     },
     {
      "en": "Blue, purple, pink!",
@@ -762,9 +889,11 @@
      "morceaux": [
       [
        "blue, purple, pink",
-       "bleu, violet, rose"
+       "bleu, violet, rose",
+       "蓝，紫，粉"
       ]
-     ]
+     ],
+     "zh": "蓝，紫，粉！"
     },
     {
      "en": "Tell me, tell me, what do you see?",
@@ -773,13 +902,16 @@
      "morceaux": [
       [
        "tell me",
-       "dis-moi"
+       "dis-moi",
+       "告诉我"
       ],
       [
        "what do you see",
-       "qu'est-ce que tu vois"
+       "qu'est-ce que tu vois",
+       "你看到了什么"
       ]
-     ]
+     ],
+     "zh": "告诉我，告诉我，你看到了什么？"
     },
     {
      "en": "I see a fish, and it's blue!",
@@ -788,13 +920,16 @@
      "morceaux": [
       [
        "I see a fish",
-       "je vois un poisson"
+       "je vois un poisson",
+       "我看到一条鱼"
       ],
       [
        "and it's blue",
-       "et c'est bleu"
+       "et c'est bleu",
+       "它是蓝色的"
       ]
-     ]
+     ],
+     "zh": "我看到一条鱼，它是蓝色的！"
     },
     {
      "en": "Tell me, tell me, what do you see?",
@@ -803,13 +938,16 @@
      "morceaux": [
       [
        "tell me",
-       "dis-moi"
+       "dis-moi",
+       "告诉我"
       ],
       [
        "what do you see",
-       "qu'est-ce que tu vois"
+       "qu'est-ce que tu vois",
+       "你看到了什么"
       ]
-     ]
+     ],
+     "zh": "告诉我，告诉我，你看到了什么？"
     },
     {
      "en": "I see a flower, and it's purple!",
@@ -818,13 +956,16 @@
      "morceaux": [
       [
        "I see a flower",
-       "je vois une fleur"
+       "je vois une fleur",
+       "我看到一朵花"
       ],
       [
        "and it's purple",
-       "et c'est violet"
+       "et c'est violet",
+       "它是紫色的"
       ]
-     ]
+     ],
+     "zh": "我看到一朵花，它是紫色的！"
     },
     {
      "en": "Tell me, tell me, what do you see?",
@@ -833,13 +974,16 @@
      "morceaux": [
       [
        "tell me",
-       "dis-moi"
+       "dis-moi",
+       "告诉我"
       ],
       [
        "what do you see",
-       "qu'est-ce que tu vois"
+       "qu'est-ce que tu vois",
+       "你看到了什么"
       ]
-     ]
+     ],
+     "zh": "告诉我，告诉我，你看到了什么？"
     },
     {
      "en": "I see a flamingo, and it's pink!",
@@ -848,13 +992,16 @@
      "morceaux": [
       [
        "I see a flamingo",
-       "je vois un flamant rose"
+       "je vois un flamant rose",
+       "我看到一只火烈鸟"
       ],
       [
        "and it's pink",
-       "et c'est rose"
+       "et c'est rose",
+       "它是粉色的"
       ]
-     ]
+     ],
+     "zh": "我看到一只火烈鸟，它是粉色的！"
     },
     {
      "en": "Rainbow colours everywhere,",
@@ -863,13 +1010,16 @@
      "morceaux": [
       [
        "rainbow colours",
-       "les couleurs de l'arc-en-ciel"
+       "les couleurs de l'arc-en-ciel",
+       "彩虹的颜色"
       ],
       [
        "everywhere",
-       "partout"
+       "partout",
+       "到处都是"
       ]
-     ]
+     ],
+     "zh": "到处都是彩虹的颜色，"
     },
     {
      "en": "Red, orange, yellow, green,",
@@ -878,19 +1028,23 @@
      "morceaux": [
       [
        "red, orange",
-       "rouge, orange"
+       "rouge, orange",
+       "红，橙"
       ],
       [
        "yellow, green",
-       "jaune, vert"
+       "jaune, vert",
+       "黄，绿"
       ]
-     ]
+     ],
+     "zh": "红，橙，黄，绿，"
     },
     {
      "en": "Rainbow colours everywhere,",
      "fr": "Les couleurs de l'arc-en-ciel partout,",
      "emoji": "🌈",
-     "morceaux": []
+     "morceaux": [],
+     "zh": "到处都是彩虹的颜色，"
     },
     {
      "en": "Blue, purple, pink!",
@@ -899,15 +1053,18 @@
      "morceaux": [
       [
        "blue, purple, pink",
-       "bleu, violet, rose"
+       "bleu, violet, rose",
+       "蓝，紫，粉"
       ]
-     ]
+     ],
+     "zh": "蓝，紫，粉！"
     },
     {
      "en": "Red, orange, yellow, green, blue, purple, pink!",
      "fr": "Rouge, orange, jaune, vert, bleu, violet, rose !",
      "emoji": "🌈",
-     "morceaux": []
+     "morceaux": [],
+     "zh": "红，橙，黄，绿，蓝，紫，粉！"
     }
    ]
   }
@@ -920,61 +1077,71 @@
     "en": "mother",
     "fr": "mère",
     "emoji": "👩",
-    "semaine": 10
+    "semaine": 10,
+    "zh": "妈妈"
    },
    {
     "en": "father",
     "fr": "père",
     "emoji": "👨",
-    "semaine": 10
+    "semaine": 10,
+    "zh": "爸爸"
    },
    {
     "en": "brother",
     "fr": "frère",
     "emoji": "👦",
-    "semaine": 10
+    "semaine": 10,
+    "zh": "哥哥，弟弟"
    },
    {
     "en": "sister",
     "fr": "sœur",
     "emoji": "👧",
-    "semaine": 10
+    "semaine": 10,
+    "zh": "姐姐，妹妹"
    },
    {
     "en": "grandfather",
     "fr": "grand-père",
     "emoji": "👴",
-    "semaine": 10
+    "semaine": 10,
+    "zh": "爷爷，外公"
    },
    {
     "en": "grandmother",
     "fr": "grand-mère",
     "emoji": "👵",
-    "semaine": 11
+    "semaine": 11,
+    "zh": "奶奶，外婆"
    },
    {
     "en": "aunt",
     "fr": "tante",
     "emoji": "👩‍🦰",
-    "semaine": 11
+    "semaine": 11,
+    "zh": "阿姨，姑姑"
    },
    {
     "en": "uncle",
     "fr": "oncle",
     "emoji": "🧔",
-    "semaine": 11
+    "semaine": 11,
+    "zh": "叔叔，舅舅"
    },
    {
     "en": "cousin",
     "fr": "cousin / cousine",
     "emoji": "🧒",
-    "semaine": 11
+    "semaine": 11,
+    "zh": "表哥，堂姐"
    },
    {
     "en": "family",
     "fr": "famille",
     "emoji": "👨‍👩‍👧‍👦",
-    "semaine": 11
+    "semaine": 11,
+    "zh": "家人"
    }
   ],
   "phrases": [
@@ -982,13 +1149,15 @@
     "en": "I love my family!",
     "fr": "J'aime ma famille !",
     "emoji": "❤️👨‍👩‍👧‍👦",
-    "semaine": 10
+    "semaine": 10,
+    "zh": "我爱我的家人！"
    },
    {
     "en": "My family is small.",
     "fr": "Ma famille est petite.",
     "emoji": "👨‍👩‍👧",
-    "semaine": 11
+    "semaine": 11,
+    "zh": "我的家很小。"
    }
   ],
   "poeme": {
@@ -1002,19 +1171,23 @@
      "morceaux": [
       [
        "this is my great family",
-       "voici ma super famille"
+       "voici ma super famille",
+       "这是我温暖的大家庭"
       ],
       [
        "mother, father, me",
-       "maman, papa, moi"
+       "maman, papa, moi",
+       "妈妈，爸爸，我"
       ]
-     ]
+     ],
+     "zh": "这是我温暖的大家庭。妈妈，爸爸，我。"
     },
     {
      "en": "This is my great family. Mother, father, me.",
      "fr": "Voici ma super famille. Maman, papa, moi.",
      "emoji": "👩👨🧒",
-     "morceaux": []
+     "morceaux": [],
+     "zh": "这是我温暖的大家庭。妈妈，爸爸，我。"
     },
     {
      "en": "This is my sister. This is my brother.",
@@ -1023,13 +1196,16 @@
      "morceaux": [
       [
        "this is my sister",
-       "voici ma sœur"
+       "voici ma sœur",
+       "这是我的姐姐"
       ],
       [
        "this is my brother",
-       "voici mon frère"
+       "voici mon frère",
+       "这是我的哥哥"
       ]
-     ]
+     ],
+     "zh": "这是我的姐姐。这是我的哥哥。"
     },
     {
      "en": "Grandmother, grandfather, aunt, uncle, cousin.",
@@ -1038,19 +1214,23 @@
      "morceaux": [
       [
        "grandmother, grandfather",
-       "grand-mère, grand-père"
+       "grand-mère, grand-père",
+       "奶奶，爷爷"
       ],
       [
        "aunt, uncle, cousin",
-       "tante, oncle, cousin"
+       "tante, oncle, cousin",
+       "阿姨，叔叔，表哥"
       ]
-     ]
+     ],
+     "zh": "奶奶，爷爷，阿姨，叔叔，表哥。"
     },
     {
      "en": "This is my great family. Mother, father, me.",
      "fr": "Voici ma super famille. Maman, papa, moi.",
      "emoji": "👩👨🧒",
-     "morceaux": []
+     "morceaux": [],
+     "zh": "这是我温暖的大家庭。妈妈，爸爸，我。"
     }
    ]
   }
@@ -1063,61 +1243,71 @@
     "en": "dog",
     "fr": "chien",
     "emoji": "🐶",
-    "semaine": 12
+    "semaine": 12,
+    "zh": "狗"
    },
    {
     "en": "cat",
     "fr": "chat",
     "emoji": "🐱",
-    "semaine": 12
+    "semaine": 12,
+    "zh": "猫"
    },
    {
     "en": "rabbit",
     "fr": "lapin",
     "emoji": "🐰",
-    "semaine": 12
+    "semaine": 12,
+    "zh": "兔子"
    },
    {
     "en": "bird",
     "fr": "oiseau",
     "emoji": "🐦",
-    "semaine": 12
+    "semaine": 12,
+    "zh": "鸟"
    },
    {
     "en": "cow",
     "fr": "vache",
     "emoji": "🐮",
-    "semaine": 12
+    "semaine": 12,
+    "zh": "奶牛"
    },
    {
     "en": "horse",
     "fr": "cheval",
     "emoji": "🐴",
-    "semaine": 13
+    "semaine": 13,
+    "zh": "马"
    },
    {
     "en": "pig",
     "fr": "cochon",
     "emoji": "🐷",
-    "semaine": 13
+    "semaine": 13,
+    "zh": "猪"
    },
    {
     "en": "duck",
     "fr": "canard",
     "emoji": "🦆",
-    "semaine": 13
+    "semaine": 13,
+    "zh": "鸭子"
    },
    {
     "en": "sheep",
     "fr": "mouton",
     "emoji": "🐑",
-    "semaine": 13
+    "semaine": 13,
+    "zh": "羊"
    },
    {
     "en": "chicken",
     "fr": "poulet",
     "emoji": "🐔",
-    "semaine": 13
+    "semaine": 13,
+    "zh": "鸡"
    }
   ],
   "phrases": [
@@ -1125,31 +1315,36 @@
     "en": "The cat says \"meow\".",
     "fr": "Le chat fait « miaou ».",
     "emoji": "🐱💬",
-    "semaine": 12
+    "semaine": 12,
+    "zh": "小猫喵喵叫。"
    },
    {
     "en": "A rabbit likes to hop!",
     "fr": "Le lapin aime sauter !",
     "emoji": "🐰",
-    "semaine": 12
+    "semaine": 12,
+    "zh": "兔子喜欢跳！"
    },
    {
     "en": "I see a bird flying in the sky.",
     "fr": "Je vois un oiseau voler dans le ciel.",
     "emoji": "🐦☁️",
-    "semaine": 12
+    "semaine": 12,
+    "zh": "我看到一只鸟在天上飞。"
    },
    {
     "en": "What is your favorite animal?",
     "fr": "Quel est ton animal préféré ?",
     "emoji": "🐾❓",
-    "semaine": 13
+    "semaine": 13,
+    "zh": "你最喜欢什么动物？"
    },
    {
     "en": "My favorite animal is a rabbit.",
     "fr": "Mon animal préféré est le lapin.",
     "emoji": "❤️🐾",
-    "semaine": 13
+    "semaine": 13,
+    "zh": "我最喜欢兔子。"
    }
   ],
   "poeme": {
@@ -1163,17 +1358,21 @@
      "morceaux": [
       [
        "Old MacDonald",
-       "le vieux MacDonald"
+       "le vieux MacDonald",
+       "老麦克唐纳"
       ],
       [
        "had a farm",
-       "avait une ferme"
+       "avait une ferme",
+       "有个农场"
       ],
       [
        "E-I-E-I-O",
-       "I-A-I-A-O"
+       "I-A-I-A-O",
+       "咿呀咿呀哟"
       ]
-     ]
+     ],
+     "zh": "老麦克唐纳有个农场。咿呀咿呀哟。"
     },
     {
      "en": "And on that farm he had a pig. E-I-E-I-O.",
@@ -1182,13 +1381,16 @@
      "morceaux": [
       [
        "on that farm",
-       "dans cette ferme"
+       "dans cette ferme",
+       "农场里面"
       ],
       [
        "he had a pig",
-       "il avait un cochon"
+       "il avait un cochon",
+       "有一只猪"
       ]
-     ]
+     ],
+     "zh": "农场里面有一只猪。咿呀咿呀哟。"
     },
     {
      "en": "With an oink oink here, and an oink oink there.",
@@ -1197,13 +1399,16 @@
      "morceaux": [
       [
        "an oink oink here",
-       "un groin groin ici"
+       "un groin groin ici",
+       "这里哼哼"
       ],
       [
        "an oink oink there",
-       "un groin groin là"
+       "un groin groin là",
+       "那里哼哼"
       ]
-     ]
+     ],
+     "zh": "这里哼哼，那里哼哼。"
     },
     {
      "en": "Here an oink, there an oink,",
@@ -1212,13 +1417,16 @@
      "morceaux": [
       [
        "here an oink",
-       "ici un groin"
+       "ici un groin",
+       "这里哼"
       ],
       [
        "there an oink",
-       "là un groin"
+       "là un groin",
+       "那里哼"
       ]
-     ]
+     ],
+     "zh": "这里哼，那里哼，"
     },
     {
      "en": "Everywhere an oink oink.",
@@ -1227,15 +1435,18 @@
      "morceaux": [
       [
        "everywhere",
-       "partout"
+       "partout",
+       "到处都是"
       ]
-     ]
+     ],
+     "zh": "到处都在哼哼。"
     },
     {
      "en": "Old MacDonald had a farm. E-I-E-I-O.",
      "fr": "Le vieux MacDonald avait une ferme. I-A-I-A-O.",
      "emoji": "👴🚜",
-     "morceaux": []
+     "morceaux": [],
+     "zh": "老麦克唐纳有个农场。咿呀咿呀哟。"
     }
    ]
   }
@@ -1248,61 +1459,71 @@
     "en": "apple",
     "fr": "pomme",
     "emoji": "🍎",
-    "semaine": 14
+    "semaine": 14,
+    "zh": "苹果"
    },
    {
     "en": "pear",
     "fr": "poire",
     "emoji": "🍐",
-    "semaine": 14
+    "semaine": 14,
+    "zh": "梨"
    },
    {
     "en": "cherry",
     "fr": "cerise",
     "emoji": "🍒",
-    "semaine": 14
+    "semaine": 14,
+    "zh": "樱桃"
    },
    {
     "en": "mango",
     "fr": "mangue",
     "emoji": "🥭",
-    "semaine": 14
+    "semaine": 14,
+    "zh": "芒果"
    },
    {
     "en": "grapes",
     "fr": "raisins",
     "emoji": "🍇",
-    "semaine": 15
+    "semaine": 15,
+    "zh": "葡萄"
    },
    {
     "en": "berries",
     "fr": "baies",
     "emoji": "🫐",
-    "semaine": 15
+    "semaine": 15,
+    "zh": "浆果"
    },
    {
     "en": "strawberry",
     "fr": "fraise",
     "emoji": "🍓",
-    "semaine": 15
+    "semaine": 15,
+    "zh": "草莓"
    },
    {
     "en": "banana",
     "fr": "banane",
     "emoji": "🍌",
-    "semaine": 16
+    "semaine": 16,
+    "zh": "香蕉"
    },
    {
     "en": "orange",
     "fr": "orange",
     "emoji": "🍊",
-    "semaine": 16
+    "semaine": 16,
+    "zh": "橙色"
    },
    {
     "en": "watermelon",
     "fr": "pastèque",
     "emoji": "🍉",
-    "semaine": 16
+    "semaine": 16,
+    "zh": "西瓜"
    }
   ],
   "phrases": [
@@ -1310,37 +1531,43 @@
     "en": "What fruit do you like?",
     "fr": "Quel fruit aimes-tu ?",
     "emoji": "🍓❓",
-    "semaine": 14
+    "semaine": 14,
+    "zh": "你喜欢什么水果？"
    },
    {
     "en": "I like cherries and bananas.",
     "fr": "J'aime les cerises et les bananes.",
     "emoji": "🍒🍌",
-    "semaine": 14
+    "semaine": 14,
+    "zh": "我喜欢樱桃和香蕉。"
    },
    {
     "en": "What colour are strawberries?",
     "fr": "De quelle couleur sont les fraises ?",
     "emoji": "🍓🎨",
-    "semaine": 15
+    "semaine": 15,
+    "zh": "草莓是什么颜色？"
    },
    {
     "en": "They are red.",
     "fr": "Elles sont rouges.",
     "emoji": "🔴",
-    "semaine": 15
+    "semaine": 15,
+    "zh": "它们是红色的。"
    },
    {
     "en": "Which fruit tastes sweet?",
     "fr": "Quel fruit est sucré ?",
     "emoji": "🍯🍉",
-    "semaine": 16
+    "semaine": 16,
+    "zh": "哪种水果是甜的？"
    },
    {
     "en": "Which fruit tastes sour?",
     "fr": "Quel fruit est acide ?",
     "emoji": "🍋",
-    "semaine": 16
+    "semaine": 16,
+    "zh": "哪种水果是酸的？"
    }
   ],
   "poeme": {
@@ -1354,13 +1581,16 @@
      "morceaux": [
       [
        "I eat fruit",
-       "je mange des fruits"
+       "je mange des fruits",
+       "我吃水果"
       ],
       [
        "every single day",
-       "tous les jours"
+       "tous les jours",
+       "每一天"
       ]
-     ]
+     ],
+     "zh": "我吃水果（我吃水果），每一天！"
     },
     {
      "en": "Mondays, Tuesdays, Wednesdays, Thursdays, Fridays, Saturdays, Sundays!",
@@ -1369,17 +1599,21 @@
      "morceaux": [
       [
        "Mondays, Tuesdays",
-       "le lundi, le mardi"
+       "le lundi, le mardi",
+       "星期一，星期二"
       ],
       [
        "Wednesdays, Thursdays",
-       "le mercredi, le jeudi"
+       "le mercredi, le jeudi",
+       "星期三，星期四"
       ],
       [
        "Fridays, Saturdays, Sundays",
-       "le vendredi, le samedi, le dimanche"
+       "le vendredi, le samedi, le dimanche",
+       "星期五，星期六，星期天"
       ]
-     ]
+     ],
+     "zh": "星期一，星期二，星期三，星期四，星期五，星期六，星期天！"
     },
     {
      "en": "Mondays I eat apples.",
@@ -1388,19 +1622,23 @@
      "morceaux": [
       [
        "Mondays",
-       "le lundi"
+       "le lundi",
+       "星期一"
       ],
       [
        "I eat apples",
-       "je mange des pommes"
+       "je mange des pommes",
+       "我吃苹果"
       ]
-     ]
+     ],
+     "zh": "星期一我吃苹果。"
     },
     {
      "en": "(Mondays I eat apples.)",
      "fr": "(Le lundi, je mange des pommes.)",
      "emoji": "🍎",
-     "morceaux": []
+     "morceaux": [],
+     "zh": "（星期一我吃苹果）"
     },
     {
      "en": "Tuesdays I eat pears.",
@@ -1409,19 +1647,23 @@
      "morceaux": [
       [
        "Tuesdays",
-       "le mardi"
+       "le mardi",
+       "星期二"
       ],
       [
        "I eat pears",
-       "je mange des poires"
+       "je mange des poires",
+       "我吃梨"
       ]
-     ]
+     ],
+     "zh": "星期二我吃梨。"
     },
     {
      "en": "(Tuesdays I eat pears.)",
      "fr": "(Le mardi, je mange des poires.)",
      "emoji": "🍐",
-     "morceaux": []
+     "morceaux": [],
+     "zh": "（星期二我吃梨）"
     },
     {
      "en": "Wednesdays I eat cherries.",
@@ -1430,19 +1672,23 @@
      "morceaux": [
       [
        "Wednesdays",
-       "le mercredi"
+       "le mercredi",
+       "星期三"
       ],
       [
        "I eat cherries",
-       "je mange des cerises"
+       "je mange des cerises",
+       "我吃樱桃"
       ]
-     ]
+     ],
+     "zh": "星期三我吃樱桃。"
     },
     {
      "en": "(Wednesdays I eat cherries.)",
      "fr": "(Le mercredi, je mange des cerises.)",
      "emoji": "🍒",
-     "morceaux": []
+     "morceaux": [],
+     "zh": "（星期三我吃樱桃）"
     },
     {
      "en": "Thursdays I don't care!",
@@ -1451,37 +1697,44 @@
      "morceaux": [
       [
        "Thursdays",
-       "le jeudi"
+       "le jeudi",
+       "星期四"
       ],
       [
        "I don't care",
-       "ça m'est égal"
+       "ça m'est égal",
+       "我不在乎"
       ]
-     ]
+     ],
+     "zh": "星期四我不在乎！"
     },
     {
      "en": "(Thursdays I don't care!)",
      "fr": "(Le jeudi, ça m'est égal !)",
      "emoji": "🤷",
-     "morceaux": []
+     "morceaux": [],
+     "zh": "（星期四我不在乎）"
     },
     {
      "en": "Naa, naa, na-na-na-naaa!",
      "fr": "Na, na, na-na-na-naa !",
      "emoji": "🎶",
-     "morceaux": []
+     "morceaux": [],
+     "zh": "啦，啦，啦啦啦啦！"
     },
     {
      "en": "I eat fruit (I eat fruit), every single day!",
      "fr": "Je mange des fruits (je mange des fruits), tous les jours !",
      "emoji": "🍎🍐🍒",
-     "morceaux": []
+     "morceaux": [],
+     "zh": "我吃水果（我吃水果），每一天！"
     },
     {
      "en": "Mondays, Tuesdays, Wednesdays, Thursdays, Fridays, Saturdays, Sundays!",
      "fr": "Le lundi, le mardi, le mercredi, le jeudi, le vendredi, le samedi, le dimanche !",
      "emoji": "📅",
-     "morceaux": []
+     "morceaux": [],
+     "zh": "星期一，星期二，星期三，星期四，星期五，星期六，星期天！"
     },
     {
      "en": "Fridays I eat mangoes.",
@@ -1490,19 +1743,23 @@
      "morceaux": [
       [
        "Fridays",
-       "le vendredi"
+       "le vendredi",
+       "星期五"
       ],
       [
        "I eat mangoes",
-       "je mange des mangues"
+       "je mange des mangues",
+       "我吃芒果"
       ]
-     ]
+     ],
+     "zh": "星期五我吃芒果。"
     },
     {
      "en": "(Fridays I eat mangoes.)",
      "fr": "(Le vendredi, je mange des mangues.)",
      "emoji": "🥭",
-     "morceaux": []
+     "morceaux": [],
+     "zh": "（星期五我吃芒果）"
     },
     {
      "en": "Saturdays some grapes.",
@@ -1511,19 +1768,23 @@
      "morceaux": [
       [
        "Saturdays",
-       "le samedi"
+       "le samedi",
+       "星期六"
       ],
       [
        "some grapes",
-       "un peu de raisin"
+       "un peu de raisin",
+       "一些葡萄"
       ]
-     ]
+     ],
+     "zh": "星期六吃些葡萄。"
     },
     {
      "en": "(Saturdays some grapes.)",
      "fr": "(Le samedi, un peu de raisin.)",
      "emoji": "🍇",
-     "morceaux": []
+     "morceaux": [],
+     "zh": "（星期六吃些葡萄）"
     },
     {
      "en": "Sundays I eat berries.",
@@ -1532,19 +1793,23 @@
      "morceaux": [
       [
        "Sundays",
-       "le dimanche"
+       "le dimanche",
+       "星期天"
       ],
       [
        "I eat berries",
-       "je mange des baies"
+       "je mange des baies",
+       "我吃浆果"
       ]
-     ]
+     ],
+     "zh": "星期天我吃浆果。"
     },
     {
      "en": "(Sundays I eat berries.)",
      "fr": "(Le dimanche, je mange des baies.)",
      "emoji": "🫐",
-     "morceaux": []
+     "morceaux": [],
+     "zh": "（星期天我吃浆果）"
     },
     {
      "en": "I think that fruits are great!",
@@ -1553,19 +1818,23 @@
      "morceaux": [
       [
        "I think",
-       "je trouve"
+       "je trouve",
+       "我觉得"
       ],
       [
        "fruits are great",
-       "les fruits, c'est super"
+       "les fruits, c'est super",
+       "水果真棒"
       ]
-     ]
+     ],
+     "zh": "我觉得水果真棒！"
     },
     {
      "en": "(I think that fruits are great!)",
      "fr": "(Je trouve que les fruits, c'est super !)",
      "emoji": "😋",
-     "morceaux": []
+     "morceaux": [],
+     "zh": "（我觉得水果真棒）"
     }
    ]
   }
@@ -1578,73 +1847,85 @@
     "en": "head",
     "fr": "tête",
     "emoji": "🧑",
-    "semaine": 17
+    "semaine": 17,
+    "zh": "头"
    },
    {
     "en": "eyes",
     "fr": "yeux",
     "emoji": "👀",
-    "semaine": 17
+    "semaine": 17,
+    "zh": "眼睛"
    },
    {
     "en": "ears",
     "fr": "oreilles",
     "emoji": "👂",
-    "semaine": 17
+    "semaine": 17,
+    "zh": "耳朵"
    },
    {
     "en": "nose",
     "fr": "nez",
     "emoji": "👃",
-    "semaine": 18
+    "semaine": 18,
+    "zh": "鼻子"
    },
    {
     "en": "mouth",
     "fr": "bouche",
     "emoji": "👄",
-    "semaine": 18
+    "semaine": 18,
+    "zh": "嘴巴"
    },
    {
     "en": "shoulder",
     "fr": "épaule",
     "emoji": "🤷",
-    "semaine": 18
+    "semaine": 18,
+    "zh": "肩膀"
    },
    {
     "en": "hand",
     "fr": "main",
     "emoji": "✋",
-    "semaine": 19
+    "semaine": 19,
+    "zh": "手"
    },
    {
     "en": "finger",
     "fr": "doigt",
     "emoji": "☝️",
-    "semaine": 19
+    "semaine": 19,
+    "zh": "手指"
    },
    {
     "en": "arm",
     "fr": "bras",
     "emoji": "💪",
-    "semaine": 19
+    "semaine": 19,
+    "zh": "手臂"
    },
    {
     "en": "leg",
     "fr": "jambe",
     "emoji": "🦵",
-    "semaine": 20
+    "semaine": 20,
+    "zh": "腿"
    },
    {
     "en": "knee",
     "fr": "genou",
     "emoji": "🧎",
-    "semaine": 20
+    "semaine": 20,
+    "zh": "膝盖"
    },
    {
     "en": "toe",
     "fr": "orteil",
     "emoji": "🦶",
-    "semaine": 20
+    "semaine": 20,
+    "zh": "脚趾"
    }
   ],
   "phrases": [],
@@ -1659,19 +1940,23 @@
      "morceaux": [
       [
        "head, shoulders",
-       "tête, épaules"
+       "tête, épaules",
+       "头，肩膀"
       ],
       [
        "knees and toes",
-       "genoux et orteils"
+       "genoux et orteils",
+       "膝盖和脚趾"
       ]
-     ]
+     ],
+     "zh": "头，肩膀，膝盖，脚趾，膝盖，脚趾。"
     },
     {
      "en": "Head, shoulders, knees and toes, knees and toes.",
      "fr": "Tête, épaules, genoux et orteils, genoux et orteils.",
      "emoji": "🧑🤷🧎🦶",
-     "morceaux": []
+     "morceaux": [],
+     "zh": "头，肩膀，膝盖，脚趾，膝盖，脚趾。"
     },
     {
      "en": "And eyes and ears and mouth and nose.",
@@ -1680,19 +1965,23 @@
      "morceaux": [
       [
        "eyes and ears",
-       "les yeux et les oreilles"
+       "les yeux et les oreilles",
+       "眼睛和耳朵"
       ],
       [
        "mouth and nose",
-       "la bouche et le nez"
+       "la bouche et le nez",
+       "嘴巴和鼻子"
       ]
-     ]
+     ],
+     "zh": "还有眼睛，耳朵，嘴巴和鼻子。"
     },
     {
      "en": "Head, shoulders, knees and toes, knees and toes.",
      "fr": "Tête, épaules, genoux et orteils, genoux et orteils.",
      "emoji": "🧑🤷🧎🦶",
-     "morceaux": []
+     "morceaux": [],
+     "zh": "头，肩膀，膝盖，脚趾，膝盖，脚趾。"
     }
    ]
   }
@@ -1705,61 +1994,71 @@
     "en": "sunny",
     "fr": "ensoleillé",
     "emoji": "☀️",
-    "semaine": 21
+    "semaine": 21,
+    "zh": "晴天"
    },
    {
     "en": "cloudy",
     "fr": "nuageux",
     "emoji": "☁️",
-    "semaine": 21
+    "semaine": 21,
+    "zh": "多云"
    },
    {
     "en": "rainy",
     "fr": "pluvieux",
     "emoji": "🌧️",
-    "semaine": 21
+    "semaine": 21,
+    "zh": "下雨"
    },
    {
     "en": "windy",
     "fr": "venteux",
     "emoji": "💨",
-    "semaine": 21
+    "semaine": 21,
+    "zh": "刮风"
    },
    {
     "en": "stormy",
     "fr": "orageux",
     "emoji": "⛈️",
-    "semaine": 22
+    "semaine": 22,
+    "zh": "暴风雨"
    },
    {
     "en": "snowy",
     "fr": "neigeux",
     "emoji": "❄️",
-    "semaine": 22
+    "semaine": 22,
+    "zh": "下雪"
    },
    {
     "en": "foggy",
     "fr": "brumeux",
     "emoji": "🌫️",
-    "semaine": 22
+    "semaine": 22,
+    "zh": "有雾"
    },
    {
     "en": "hot",
     "fr": "chaud",
     "emoji": "🥵",
-    "semaine": 23
+    "semaine": 23,
+    "zh": "热"
    },
    {
     "en": "cold",
     "fr": "froid",
     "emoji": "🥶",
-    "semaine": 23
+    "semaine": 23,
+    "zh": "冷"
    },
    {
     "en": "rainbow",
     "fr": "arc-en-ciel",
     "emoji": "🌈",
-    "semaine": 23
+    "semaine": 23,
+    "zh": "彩虹"
    }
   ],
   "phrases": [
@@ -1767,55 +2066,64 @@
     "en": "What is the weather like?",
     "fr": "Quel temps fait-il ?",
     "emoji": "🌦️❓",
-    "semaine": 21
+    "semaine": 21,
+    "zh": "天气怎么样？"
    },
    {
     "en": "It's sunny.",
     "fr": "Il y a du soleil.",
     "emoji": "☀️",
-    "semaine": 21
+    "semaine": 21,
+    "zh": "是晴天。"
    },
    {
     "en": "It's cloudy.",
     "fr": "Il y a des nuages.",
     "emoji": "☁️",
-    "semaine": 21
+    "semaine": 21,
+    "zh": "是多云。"
    },
    {
     "en": "It's rainy.",
     "fr": "Il pleut.",
     "emoji": "🌧️",
-    "semaine": 21
+    "semaine": 21,
+    "zh": "在下雨。"
    },
    {
     "en": "It's windy.",
     "fr": "Il y a du vent.",
     "emoji": "💨",
-    "semaine": 22
+    "semaine": 22,
+    "zh": "在刮风。"
    },
    {
     "en": "It's stormy.",
     "fr": "Il y a de l'orage.",
     "emoji": "⛈️",
-    "semaine": 22
+    "semaine": 22,
+    "zh": "有暴风雨。"
    },
    {
     "en": "It's snowy.",
     "fr": "Il neige.",
     "emoji": "❄️",
-    "semaine": 22
+    "semaine": 22,
+    "zh": "在下雪。"
    },
    {
     "en": "It's foggy.",
     "fr": "Il y a du brouillard.",
     "emoji": "🌫️",
-    "semaine": 23
+    "semaine": 23,
+    "zh": "有雾。"
    },
    {
     "en": "How's the weather? It's sunny today.",
     "fr": "Quel temps fait-il ? Il y a du soleil aujourd'hui.",
     "emoji": "☀️😊",
-    "semaine": 23
+    "semaine": 23,
+    "zh": "天气怎么样？今天是晴天。"
    }
   ],
   "poeme": {
@@ -1829,17 +2137,21 @@
      "morceaux": [
       [
        "how's the weather",
-       "quel temps fait-il"
+       "quel temps fait-il",
+       "天气怎么样"
       ],
       [
        "it's sunny",
-       "il fait soleil"
+       "il fait soleil",
+       "是晴天"
       ],
       [
        "it's sunny today",
-       "il fait soleil aujourd'hui"
+       "il fait soleil aujourd'hui",
+       "今天是晴天"
       ]
-     ]
+     ],
+     "zh": "天气怎么样？是晴天。今天是晴天。"
     },
     {
      "en": "How's the weather? It's rainy. It's rainy today.",
@@ -1848,13 +2160,16 @@
      "morceaux": [
       [
        "it's rainy",
-       "il pleut"
+       "il pleut",
+       "在下雨"
       ],
       [
        "it's rainy today",
-       "il pleut aujourd'hui"
+       "il pleut aujourd'hui",
+       "今天在下雨"
       ]
-     ]
+     ],
+     "zh": "天气怎么样？在下雨。今天在下雨。"
     },
     {
      "en": "How's the weather? It's snowy. It's snowy today.",
@@ -1863,13 +2178,16 @@
      "morceaux": [
       [
        "it's snowy",
-       "il neige"
+       "il neige",
+       "在下雪"
       ],
       [
        "it's snowy today",
-       "il neige aujourd'hui"
+       "il neige aujourd'hui",
+       "今天在下雪"
       ]
-     ]
+     ],
+     "zh": "天气怎么样？在下雪。今天在下雪。"
     },
     {
      "en": "How's the weather? It's cloudy. It's cloudy today.",
@@ -1878,13 +2196,16 @@
      "morceaux": [
       [
        "it's cloudy",
-       "il y a des nuages"
+       "il y a des nuages",
+       "是多云"
       ],
       [
        "it's cloudy today",
-       "il y a des nuages aujourd'hui"
+       "il y a des nuages aujourd'hui",
+       "今天是多云"
       ]
-     ]
+     ],
+     "zh": "天气怎么样？是多云。今天是多云。"
     },
     {
      "en": "How's the weather? It's windy. It's windy today.",
@@ -1893,13 +2214,16 @@
      "morceaux": [
       [
        "it's windy",
-       "il y a du vent"
+       "il y a du vent",
+       "在刮风"
       ],
       [
        "it's windy today",
-       "il y a du vent aujourd'hui"
+       "il y a du vent aujourd'hui",
+       "今天在刮风"
       ]
-     ]
+     ],
+     "zh": "天气怎么样？在刮风。今天在刮风。"
     }
    ]
   }
@@ -1912,61 +2236,71 @@
     "en": "happy",
     "fr": "content",
     "emoji": "😊",
-    "semaine": 24
+    "semaine": 24,
+    "zh": "开心"
    },
    {
     "en": "sad",
     "fr": "triste",
     "emoji": "😢",
-    "semaine": 24
+    "semaine": 24,
+    "zh": "难过"
    },
    {
     "en": "angry",
     "fr": "en colère",
     "emoji": "😠",
-    "semaine": 24
+    "semaine": 24,
+    "zh": "生气"
    },
    {
     "en": "hungry",
     "fr": "qui a faim",
     "emoji": "🍽️",
-    "semaine": 25
+    "semaine": 25,
+    "zh": "饿"
    },
    {
     "en": "sleepy",
     "fr": "qui a sommeil",
     "emoji": "😴",
-    "semaine": 25
+    "semaine": 25,
+    "zh": "困"
    },
    {
     "en": "tired",
     "fr": "fatigué",
     "emoji": "🥱",
-    "semaine": 25
+    "semaine": 25,
+    "zh": "累"
    },
    {
     "en": "surprised",
     "fr": "surpris",
     "emoji": "😲",
-    "semaine": 26
+    "semaine": 26,
+    "zh": "惊讶"
    },
    {
     "en": "fine",
     "fr": "bien",
     "emoji": "👍",
-    "semaine": 26
+    "semaine": 26,
+    "zh": "很好"
    },
    {
     "en": "hot",
     "fr": "chaud",
     "emoji": "🥵",
-    "semaine": 27
+    "semaine": 27,
+    "zh": "热"
    },
    {
     "en": "cold",
     "fr": "froid",
     "emoji": "🥶",
-    "semaine": 27
+    "semaine": 27,
+    "zh": "冷"
    }
   ],
   "phrases": [
@@ -1974,31 +2308,36 @@
     "en": "How are you?",
     "fr": "Comment vas-tu ?",
     "emoji": "🙂❓",
-    "semaine": 24
+    "semaine": 24,
+    "zh": "你好吗？"
    },
    {
     "en": "I am fine, thank you.",
     "fr": "Je vais bien, merci.",
     "emoji": "👍",
-    "semaine": 24
+    "semaine": 24,
+    "zh": "我很好，谢谢。"
    },
    {
     "en": "I am tired, I want to go to sleep.",
     "fr": "Je suis fatigué, je veux aller dormir.",
     "emoji": "🥱🛏️",
-    "semaine": 25
+    "semaine": 25,
+    "zh": "我累了，我想睡觉。"
    },
    {
     "en": "Surprised, thank you for the surprise party.",
     "fr": "Surpris, merci pour la fête surprise.",
     "emoji": "😲🎉",
-    "semaine": 26
+    "semaine": 26,
+    "zh": "好惊喜，谢谢你们的惊喜派对。"
    },
    {
     "en": "I am hungry, when will we eat?",
     "fr": "J'ai faim, quand mange-t-on ?",
     "emoji": "🍽️❓",
-    "semaine": 27
+    "semaine": 27,
+    "zh": "我饿了，我们什么时候吃饭？"
    }
   ],
   "poeme": {
@@ -2012,13 +2351,16 @@
      "morceaux": [
       [
        "what do you do",
-       "que fais-tu"
+       "que fais-tu",
+       "你做什么"
       ],
       [
        "when you're happy",
-       "quand tu es content"
+       "quand tu es content",
+       "你开心的时候"
       ]
-     ]
+     ],
+     "zh": "你开心的时候做什么？"
     },
     {
      "en": "When I'm happy, I laugh.",
@@ -2027,19 +2369,23 @@
      "morceaux": [
       [
        "when I'm happy",
-       "quand je suis content"
+       "quand je suis content",
+       "我开心的时候"
       ],
       [
        "I laugh",
-       "je ris"
+       "je ris",
+       "我笑"
       ]
-     ]
+     ],
+     "zh": "我开心的时候，我就笑。"
     },
     {
      "en": "When I'm happy happy happy, I laugh laugh laugh.",
      "fr": "Quand je suis content, content, content, je ris.",
      "emoji": "😄",
-     "morceaux": []
+     "morceaux": [],
+     "zh": "我开心开心开心的时候，我就笑笑笑。"
     },
     {
      "en": "Ha ha ha ha ha!",
@@ -2048,9 +2394,11 @@
      "morceaux": [
       [
        "Ha ha ha ha ha",
-       "Ha ha ha ha ha"
+       "Ha ha ha ha ha",
+       "哈哈哈哈哈"
       ]
-     ]
+     ],
+     "zh": "哈哈哈哈哈！"
     },
     {
      "en": "What do you do when you're sad?",
@@ -2059,13 +2407,16 @@
      "morceaux": [
       [
        "what do you do",
-       "que fais-tu"
+       "que fais-tu",
+       "你做什么"
       ],
       [
        "when you're sad",
-       "quand tu es triste"
+       "quand tu es triste",
+       "你难过的时候"
       ]
-     ]
+     ],
+     "zh": "你难过的时候做什么？"
     },
     {
      "en": "When I'm sad, I cry.",
@@ -2074,19 +2425,23 @@
      "morceaux": [
       [
        "when I'm sad",
-       "quand je suis triste"
+       "quand je suis triste",
+       "我难过的时候"
       ],
       [
        "I cry",
-       "je pleure"
+       "je pleure",
+       "我哭"
       ]
-     ]
+     ],
+     "zh": "我难过的时候，我就哭。"
     },
     {
      "en": "When I'm sad sad sad, I cry cry cry.",
      "fr": "Quand je suis triste, triste, triste, je pleure.",
      "emoji": "😢",
-     "morceaux": []
+     "morceaux": [],
+     "zh": "我难过难过难过的时候，我就哭哭哭。"
     },
     {
      "en": "Boo hoo hoo hoo hoo!",
@@ -2095,9 +2450,11 @@
      "morceaux": [
       [
        "Boo hoo hoo hoo hoo",
-       "Bouh hou hou hou hou"
+       "Bouh hou hou hou hou",
+       "呜呜呜呜呜"
       ]
-     ]
+     ],
+     "zh": "呜呜呜呜呜！"
     },
     {
      "en": "What do you do when you're angry?",
@@ -2106,13 +2463,16 @@
      "morceaux": [
       [
        "what do you do",
-       "que fais-tu"
+       "que fais-tu",
+       "你做什么"
       ],
       [
        "when you're angry",
-       "quand tu es en colère"
+       "quand tu es en colère",
+       "你生气的时候"
       ]
-     ]
+     ],
+     "zh": "你生气的时候做什么？"
     },
     {
      "en": "When I'm angry, I stomp my feet.",
@@ -2121,19 +2481,23 @@
      "morceaux": [
       [
        "when I'm angry",
-       "quand je suis en colère"
+       "quand je suis en colère",
+       "我生气的时候"
       ],
       [
        "I stomp my feet",
-       "je tape des pieds"
+       "je tape des pieds",
+       "我跺脚"
       ]
-     ]
+     ],
+     "zh": "我生气的时候，我就跺脚。"
     },
     {
-     "en": "When I'm angry angry angry, I stomp stomp stomp my feet.",
+     "en": "When I'm angry angry angry, I stomp my feet.",
      "fr": "Quand je suis en colère, en colère, en colère, je tape des pieds.",
      "emoji": "😠",
-     "morceaux": []
+     "morceaux": [],
+     "zh": "我生气生气生气的时候，我就跺脚。"
     },
     {
      "en": "Stomp stomp stomp stomp stomp!",
@@ -2142,9 +2506,11 @@
      "morceaux": [
       [
        "Stomp stomp stomp stomp stomp",
-       "Boum boum boum boum boum"
+       "Boum boum boum boum boum",
+       "咚咚咚咚咚"
       ]
-     ]
+     ],
+     "zh": "咚咚咚咚咚！"
     },
     {
      "en": "What do you do when you're hungry?",
@@ -2153,13 +2519,16 @@
      "morceaux": [
       [
        "what do you do",
-       "que fais-tu"
+       "que fais-tu",
+       "你做什么"
       ],
       [
        "when you're hungry",
-       "quand tu es affamé"
+       "quand tu es affamé",
+       "你饿的时候"
       ]
-     ]
+     ],
+     "zh": "你饿的时候做什么？"
     },
     {
      "en": "When I'm hungry, I eat a snack.",
@@ -2168,19 +2537,23 @@
      "morceaux": [
       [
        "when I'm hungry",
-       "quand je suis affamé"
+       "quand je suis affamé",
+       "我饿的时候"
       ],
       [
        "I eat a snack",
-       "je mange un goûter"
+       "je mange un goûter",
+       "我吃点心"
       ]
-     ]
+     ],
+     "zh": "我饿的时候，我就吃点心。"
     },
     {
-     "en": "When I'm hungry hungry hungry, I eat eat eat a snack.",
+     "en": "When I'm hungry hungry hungry, I eat a snack.",
      "fr": "Quand je suis affamé, affamé, affamé, je mange un goûter.",
      "emoji": "😋",
-     "morceaux": []
+     "morceaux": [],
+     "zh": "我饿饿饿的时候，我就吃点心。"
     },
     {
      "en": "Yum yum yum yum yum!",
@@ -2189,9 +2562,11 @@
      "morceaux": [
       [
        "Yum yum yum yum yum",
-       "Miam miam miam miam miam"
+       "Miam miam miam miam miam",
+       "好吃好吃真好吃"
       ]
-     ]
+     ],
+     "zh": "好吃好吃真好吃！"
     },
     {
      "en": "What do you do when you're sleepy?",
@@ -2200,13 +2575,16 @@
      "morceaux": [
       [
        "what do you do",
-       "que fais-tu"
+       "que fais-tu",
+       "你做什么"
       ],
       [
        "when you're sleepy",
-       "quand tu es fatigué"
+       "quand tu es fatigué",
+       "你困的时候"
       ]
-     ]
+     ],
+     "zh": "你困的时候做什么？"
     },
     {
      "en": "When I'm sleepy, I go to sleep.",
@@ -2215,19 +2593,23 @@
      "morceaux": [
       [
        "when I'm sleepy",
-       "quand je suis fatigué"
+       "quand je suis fatigué",
+       "我困的时候"
       ],
       [
        "I go to sleep",
-       "je vais dormir"
+       "je vais dormir",
+       "我去睡觉"
       ]
-     ]
+     ],
+     "zh": "我困的时候，我就去睡觉。"
     },
     {
-     "en": "When I'm sleepy sleepy sleepy, I go go go to sleep.",
+     "en": "When I'm sleepy sleepy sleepy, I go to sleep.",
      "fr": "Quand je suis fatigué, fatigué, fatigué, je vais dormir.",
      "emoji": "😴",
-     "morceaux": []
+     "morceaux": [],
+     "zh": "我困困困的时候，我就去睡觉。"
     }
    ]
   }
@@ -2240,55 +2622,64 @@
     "en": "Monday",
     "fr": "lundi",
     "emoji": "1️⃣",
-    "semaine": 28
+    "semaine": 28,
+    "zh": "星期一"
    },
    {
     "en": "Tuesday",
     "fr": "mardi",
     "emoji": "2️⃣",
-    "semaine": 28
+    "semaine": 28,
+    "zh": "星期二"
    },
    {
     "en": "Wednesday",
     "fr": "mercredi",
     "emoji": "3️⃣",
-    "semaine": 28
+    "semaine": 28,
+    "zh": "星期三"
    },
    {
     "en": "Thursday",
     "fr": "jeudi",
     "emoji": "4️⃣",
-    "semaine": 29
+    "semaine": 29,
+    "zh": "星期四"
    },
    {
     "en": "Friday",
     "fr": "vendredi",
     "emoji": "5️⃣",
-    "semaine": 29
+    "semaine": 29,
+    "zh": "星期五"
    },
    {
     "en": "Saturday",
     "fr": "samedi",
     "emoji": "6️⃣",
-    "semaine": 29
+    "semaine": 29,
+    "zh": "星期六"
    },
    {
     "en": "Sunday",
     "fr": "dimanche",
     "emoji": "7️⃣",
-    "semaine": 30
+    "semaine": 30,
+    "zh": "星期天"
    },
    {
     "en": "day",
     "fr": "jour",
     "emoji": "🌞",
-    "semaine": 30
+    "semaine": 30,
+    "zh": "天"
    },
    {
     "en": "week",
     "fr": "semaine",
     "emoji": "📆",
-    "semaine": 30
+    "semaine": 30,
+    "zh": "星期"
    }
   ],
   "phrases": [
@@ -2296,25 +2687,29 @@
     "en": "What day is it today?",
     "fr": "Quel jour sommes-nous aujourd'hui ?",
     "emoji": "📅❓",
-    "semaine": 28
+    "semaine": 28,
+    "zh": "今天星期几？"
    },
    {
     "en": "It's Friday.",
     "fr": "C'est vendredi.",
     "emoji": "5️⃣",
-    "semaine": 28
+    "semaine": 28,
+    "zh": "今天星期五。"
    },
    {
     "en": "The weekend is Saturday and Sunday.",
     "fr": "Le week-end, c'est samedi et dimanche.",
     "emoji": "6️⃣7️⃣",
-    "semaine": 29
+    "semaine": 29,
+    "zh": "周末是星期六和星期天。"
    },
    {
     "en": "The day after Monday is Tuesday.",
     "fr": "Le jour après lundi, c'est mardi.",
     "emoji": "1️⃣➡️2️⃣",
-    "semaine": 30
+    "semaine": 30,
+    "zh": "星期一的后一天是星期二。"
    }
   ],
   "poeme": {
@@ -2328,15 +2723,18 @@
      "morceaux": [
       [
        "days of the week",
-       "les jours de la semaine"
+       "les jours de la semaine",
+       "一个星期的每一天"
       ]
-     ]
+     ],
+     "zh": "一个星期的每一天。"
     },
     {
      "en": "Days of the week.",
      "fr": "Les jours de la semaine.",
      "emoji": "📅",
-     "morceaux": []
+     "morceaux": [],
+     "zh": "一个星期的每一天。"
     },
     {
      "en": "There's Sunday and there's Monday,",
@@ -2345,13 +2743,16 @@
      "morceaux": [
       [
        "there's Sunday",
-       "il y a dimanche"
+       "il y a dimanche",
+       "有星期天"
       ],
       [
        "and there's Monday",
-       "et il y a lundi"
+       "et il y a lundi",
+       "还有星期一"
       ]
-     ]
+     ],
+     "zh": "有星期天，有星期一，"
     },
     {
      "en": "There's Tuesday and there's Wednesday,",
@@ -2360,13 +2761,16 @@
      "morceaux": [
       [
        "there's Tuesday",
-       "il y a mardi"
+       "il y a mardi",
+       "有星期二"
       ],
       [
        "and there's Wednesday",
-       "et il y a mercredi"
+       "et il y a mercredi",
+       "还有星期三"
       ]
-     ]
+     ],
+     "zh": "有星期二，有星期三，"
     },
     {
      "en": "There's Thursday and there's Friday,",
@@ -2375,13 +2779,16 @@
      "morceaux": [
       [
        "there's Thursday",
-       "il y a jeudi"
+       "il y a jeudi",
+       "有星期四"
       ],
       [
        "and there's Friday",
-       "et il y a vendredi"
+       "et il y a vendredi",
+       "还有星期五"
       ]
-     ]
+     ],
+     "zh": "有星期四，有星期五，"
     },
     {
      "en": "And then there's Saturday.",
@@ -2390,25 +2797,30 @@
      "morceaux": [
       [
        "and then",
-       "et puis"
+       "et puis",
+       "然后"
       ],
       [
        "there's Saturday",
-       "il y a samedi"
+       "il y a samedi",
+       "是星期六"
       ]
-     ]
+     ],
+     "zh": "然后是星期六。"
     },
     {
      "en": "Days of the week.",
      "fr": "Les jours de la semaine.",
      "emoji": "📅",
-     "morceaux": []
+     "morceaux": [],
+     "zh": "一个星期的每一天。"
     },
     {
      "en": "Days of the week.",
      "fr": "Les jours de la semaine.",
      "emoji": "📅",
-     "morceaux": []
+     "morceaux": [],
+     "zh": "一个星期的每一天。"
     }
    ]
   }

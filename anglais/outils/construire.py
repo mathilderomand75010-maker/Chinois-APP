@@ -38,12 +38,15 @@ def textes(lecons, html):
     for l in lecons:
         for m in l['mots'] + l.get('phrases', []):
             t.add(('en', dit(m))); t.add(('fr', m['fr']))
+            if m.get('zh'): t.add(('zh', m['zh']))
         for v in l['poeme']['lignes']:
             t.add(('en', v['en'])); t.add(('fr', v['fr']))
+            if v.get('zh'): t.add(('zh', v['zh']))
             for w in MOT_RE.findall(v['en']):
                 t.add(('en', w))
-            for en, fr in v.get('morceaux', []):
+            for en, fr, *zh in v.get('morceaux', []):
                 t.add(('en', en)); t.add(('fr', fr))
+                if zh and zh[0]: t.add(('zh', zh[0]))
     return t
 
 def ssml(texte, lang):
