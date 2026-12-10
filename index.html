@@ -142,6 +142,15 @@ body.cache-aide .pinyin,body.cache-aide .fr{display:none}
 .carte-panda .nom-stade{font-weight:600;font-size:1.1rem;margin-top:4px}
 .jauge{height:14px;border-radius:8px;background:var(--bord);overflow:hidden;margin:10px 6px 4px}
 .jauge span{display:block;height:100%;background:var(--sauge);border-radius:8px}
+.parents{margin:26px 0 10px;background:var(--carte);border:1.5px solid var(--bord);border-radius:16px;padding:10px 14px}
+.parents summary{font-weight:700;cursor:pointer;font-size:1.05rem;padding:4px 0}
+.parents h4{margin:14px 0 6px;color:var(--sauge);font-size:.95rem}
+.parents table{width:100%;border-collapse:collapse;font-size:.85rem}
+.parents td{padding:5px 4px;border-top:1px solid var(--bord)}
+.parents td.n{text-align:center;white-space:nowrap}
+.parents .rate{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid var(--bord)}
+.parents .rate .hanzi{font-size:1.6rem;min-width:2.2em}
+.parents .rate button{margin-left:auto;border:none;background:none;font-size:1.3rem;cursor:pointer}
 .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .badge{background:var(--carte);border:1.5px solid var(--bord);border-radius:14px;padding:8px 10px;display:flex;align-items:center;gap:8px;font-size:.85rem}
 .badge .med{font-size:1.8rem;width:34px;text-align:center}
@@ -180,7 +189,7 @@ nav button.active{opacity:1;background:var(--bg)}
   <br><button id="maj-appli" class="petit-btn">🔄 Mettre à jour l'appli</button>
   <br><button id="raz-recompenses" class="petit-btn" onclick="remettreAZero()">🧹 Remettre les récompenses à zéro</button>
   <p class="note" id="raz-info"></p>
-  <p class="note" id="version-appli">Version du 10/12, 14h45</p>
+  <p class="note" id="version-appli">Version du 10/12, 15h00</p>
   <div hidden><button id="test-voix"></button><select id="choix-voix"></select><button id="test-voix-fr"></button><select id="choix-voix-fr"></select></div>
 </div>
 
@@ -250,6 +259,10 @@ nav button.active{opacity:1;background:var(--bg)}
   <div id="grille-badges" class="badges"></div>
   <h3 class="sous-titre">⭐ Mes autocollants</h3>
   <div id="grille-album" class="album"></div>
+  <details class="parents" id="parents">
+    <summary>👪 Pour les parents</summary>
+    <div id="contenu-parents"></div>
+  </details>
 </section>
 
 <div id="a-toi" class="a-toi">🎤 À toi !</div>
@@ -978,7 +991,7 @@ function remettreAZero() {
   clearTimeout(razArme); razArme = null;
   etat.bambous = 0; etat.badges = {}; etat.album = []; ecrits.clear();
   Object.keys(rates).forEach(k => delete rates[k]);
-  ['bambous', 'badges', 'album', 'ecrits', 'rates'].forEach(k => store.set(k, k === 'bambous' ? 0 : (k === 'badges' || k === 'rates') ? {} : []));
+  ['bambous', 'badges', 'album', 'ecrits', 'rates', 'bambousLecon'].forEach(k => store.set(k, k === 'bambous' ? 0 : (k === 'badges' || k === 'rates' || k === 'bambousLecon') ? {} : []));
   b.textContent = '🧹 Remettre les récompenses à zéro'; info.textContent = '✅ C\'est fait, tout est remis à zéro.';
   setTimeout(() => { info.textContent = ''; }, 4000);
   if (document.getElementById('album').classList.contains('visible')) rendreAlbum();
@@ -1193,6 +1206,7 @@ const stade = b => { let k = 0; STADES.forEach((st, i) => { if (b >= st.min) k =
 const MEDAILLES = ['', '🥉', '🥈', '🥇'];
 function gagnerBambou(el) {
   etat.bambous++; jeu.bambousPartie = (jeu.bambousPartie || 0) + 1; store.set('bambous', etat.bambous);
+  const pl = store.get('bambousLecon', {}); pl[etat.lecon] = (pl[etat.lecon] || 0) + 1; store.set('bambousLecon', pl);
   if (!el) return;
   const r = el.getBoundingClientRect(), d = document.createElement('div');
   d.className = 'plus-bambou'; d.textContent = '+1 🎋';
@@ -1223,7 +1237,28 @@ function recompense() {
 }
 function fermerRecompense() { document.getElementById('recompense').classList.remove('visible'); aller('jeux'); }
 function rejouer() { document.getElementById('recompense').classList.remove('visible'); lancerJeu(jeu.type); }
+function rendreParents() {
+  const parLecon = store.get('bambousLecon', {});
+  const lignes = LECONS.map((l, i) => {
+    const n = etat.badges[i] || 0, bb = parLecon[i] || 0;
+    const cars = [...new Set(l.mots.concat(l.vocab || VOCAB[i] || []).flatMap(m => [...m.hanzi]).filter(estHanzi))];
+    const ec = cars.filter(c => ecrits.has(c)).length;
+    return `<tr><td>${l.nom ? '🔁 ' + l.nom : (i + 1) + '. ' + l.titre.split(' · ')[0]}</td><td class="n">${n ? MEDAILLES[n] : '—'}</td><td class="n">${bb} 🎋</td><td class="n">✍️ ${ec}/${cars.length}</td></tr>`;
+  }).join('');
+  const tous = LECONS.flatMap(l => l.mots.concat(l.vocab || []));
+  VOCAB.forEach(v => tous.push(...v));
+  const top = Object.entries(rates).sort((a, b) => b[1] - a[1]).slice(0, 10)
+    .map(([h]) => tous.find(m => m.hanzi === h) || { hanzi: h });
+  document.getElementById('contenu-parents').innerHTML = `
+    <h4>Par leçon : badge, bambous gagnés, caractères écrits</h4>
+    <table>${lignes}</table>
+    <h4>Les mots qui posent problème</h4>
+    ${top.length ? top.map((m, k) => `<div class="rate"><span class="hanzi">${m.hanzi}</span><span><b>${m.pinyin || ''}</b> ${m.fr || ''}</span><button data-k="${k}" aria-label="Écouter">🔊</button></div>`).join('')
+      : '<p class="note">Rien pour l\'instant : les erreurs des jeux du panda et des bulles s\'afficheront ici.</p>'}`;
+  document.querySelectorAll('#contenu-parents .rate button').forEach(b => b.onclick = () => jouerAvecFr(top[+b.dataset.k]));
+}
 function rendreAlbum() {
+  rendreParents();
   const b = etat.bambous, k = stade(b), st = STADES[k], suivant = STADES[k + 1];
   const pct = suivant ? Math.round(100 * (b - st.min) / (suivant.min - st.min)) : 100;
   document.getElementById('mon-panda').innerHTML = `<div class="gros-panda" style="font-size:${st.taille}rem">🐼</div>
