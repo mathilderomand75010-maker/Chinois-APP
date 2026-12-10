@@ -10,7 +10,8 @@ from xml.sax.saxutils import escape
 
 ICI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # dossier anglais/
 REGION = 'francecentral'
-VOIX = {'en': ('en-GB', 'en-GB-SoniaNeural', '-8%'), 'fr': ('fr-FR', 'fr-FR-VivienneMultilingualNeural', '0%')}
+VOIX = {'en': ('en-GB', 'en-GB-SoniaNeural', '-8%'), 'fr': ('fr-FR', 'fr-FR-VivienneMultilingualNeural', '0%'),
+        'zh': ('zh-CN', 'zh-CN-XiaoxiaoNeural', '0%')}
 MOT_RE = re.compile(r"[A-Za-z][A-Za-z']*(?:-[A-Za-z']+)*")
 
 def cle_son(texte, lang):
@@ -29,6 +30,10 @@ def textes(lecons, html):
     consignes = json.loads(re.search(r'const CONSIGNES_EN = (\{.*?\n\});', html, re.S).group(1))
     for fr, en in consignes.items():
         t.add(('fr', fr)); t.add(('en', en))
+    zh = json.loads(re.search(r'const CONSIGNES_ZH = (\{.*?\n\});', html, re.S).group(1))
+    for fr, z in zh.items():
+        assert fr in consignes, fr
+        t.add(('zh', z))
     t.add(('en', 'Well done!'))
     for l in lecons:
         for m in l['mots'] + l.get('phrases', []):
