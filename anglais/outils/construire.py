@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+# Construit l'appli d'anglais à partir de outils/lecons.json :
+#  1. met les leçons dans index.html
+#  2. fabrique les sons manquants avec Microsoft Azure (clé dans la variable AZURE_SPEECH_KEY, jamais dans l'appli)
+#  3. récupère les dessins 3D Fluent Emoji (licence MIT) manquants
+#  4. écrit sw.js (liste des fichiers gardés sur le téléphone pour marcher sans internet)
+# Usage : python3 outils/construire.py   (depuis le dossier anglais/)
+import hashlib, json, os, re, shutil, subprocess, sys, unicodedata
+from xml.sax.saxutils import escape
+
+ICI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # dossier anglais/
+REGION = 'francecentral'
+VOIX = {'en': ('en-GB', 'en-GB-SoniaNeural', '-8%'), 'fr': ('fr-FR', 'fr-FR-VivienneMultilingualNeural', '0%')}
+MOT_RE = re.compile(r"[A-Za-z][A-Za-z']*(?:-[A-Za-z']+)*")
+
+def cle_son(texte, lang):
+    x = 0x811c9dc5
+    b = texte.encode('utf-16-le')
+    for i in range(0, len(b), 2):
+        x ^= b[i] | (b[i + 1] << 8)
+        x = (x * 0x01000193) & 0xffffffff
+    return f'{lang}_{x:08x}'
+
+def dit(m):
+    return f"{m['lettre']}, {m['en']}" if m.get('lettre') else m['en']
+
+def textes(lecons, html):
+    t = set()
+    consignes = json.loads(re.search(r'const CONSIGNES_EN = (\{.*?\n\});', html, re.S).group(1))
+    for fr, en in consignes.items():
+        t.add(('fr', fr)); t.add(('en', en))
+    t.add(('en', 'Well done!'))
+    for l in lecons:
+        for m in l['mots'] + l.get('phrases', []):
+            t.add(('en', dit(m))); t.add(('fr', m['fr']))
+        for v in l['poeme']['lignes']:
+            t.add(('en', v['en'])); t.add(('fr', v['fr']))
+            for w in MOT_RE.findall(v['en']):
+                t.add(('en', w))
+            for en, fr in v.get('morceaux', []):
+                t.add(('en', en)); t.add(('fr', fr))
+    return t
+
+def ssml(texte, lang):
+    loc, voix, vitesse = VOIX[lang]
+    m = re.fullmatch(r'([A-Z]), (.+)', texte) if lang == 'en' else None
+    if m:
+        corps = f'<say-as interpret-as="characters">{m.group(1)}</say-as><break time="450ms"/>{escape(m.group(2))}'
+    else:
+        corps = escape(texte)
+    return (f'<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="{loc}">'
+            f'<voice name="{voix}"><prosody rate="{vitesse}">{corps}</prosody></voice></speak>')
+
+def fabriquer_sons(liste):
+    cle = os.environ.get('AZURE_SPEECH_KEY')
+    os.makedirs(os.path.join(ICI, 'sons'), exist_ok=True)
+    manquants = [(lang, t) for lang, t in sorted(liste) if not os.path.exists(os.path.join(ICI, 'sons', cle_son(t, lang) + '.mp3'))]
+    if manquants and not cle:
+        sys.exit(f'{len(manquants)} sons manquants et pas de clé AZURE_SPEECH_KEY.')
+    for k, (lang, t) in enumerate(manquants):
+        sortie = os.path.join(ICI, 'sons', cle_son(t, lang) + '.mp3')
+        r = subprocess.run(['curl', '-s', '-f', '--retry', '4', '--retry-all-errors', '-X', 'POST',
+                            f'https://{REGION}.tts.speech.microsoft.com/cognitiveservices/v1',
+                            '-H', f'Ocp-Apim-Subscription-Key: {cle}',
+                            '-H', 'Content-Type: application/ssml+xml',
+                            '-H', 'X-Microsoft-OutputFormat: audio-24khz-48kbitrate-mono-mp3',
+                            '-H', 'User-Agent: petit-ours-anglais',
+                            '--data-binary', '@-', '-o', sortie], input=ssml(t, lang).encode('utf-8'))
+        if r.returncode or os.path.getsize(sortie) < 500:
+            if os.path.exists(sortie): os.remove(sortie)
+            sys.exit(f'Échec Azure pour {lang}: {t!r}')
+        print(f'  son {k + 1}/{len(manquants)} {lang}: {t}')
+    # on enlève les sons qui ne servent plus
+    garder = {cle_son(t, lang) + '.mp3' for lang, t in liste}
+    for f in os.listdir(os.path.join(ICI, 'sons')):
+        if f not in garder: os.remove(os.path.join(ICI, 'sons', f))
+    return sorted(f[:-4] for f in garder)
+
+# ---------- dessins ----------
+def graphemes(chaines):
+    js = ("const s=new Intl.Segmenter();const r=new Set();for(const t of JSON.parse(process.argv[1]))for(const x of s.segment(t))r.add(x.segment);"
+          "console.log(JSON.stringify([...r].map(g=>[g,[...g].map(c=>c.codePointAt(0)).filter(c=>c!==0xfe0f).map(c=>c.toString(16)).join('-')])))")
+    return json.loads(subprocess.check_output(['node', '-e', js, json.dumps(chaines)]))
+
+# noms des dossiers Fluent quand ils diffèrent du nom Unicode
+NOMS = {'🔵': 'Blue circle', '🟣': 'Purple circle', '🟤': 'Brown circle', '👈': 'Backhand index pointing left',
+        '👉': 'Backhand index pointing right', '🤷': 'Person shrugging', '☝️': 'Index pointing up', '🧎': 'Person kneeling',
+        '💨': 'Dashing away', '⛈️': 'Cloud with lightning and rain', '🥵': 'Hot face', '🥶': 'Cold face',
+        '🌦️': 'Sun behind rain cloud', '🖐️': 'Hand with fingers splayed', '🟠': 'Orange circle', '🔤': 'Input latin letters', '📆': 'Tear-off calendar', '🚂': 'Locomotive',
+        '👨‍👩‍👧‍👦': 'Family man, woman, girl, boy', '👨‍👩‍👧': 'Family man, woman, girl'}
+
+def noms_fluent(g):
+    cps = [ord(c) for c in g if ord(c) != 0xfe0f]
+    noms = [NOMS[g]] if g in NOMS else []
+    if len(cps) == 2 and cps[1] == 0x20e3:
+        noms.append(f'Keycap {chr(cps[0])}')
+    if len(cps) == 1:
+        try: n = unicodedata.name(chr(cps[0])).lower()
+        except ValueError: return []
+        base = n[0].upper() + n[1:]
+        noms += [base, base.replace(' face', ''), base.replace('-', ' ')]
+    return list(dict.fromkeys(noms))
+
+def recuperer_dessins(chaines):
+    os.makedirs(os.path.join(ICI, 'images'), exist_ok=True)
+    chinois = os.path.join(os.path.dirname(ICI), 'images')
+    ok = []
+    for g, code in graphemes(chaines):
+        if not any(ord(c) > 0x2000 for c in g): continue
+        dest = os.path.join(ICI, 'images', code + '.webp')
+        if os.path.exists(dest): ok.append(code); continue
+        src = os.path.join(chinois, code + '.webp')
+        if os.path.exists(src):  # même dessin que l'appli de chinois (copie, sans rien y changer)
+            shutil.copy(src, dest); ok.append(code); continue
+        for nom in noms_fluent(g):
+            f1 = nom.lower().replace(',', '').replace(' ', '_').replace(':', '')
+            f2 = f1.replace('-', '_')
+            for chemin in (f'{nom}/3D/{f1}_3d.png', f'{nom}/3D/{f2}_3d.png', f'{nom}/Default/3D/{f1}_3d_default.png', f'{nom}/Default/3D/{f2}_3d_default.png'):
+                url = 'https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/' + chemin.replace(' ', '%20').replace(',', '%2C')
+                tmp = '/tmp/dessin.png'
+                if subprocess.run(['curl', '-s', '-f', '-o', tmp, url]).returncode == 0:
+                    from PIL import Image
+                    Image.open(tmp).convert('RGBA').resize((128, 128), Image.LANCZOS).save(dest, 'WEBP', quality=82)
+                    ok.append(code); print('  dessin', g, nom); break
+            if os.path.exists(dest): break
+        else:
+            print('  pas de dessin pour', g, code)
+    return sorted(set(ok))
+
+def main():
+    lecons = json.load(open(os.path.join(ICI, 'outils', 'lecons.json'), encoding='utf-8'))
+    p = os.path.join(ICI, 'index.html')
+    html = open(p, encoding='utf-8').read()
+    sons = fabriquer_sons(textes(lecons, html))
+    autocollants = json.loads(re.search(r'const AUTOCOLLANTS = (\[.*?\]);', html).group(1))
+    chaines = [m.get('emoji', '') for l in lecons for m in l['mots'] + l.get('phrases', []) + l['poeme']['lignes']]
+    chaines += autocollants + ['🧸😋🙈🍯']
+    images = recuperer_dessins(chaines)
+    def remplace(motif, nouveau):
+        assert re.search(motif, html, flags=re.M), motif
+        return re.sub(motif, lambda m: nouveau, html, count=1, flags=re.M)
+    html = remplace(r'^(/\*LECONS\*/|const LECONS = .*)$', 'const LECONS = ' + json.dumps(lecons, ensure_ascii=False) + ';')
+    html = remplace(r'^(/\*SONS\*/|const SONS = .*)$', 'const SONS = new Set(' + json.dumps(sons) + ');')
+    html = remplace(r'^(/\*IMAGES\*/|const IMAGES = .*)$', 'const IMAGES = new Set(' + json.dumps(images) + ');')
+    open(p, 'w', encoding='utf-8').write(html)
+    # sw.js
+    fichiers = ['./', 'index.html', 'lettres.js', 'manifest.json', 'icone-192.png', 'icone-512.png'] + \
+               [f'sons/{s}.mp3' for s in sons] + [f'images/{i}.webp' for i in images]
+    h = hashlib.sha1()
+    for f in fichiers[1:]:
+        h.update(open(os.path.join(ICI, f), 'rb').read())
+    modele = open(os.path.join(ICI, 'outils', 'sw-modele.js'), encoding='utf-8').read()
+    sw = modele.replace('__VERSION__', 'anglais-' + h.hexdigest()[:10]).replace('__FICHIERS__', json.dumps(fichiers))
+    open(os.path.join(ICI, 'sw.js'), 'w', encoding='utf-8').write(sw)
+    print(f'OK : {len(lecons)} leçons, {len(sons)} sons, {len(images)} dessins.')
+
+main()

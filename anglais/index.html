@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Petit Ours">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icone-192.png">
+<meta name="theme-color" content="#FAF7F0">
+<title>Petit Ours Anglais</title>
+<style>
+:root{--bg:#FBF6EC;--carte:#FFFDF8;--texte:#2C2A29;--doux:#8A857F;--terra:#C7821F;--sauge:#3F6FA8;--bord:#E9DFCC;--ok:#DDE7F3;--rouge:#C0392B;--rouge-fond:#F6D5CC}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--texte);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Andika","Comic Neue",sans-serif;max-width:720px;margin:0 auto;padding:12px 14px 100px;user-select:none;-webkit-user-select:none}
+header{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.nav-lecon{display:flex;align-items:center;gap:8px}
+.nav-lecon select{flex:1;min-width:0;font-weight:600;text-align:center}
+.outils{display:flex;gap:6px;justify-content:flex-end}
+select{font-size:1rem;padding:9px 10px;border-radius:12px;border:1.5px solid var(--bord);background:var(--carte);color:var(--texte)}
+.btn-icone{background:var(--carte);border:1.5px solid var(--bord);border-radius:50%;width:44px;height:44px;font-size:1.25rem;cursor:pointer;flex-shrink:0}
+.btn-icone.on{background:var(--ok);border-color:var(--sauge)}
+.panneau{display:none;background:var(--carte);border:1.5px solid var(--bord);border-radius:16px;padding:12px;margin-bottom:14px;font-size:.9rem}
+.panneau.visible{display:block}
+.panneau select{width:100%;margin:6px 0 10px}
+.choix-consignes{display:flex;gap:8px;margin-top:6px}
+.choix-consignes .petit-btn{background:var(--carte);color:var(--texte);border:1.5px solid var(--bord)}
+.choix-consignes .petit-btn.on{background:var(--sauge);color:#fff;border-color:var(--sauge)}
+.petit-btn{background:var(--sauge);color:#fff;border:none;border-radius:12px;padding:8px 14px;font-size:.95rem;cursor:pointer}
+.note{color:var(--doux);margin-top:10px;font-size:.85rem}
+.alerte{display:none;background:#FFF3E0;border:1px solid #FFCC80;color:#8D4900;padding:12px;border-radius:12px;font-size:.9rem;margin-bottom:14px}
+.section{display:none}.section.visible{display:block;animation:apparait .25s}
+@keyframes apparait{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+h2{font-size:1.1rem;text-align:center;font-weight:600;margin-bottom:6px}
+.barre{display:flex;gap:10px;justify-content:center;margin:6px 0 16px;flex-wrap:wrap}
+.gros-btn{background:var(--carte);border:2px solid var(--bord);border-radius:20px;padding:10px 14px;font-size:1.6rem;cursor:pointer;min-width:72px;color:var(--texte)}
+.gros-btn small{display:block;font-size:.7rem;color:var(--doux);margin-top:2px}
+.gros-btn:active{transform:scale(.95)}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+/* Une carte par ligne : plus facile à toucher pour les petits doigts */
+.grille{grid-template-columns:1fr;gap:14px}
+.grille .langues{gap:12px;margin-top:12px}
+.grille .btn-langue{max-width:96px;padding:8px 0 5px;font-size:1.9rem;border-radius:16px}
+.grille .btn-langue small{font-size:.75rem}
+.mot{background:var(--carte);border:1.5px solid var(--bord);border-radius:20px;padding:14px 8px 10px;text-align:center;cursor:pointer;transition:transform .15s,border-color .15s}
+.mot:active,.mot.joue{transform:scale(.95);border-color:var(--sauge);background:#fff}
+.langues{display:flex;gap:6px;justify-content:center;margin-top:8px}
+.btn-langue{flex:1;max-width:64px;background:var(--bg);border:1.5px solid var(--bord);border-radius:14px;padding:5px 0 3px;font-size:1.5rem;line-height:1.1;cursor:pointer;color:var(--texte)}
+.btn-langue small{display:block;font-size:.65rem;color:var(--doux)}
+.btn-langue.rec{background:var(--rouge-fond);border-color:var(--rouge);animation:saute 1s infinite}
+.parents .voix-txt{font-size:1.2rem;max-width:40%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.parents .rate button + button{margin-left:0}
+.btn-langue:active,.btn-langue.joue{transform:scale(.92);border-color:var(--sauge);background:#fff}
+.emoji{font-size:2.6rem;line-height:1.2}
+.hanzi{font-size:2.3rem;line-height:1.25;font-weight:600;letter-spacing:.01em}
+.hanzi.long{font-size:1.45rem}
+.lettre-geante{font-size:3rem;font-weight:700;color:var(--terra);line-height:1.1}
+.pinyin{color:var(--terra);font-weight:600;font-size:1rem}
+.fr{color:var(--doux);font-size:.85rem}
+body.cache-aide .pinyin,body.cache-aide .fr{display:none}
+.sous-titre{font-size:1rem;font-weight:600;color:var(--sauge);text-align:center;margin:18px 0 4px}
+#grille-morceaux{margin-bottom:8px}
+#grille-morceaux .mot .hanzi{font-size:1.8rem}
+.mot.allume-m{border-color:var(--terra);background:#fff;transform:scale(1.05)}
+.vers{background:var(--carte);border:1.5px solid var(--bord);border-radius:20px;padding:12px;margin-bottom:10px;text-align:center;cursor:pointer;transition:border-color .2s}
+.vers.actif{border-color:var(--terra);background:#fff}
+.vers .emoji{font-size:1.8rem}
+.vers .hanzi{font-size:1.5rem;line-height:1.5}
+.vers .hanzi span{display:inline-block;transition:transform .15s,color .15s}
+.vers .hanzi span.allume{color:var(--terra);transform:scale(1.12) translateY(-2px)}
+.a-toi{display:none;position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--sauge);color:#fff;font-size:1.5rem;padding:14px 26px;border-radius:30px;z-index:15;animation:pulse 1s infinite}
+.a-toi.visible{display:block}
+@keyframes pulse{50%{transform:translateX(-50%) scale(1.08)}}
+.menu-jeux{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tuile{background:var(--carte);border:2px solid var(--bord);border-radius:24px;padding:22px 8px;cursor:pointer;color:var(--texte)}
+.tuile span{font-size:3.2rem;display:block}
+.tuile small{color:var(--doux);font-size:.85rem}
+.tuile:active{transform:scale(.96)}
+.jeu-haut{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.points{display:flex;gap:7px}
+.points span{width:15px;height:15px;border-radius:50%;border:2px solid var(--sauge)}
+.points span.plein{background:var(--sauge)}
+.choix{display:grid;gap:12px;margin-top:16px}
+.choix.trois{grid-template-columns:repeat(3,1fr)}
+.carte-choix{background:var(--carte);border:2px solid var(--bord);border-radius:22px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .15s;color:var(--texte)}
+.carte-choix:active{transform:scale(.94)}
+.carte-choix .hanzi{font-size:1.7rem;padding:0 4px;word-break:break-word}
+.carte-choix .hanzi.long{font-size:1.05rem}
+.emoji-geant{font-size:3.4rem}
+.carte-choix .emoji-moyen{font-size:2.4rem;line-height:1.1;display:block}
+.carte-choix:has(.emoji-moyen){flex-direction:column;gap:4px}
+.niveaux{display:grid;gap:14px;margin-top:20px}
+.dessin{height:1em;width:auto;vertical-align:-.12em;pointer-events:none;-webkit-user-drag:none}
+.choix-car{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}
+.choix-car button{font-size:1.25rem;min-width:48px;padding:0 10px;height:48px;border-radius:12px;border:2px solid var(--bord);background:var(--carte);color:var(--texte);cursor:pointer;position:relative}
+.choix-car button.active{border-color:var(--terra);background:#fff}
+.choix-car button.fait::after{content:'✓';position:absolute;top:-6px;right:-4px;font-size:.75rem;background:var(--sauge);color:#fff;border-radius:50%;width:16px;height:16px;line-height:16px}
+.info-car{text-align:center;margin:6px 0}
+.info-car .fr{color:var(--doux)}
+.cadre-ecrire{display:flex;justify-content:center;margin:8px 0}
+#tableau{border:2px solid var(--terra);border-radius:12px;background:#fff;touch-action:none;position:relative}
+#tableau svg{display:block;width:100%;height:100%;touch-action:none}
+.mot-ecrit{text-align:center;font-size:2rem;font-weight:600;letter-spacing:.08em;margin:4px 0}
+.mot-ecrit span.cur{color:var(--terra);text-decoration:underline}
+.mot-ecrit span.ok{color:var(--sauge)}
+.sources{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.source{background:var(--carte);border:2px solid var(--bord);border-radius:16px;padding:8px 4px;font-size:.85rem;color:var(--texte);cursor:pointer}
+.source span{display:block;font-size:1.6rem}
+.source.active{border-color:var(--sauge);background:var(--ok)}
+.niveaux .tuile{display:flex;align-items:center;gap:14px;padding:16px 18px;text-align:left}
+.niveaux .tuile b{font-size:1.15rem;display:block}
+.niveaux .tuile span{font-size:2.2rem;display:inline}
+.bon{background:var(--ok)!important;border-color:var(--sauge)!important;animation:saute .5s}
+.faux{background:var(--rouge-fond)!important;border-color:var(--rouge)!important}
+.carte-choix.faux{animation:secoue .4s}
+@keyframes saute{50%{transform:scale(1.12)}}
+@keyframes secoue{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.panda{font-size:6.5rem;text-align:center;margin:14px 0 4px;line-height:1.1}
+.carte-choix.mange{animation:mange .7s forwards}
+@keyframes mange{to{transform:translateY(-170px) scale(.2);opacity:0}}
+.ciel{position:relative;height:62vh;overflow:hidden;border-radius:24px;background:linear-gradient(#FFFDF9,#EAF1EC);border:1.5px solid var(--bord);margin-top:10px}
+.bulle{position:absolute;bottom:-110px;width:82px;height:82px;border-radius:50%;border:2px solid rgba(107,142,120,.55);background:radial-gradient(circle at 30% 30%,#fff,rgba(220,232,223,.7));animation:monte linear infinite;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--texte)}
+.bulle .hanzi{font-size:1.15rem;font-weight:600;line-height:1.1;padding:0 4px}
+.bulle.grande{width:110px;height:110px}.bulle.grande .hanzi{font-size:.85rem}
+.bulle .emoji-bulle{font-size:2.2rem;line-height:1}
+.bulle.double{flex-direction:column;width:84px;height:84px}
+.bulle.double .emoji-bulle{font-size:1.6rem}.bulle.double .hanzi{font-size:1rem;line-height:1.1}
+.bulle.pop{opacity:0;transition:opacity .35s;pointer-events:none}
+@keyframes monte{from{transform:translateY(0)}to{transform:translateY(calc(-62vh - 130px))}}
+.memory{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.carte-mem{aspect-ratio:3/4;border-radius:16px;border:2px solid var(--bord);background:var(--carte);cursor:pointer;font-size:1.6rem;color:var(--texte)}
+.memory.trois-col{grid-template-columns:repeat(3,1fr)}
+.memory-cotes{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:12px}
+.memory-cotes>div{display:grid;gap:8px}
+.memory-cotes .carte-mem{aspect-ratio:auto;height:96px;min-height:0;font-size:2rem}
+.cote-titre{text-align:center;font-size:1.3rem;color:var(--doux)}
+.carte-mem .face{display:none}
+.carte-mem.ouverte .face{display:inline}
+.carte-mem.ouverte .dos{display:none}
+.carte-mem .dos{opacity:.45}
+.carte-mem .face.hanzi{font-size:1.1rem;font-weight:600;word-break:break-word;padding:0 2px}
+.carte-mem .face.emoji-geant{font-size:2.5rem}
+.carte-mem.trouvee{background:var(--ok);border-color:var(--sauge);animation:saute .5s}
+.vers-cache{background:var(--carte);border:1.5px solid var(--bord);border-radius:20px;padding:16px;text-align:center;margin-top:12px}
+.vers-cache .hanzi{font-size:1.6rem;line-height:1.5}
+.vers-cache .fr{margin-top:6px}
+.vers-cache.entier .hanzi{font-size:1.35rem;line-height:1.6}
+.vers-cache.entier .ligne-poeme{display:block}
+.vers-cache .langues{margin-top:10px}
+.trou{color:var(--terra);display:inline-block}
+.rempli{animation:saute .5s}
+.album{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.case{aspect-ratio:1;border-radius:50%;border:2px dashed var(--bord);display:flex;align-items:center;justify-content:center;font-size:2.4rem}
+.case.pleine{border-style:solid;background:var(--carte);cursor:pointer}
+.case.pleine:active{animation:saute .4s}
+.bilan{text-align:center;font-size:1.05rem;line-height:1.6;margin:-8px 0 18px;color:var(--texte)}
+.bilan b{color:var(--terra)}
+.carte-panda{background:var(--carte);border:1.5px solid var(--bord);border-radius:22px;padding:14px;text-align:center}
+.carte-panda .gros-panda{line-height:1.1;display:inline-block;transition:font-size .4s}
+.carte-panda .nom-stade{font-weight:600;font-size:1.1rem;margin-top:4px}
+.jauge{height:14px;border-radius:8px;background:var(--bord);overflow:hidden;margin:10px 6px 4px}
+.jauge span{display:block;height:100%;background:var(--sauge);border-radius:8px}
+.zone-raz{text-align:center;margin-top:26px}
+.parents{margin:14px 0 10px;background:var(--carte);border:1.5px solid var(--bord);border-radius:16px;padding:10px 14px}
+.parents summary{font-weight:700;cursor:pointer;font-size:1.05rem;padding:4px 0}
+.parents h4{margin:14px 0 6px;color:var(--sauge);font-size:.95rem}
+.parents table{width:100%;border-collapse:collapse;font-size:.85rem}
+.parents td{padding:5px 4px;border-top:1px solid var(--bord)}
+.parents td.n{text-align:center;white-space:nowrap}
+.parents .rate{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid var(--bord)}
+.parents .rate .hanzi{font-size:1.1rem;min-width:2.2em}
+.parents .rate button{margin-left:auto;border:none;background:none;font-size:1.3rem;cursor:pointer}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.badge{background:var(--carte);border:1.5px solid var(--bord);border-radius:14px;padding:8px 10px;display:flex;align-items:center;gap:8px;font-size:.85rem}
+.badge .med{font-size:1.8rem;width:34px;text-align:center}
+.badge.vide .med{opacity:.25;filter:grayscale(1)}
+.plus-bambou{position:fixed;font-size:1.6rem;font-weight:700;color:var(--sauge);pointer-events:none;z-index:30;animation:envol 1s forwards}
+@keyframes envol{to{transform:translateY(-70px);opacity:0}}
+.recompense{position:fixed;inset:0;background:rgba(250,247,240,.97);display:none;flex-direction:column;align-items:center;justify-content:center;z-index:20}
+.recompense.visible{display:flex}
+.sticker{font-size:8rem;animation:arrive .8s}
+.bravo{font-size:2.4rem;margin:10px 0 24px;color:var(--terra)}
+@keyframes arrive{0%{transform:scale(0) rotate(-30deg)}60%{transform:scale(1.2) rotate(8deg)}100%{transform:scale(1)}}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--carte);border-top:1.5px solid var(--bord);display:flex;justify-content:center;padding:6px 0 calc(6px + env(safe-area-inset-bottom));z-index:10}
+nav button{flex:1;max-width:170px;background:none;border:none;font-size:1.9rem;padding:6px 0;cursor:pointer;border-radius:14px;opacity:.45}
+nav button.active{opacity:1;background:var(--bg)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-lecon">
+    <button class="btn-icone" id="lecon-prec" title="Leçon précédente">◀️</button>
+    <select id="choix-lecon" aria-label="Leçon"></select>
+    <button class="btn-icone" id="lecon-suiv" title="Leçon suivante">▶️</button>
+  </div>
+  <div class="outils">
+    <button class="btn-icone" id="btn-lent" title="Voix lente">🐢</button>
+    <button class="btn-icone" id="btn-rapide" title="Voix plus rapide">🐇</button>
+    <button class="btn-icone on" id="btn-aide" title="Afficher le français">👁️</button>
+    <button class="btn-icone" id="btn-reglages" title="Réglages">⚙️</button>
+  </div>
+</header>
+
+<div id="reglages" class="panneau">
+  <b>Consignes des jeux</b>
+  <div class="choix-consignes"><button class="petit-btn" data-c="fr">🇫🇷 en français</button><button class="petit-btn" data-c="en">🇬🇧 en anglais</button></div>
+  <br><button id="maj-appli" class="petit-btn">🔄 Mettre à jour l'appli</button>
+  <br><button class="petit-btn" style="margin-top:14px" onclick="ouvrirParents()">👪 Pour les parents</button>
+  <p class="note" id="version-appli">Version du 10/12, 15h30</p>
+</div>
+
+<section id="mots" class="section visible">
+  <div class="barre"><button class="gros-btn" onclick="tousLesMots()">▶️<small>Tous les mots</small></button></div>
+  <div class="grille" id="grille-mots"></div>
+  <div id="bloc-vocab">
+    <h3 class="sous-titre">💬 Les phrases à retenir</h3>
+    <div class="barre"><button class="gros-btn" onclick="toutLeVocab()">▶️<small>Toutes les phrases</small></button></div>
+    <div class="grille" id="grille-vocab"></div>
+  </div>
+</section>
+
+<section id="ecrire" class="section">
+  <h2 id="titre-ecrire">✍️ J'écris les lettres</h2>
+  <div class="choix-car" id="choix-car"></div>
+  <div class="info-car" id="info-car"></div>
+  <div class="cadre-ecrire"><div id="tableau"></div></div>
+  <div class="barre">
+    <button class="gros-btn" onclick="regarderTraits()">👀<small>Regarder</small></button>
+    <button class="gros-btn" onclick="aToiEcrire()">✍️<small>À toi</small></button>
+    <button class="gros-btn" onclick="carSuivant()">➡️<small>Suivant</small></button>
+  </div>
+</section>
+
+<section id="poeme" class="section">
+  <h2 id="titre-poeme"></h2>
+  <h3 class="sous-titre">🧩 D'abord, les petits morceaux</h3>
+  <div class="barre">
+    <button class="gros-btn" onclick="ecouterMorceaux()">▶️<small>Écouter</small></button>
+    <button class="gros-btn" onclick="repeteMorceaux()">🗣️<small>Répète</small></button>
+    <button class="gros-btn" onclick="stopTout()">⏹️<small>Stop</small></button>
+  </div>
+  <div class="grille" id="grille-morceaux"></div>
+  <h3 class="sous-titre">🎶 Puis la chanson entière</h3>
+  <div class="barre">
+    <button class="gros-btn" onclick="toutEcouter()">▶️<small>Écouter</small></button>
+    <button class="gros-btn" onclick="repeteApresMoi()">🗣️<small>Répète</small></button>
+    <button class="gros-btn" onclick="choisirNiveau('cache')">🧩<small>Mot caché</small></button>
+    <button class="gros-btn" onclick="stopTout()">⏹️<small>Stop</small></button>
+  </div>
+  <div id="liste-vers"></div>
+</section>
+
+<section id="jeux" class="section">
+  <div class="menu-jeux">
+    <button class="tuile" onclick="choisirNiveauEcoute()"><span>🧸</span><small>Nourris l'ourson</small></button>
+    <button class="tuile" onclick="choisirNiveau('memory')"><span>🃏</span><small>Memory</small></button>
+    <button class="tuile" onclick="choisirNiveau('bulles')"><span>🫧</span><small>Les bulles</small></button>
+    <button class="tuile" onclick="choisirNiveau('cache')"><span>🧩</span><small>Mot caché de la chanson</small></button>
+  </div>
+</section>
+
+<section id="jeu" class="section">
+  <div class="jeu-haut">
+    <button class="btn-icone" onclick="aller('jeux')">⬅️</button>
+    <div id="points" class="points"></div>
+    <div style="display:flex;gap:6px"><button class="btn-icone" id="btn-consigne" onclick="direConsigne()" title="Réécouter la consigne">❓</button><button class="btn-icone" onclick="rejouerSon()" title="Réécouter le mot">🔊</button></div>
+  </div>
+  <div id="zone-jeu"></div>
+</section>
+
+<section id="album" class="section">
+  <h2>📒 Mon album</h2>
+  <div id="mon-panda" class="carte-panda"></div>
+  <h3 class="sous-titre">🏅 Mes badges</h3>
+  <div id="grille-badges" class="badges"></div>
+  <h3 class="sous-titre">⭐ Mes autocollants</h3>
+  <div id="grille-album" class="album"></div>
+  <div class="zone-raz"><button id="raz-recompenses" class="petit-btn" onclick="remettreAZero()">🧹 Remettre les récompenses à zéro</button>
+  <p class="note" id="raz-info"></p></div>
+  <details class="parents" id="parents">
+    <summary>👪 Pour les parents</summary>
+    <div id="contenu-parents"></div>
+  </details>
+</section>
+
+<div id="a-toi" class="a-toi">🎤 À toi !</div>
+
+<div id="recompense" class="recompense">
+  <div class="sticker" id="sticker"></div>
+  <div class="bravo">Well done!</div>
+  <div id="bilan" class="bilan"></div>
+  <div class="barre">
+    <button class="gros-btn" onclick="rejouer()">🔁</button>
+    <button class="gros-btn" onclick="fermerRecompense()">🏠</button>
+  </div>
+</div>
+
+<nav>
+  <button data-s="mots" class="active">🔤</button>
+  <button data-s="ecrire">✍️</button>
+  <button data-s="poeme">🎶</button>
+  <button data-s="jeux">🎲</button>
+  <button data-s="album">📒</button>
+</nav>
+
+<script>
+// LES LEÇONS (fabriquées par outils/construire.py à partir des fiches)
+const LECONS = [{"titre": "Alphabet · L'alphabet", "semaines": "1-4", "mots": [{"en": "apple", "fr": "pomme", "emoji": "🍎", "semaine": 1, "lettre": "A"}, {"en": "boy", "fr": "garçon", "emoji": "👦", "semaine": 1, "lettre": "B"}, {"en": "cat", "fr": "chat", "emoji": "🐱", "semaine": 1, "lettre": "C"}, {"en": "dog", "fr": "chien", "emoji": "🐶", "semaine": 1, "lettre": "D"}, {"en": "egg", "fr": "œuf", "emoji": "🥚", "semaine": 1, "lettre": "E"}, {"en": "flower", "fr": "fleur", "emoji": "🌼", "semaine": 1, "lettre": "F"}, {"en": "girl", "fr": "fille", "emoji": "👧", "semaine": 1, "lettre": "G"}, {"en": "hat", "fr": "chapeau", "emoji": "🎩", "semaine": 2, "lettre": "H"}, {"en": "ice cream", "fr": "glace", "emoji": "🍦", "semaine": 2, "lettre": "I"}, {"en": "joy", "fr": "joie", "emoji": "😄", "semaine": 2, "lettre": "J"}, {"en": "kite", "fr": "cerf-volant", "emoji": "🪁", "semaine": 2, "lettre": "K"}, {"en": "lion", "fr": "lion", "emoji": "🦁", "semaine": 2, "lettre": "L"}, {"en": "mango", "fr": "mangue", "emoji": "🥭", "semaine": 2, "lettre": "M"}, {"en": "nose", "fr": "nez", "emoji": "👃", "semaine": 2, "lettre": "N"}, {"en": "octopus", "fr": "pieuvre", "emoji": "🐙", "semaine": 3, "lettre": "O"}, {"en": "pig", "fr": "cochon", "emoji": "🐷", "semaine": 3, "lettre": "P"}, {"en": "queen", "fr": "reine", "emoji": "👸", "semaine": 3, "lettre": "Q"}, {"en": "rabbit", "fr": "lapin", "emoji": "🐰", "semaine": 3, "lettre": "R"}, {"en": "sun", "fr": "soleil", "emoji": "☀️", "semaine": 3, "lettre": "S"}, {"en": "turtle", "fr": "tortue", "emoji": "🐢", "semaine": 3, "lettre": "T"}, {"en": "umbrella", "fr": "parapluie", "emoji": "☂️", "semaine": 4, "lettre": "U"}, {"en": "volcano", "fr": "volcan", "emoji": "🌋", "semaine": 4, "lettre": "V"}, {"en": "watermelon", "fr": "pastèque", "emoji": "🍉", "semaine": 4, "lettre": "W"}, {"en": "X-ray", "fr": "radiographie", "emoji": "🩻", "semaine": 4, "lettre": "X"}, {"en": "yoga", "fr": "yoga", "emoji": "🧘", "semaine": 4, "lettre": "Y"}, {"en": "zebra", "fr": "zèbre", "emoji": "🦓", "semaine": 4, "lettre": "Z"}], "phrases": [], "poeme": {"titre": "🎶 The ABC Song", "origine": "traditionnelle", "lignes": [{"en": "A B C D E F G,", "fr": "A B C D E F G,", "emoji": "🔤", "morceaux": [["A B C D", "A B C D"], ["E F G", "E F G"]]}, {"en": "H I J K L M N O P,", "fr": "H I J K L M N O P,", "emoji": "🔤", "morceaux": [["H I J K", "H I J K"], ["L M N O P", "L M N O P"]]}, {"en": "Q R S, T U V,", "fr": "Q R S, T U V,", "emoji": "🔤", "morceaux": [["Q R S", "Q R S"], ["T U V", "T U V"]]}, {"en": "W X, Y and Z.", "fr": "W X, Y et Z.", "emoji": "🔤", "morceaux": [["W X", "W X"], ["Y and Z", "Y et Z"]]}, {"en": "Now I know my ABCs,", "fr": "Maintenant je connais mon alphabet,", "emoji": "😊", "morceaux": [["Now I know", "Maintenant je connais"], ["my ABCs", "mon alphabet"]]}, {"en": "Next time won't you sing with me?", "fr": "La prochaine fois, tu chantes avec moi ?", "emoji": "🎶", "morceaux": [["Next time", "La prochaine fois"], ["sing with me", "chante avec moi"]]}]}}, {"titre": "Numbers · Les nombres", "semaines": "5-7", "mots": [{"en": "one", "fr": "un", "emoji": "1️⃣", "semaine": 5}, {"en": "two", "fr": "deux", "emoji": "2️⃣", "semaine": 5}, {"en": "three", "fr": "trois", "emoji": "3️⃣", "semaine": 5}, {"en": "four", "fr": "quatre", "emoji": "4️⃣", "semaine": 5}, {"en": "five", "fr": "cinq", "emoji": "5️⃣", "semaine": 6}, {"en": "six", "fr": "six", "emoji": "6️⃣", "semaine": 6}, {"en": "seven", "fr": "sept", "emoji": "7️⃣", "semaine": 6}, {"en": "eight", "fr": "huit", "emoji": "8️⃣", "semaine": 7}, {"en": "nine", "fr": "neuf", "emoji": "9️⃣", "semaine": 7}, {"en": "ten", "fr": "dix", "emoji": "🔟", "semaine": 7}], "phrases": [{"en": "How old are you?", "fr": "Quel âge as-tu ?", "emoji": "🎂❓", "semaine": 5}, {"en": "I am five years old.", "fr": "J'ai cinq ans.", "emoji": "🎂5️⃣", "semaine": 5}, {"en": "How many books are there?", "fr": "Combien y a-t-il de livres ?", "emoji": "📚❓", "semaine": 6}, {"en": "There are eight books.", "fr": "Il y a huit livres.", "emoji": "📚8️⃣", "semaine": 6}, {"en": "Count your fingers!", "fr": "Compte tes doigts !", "emoji": "🖐️🖐️", "semaine": 7}, {"en": "I have ten fingers.", "fr": "J'ai dix doigts.", "emoji": "🔟🖐️", "semaine": 7}], "poeme": {"titre": "🎶 Ten Little Fingers", "origine": "traditionnelle", "lignes": [{"en": "One little, two little, three little fingers,", "fr": "Un petit, deux petits, trois petits doigts,", "emoji": "1️⃣2️⃣3️⃣", "morceaux": [["one little", "un petit"], ["two little", "deux petits"], ["three little fingers", "trois petits doigts"]]}, {"en": "Four little, five little, six little fingers,", "fr": "Quatre petits, cinq petits, six petits doigts,", "emoji": "4️⃣5️⃣6️⃣", "morceaux": [["four little", "quatre petits"], ["five little", "cinq petits"], ["six little fingers", "six petits doigts"]]}, {"en": "Seven little, eight little, nine little fingers,", "fr": "Sept petits, huit petits, neuf petits doigts,", "emoji": "7️⃣8️⃣9️⃣", "morceaux": [["seven little", "sept petits"], ["eight little", "huit petits"], ["nine little fingers", "neuf petits doigts"]]}, {"en": "Ten little fingers on my hands!", "fr": "Dix petits doigts sur mes mains !", "emoji": "🔟✋", "morceaux": [["ten little fingers", "dix petits doigts"], ["on my hands", "sur mes mains"]]}]}}, {"titre": "Colours · Les couleurs", "semaines": "8-9", "mots": [{"en": "red", "fr": "rouge", "emoji": "🔴", "semaine": 8}, {"en": "orange", "fr": "orange", "emoji": "🟠", "semaine": 8}, {"en": "yellow", "fr": "jaune", "emoji": "🟡", "semaine": 8}, {"en": "green", "fr": "vert", "emoji": "🟢", "semaine": 8}, {"en": "blue", "fr": "bleu", "emoji": "🔵", "semaine": 8}, {"en": "purple", "fr": "violet", "emoji": "🟣", "semaine": 9}, {"en": "pink", "fr": "rose", "emoji": "🩷", "semaine": 9}, {"en": "brown", "fr": "marron", "emoji": "🟤", "semaine": 9}, {"en": "white", "fr": "blanc", "emoji": "⚪", "semaine": 9}, {"en": "black", "fr": "noir", "emoji": "⚫", "semaine": 9}], "phrases": [{"en": "What colour is the sky?", "fr": "De quelle couleur est le ciel ?", "emoji": "🌤️❓", "semaine": 8}, {"en": "It's blue.", "fr": "Il est bleu.", "emoji": "🔵", "semaine": 8}, {"en": "What is your favorite colour?", "fr": "Quelle est ta couleur préférée ?", "emoji": "🎨❓", "semaine": 9}, {"en": "My favorite colour is red.", "fr": "Ma couleur préférée est le rouge.", "emoji": "❤️🔴", "semaine": 9}], "poeme": {"titre": "🎶 Rainbow Colours", "origine": "comptine de l'appli", "lignes": [{"en": "Red and orange, yellow and green,", "fr": "Rouge et orange, jaune et vert,", "emoji": "🔴🟠🟡🟢", "morceaux": [["red and orange", "rouge et orange"], ["yellow and green", "jaune et vert"]]}, {"en": "Blue and purple, the rainbow is seen!", "fr": "Bleu et violet, voici l'arc-en-ciel !", "emoji": "🔵🟣🌈", "morceaux": [["blue and purple", "bleu et violet"], ["the rainbow", "l'arc-en-ciel"]]}, {"en": "Pink and brown, black and white,", "fr": "Rose et marron, noir et blanc,", "emoji": "🩷🟤⚫⚪", "morceaux": [["pink and brown", "rose et marron"], ["black and white", "noir et blanc"]]}, {"en": "I love colours, shining bright!", "fr": "J'aime les couleurs qui brillent !", "emoji": "🎨✨", "morceaux": [["I love colours", "j'aime les couleurs"], ["shining bright", "qui brillent fort"]]}]}}, {"titre": "Family · La famille", "semaines": "10-11", "mots": [{"en": "mother", "fr": "mère", "emoji": "👩", "semaine": 10}, {"en": "father", "fr": "père", "emoji": "👨", "semaine": 10}, {"en": "brother", "fr": "frère", "emoji": "👦", "semaine": 10}, {"en": "sister", "fr": "sœur", "emoji": "👧", "semaine": 10}, {"en": "grandfather", "fr": "grand-père", "emoji": "👴", "semaine": 10}, {"en": "grandmother", "fr": "grand-mère", "emoji": "👵", "semaine": 11}, {"en": "aunt", "fr": "tante", "emoji": "👩‍🦰", "semaine": 11}, {"en": "uncle", "fr": "oncle", "emoji": "🧔", "semaine": 11}, {"en": "cousin", "fr": "cousin / cousine", "emoji": "🧒", "semaine": 11}, {"en": "family", "fr": "famille", "emoji": "👨‍👩‍👧‍👦", "semaine": 11}], "phrases": [{"en": "I love my family!", "fr": "J'aime ma famille !", "emoji": "❤️👨‍👩‍👧‍👦", "semaine": 10}, {"en": "My family is small.", "fr": "Ma famille est petite.", "emoji": "👨‍👩‍👧", "semaine": 11}], "poeme": {"titre": "🎶 This Is My Family", "origine": "comptine de l'appli", "lignes": [{"en": "This is my mother, this is my father,", "fr": "Voici ma mère, voici mon père,", "emoji": "👩👨", "morceaux": [["this is my mother", "voici ma mère"], ["this is my father", "voici mon père"]]}, {"en": "This is my sister, this is my brother,", "fr": "Voici ma sœur, voici mon frère,", "emoji": "👧👦", "morceaux": [["this is my sister", "voici ma sœur"], ["this is my brother", "voici mon frère"]]}, {"en": "Grandmother, grandfather, aunt and uncle,", "fr": "Grand-mère, grand-père, tante et oncle,", "emoji": "👵👴🧔", "morceaux": [["grandmother, grandfather", "grand-mère, grand-père"], ["aunt and uncle", "tante et oncle"]]}, {"en": "I love my family!", "fr": "J'aime ma famille !", "emoji": "❤️👨‍👩‍👧‍👦", "morceaux": [["I love", "j'aime"], ["my family", "ma famille"]]}]}}, {"titre": "Animals · Les animaux", "semaines": "12-13", "mots": [{"en": "dog", "fr": "chien", "emoji": "🐶", "semaine": 12}, {"en": "cat", "fr": "chat", "emoji": "🐱", "semaine": 12}, {"en": "rabbit", "fr": "lapin", "emoji": "🐰", "semaine": 12}, {"en": "bird", "fr": "oiseau", "emoji": "🐦", "semaine": 12}, {"en": "cow", "fr": "vache", "emoji": "🐮", "semaine": 12}, {"en": "horse", "fr": "cheval", "emoji": "🐴", "semaine": 13}, {"en": "pig", "fr": "cochon", "emoji": "🐷", "semaine": 13}, {"en": "duck", "fr": "canard", "emoji": "🦆", "semaine": 13}, {"en": "sheep", "fr": "mouton", "emoji": "🐑", "semaine": 13}, {"en": "chicken", "fr": "poulet", "emoji": "🐔", "semaine": 13}], "phrases": [{"en": "The cat says \"meow\".", "fr": "Le chat fait « miaou ».", "emoji": "🐱💬", "semaine": 12}, {"en": "A rabbit likes to hop!", "fr": "Le lapin aime sauter !", "emoji": "🐰", "semaine": 12}, {"en": "I see a bird flying in the sky.", "fr": "Je vois un oiseau voler dans le ciel.", "emoji": "🐦☁️", "semaine": 12}, {"en": "What is your favorite animal?", "fr": "Quel est ton animal préféré ?", "emoji": "🐾❓", "semaine": 13}, {"en": "My favorite animal is a rabbit.", "fr": "Mon animal préféré est le lapin.", "emoji": "❤️🐾", "semaine": 13}], "poeme": {"titre": "🎶 Old MacDonald", "origine": "traditionnelle", "lignes": [{"en": "Old MacDonald had a farm,", "fr": "Le vieux MacDonald avait une ferme,", "emoji": "👴🚜", "morceaux": [["Old MacDonald", "le vieux MacDonald"], ["had a farm", "avait une ferme"]]}, {"en": "E-I-E-I-O!", "fr": "I-A-I-A-O !", "emoji": "🎶", "morceaux": [["E-I-E-I-O", "I-A-I-A-O"]]}, {"en": "And on his farm he had a cow,", "fr": "Et dans sa ferme il avait une vache,", "emoji": "🐮", "morceaux": [["on his farm", "dans sa ferme"], ["he had a cow", "il avait une vache"]]}, {"en": "With a moo moo here and a moo moo there,", "fr": "Avec un meuh meuh ici et un meuh meuh là,", "emoji": "🐮👈👉", "morceaux": [["a moo moo here", "un meuh meuh ici"], ["a moo moo there", "un meuh meuh là"]]}, {"en": "Here a moo, there a moo, everywhere a moo moo,", "fr": "Ici un meuh, là un meuh, partout des meuh meuh,", "emoji": "🐮🐮🐮", "morceaux": [["here a moo", "ici un meuh"], ["there a moo", "là un meuh"], ["everywhere", "partout"]]}, {"en": "Old MacDonald had a farm, E-I-E-I-O!", "fr": "Le vieux MacDonald avait une ferme, I-A-I-A-O !", "emoji": "👴🚜", "morceaux": [["had a farm", "avait une ferme"], ["E-I-E-I-O", "I-A-I-A-O"]]}]}}, {"titre": "Fruit · Les fruits", "semaines": "14-16", "mots": [{"en": "apple", "fr": "pomme", "emoji": "🍎", "semaine": 14}, {"en": "pear", "fr": "poire", "emoji": "🍐", "semaine": 14}, {"en": "cherry", "fr": "cerise", "emoji": "🍒", "semaine": 14}, {"en": "mango", "fr": "mangue", "emoji": "🥭", "semaine": 14}, {"en": "grapes", "fr": "raisins", "emoji": "🍇", "semaine": 15}, {"en": "berries", "fr": "baies", "emoji": "🫐", "semaine": 15}, {"en": "strawberry", "fr": "fraise", "emoji": "🍓", "semaine": 15}, {"en": "banana", "fr": "banane", "emoji": "🍌", "semaine": 16}, {"en": "orange", "fr": "orange", "emoji": "🍊", "semaine": 16}, {"en": "watermelon", "fr": "pastèque", "emoji": "🍉", "semaine": 16}], "phrases": [{"en": "What fruit do you like?", "fr": "Quel fruit aimes-tu ?", "emoji": "🍓❓", "semaine": 14}, {"en": "I like cherries and bananas.", "fr": "J'aime les cerises et les bananes.", "emoji": "🍒🍌", "semaine": 14}, {"en": "What colour are strawberries?", "fr": "De quelle couleur sont les fraises ?", "emoji": "🍓🎨", "semaine": 15}, {"en": "They are red.", "fr": "Elles sont rouges.", "emoji": "🔴", "semaine": 15}, {"en": "Which fruit tastes sweet?", "fr": "Quel fruit est sucré ?", "emoji": "🍯🍉", "semaine": 16}, {"en": "Which fruit tastes sour?", "fr": "Quel fruit est acide ?", "emoji": "🍋", "semaine": 16}], "poeme": {"titre": "🎶 I Eat Fruit", "origine": "comptine de l'appli", "lignes": [{"en": "I eat apples, I eat pears,", "fr": "Je mange des pommes, je mange des poires,", "emoji": "🍎🍐", "morceaux": [["I eat apples", "je mange des pommes"], ["I eat pears", "je mange des poires"]]}, {"en": "Cherries, mangoes, yum yum yum!", "fr": "Des cerises, des mangues, miam miam miam !", "emoji": "🍒🥭😋", "morceaux": [["cherries, mangoes", "des cerises, des mangues"], ["yum yum yum", "miam miam miam"]]}, {"en": "Bananas, oranges, grapes and more,", "fr": "Des bananes, des oranges, du raisin et plus encore,", "emoji": "🍌🍊🍇", "morceaux": [["bananas, oranges", "des bananes, des oranges"], ["grapes and more", "du raisin et plus encore"]]}, {"en": "I eat fruit, I love fruit!", "fr": "Je mange des fruits, j'aime les fruits !", "emoji": "🍉❤️", "morceaux": [["I eat fruit", "je mange des fruits"], ["I love fruit", "j'aime les fruits"]]}]}}, {"titre": "Body Part · Le corps", "semaines": "17-20", "mots": [{"en": "head", "fr": "tête", "emoji": "🧑", "semaine": 17}, {"en": "eyes", "fr": "yeux", "emoji": "👀", "semaine": 17}, {"en": "ears", "fr": "oreilles", "emoji": "👂", "semaine": 17}, {"en": "nose", "fr": "nez", "emoji": "👃", "semaine": 18}, {"en": "mouth", "fr": "bouche", "emoji": "👄", "semaine": 18}, {"en": "shoulder", "fr": "épaule", "emoji": "🤷", "semaine": 18}, {"en": "hand", "fr": "main", "emoji": "✋", "semaine": 19}, {"en": "finger", "fr": "doigt", "emoji": "☝️", "semaine": 19}, {"en": "arm", "fr": "bras", "emoji": "💪", "semaine": 19}, {"en": "leg", "fr": "jambe", "emoji": "🦵", "semaine": 20}, {"en": "knee", "fr": "genou", "emoji": "🧎", "semaine": 20}, {"en": "toe", "fr": "orteil", "emoji": "🦶", "semaine": 20}], "phrases": [], "poeme": {"titre": "🎶 Head, Shoulders, Knees and Toes", "origine": "traditionnelle", "lignes": [{"en": "Head, shoulders, knees and toes, knees and toes,", "fr": "Tête, épaules, genoux et orteils, genoux et orteils,", "emoji": "🧑🤷🧎🦶", "morceaux": [["head, shoulders", "tête, épaules"], ["knees and toes", "genoux et orteils"]]}, {"en": "Head, shoulders, knees and toes, knees and toes,", "fr": "Tête, épaules, genoux et orteils, genoux et orteils,", "emoji": "🧑🤷🧎🦶", "morceaux": []}, {"en": "And eyes and ears and mouth and nose,", "fr": "Et les yeux, les oreilles, la bouche et le nez,", "emoji": "👀👂👄👃", "morceaux": [["eyes and ears", "les yeux et les oreilles"], ["mouth and nose", "la bouche et le nez"]]}, {"en": "Head, shoulders, knees and toes, knees and toes!", "fr": "Tête, épaules, genoux et orteils, genoux et orteils !", "emoji": "🧑🤷🧎🦶", "morceaux": []}]}}, {"titre": "Weather · La météo", "semaines": "21-23", "mots": [{"en": "sunny", "fr": "ensoleillé", "emoji": "☀️", "semaine": 21}, {"en": "cloudy", "fr": "nuageux", "emoji": "☁️", "semaine": 21}, {"en": "rainy", "fr": "pluvieux", "emoji": "🌧️", "semaine": 21}, {"en": "windy", "fr": "venteux", "emoji": "💨", "semaine": 21}, {"en": "stormy", "fr": "orageux", "emoji": "⛈️", "semaine": 22}, {"en": "snowy", "fr": "neigeux", "emoji": "❄️", "semaine": 22}, {"en": "foggy", "fr": "brumeux", "emoji": "🌫️", "semaine": 22}, {"en": "hot", "fr": "chaud", "emoji": "🥵", "semaine": 23}, {"en": "cold", "fr": "froid", "emoji": "🥶", "semaine": 23}, {"en": "rainbow", "fr": "arc-en-ciel", "emoji": "🌈", "semaine": 23}], "phrases": [{"en": "What is the weather like?", "fr": "Quel temps fait-il ?", "emoji": "🌦️❓", "semaine": 21}, {"en": "It's sunny.", "fr": "Il y a du soleil.", "emoji": "☀️", "semaine": 21}, {"en": "It's cloudy.", "fr": "Il y a des nuages.", "emoji": "☁️", "semaine": 21}, {"en": "It's rainy.", "fr": "Il pleut.", "emoji": "🌧️", "semaine": 21}, {"en": "It's windy.", "fr": "Il y a du vent.", "emoji": "💨", "semaine": 22}, {"en": "It's stormy.", "fr": "Il y a de l'orage.", "emoji": "⛈️", "semaine": 22}, {"en": "It's snowy.", "fr": "Il neige.", "emoji": "❄️", "semaine": 22}, {"en": "It's foggy.", "fr": "Il y a du brouillard.", "emoji": "🌫️", "semaine": 23}, {"en": "How's the weather? It's sunny today.", "fr": "Quel temps fait-il ? Il y a du soleil aujourd'hui.", "emoji": "☀️😊", "semaine": 23}], "poeme": {"titre": "🎶 How's the Weather?", "origine": "comptine de l'appli", "lignes": [{"en": "How's the weather, how's the weather today?", "fr": "Quel temps fait-il, quel temps fait-il aujourd'hui ?", "emoji": "🌦️❓", "morceaux": [["how's the weather", "quel temps fait-il"], ["today", "aujourd'hui"]]}, {"en": "It's sunny, it's sunny, let's go out and play!", "fr": "Il fait soleil, il fait soleil, allons jouer dehors !", "emoji": "☀️😊", "morceaux": [["it's sunny", "il fait soleil"], ["let's go out and play", "allons jouer dehors"]]}, {"en": "It's cloudy, it's rainy, it's windy, it's snowy,", "fr": "Il y a des nuages, il pleut, il y a du vent, il neige,", "emoji": "☁️🌧️💨❄️", "morceaux": [["it's cloudy", "il y a des nuages"], ["it's rainy", "il pleut"], ["it's windy", "il y a du vent"], ["it's snowy", "il neige"]]}, {"en": "Look up, look up, there's a rainbow!", "fr": "Regarde en haut, regarde, il y a un arc-en-ciel !", "emoji": "👀🌈", "morceaux": [["look up", "regarde en haut"], ["there's a rainbow", "il y a un arc-en-ciel"]]}]}}, {"titre": "Feelings · Les émotions", "semaines": "24-27", "mots": [{"en": "happy", "fr": "content", "emoji": "😊", "semaine": 24}, {"en": "sad", "fr": "triste", "emoji": "😢", "semaine": 24}, {"en": "angry", "fr": "en colère", "emoji": "😠", "semaine": 24}, {"en": "hungry", "fr": "qui a faim", "emoji": "🍽️", "semaine": 25}, {"en": "sleepy", "fr": "qui a sommeil", "emoji": "😴", "semaine": 25}, {"en": "tired", "fr": "fatigué", "emoji": "🥱", "semaine": 25}, {"en": "surprised", "fr": "surpris", "emoji": "😲", "semaine": 26}, {"en": "fine", "fr": "bien", "emoji": "👍", "semaine": 26}, {"en": "hot", "fr": "chaud", "emoji": "🥵", "semaine": 27}, {"en": "cold", "fr": "froid", "emoji": "🥶", "semaine": 27}], "phrases": [{"en": "How are you?", "fr": "Comment vas-tu ?", "emoji": "🙂❓", "semaine": 24}, {"en": "I am fine, thank you.", "fr": "Je vais bien, merci.", "emoji": "👍", "semaine": 24}, {"en": "I am tired, I want to go to sleep.", "fr": "Je suis fatigué, je veux aller dormir.", "emoji": "🥱🛏️", "semaine": 25}, {"en": "Surprised, thank you for the surprise party.", "fr": "Surpris, merci pour la fête surprise.", "emoji": "😲🎉", "semaine": 26}, {"en": "I am hungry, when will we eat?", "fr": "J'ai faim, quand mange-t-on ?", "emoji": "🍽️❓", "semaine": 27}], "poeme": {"titre": "🎶 Feelings", "origine": "comptine de l'appli", "lignes": [{"en": "When I'm happy, I smile, I smile,", "fr": "Quand je suis content, je souris, je souris,", "emoji": "😊", "morceaux": [["when I'm happy", "quand je suis content"], ["I smile", "je souris"]]}, {"en": "When I'm sad, I cry, I cry,", "fr": "Quand je suis triste, je pleure, je pleure,", "emoji": "😢", "morceaux": [["when I'm sad", "quand je suis triste"], ["I cry", "je pleure"]]}, {"en": "When I'm angry, I stamp my feet,", "fr": "Quand je suis en colère, je tape des pieds,", "emoji": "😠🦶", "morceaux": [["when I'm angry", "quand je suis en colère"], ["I stamp my feet", "je tape des pieds"]]}, {"en": "When I'm sleepy, I say good night!", "fr": "Quand j'ai sommeil, je dis bonne nuit !", "emoji": "😴🌙", "morceaux": [["when I'm sleepy", "quand j'ai sommeil"], ["good night", "bonne nuit"]]}]}}, {"titre": "Days of the week · Les jours de la semaine", "semaines": "28-30", "mots": [{"en": "Monday", "fr": "lundi", "emoji": "1️⃣", "semaine": 28}, {"en": "Tuesday", "fr": "mardi", "emoji": "2️⃣", "semaine": 28}, {"en": "Wednesday", "fr": "mercredi", "emoji": "3️⃣", "semaine": 28}, {"en": "Thursday", "fr": "jeudi", "emoji": "4️⃣", "semaine": 29}, {"en": "Friday", "fr": "vendredi", "emoji": "5️⃣", "semaine": 29}, {"en": "Saturday", "fr": "samedi", "emoji": "6️⃣", "semaine": 29}, {"en": "Sunday", "fr": "dimanche", "emoji": "7️⃣", "semaine": 30}, {"en": "day", "fr": "jour", "emoji": "🌞", "semaine": 30}, {"en": "week", "fr": "semaine", "emoji": "📆", "semaine": 30}], "phrases": [{"en": "What day is it today?", "fr": "Quel jour sommes-nous aujourd'hui ?", "emoji": "📅❓", "semaine": 28}, {"en": "It's Friday.", "fr": "C'est vendredi.", "emoji": "5️⃣", "semaine": 28}, {"en": "The weekend is Saturday and Sunday.", "fr": "Le week-end, c'est samedi et dimanche.", "emoji": "6️⃣7️⃣", "semaine": 29}, {"en": "The day after Monday is Tuesday.", "fr": "Le jour après lundi, c'est mardi.", "emoji": "1️⃣➡️2️⃣", "semaine": 30}], "poeme": {"titre": "🎶 Days of the Week", "origine": "comptine de l'appli", "lignes": [{"en": "Monday, Tuesday, Wednesday,", "fr": "Lundi, mardi, mercredi,", "emoji": "1️⃣2️⃣3️⃣", "morceaux": [["Monday", "lundi"], ["Tuesday", "mardi"], ["Wednesday", "mercredi"]]}, {"en": "Thursday, Friday too,", "fr": "Jeudi, vendredi aussi,", "emoji": "4️⃣5️⃣", "morceaux": [["Thursday", "jeudi"], ["Friday too", "vendredi aussi"]]}, {"en": "Saturday and Sunday,", "fr": "Samedi et dimanche,", "emoji": "6️⃣7️⃣", "morceaux": [["Saturday", "samedi"], ["and Sunday", "et dimanche"]]}, {"en": "Seven days for me and you!", "fr": "Sept jours pour moi et toi !", "emoji": "7️⃣🧸", "morceaux": [["seven days", "sept jours"], ["for me and you", "pour moi et toi"]]}]}}];
+
+const AUTOCOLLANTS = ["🧸","🐻","🐰","🦊","🐸","🐢","🐙","🦋","🐳","🦉","🐨","🦁","🐧","🐞","🦄","🐝","🍓","🧁","🍯","🎈","🌈","☂️","⭐","🚂"];
+
+// =========================================================================
+// MOTEUR (pas besoin de modifier en dessous)
+// =========================================================================
+// Tout est rangé à part de l'appli de chinois : préfixe « anglais_ », base « petitours-anglais-voix », caches « anglais-… »
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('anglais_' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('anglais_' + k, JSON.stringify(v)); } catch (e) {} }
+};
+const etat = { lecon: store.get('lecon', 0), lent: false, consignes: store.get('consignes', 'fr'), rapide: store.get('rapide', false), aide: store.get('aide', true), album: store.get('album', []), miel: store.get('miel', 0), badges: store.get('badges', {}), source: store.get('source', 'mots') };
+const L = () => LECONS[etat.lecon];
+const hasard = a => a[Math.floor(Math.random() * a.length)];
+const melanger = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const MOT_RE = /[A-Za-z][A-Za-z']*(?:-[A-Za-z']+)*/g;
+const estMot = c => /^[A-Za-z]/.test(c);
+const motsDe = t => t.match(MOT_RE) || [];
+const long = t => (t || '').length > 11 ? ' long' : '';
+const ERREUR = "Oups, tu t'es trompée. Ça, c'est :";
+
+// ---------- Voix (uniquement les voix Microsoft Azure enregistrées dans sons/) ----------
+// anglais : en-GB Sonia ; français : Vivienne. Jamais la voix du téléphone.
+let jeton = 0, audioEnCours = null;
+const SONS = new Set(["en_0039e89b", "en_011decbc", "en_021e3a39", "en_03459063", "en_04187fa9", "en_05bf6449", "en_064f51bf", "en_066ca6d1", "en_06745c07", "en_06c4fa49", "en_07cc25f4", "en_08b9f53d", "en_09656861", "en_09a31dd0", "en_0a733480", "en_0aa9a0ae", "en_0aabb34d", "en_0c4afe69", "en_0c6175c1", "en_0cce43bc", "en_0d3a336a", "en_0d595846", "en_0e68b936", "en_0e74ffd5", "en_0f29c2a6", "en_0f89d2b2", "en_0fd35a1b", "en_10bc2abf", "en_10f5d87c", "en_11a747ef", "en_1484a0bc", "en_1517bb00", "en_15d2601e", "en_16266f55", "en_17ad8b2c", "en_199f4811", "en_1a104978", "en_1af8295a", "en_1b2386f3", "en_1bb358b9", "en_1c4ea346", "en_1cb1b18f", "en_1e825a38", "en_1f8c8bf4", "en_1fb7c676", "en_1fcd64b3", "en_213ac8a9", "en_213b65cb", "en_21d22d55", "en_223741d9", "en_225e036d", "en_22cd581c", "en_22f0017b", "en_23d16399", "en_23e3d71a", "en_24074e5d", "en_24375f24", "en_25094f85", "en_254c2de8", "en_255e0fd1", "en_26c22d7e", "en_26eb2f69", "en_275238d7", "en_285fa7cb", "en_28cb3c32", "en_2b6ce2a9", "en_2c654fbf", "en_2d8c4470", "en_2dbc1605", "en_2e6b54cc", "en_2e8f55f2", "en_2ee3711f", "en_2f69f5a5", "en_2f7dde6d", "en_30be372f", "en_317f1acb", "en_319dfb43", "en_32694bc3", "en_32bf352a", "en_337cdea9", "en_339733f9", "en_3583acfe", "en_35bc1205", "en_36404793", "en_365b4c60", "en_36c87ff5", "en_3703f36a", "en_3799e184", "en_37f05946", "en_380ea180", "en_3835ceb6", "en_385aba2a", "en_386f27b5", "en_399f167c", "en_3a56e759", "en_3b871c7e", "en_3c90d9bb", "en_3f6ae937", "en_3f9efbdd", "en_3ff0e8f6", "en_40f480dc", "en_4107199c", "en_420372be", "en_4220774b", "en_429a0e54", "en_4321236e", "en_43430b20", "en_435e504b", "en_43edbc4b", "en_44e60211", "en_45b473eb", "en_464bc5aa", "en_478c9c23", "en_4942d179", "en_494372ec", "en_497ae878", "en_49a0c88b", "en_4b325166", "en_4c2dfe93", "en_4d62bdfa", "en_4e388f15", "en_4f4d4f5a", "en_4f8bdbf7", "en_50b8d09c", "en_515cb682", "en_518c3785", "en_521d0429", "en_52390c78", "en_528f75cd", "en_52bbdb12", "en_5311f848", "en_54db7855", "en_54ff0be9", "en_5505928f", "en_55827d95", "en_568f4ba4", "en_56b6fa9e", "en_5765c1be", "en_585da904", "en_58700db0", "en_58ae8b79", "en_5a45cc6a", "en_5a59b1a1", "en_5a5ae7a5", "en_5b0a4dee", "en_5bcf0401", "en_5c3ae3b6", "en_5d3c9be4", "en_5e24bfef", "en_5fc37249", "en_5feb5eae", "en_60e2ae30", "en_61342fd0", "en_654c766c", "en_66bb10b0", "en_67178909", "en_682e2aa7", "en_683b220d", "en_6840fb8f", "en_69960bb6", "en_69d5e3aa", "en_6b3efd82", "en_6b89a155", "en_6ba1a11e", "en_6bfdf415", "en_6c6e2525", "en_6c78555a", "en_6cd9fe35", "en_6d72a7c0", "en_6e1957e4", "en_6e21c611", "en_6f7a95ea", "en_6fea3ede", "en_706e0284", "en_71b5ed46", "en_720c3fd5", "en_72131c0e", "en_726b61c7", "en_72f98c08", "en_73b6df02", "en_73b95561", "en_73eb35f8", "en_742581dc", "en_77427a84", "en_77688e8b", "en_7918b0cc", "en_7a545b78", "en_7acc14d9", "en_7bd5757c", "en_7c702260", "en_7c7771ef", "en_7cc30167", "en_7e7564fc", "en_80940a16", "en_81b286a7", "en_822f5cdf", "en_824fdef4", "en_8277d446", "en_829b60e0", "en_82fbf5cd", "en_830719e8", "en_831355ad", "en_839ac3b7", "en_843a155c", "en_85e2d39e", "en_86ec9cda", "en_87d95e3f", "en_888603c3", "en_8b3dc597", "en_8bb8038d", "en_8c78dd89", "en_8d4ea641", "en_8d8512e3", "en_8e8e9da1", "en_8f952d11", "en_9076ea6e", "en_910f7bc8", "en_918d404a", "en_9410be53", "en_977128b2", "en_97a19747", "en_97e86262", "en_99863551", "en_99eb4fd7", "en_9a5c6f1d", "en_9a6e02ff", "en_9a9506df", "en_9ad7a819", "en_9b8951a6", "en_9c293c28", "en_9c80e133", "en_9e10ce11", "en_9ea5de9c", "en_a0f0d469", "en_a167b1eb", "en_a2531809", "en_a37f187c", "en_a633150e", "en_a6ad93e2", "en_a89ef012", "en_aa03b6f4", "en_ab1a365f", "en_acf38390", "en_add4f957", "en_ae1df23d", "en_aeb44395", "en_af9641c5", "en_b0fee263", "en_b16492ad", "en_b20619fd", "en_b2972ae3", "en_b3f501b7", "en_b40eb21c", "en_b4d92354", "en_b50aaefe", "en_b51fcd3a", "en_b64c84e2", "en_b7b84c39", "en_b89168e0", "en_b8a1cdfc", "en_b8ebd55d", "en_b9b677b6", "en_b9f602bc", "en_ba2719ef", "en_bb323378", "en_bb357f55", "en_bbe7c8c3", "en_bc09cf52", "en_bc1622c8", "en_bcb77e74", "en_bd01f454", "en_bd407f8a", "en_bdbd66a5", "en_bdfddf80", "en_be159035", "en_be248829", "en_bef086ed", "en_bffe953a", "en_c00bf080", "en_c0310070", "en_c082b406", "en_c10bf213", "en_c20bf3a6", "en_c2cbd863", "en_c30bf539", "en_c379b346", "en_c394c393", "en_c40bf6cc", "en_c4ba2f20", "en_c5dbc9b3", "en_c60bf9f2", "en_c6519819", "en_c660df87", "en_c6867bc0", "en_c70bfb85", "en_c7212a92", "en_c73d0cd3", "en_c7baff67", "en_c7f21522", "en_c80bfd18", "en_c8c9df6d", "en_c90bfeab", "en_c91c7e60", "en_ca0c003e", "en_ca3007ab", "en_ca44d2b3", "en_caea8d9f", "en_cb0c01d1", "en_cb619ce5", "en_cc0c0364", "en_cc22e054", "en_cc24b876", "en_cc3fabe4", "en_cc93cd93", "en_cd0c04f7", "en_cd9a3a8a", "en_ce0b83e2", "en_ce0c068a", "en_ce367cc5", "en_cecf7bef", "en_cf087b63", "en_cf0c081d", "en_d00c09b0", "en_d01fc26d", "en_d0f065f9", "en_d10c0b43", "en_d130369f", "en_d20c0cd6", "en_d20da2ff", "en_d27f5e66", "en_d30c0e69", "en_d36e7d5f", "en_d40c0ffc", "en_d4fa8470", "en_d50c118f", "en_d52792d1", "en_d5c6965d", "en_d60c1322", "en_d6ab86bc", "en_d70c14b5", "en_d76a9191", "en_d95e0e0f", "en_d9889f50", "en_da2bd281", "en_db3f1e9e", "en_dc0c1c94", "en_dce2da08", "en_dd0c1e27", "en_dddf5217", "en_de020766", "en_de387a08", "en_df0c214d", "en_e0ecdf3b", "en_e2befe92", "en_e34d4d97", "en_e40c292c", "en_e44f21fd", "en_e5a2b015", "en_e61cac07", "en_e630e571", "en_e668bd09", "en_e6de9f61", "en_e6ef5696", "en_e8239b77", "en_e85541e0", "en_e89e80ae", "en_e9691960", "en_e997f5e4", "en_e9d0b441", "en_e9dd1fed", "en_ea44dd0f", "en_ee758ddf", "en_ef5016da", "en_f012793f", "en_f0d1aaf8", "en_f161ff1c", "en_f1b136f9", "en_f22adabb", "en_f30392fe", "en_f3127df8", "en_f46410ef", "en_f49fbe25", "en_f4f6cf2d", "en_f5268367", "en_f5b0c399", "en_f5c62a8f", "en_f615ce14", "en_f691d28a", "en_f6f9ecac", "en_f7372cda", "en_f78ddc50", "en_f7e84c70", "en_f8fef4a1", "en_f944e95b", "en_fa6031d8", "en_fa6960c0", "en_fa6d0ee2", "en_faf0d50d", "en_fcbcfc80", "en_fcc1974f", "en_fcf59bff", "en_fd902939", "en_fdd2b0cb", "en_fe00a57c", "en_fe18fbb0", "en_fe691321", "en_fec3a7d4", "en_ff55af40", "en_ff849ccb", "fr_00a37329", "fr_02734e89", "fr_04ff40fb", "fr_0512a6c7", "fr_05d06467", "fr_06f0672c", "fr_07b5f516", "fr_09266d6c", "fr_095b18c4", "fr_09fa05ec", "fr_0ad06b3b", "fr_0b2a0636", "fr_0b71a553", "fr_0caf6008", "fr_0f241c08", "fr_0f5adb29", "fr_0fd9d090", "fr_10421806", "fr_104b37bf", "fr_11b57d04", "fr_13267cb5", "fr_13f545ad", "fr_184237d2", "fr_193003f8", "fr_19f5ff82", "fr_1b4ef7d7", "fr_1c992d10", "fr_1e1888da", "fr_1e52091e", "fr_1e9427a1", "fr_1ec2f3ea", "fr_1fefaef5", "fr_20db2585", "fr_218425e7", "fr_224838cc", "fr_22e8bea0", "fr_23998e32", "fr_2514fc66", "fr_25f58ac0", "fr_262ce2bd", "fr_27715001", "fr_27e020fa", "fr_28d7ed49", "fr_2904b792", "fr_2951e6da", "fr_2a35cc90", "fr_2a8c7a32", "fr_2b16640c", "fr_2e146350", "fr_2ec9743d", "fr_2f004d94", "fr_339733f9", "fr_33a358bd", "fr_350679c1", "fr_35cf0968", "fr_37606bda", "fr_38a69465", "fr_39bc8b8e", "fr_3ab4116c", "fr_3b65e394", "fr_3b69f338", "fr_3c75121e", "fr_3c90d9bb", "fr_3ecc0dea", "fr_3f29aa20", "fr_3f5c5fd4", "fr_3fbb41c3", "fr_40f88cd7", "fr_41838c50", "fr_41e2e7aa", "fr_41f60775", "fr_424d8083", "fr_436c86c7", "fr_444e58b0", "fr_44c9facb", "fr_44f26974", "fr_45b473eb", "fr_462131fa", "fr_474aa115", "fr_478c9c23", "fr_49150380", "fr_4942d179", "fr_49504f62", "fr_49e3f1b6", "fr_4a3cebde", "fr_4ab63984", "fr_4ac9f741", "fr_4c1c353b", "fr_4c1f9616", "fr_4ceed9b1", "fr_4ddb89cc", "fr_4f8bdbf7", "fr_50c1b3f7", "fr_53b499f0", "fr_54257f69", "fr_5486b2ab", "fr_55879723", "fr_56be1eab", "fr_57c3d500", "fr_59df4144", "fr_5b0a4dee", "fr_5b23a0d6", "fr_5cf3da34", "fr_5e072568", "fr_5f0a1832", "fr_5fbd3643", "fr_5feb5eae", "fr_61433a5a", "fr_61490d03", "fr_61b823a6", "fr_6317569f", "fr_64b134eb", "fr_655f9eb9", "fr_666f1129", "fr_66982b34", "fr_692fefac", "fr_6968e0dd", "fr_6b08bd65", "fr_6ddf632e", "fr_6e1701bd", "fr_6f4a7f77", "fr_7189dde5", "fr_72d4cd2d", "fr_72e4724f", "fr_7382ef10", "fr_73dd4aa4", "fr_74d0981e", "fr_74e436a7", "fr_75468171", "fr_76168376", "fr_764d45ea", "fr_7679d3e1", "fr_7780bd59", "fr_78ddac8c", "fr_7a558d6e", "fr_7b6d57f2", "fr_7c47cf7d", "fr_7cab103a", "fr_7cf1973d", "fr_7d496df8", "fr_7d9ddf42", "fr_8005bc4b", "fr_811205f0", "fr_82841445", "fr_82fc0caa", "fr_8341b6aa", "fr_83e82294", "fr_8463c217", "fr_85d69920", "fr_86ed56c9", "fr_87d27012", "fr_87d95e3f", "fr_87e90d8a", "fr_887644cd", "fr_888e1728", "fr_8ad361b5", "fr_8c23a178", "fr_8f070103", "fr_8f347630", "fr_8f4473f7", "fr_90bec3c2", "fr_95a6764c", "fr_95bf9eb3", "fr_97f68c19", "fr_984e938e", "fr_99033507", "fr_99bfb5fc", "fr_99e48e14", "fr_99f3e24e", "fr_9a9c10a1", "fr_9ad5a364", "fr_9b0f986f", "fr_9c2d8181", "fr_9ca55681", "fr_9d1e6f3f", "fr_9d5c78de", "fr_9e034d9c", "fr_a01f8f21", "fr_a141df54", "fr_a210a877", "fr_a24bf9ab", "fr_a26c6036", "fr_a36fffc5", "fr_a38d8f75", "fr_a3a5bab7", "fr_a419239d", "fr_a447f41a", "fr_a5783433", "fr_a596c1ec", "fr_a665b261", "fr_a76a1d2c", "fr_ad98a607", "fr_ada208d5", "fr_aeaf36ba", "fr_b0b0ed0e", "fr_b0d94a99", "fr_b0ec3470", "fr_b1bdff28", "fr_b3048b15", "fr_b5540926", "fr_b6a70093", "fr_b6b64f74", "fr_b70e7308", "fr_b9b46c24", "fr_bb7c77a2", "fr_bc9d3b71", "fr_be32a5cd", "fr_be51bb72", "fr_be632a4c", "fr_bf3d8c47", "fr_c14958c7", "fr_c1d9b1c1", "fr_c1ea212f", "fr_c52b671e", "fr_c5623cc1", "fr_c5cca697", "fr_c5fe729a", "fr_c6030f96", "fr_c60d9ed3", "fr_c619a16f", "fr_c6867bc0", "fr_c8745a5b", "fr_ca3007ab", "fr_ca9fe869", "fr_caea8d9f", "fr_cbbd3f8d", "fr_cc12cb3a", "fr_ccd97631", "fr_cd5ff4e1", "fr_ce22c458", "fr_cece8b51", "fr_cf86db48", "fr_d0e5bafc", "fr_d3651e08", "fr_d3778737", "fr_d5c0397f", "fr_d73e7842", "fr_d8686d1b", "fr_d8f2a0ce", "fr_d937cc3c", "fr_d9746aab", "fr_d98a472a", "fr_da3fc827", "fr_dbe4a039", "fr_dc474c23", "fr_dc63eda6", "fr_dcddb771", "fr_dd88a59c", "fr_df003a21", "fr_dfb41dbe", "fr_e0506cd8", "fr_e0f79599", "fr_e23796f4", "fr_e2b921e4", "fr_e362a822", "fr_e38b8bbb", "fr_e38f7267", "fr_e3b2c164", "fr_e526fbe4", "fr_e5bdbc40", "fr_e682c123", "fr_e6f40c22", "fr_e7dc89fd", "fr_e8353b42", "fr_e8438575", "fr_e8ed8ab7", "fr_e9236f22", "fr_ea90e208", "fr_ea98989f", "fr_eab1c600", "fr_ed6cf1e9", "fr_eda0f170", "fr_ee3936b0", "fr_ef1d162e", "fr_f0d4e740", "fr_f0fb6340", "fr_f2dead7f", "fr_f350c85d", "fr_f40808e9", "fr_f5ed3a17", "fr_f6b09434", "fr_f79b383c", "fr_f8d7385c", "fr_fb3a4fec", "fr_fb7a77e4", "fr_fbce4c89", "fr_fe584a92", "fr_ff4aa955", "fr_ff5412f1", "fr_ff75bf33"]);
+function cleSon(texte, lang) {
+  let x = 0x811c9dc5;
+  for (let i = 0; i < texte.length; i++) { x ^= texte.charCodeAt(i); x = Math.imul(x, 0x01000193) >>> 0; }
+  return lang + '_' + x.toString(16).padStart(8, '0');
+}
+const VERSION_SONS = 1; // à augmenter quand on refait des sons
+const lecteur = new Audio();
+function jouerFichier(src, vitesse, fin) {
+  const mon = ++jeton; let fini = false;
+  const finir = () => { if (fini || mon !== jeton) return; fini = true; if (fin) fin(); };
+  lecteur.pause();
+  lecteur.onended = finir;
+  lecteur.onerror = () => setTimeout(finir, 300);
+  lecteur.src = src;
+  lecteur.playbackRate = vitesse;
+  audioEnCours = lecteur;
+  lecteur.play().catch(() => setTimeout(finir, 300));
+}
+// Vitesse des voix : 🐢 ralentit l'anglais, 🐇 accélère tout
+function vitesse(lang) { return etat.lent && lang === 'en' ? 0.75 : etat.rapide ? 1.25 : 1; }
+// Consignes du jeu en anglais si choisi dans les réglages (toutes les phrases dites en français sont ici)
+const CONSIGNES_EN = {
+  "Écoute, puis répète après moi en anglais.": "Listen, then repeat after me.",
+  "Bravo !": "Well done!",
+  "Écoute encore.": "Listen again.",
+  "Bravo, une paire !": "Well done, a pair!",
+  "Oups, ce n'est pas la même.": "Oops, that's not the same.",
+  "Retrouve les paires : le dessin et son mot.": "Find the pairs: the picture and its word.",
+  "Écoute la chanson. Quel mot manque ?": "Listen to the song. Which word is missing?",
+  "Bravo ! Un nouvel autocollant pour ton album.": "Well done! A new sticker for your album.",
+  "Oups, tu t'es trompée. Ça, c'est :": "Oops, try again. This is:",
+  "Écoute, et touche le bon dessin.": "Listen, and touch the right picture.",
+  "Donne à l'ourson le bon mot.": "Give the teddy bear the right word.",
+  "Éclate la bonne bulle !": "Pop the right bubble!",
+  "Écoute, et donne à l'ourson le bon dessin.": "Listen, and give the teddy bear the right picture.",
+  "Ton ourson a grandi !": "Your teddy bear has grown!",
+  "Tu as gagné un nouveau badge !": "You won a new badge!",
+  "Regarde bien comment on trace la lettre.": "Watch how to write the letter.",
+  "À toi ! Trace la lettre dans l'ordre.": "Your turn! Trace the letter.",
+  "Bonjour ! On apprend l'anglais ensemble ?": "Hello! Shall we learn English together?"
+};
+function parler(texte, lang = 'en', fin) {
+  if (lang === 'fr' && etat.consignes === 'en' && CONSIGNES_EN[texte]) { texte = CONSIGNES_EN[texte]; lang = 'en'; }
+  const cle = cleSon(texte, lang);
+  if (SONS.has(cle)) { jouerFichier('sons/' + cle + '.mp3?v=' + VERSION_SONS, vitesse(lang), fin); return; }
+  console.warn('Son manquant :', lang, texte);
+  const mon = ++jeton; setTimeout(() => { if (mon === jeton && fin) fin(); }, 400);
+}
+// Ce qu'on dit en anglais pour un mot (pour l'alphabet : la lettre, puis le mot)
+const dit = m => m.lettre ? `${m.lettre}, ${m.en}` : m.en;
+function jouer(item, fin) { parler(dit(item), 'en', fin); }
+// Toujours : anglais, puis français
+function jouerAvecFr(item, fin) {
+  jouer(item, () => {
+    if (item.fr) setTimeout(() => parler(item.fr, 'fr', fin), 250);
+    else if (fin) fin();
+  });
+}
+function jouerLigne(l, fin) { parler(l.en, 'en', fin); }
+function jouerLigneAvecFr(l, fin) { jouerLigne(l, () => setTimeout(() => parler(l.fr, 'fr', fin), 250)); }
+// Révisions pour les vacances (zone C) : elles s'ajoutent à la fin du menu, après la dernière leçon
+const REVISIONS = [['Révision 1', [0, 1]], ['Révision 2', [2, 3, 4]], ['Révision 3', [5, 6]], ['Révision 4', [7, 8]], ['Révision générale', [...Array(LECONS.length).keys()]]];
+const NB_LECONS = LECONS.length;
+(() => {
+  const uniq = arr => { const v = new Set(); return arr.filter(m => !v.has(dit(m)) && v.add(dit(m))); };
+  REVISIONS.forEach(([nom, ls]) => {
+    const de = `leçons ${ls[0] + 1} à ${ls[ls.length - 1] + 1}`;
+    LECONS.push({ nom, de, revision: ls, titre: `${nom} · ${de}`,
+      mots: uniq(ls.flatMap(i => LECONS[i].mots)),
+      phrases: uniq(ls.flatMap(i => LECONS[i].phrases || [])),
+      poeme: { titre: `🎶 Les chansons des ${de}`, lignes: ls.flatMap(i => LECONS[i].poeme ? LECONS[i].poeme.lignes : []) } });
+  });
+})();
+if (etat.lecon >= LECONS.length) etat.lecon = 0;
+const VOC = () => L().phrases || [];
+// En révision, les mots ratés reviennent plus souvent
+const rates = store.get('rates', {});
+function noterRate(m, rate) {
+  if (!m || !m.en) return;
+  const k = dit(m);
+  rates[k] = Math.max(0, (rates[k] || 0) + (rate ? 2 : -1));
+  if (!rates[k]) delete rates[k];
+  store.set('rates', rates);
+}
+// Dessins 3D (Fluent Emoji de Microsoft, licence MIT) : images/<code>.webp, sinon l'emoji du téléphone
+const IMAGES = new Set(["1f308", "1f30b", "1f319", "1f31e", "1f324", "1f326", "1f327", "1f32b", "1f33c", "1f347", "1f349", "1f34a", "1f34b", "1f34c", "1f34e", "1f350", "1f352", "1f353", "1f366", "1f36f", "1f37d", "1f382", "1f388", "1f389", "1f3a8", "1f3a9", "1f3b6", "1f411", "1f414", "1f419", "1f41d", "1f41e", "1f422", "1f426", "1f427", "1f428", "1f42e", "1f430", "1f431", "1f433", "1f434", "1f436", "1f437", "1f438", "1f43b", "1f43e", "1f440", "1f442", "1f443", "1f444", "1f448", "1f449", "1f44d", "1f466", "1f467", "1f468", "1f469", "1f469-200d-1f9b0", "1f474", "1f475", "1f478", "1f4a8", "1f4aa", "1f4ac", "1f4c5", "1f4c6", "1f4da", "1f51f", "1f524", "1f534", "1f535", "1f590", "1f604", "1f60a", "1f60b", "1f620", "1f622", "1f632", "1f634", "1f642", "1f648", "1f682", "1f69c", "1f6cf", "1f7e0", "1f7e1", "1f7e2", "1f7e3", "1f7e4", "1f937", "1f95a", "1f96d", "1f971", "1f975", "1f976", "1f981", "1f984", "1f986", "1f989", "1f98a", "1f98b", "1f993", "1f9b5", "1f9b6", "1f9c1", "1f9ce", "1f9d1", "1f9d2", "1f9d4", "1f9d8", "1f9f8", "1fa77", "1fa7b", "1fa81", "1fad0", "2600", "2601", "2602", "261d", "26aa", "26ab", "26c8", "270b", "2728", "2744", "2753", "2764", "27a1", "2b50", "31-20e3", "32-20e3", "33-20e3", "34-20e3", "35-20e3", "36-20e3", "37-20e3", "38-20e3", "39-20e3"]);
+const segEmoji = typeof Intl !== 'undefined' && Intl.Segmenter ? new Intl.Segmenter() : null;
+const codeEmoji = g => [...g].map(c => c.codePointAt(0)).filter(c => c !== 0xfe0f).map(c => c.toString(16)).join('-');
+function dessin(txt) {
+  if (!txt) return '';
+  const gs = segEmoji ? [...segEmoji.segment(txt)].map(x => x.segment) : [...txt];
+  return gs.map(g => { const h = codeEmoji(g); return IMAGES.has(h) ? `<img class="dessin" src="images/${h}.webp" alt="${g}" draggable="false">` : g; }).join('');
+}
+function tousLesItems() { return LECONS.flatMap(l => l.mots.concat(l.phrases || [])); }
+function trouverMot(c) {
+  const b = c.toLowerCase();
+  return tousLesItems().find(x => x.en.toLowerCase() === b && !x.lettre) || tousLesItems().find(x => x.en.toLowerCase() === b) || { en: c };
+}
+function stopTout() { jeton++; if (typeof enreg !== 'undefined' && enreg) arreterEnreg(); if (typeof morceauxActif !== 'undefined' && morceauxActif) { morceauxActif = false; document.querySelectorAll('.allume-m').forEach(c => c.classList.remove('allume-m')); document.getElementById('a-toi').classList.remove('visible'); } arreterKaraoke(); if (typeof trace !== 'undefined' && trace) trace.arreterAnimation(); if (audioEnCours) audioEnCours.pause(); }
+
+// ---------- Petits sons ----------
+let ctxAudio = null;
+function bip(notes) {
+  try {
+    ctxAudio = ctxAudio || new (window.AudioContext || window.webkitAudioContext)();
+    notes.forEach(([f, t, d]) => {
+      const o = ctxAudio.createOscillator(), g = ctxAudio.createGain(), t0 = ctxAudio.currentTime + t;
+      o.type = 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.15, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + d);
+      o.connect(g).connect(ctxAudio.destination); o.start(t0); o.stop(t0 + d + 0.05);
+    });
+  } catch (e) {}
+}
+const sonBravo = () => bip([[660, 0, .18], [880, .12, .3]]);
+const sonOups = () => bip([[290, 0, .25]]);
+
+// ---------- Navigation ----------
+function aller(id) {
+  stopTout();
+  document.querySelectorAll('.section').forEach(s => s.classList.toggle('visible', s.id === id));
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('active', b.dataset.s === id || (id === 'jeu' && b.dataset.s === 'jeux')));
+  window.scrollTo(0, 0);
+  if (id === 'album') rendreAlbum();
+  if (id === 'ecrire') rendreEcrire();
+}
+function changerLecon(i) {
+  stopTout();
+  etat.lecon = (i + LECONS.length) % LECONS.length;
+  store.set('lecon', etat.lecon);
+  document.getElementById('choix-lecon').value = etat.lecon;
+  rendreMots(); rendrePoeme();
+  if (document.getElementById('ecrire').classList.contains('visible')) rendreEcrire();
+  if (document.getElementById('jeu').classList.contains('visible')) aller('jeux');
+}
+
+// ---------- Mots ----------
+const BOUTONS_LANGUES = texte => `<div class="langues"><button class="btn-langue" data-l="en" aria-label="Écouter en anglais">🇬🇧<small>English</small></button><button class="btn-langue" data-l="fr" aria-label="Écouter en français">🇫🇷<small>français</small></button><button class="btn-langue micro" data-micro="${texte.replace(/"/g, '&quot;')}" aria-label="Je m'enregistre">${MICRO}</button></div>`;
+function rendreMots() {
+  remplirGrille('grille-mots', L().mots);
+  remplirGrille('grille-vocab', VOC());
+  document.getElementById('bloc-vocab').style.display = VOC().length ? '' : 'none';
+}
+function remplirGrille(id, liste) {
+  const g = document.getElementById(id); g.innerHTML = '';
+  liste.forEach(m => {
+    const d = document.createElement('div'); d.className = 'mot';
+    d.innerHTML = `<div class="emoji">${dessin(m.emoji || '❔')}</div>${m.lettre ? `<div class="lettre-geante">${m.lettre} ${m.lettre.toLowerCase()}</div>` : ''}<div class="hanzi${long(m.en)}">${m.en}</div><div class="fr">${m.fr}</div>
+      ${BOUTONS_LANGUES(dit(m))}`;
+    const allume = el => { el.classList.add('joue'); setTimeout(() => el.classList.remove('joue'), 450); };
+    d.onclick = () => { jouerAvecFr(m); allume(d); };
+    d.querySelectorAll('.btn-langue[data-l]').forEach(b => b.onclick = e => {
+      e.stopPropagation(); allume(b);
+      if (b.dataset.l === 'en') jouer(m); else parler(m.fr, 'fr');
+    });
+    g.appendChild(d);
+  });
+}
+function lireGrille(sel, liste) {
+  stopTout();
+  const cartes = [...document.querySelectorAll(sel + ' .mot')]; let i = 0;
+  const suivant = () => {
+    if (i >= cartes.length) return;
+    const c = cartes[i]; c.classList.add('joue'); c.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    jouerAvecFr(liste[i], () => { c.classList.remove('joue'); i++; setTimeout(suivant, 500); });
+  };
+  suivant();
+}
+const toutLeVocab = () => lireGrille('#grille-vocab', VOC());
+const tousLesMots = () => lireGrille('#grille-mots', L().mots);
+
+// ---------- Chanson : petits morceaux ----------
+function morceauxPoeme() {
+  const p = L().poeme, vus = new Set(), res = [];
+  if (!p) return res;
+  p.lignes.forEach(l => (l.morceaux || []).forEach(([en, fr]) => { if (!vus.has(en)) { vus.add(en); res.push({ en, fr }); } }));
+  return res;
+}
+function rendreMorceaux() {
+  const g = document.getElementById('grille-morceaux'); g.innerHTML = '';
+  morceauxPoeme().forEach(m => {
+    const d = document.createElement('div'); d.className = 'mot';
+    d.innerHTML = `<div class="hanzi${long(m.en)}">${m.en}</div><div class="fr">${m.fr}</div>
+      ${BOUTONS_LANGUES(m.en)}`;
+    const allume = el => { el.classList.add('joue'); setTimeout(() => el.classList.remove('joue'), 450); };
+    d.onclick = () => { stopTout(); jouerAvecFr(m); allume(d); };
+    d.querySelectorAll('.btn-langue[data-l]').forEach(b => b.onclick = e => {
+      e.stopPropagation(); stopTout(); allume(b);
+      if (b.dataset.l === 'en') parler(m.en, 'en'); else parler(m.fr, 'fr');
+    });
+    g.appendChild(d);
+  });
+}
+var morceauxActif = false;
+function parcourirMorceaux(aToi) {
+  stopTout(); morceauxActif = true;
+  const ms = morceauxPoeme(), cartes = [...document.querySelectorAll('#grille-morceaux .mot')], at = document.getElementById('a-toi');
+  let i = 0;
+  const fin = () => { morceauxActif = false; cartes.forEach(c => c.classList.remove('allume-m')); at.classList.remove('visible'); };
+  const suivant = () => {
+    if (!morceauxActif) return;
+    if (i >= ms.length) return fin();
+    const c = cartes[i], t = ms[i].en;
+    cartes.forEach(x => x.classList.remove('allume-m')); c.classList.add('allume-m'); c.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    parler(t, 'en', () => {
+      if (!morceauxActif) return;
+      if (!aToi) { i++; setTimeout(suivant, 500); return; }
+      at.classList.add('visible');
+      setTimeout(() => { at.classList.remove('visible'); i++; if (morceauxActif) setTimeout(suivant, 300); }, 1400 + motsDe(t).length * (etat.lent ? 900 : 650));
+    });
+  };
+  if (aToi) parler("Écoute, puis répète après moi en anglais.", 'fr', () => { if (morceauxActif) setTimeout(suivant, 200); });
+  else suivant();
+}
+const ecouterMorceaux = () => parcourirMorceaux(false);
+const repeteMorceaux = () => parcourirMorceaux(true);
+
+// ---------- Chanson (karaoké, mot par mot) ----------
+let karaokeTimer = null, karaokeActif = false;
+const motsEnSpans = t => t.split(/([A-Za-z][A-Za-z']*(?:-[A-Za-z']+)*)/).map(x => estMot(x) ? `<span class="c">${x}</span>` : x ? `<span>${x}</span>` : '').join('');
+function rendrePoeme() {
+  rendreMorceaux();
+  const p = L().poeme, z = document.getElementById('liste-vers');
+  document.getElementById('titre-poeme').textContent = p ? p.titre : 'Pas de chanson';
+  if (!p) { z.innerHTML = ''; return; }
+  z.innerHTML = p.lignes.map((l, i) => `<div class="vers" data-i="${i}"><div class="emoji">${dessin(l.emoji || '')}</div><div class="hanzi">${motsEnSpans(l.en)}</div><div class="fr">${l.fr}</div>
+    ${BOUTONS_LANGUES(l.en)}</div>`).join('');
+  z.querySelectorAll('.vers').forEach(v => {
+    const l = p.lignes[+v.dataset.i];
+    v.onclick = () => { stopTout(); karaokeActif = true; karaokeLigne(+v.dataset.i, arreterKaraoke); };
+    v.querySelectorAll('.btn-langue[data-l]').forEach(b => b.onclick = e => {
+      e.stopPropagation(); stopTout(); b.classList.add('joue'); setTimeout(() => b.classList.remove('joue'), 450);
+      if (b.dataset.l === 'en') jouerLigne(l); else parler(l.fr, 'fr');
+    });
+  });
+}
+function arreterKaraoke() {
+  karaokeActif = false; clearInterval(karaokeTimer);
+  document.querySelectorAll('.vers').forEach(v => v.classList.remove('actif'));
+  document.querySelectorAll('.vers span.allume').forEach(s => s.classList.remove('allume'));
+  document.getElementById('a-toi').classList.remove('visible');
+}
+// Un vers : anglais (les mots s'allument au rythme de la voix) puis français
+function karaokeLigne(i, fin) {
+  const el = document.querySelectorAll('.vers')[i], spans = [...el.querySelectorAll('span.c')], ligne = L().poeme.lignes[i];
+  el.classList.add('actif'); el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  let k = 0; clearInterval(karaokeTimer);
+  const allumer = () => { if (k < spans.length) spans[k++].classList.add('allume'); else clearInterval(karaokeTimer); };
+  const terminer = () => { el.classList.remove('actif'); spans.forEach(s => s.classList.remove('allume')); if (karaokeActif && fin) fin(); };
+  jouerLigne(ligne, () => {
+    clearInterval(karaokeTimer); spans.forEach(s => s.classList.add('allume'));
+    if (karaokeActif) setTimeout(() => parler(ligne.fr, 'fr', terminer), 300);
+  });
+  const demarrer = () => {
+    if (!karaokeActif) return;
+    const d = lecteur.duration && isFinite(lecteur.duration) ? lecteur.duration * 1000 / lecteur.playbackRate : 2500;
+    const pas = Math.max(180, (d - 300) / Math.max(1, spans.length));
+    allumer(); karaokeTimer = setInterval(allumer, pas);
+  };
+  lecteur.addEventListener('playing', demarrer, { once: true });
+}
+function toutEcouter() {
+  stopTout(); if (!L().poeme) return; karaokeActif = true;
+  const n = L().poeme.lignes.length; let i = 0;
+  const suivant = () => { if (!karaokeActif) return; karaokeLigne(i, () => { i++; if (i < n) setTimeout(suivant, 350); else arreterKaraoke(); }); };
+  suivant();
+}
+function repeteApresMoi() {
+  stopTout(); if (!L().poeme) return; karaokeActif = true;
+  const lignes = L().poeme.lignes; let i = 0;
+  const suivant = () => {
+    if (!karaokeActif) return;
+    karaokeLigne(i, () => {
+      const at = document.getElementById('a-toi'); at.classList.add('visible');
+      const nb = motsDe(lignes[i].en).length;
+      setTimeout(() => { at.classList.remove('visible'); i++; if (i < lignes.length && karaokeActif) setTimeout(suivant, 300); else arreterKaraoke(); }, 1200 + nb * (etat.lent ? 700 : 520));
+    });
+  };
+  parler("Écoute, puis répète après moi en anglais.", 'fr', () => { if (karaokeActif) setTimeout(suivant, 200); });
+}
+
+// ---------- Écrire : tracer les lettres (lettres.js) ----------
+// Alphabet : la majuscule puis la minuscule. Autres leçons : le mot, lettre par lettre.
+var trace = null;
+let itemEcrire = null, posLettre = 0;
+const ecrits = new Set(store.get('ecrits', []));
+function itemsEcrire() {
+  const vus = new Set(), res = [];
+  L().mots.forEach(m => {
+    const lettres = m.lettre ? [m.lettre, m.lettre.toLowerCase()] : [...m.en].filter(c => /[A-Za-z]/.test(c));
+    const cle = m.lettre ? m.lettre + m.lettre.toLowerCase() : m.en;
+    if (!lettres.length || vus.has(cle) || !lettres.every(c => typeof LETTRES !== 'undefined' && LETTRES[c])) return;
+    vus.add(cle); res.push({ cle, lettres, mot: m });
+  });
+  return res;
+}
+function rendreEcrire() {
+  const items = itemsEcrire();
+  if (!itemEcrire || !items.some(x => x.cle === itemEcrire.cle)) itemEcrire = items[0];
+  else itemEcrire = items.find(x => x.cle === itemEcrire.cle);
+  document.getElementById('titre-ecrire').textContent = items.some(x => x.mot.lettre) && !L().revision ? "✍️ J'écris les lettres" : "✍️ J'écris les mots";
+  const z = document.getElementById('choix-car');
+  z.innerHTML = items.map(x => `<button class="${x === itemEcrire ? 'active' : ''}${ecrits.has(x.cle) ? ' fait' : ''}" data-c="${x.cle}">${x.cle}</button>`).join('');
+  z.querySelectorAll('button').forEach(b => b.onclick = () => choisirCar(b.dataset.c));
+  if (itemEcrire) choisirCar(itemEcrire.cle, true);
+}
+function afficherLettre() {
+  const it = itemEcrire, c = it.lettres[posLettre];
+  document.getElementById('info-car').innerHTML = `<div class="mot-ecrit">${it.lettres.map((x, k) => `<span class="${k === posLettre ? 'cur' : k < posLettre ? 'ok' : ''}">${x}</span>`).join(it.mot.lettre ? ' ' : '')}</div><span class="fr">${it.mot.lettre ? it.mot.en + ' · ' : ''}${it.mot.fr || ''}</span>`;
+  const t = document.getElementById('tableau'), taille = Math.min(240, window.innerWidth - 90);
+  t.style.width = taille + 'px'; t.style.height = Math.round(taille * 1.25) + 'px';
+  if (trace) trace.arreterAnimation();
+  trace = Trace.creer(t, c);
+}
+function choisirCar(cle, sansVoix) {
+  stopTout();
+  itemEcrire = itemsEcrire().find(x => x.cle === cle); posLettre = 0;
+  document.querySelectorAll('#choix-car button').forEach(b => b.classList.toggle('active', b.dataset.c === cle));
+  afficherLettre();
+  if (!sansVoix) jouer(itemEcrire.mot);
+}
+function regarderTraits() {
+  if (!trace) return;
+  stopTout(); trace.annulerQuiz();
+  parler("Regarde bien comment on trace la lettre.", 'fr', () => trace.animer());
+}
+function aToiEcrire() {
+  if (!trace) return;
+  stopTout(); trace.annulerQuiz();
+  const it = itemEcrire;
+  parler("À toi ! Trace la lettre dans l'ordre.", 'fr');
+  let fautes = 0;
+  const lancer = () => trace.quiz({
+    onComplete: r => {
+      fautes += r.totalMistakes; sonBravo();
+      if (posLettre < it.lettres.length - 1) {
+        posLettre++; afficherLettre(); trace.annulerQuiz(); setTimeout(lancer, 350);
+        return;
+      }
+      if (fautes <= 2 * it.lettres.length) gagnerMiel(document.getElementById('tableau'));
+      ecrits.add(it.cle); store.set('ecrits', [...ecrits]);
+      const b = document.querySelector(`#choix-car button[data-c="${it.cle}"]`); if (b) b.classList.add('fait');
+      document.querySelectorAll('.mot-ecrit span').forEach(s => { s.className = 'ok'; });
+      setTimeout(() => jouerAvecFr(it.mot), 400);
+    }
+  });
+  lancer();
+}
+function carSuivant() {
+  const items = itemsEcrire(), i = items.findIndex(x => x.cle === (itemEcrire && itemEcrire.cle));
+  if (items.length) choisirCar(items[(i + 1) % items.length].cle);
+}
+
+// ---------- Remise à zéro des récompenses (2 appuis pour confirmer) ----------
+let razArme = null;
+function remettreAZero() {
+  const b = document.getElementById('raz-recompenses'), info = document.getElementById('raz-info');
+  if (!razArme) {
+    b.textContent = '⚠️ Appuie encore pour confirmer'; info.textContent = 'Miel, ourson, badges, autocollants et lettres écrites seront effacés.';
+    razArme = setTimeout(() => { razArme = null; b.textContent = '🧹 Remettre les récompenses à zéro'; info.textContent = ''; }, 5000);
+    return;
+  }
+  clearTimeout(razArme); razArme = null;
+  etat.miel = 0; etat.badges = {}; etat.album = []; ecrits.clear();
+  Object.keys(rates).forEach(k => delete rates[k]);
+  ['miel', 'badges', 'album', 'ecrits', 'rates', 'mielLecon'].forEach(k => store.set(k, k === 'miel' ? 0 : (k === 'badges' || k === 'rates' || k === 'mielLecon') ? {} : []));
+  b.textContent = '🧹 Remettre les récompenses à zéro'; info.textContent = '✅ C\'est fait, tout est remis à zéro.';
+  setTimeout(() => { info.textContent = ''; }, 4000);
+  if (document.getElementById('album').classList.contains('visible')) rendreAlbum();
+  if (document.getElementById('ecrire').classList.contains('visible')) rendreEcrire();
+}
+
+// ---------- Je m'enregistre (micro du téléphone, gardé sur le téléphone, sans internet) ----------
+var enreg = null;
+const MICRO = '🎤<small>moi</small>';
+function ouvrirDB() {
+  return new Promise((ok, ko) => {
+    const r = indexedDB.open('petitours-anglais-voix', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('voix', { keyPath: 'cle' });
+    r.onsuccess = () => ok(r.result); r.onerror = () => ko(r.error);
+  });
+}
+async function dbFaire(mode, f) {
+  const db = await ouvrirDB();
+  return new Promise((ok, ko) => {
+    const tx = db.transaction('voix', mode), req = f(tx.objectStore('voix'));
+    tx.oncomplete = () => ok(req && req.result); tx.onerror = () => ko(tx.error);
+  });
+}
+const sauverVoix = v => dbFaire('readwrite', st => st.put(v));
+const toutesVoix = () => dbFaire('readonly', st => st.getAll());
+const effacerVoix = cle => dbFaire('readwrite', st => st.delete(cle));
+function jouerBlob(blob, fin) {
+  stopTout();
+  const u = URL.createObjectURL(blob), a = new Audio(u);
+  a.onended = () => { URL.revokeObjectURL(u); if (fin) fin(); };
+  audioEnCours = a; a.play().catch(() => { if (fin) fin(); });
+}
+function infoMicro(btn, texte) {
+  const d = document.createElement('div'); d.className = 'plus-bambou'; d.textContent = texte;
+  const r = btn.getBoundingClientRect(); d.style.left = Math.max(8, r.left - 60) + 'px'; d.style.top = (r.top - 10) + 'px';
+  document.body.appendChild(d); setTimeout(() => d.remove(), 2500);
+}
+async function basculerMicro(btn) {
+  if (enreg) { arreterEnreg(); return; }
+  stopTout();
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) { infoMicro(btn, 'Micro indisponible'); return; }
+  let flux;
+  try { flux = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+  catch (e) { infoMicro(btn, 'Micro refusé'); return; }
+  const type = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'].find(t => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) || '';
+  const rec = new MediaRecorder(flux, type ? { mimeType: type } : undefined), bouts = [], texte = btn.dataset.micro, lecon = etat.lecon;
+  rec.ondataavailable = e => { if (e.data && e.data.size) bouts.push(e.data); };
+  rec.onstop = async () => {
+    flux.getTracks().forEach(t => t.stop());
+    btn.classList.remove('rec'); btn.innerHTML = MICRO; enreg = null;
+    const blob = new Blob(bouts, { type: rec.mimeType || type || 'audio/mp4' });
+    if (!blob.size) return;
+    try { await sauverVoix({ cle: texte, texte, lecon, date: Date.now(), blob }); } catch (e) {}
+    // d'abord sa voix, puis le modèle pour comparer
+    jouerBlob(blob, () => setTimeout(() => parler(texte, 'en'), 400));
+  };
+  enreg = { rec, btn, minuteur: setTimeout(arreterEnreg, 10000) };
+  btn.classList.add('rec'); btn.innerHTML = '⏹️<small>stop</small>';
+  rec.start();
+}
+function arreterEnreg() {
+  if (!enreg) return;
+  clearTimeout(enreg.minuteur);
+  if (enreg.rec.state !== 'inactive') enreg.rec.stop();
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-micro]'); if (!b) return;
+  e.stopPropagation(); e.preventDefault(); basculerMicro(b);
+}, true);
+async function rendreVoixParents() {
+  const z = document.getElementById('voix-parents'); if (!z) return;
+  let liste = [];
+  try { liste = (await toutesVoix()) || []; } catch (e) {}
+  liste.sort((a, b) => b.date - a.date);
+  if (!liste.length) { z.innerHTML = '<p class="note">Aucun enregistrement pour l\'instant. L\'enfant peut s\'enregistrer avec 🎤 sur les mots et dans la chanson.</p>'; return; }
+  const quand = d => new Date(d).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  z.innerHTML = liste.map((v, k) => `<div class="rate"><span class="hanzi voix-txt">${v.texte}</span><span><small>${LECONS[v.lecon] ? (LECONS[v.lecon].nom || 'Leçon ' + (v.lecon + 1)) : ''} · ${quand(v.date)}</small></span>
+    <button data-v="${k}" data-a="moi" aria-label="Écouter l'enfant">▶️</button><button data-v="${k}" data-a="modele" aria-label="Écouter le modèle">🔊</button><button data-v="${k}" data-a="eff" aria-label="Effacer">🗑️</button></div>`).join('');
+  z.querySelectorAll('button[data-v]').forEach(b => b.onclick = async () => {
+    const v = liste[+b.dataset.v];
+    if (b.dataset.a === 'moi') jouerBlob(v.blob);
+    else if (b.dataset.a === 'modele') { stopTout(); parler(v.texte, 'en'); }
+    else { await effacerVoix(v.cle); rendreVoixParents(); }
+  });
+}
+
+// ---------- Jeux ----------
+const jeu = { type: null, score: 0, total: 5, cible: null, ligne: null, bloque: false };
+let derniereCible = null;
+// « Écoute et touche » : 3 niveaux (1 = dessin + mot, 2 = mot seul, 3 = dessin seul)
+const NIVEAUX = {
+  panda: { titre: '🧸 Nourris l\'ourson', desc: ['le dessin et le mot', 'le mot seul', 'le dessin seul'] },
+  bulles: { titre: '🫧 Les bulles', desc: ['le dessin et le mot', 'le mot seul', 'le dessin seul'] },
+  cache: { titre: '🧩 Mot caché de la chanson', desc: ['un petit morceau', 'un vers', 'deux vers à la suite'] },
+  memory: { titre: '🃏 Memory', desc: ['3 paires (6 cartes)', '4 paires (8 cartes)', 'les mots d\'un côté, les dessins de l\'autre'] }
+};
+function choisirNiveau(type) {
+  stopTout(); aller('jeu'); jeu.type = null; jeu.cible = null; jeu.consigne = null;
+  document.getElementById('points').innerHTML = '';
+  const n = NIVEAUX[type], icones = ['🌱', '🌿', '🌳'];
+  const choixSource = type === 'cache' || !VOC().length ? '' : `<div class="sources">${SOURCES.map(([k, ic, t]) =>
+    `<button class="source${(etat.source || 'mots') === k ? ' active' : ''}" onclick="choisirSource('${type}','${k}')"><span>${ic}</span>${t}</button>`).join('')}</div>`;
+  document.getElementById('zone-jeu').innerHTML = `<h2>${n.titre}</h2>${choixSource}<div class="niveaux">${n.desc.map((d, k) =>
+    `<button class="tuile" onclick="jeu.niveau=${k + 1};lancerJeu('${type}')"><span>${icones[k]}</span><div><b>Niveau ${k + 1}</b><small>${d}</small></div></button>`).join('')}</div>`;
+}
+const choisirNiveauEcoute = () => choisirNiveau('panda');
+function lancerJeu(type) {
+  jeu.type = type; jeu.score = 0; jeu.total = type === 'cache' ? 6 : 8; jeu.mielPartie = 0;
+  if (type === 'cache' && !L().poeme) return;
+  aller('jeu');
+  if (type === 'memory') return memory();
+  question(true);
+}
+function points() { document.getElementById('points').innerHTML = Array.from({ length: jeu.total }, (_, i) => `<span class="${i < jeu.score ? 'plein' : ''}"></span>`).join(''); }
+function suite() { setTimeout(() => { if (jeu.score >= jeu.total) recompense(); else question(false); }, 600); }
+// Avec quoi jouer : les mots, les phrases des fiches, ou les deux
+const SOURCES = [['mots', '🔤', 'Les mots'], ['phrases', '💬', 'Les phrases'], ['tout', '🔀', 'Les deux']];
+function motsJeu() {
+  const src = VOC().length ? (etat.source || 'mots') : 'mots';
+  if (src === 'mots') return L().mots;
+  const vus = new Set(), res = [];
+  const ajoute = l => l.forEach(m => { if (!vus.has(dit(m))) { vus.add(dit(m)); res.push(m); } });
+  ajoute(VOC());
+  if (src === 'tout' || res.length < 5) ajoute(L().mots);
+  return res;
+}
+function choisirSource(type, src) { etat.source = src; store.set('source', src); choisirNiveau(type); }
+function tirage(n) {
+  const mots = motsJeu(); let cible;
+  const tirer = () => {
+    if (!L().revision) return hasard(mots);
+    const poids = mots.map(m => 1 + Math.min(rates[dit(m)] || 0, 6));
+    let r = Math.random() * poids.reduce((a, b) => a + b, 0);
+    for (let i = 0; i < mots.length; i++) { r -= poids[i]; if (r < 0) return mots[i]; }
+    return mots[mots.length - 1];
+  };
+  do { cible = tirer(); } while (mots.length > 1 && cible === derniereCible);
+  derniereCible = cible;
+  // pas deux cartes avec le même dessin
+  const autres = []; melanger(mots.filter(m => m !== cible)).forEach(m => { if (autres.length < n - 1 && m.emoji !== cible.emoji && !autres.some(a => a.emoji === m.emoji)) autres.push(m); });
+  return { cible, choix: melanger([cible, ...autres]) };
+}
+const CONSIGNES = { ecoute: "Écoute, et touche le bon dessin.", panda: "Donne à l'ourson le bon mot.", bulles: "Éclate la bonne bulle !" };
+function question(premiere) {
+  points(); jeu.premierEssai = true;
+  if (jeu.type === 'cache') return questionCache(premiere);
+  const t = jeu.type, zone = document.getElementById('zone-jeu');
+  const { cible, choix } = tirage(t === 'bulles' ? 4 : 3);
+  jeu.cible = cible; jeu.bloque = false;
+  if (t === 'ecoute' || t === 'panda') {
+    const n = jeu.niveau || 2;
+    const carte = m => n === 1 ? `<span class="emoji-moyen">${dessin(m.emoji || '❔')}</span><span class="hanzi long">${m.en}</span>` : n === 2 ? `<span class="hanzi${long(m.en)}">${m.en}</span>` : `<span class="emoji-geant">${dessin(m.emoji || '❔')}</span>`;
+    zone.innerHTML = `<div class="panda" id="panda">${dessin('🧸')}</div><div class="choix trois">${choix.map((m, i) => `<button class="carte-choix" data-i="${i}">${carte(m)}</button>`).join('')}</div>`;
+  } else {
+    const nb = jeu.niveau || 2, contenu = m => nb === 1 ? `<span class="emoji-bulle">${dessin(m.emoji || '❔')}</span><span class="hanzi">${m.en}</span>` : nb === 2 ? `<span class="hanzi">${m.en}</span>` : `<span class="emoji-bulle">${dessin(m.emoji || '❔')}</span>`;
+    const grande = choix.some(m => m.en.length > 11) && nb !== 3;
+    zone.innerHTML = `<div class="ciel">${choix.map((m, i) => `<button class="bulle${nb === 1 ? ' double' : ''}${grande ? ' grande' : ''}" data-i="${i}" style="left:${2 + i * 24}%;animation-duration:${7 + Math.random() * 3}s;animation-delay:-${(Math.random() * 6).toFixed(1)}s">${contenu(m)}</button>`).join('')}</div>`;
+  }
+  zone.querySelectorAll('[data-i]').forEach(b => b.onclick = () => repondre(choix[+b.dataset.i], b));
+  const dire = () => jouer(cible);
+  const consigne = t === 'panda' ? (jeu.niveau === 2 ? "Donne à l'ourson le bon mot." : "Écoute, et donne à l'ourson le bon dessin.") : CONSIGNES[t];
+  jeu.consigne = consigne;
+  if (premiere) parler(consigne, 'fr', () => setTimeout(dire, 250)); else setTimeout(dire, 500);
+}
+function repondre(m, btn) {
+  if (jeu.bloque) return;
+  jeu.bloque = true;
+  const panda = document.getElementById('panda');
+  if (m === jeu.cible) {
+    jeu.score++; points(); sonBravo(); btn.classList.add('bon');
+    if (jeu.premierEssai) { gagnerMiel(btn); noterRate(m, false); }
+    if (panda) { panda.innerHTML = dessin('😋'); btn.classList.add('mange'); }
+    if (jeu.type === 'bulles') btn.classList.add('pop');
+    setTimeout(() => jouerAvecFr(m, suite), 300);
+  } else {
+    sonOups(); btn.classList.add('faux'); if (jeu.premierEssai) noterRate(jeu.cible, true); jeu.premierEssai = false;
+    if (panda) panda.innerHTML = dessin('🙈');
+    setTimeout(() => parler(ERREUR, 'fr', () => jouerAvecFr(m, () => parler('Écoute encore.', 'fr', () => {
+      btn.classList.remove('faux'); if (panda) panda.innerHTML = dessin('🧸');
+      jeu.bloque = false; jouer(jeu.cible);
+    }))), 300);
+  }
+}
+function memory() {
+  const niv = jeu.niveau || 2, nbPaires = niv === 1 ? 3 : 4;
+  const mots = []; melanger(motsJeu()).forEach(m => { if (mots.length < nbPaires && !mots.some(x => x.emoji === m.emoji)) mots.push(m); });
+  jeu.total = mots.length; jeu.score = 0; points();
+  const bouton = (c, i) => `<button class="carte-mem" data-i="${i}"><span class="dos">${dessin('🍯')}</span><span class="face ${c.face === 'mot' ? 'hanzi' : 'emoji-geant'}">${c.face === 'mot' ? c.m.en : dessin(c.m.emoji || '❔')}</span></button>`;
+  const zone = document.getElementById('zone-jeu');
+  let cartes;
+  if (niv === 3) {
+    const gauche = melanger(mots).map(m => ({ m, face: 'mot' })), droite = melanger(mots).map(m => ({ m, face: 'emoji' }));
+    cartes = gauche.concat(droite);
+    zone.innerHTML = `<div class="memory-cotes"><div><div class="cote-titre">abc</div>${gauche.map((c, i) => bouton(c, i)).join('')}</div><div><div class="cote-titre">🖼️</div>${droite.map((c, i) => bouton(c, i + gauche.length)).join('')}</div></div>`;
+  } else {
+    cartes = melanger(mots.flatMap(m => [{ m, face: 'emoji' }, { m, face: 'mot' }]));
+    zone.innerHTML = `<div class="memory${niv === 1 ? ' trois-col' : ''}">${cartes.map(bouton).join('')}</div>`;
+  }
+  let ouvertes = [], bloque = false;
+  zone.querySelectorAll('.carte-mem').forEach(b => b.onclick = () => {
+    if (bloque || b.classList.contains('ouverte')) return;
+    const c = cartes[+b.dataset.i]; b.classList.add('ouverte'); ouvertes.push({ b, c });
+    if (ouvertes.length === 1) { jouerAvecFr(c.m); return; }
+    bloque = true;
+    const [x, y] = ouvertes; ouvertes = [];
+    jouerAvecFr(y.c.m, () => {
+      if (x.c.m === y.c.m) {
+        x.b.classList.add('trouvee'); y.b.classList.add('trouvee'); sonBravo(); gagnerMiel(y.b);
+        jeu.score++; points();
+        parler('Bravo, une paire !', 'fr', () => { bloque = false; if (jeu.score >= jeu.total) setTimeout(recompense, 400); });
+      } else {
+        x.b.classList.add('faux'); y.b.classList.add('faux'); sonOups();
+        parler("Oups, ce n'est pas la même.", 'fr', () => setTimeout(() => {
+          [x.b, y.b].forEach(e => e.classList.remove('ouverte', 'faux')); bloque = false;
+        }, 400));
+      }
+    });
+  });
+  jeu.consigne = "Retrouve les paires : le dessin et son mot.";
+  parler(jeu.consigne, 'fr');
+}
+// Mot caché : niveau 1 = un petit morceau, 2 = un vers, 3 = deux vers à la suite
+function enchainer(actions, fin) { let k = 0; const suivant = () => k < actions.length ? actions[k++](suivant) : (fin && fin()); suivant(); }
+function questionCache(premiere) {
+  const niv = jeu.niveau || 2, lignes = L().poeme.lignes;
+  let unite;
+  if (niv === 1) {
+    const tous = morceauxPoeme(), ms = tous.filter(m => motsDe(m.en).some(w => w.length > 1));
+    const m = hasard(ms.length ? ms : tous);
+    const l = lignes.find(x => (x.morceaux || []).some(y => y[0] === m.en)) || {};
+    unite = { blocs: [m.en], emoji: l.emoji || '', fr: m.fr,
+      en: f => parler(m.en, 'en', f), frv: f => parler(m.fr, 'fr', f), dire: f => jouerAvecFr(m, f) };
+  } else if (niv === 2) {
+    const l = hasard(lignes);
+    unite = { blocs: [l.en], emoji: l.emoji || '', fr: l.fr,
+      en: f => jouerLigne(l, f), frv: f => parler(l.fr, 'fr', f), dire: f => jouerLigneAvecFr(l, f) };
+  } else {
+    // deux vers qui vont ensemble (1-2, 3-4, 5-6…)
+    const debuts = lignes.length < 2 ? [0] : [...Array(Math.ceil(lignes.length / 2)).keys()].map(x => Math.min(x * 2, lignes.length - 2));
+    const d = hasard(debuts), extrait = lignes.slice(d, d + 2), kTrou = Math.floor(Math.random() * extrait.length);
+    unite = { blocs: extrait.map(x => x.en), ligneTrou: kTrou, emoji: extrait.map(x => x.emoji || '').join(' '), entier: true,
+      frs: extrait.map(x => x.fr),
+      en: f => enchainer(extrait.map(x => n => jouerLigne(x, () => setTimeout(n, 250))), f),
+      frv: f => enchainer(extrait.map(x => n => parler(x.fr, 'fr', () => setTimeout(n, 200))), f),
+      dire: f => enchainer(extrait.map(x => n => jouerLigneAvecFr(x, () => setTimeout(n, 300))), f) };
+  }
+  const kb = unite.entier ? unite.ligneTrou : 0;
+  const morceaux = unite.blocs[kb].split(/([A-Za-z][A-Za-z']*(?:-[A-Za-z']+)*)/);
+  const idx = morceaux.map((x, j) => estMot(x) ? j : -1).filter(j => j >= 0);
+  const k = hasard(idx.filter(j => morceaux[j].length > 1).length ? idx.filter(j => morceaux[j].length > 1) : idx), bon = morceaux[k];
+  const vus = new Set([bon.toLowerCase()]), pool = [];
+  melanger(lignes.flatMap(l => motsDe(l.en))).forEach(w => { if (w.length > 1 && !vus.has(w.toLowerCase())) { vus.add(w.toLowerCase()); pool.push(w); } });
+  const choix = melanger([bon, ...pool.slice(0, 2)]);
+  jeu.cible = bon; jeu.ligne = null; jeu.unite = unite; jeu.bloque = false; jeu.premierEssai = true;
+  const zone = document.getElementById('zone-jeu');
+  const texte = unite.blocs.map((b, n) => `<span class="ligne-poeme">${n === kb ? morceaux.map((x, j) => j === k ? '<span class="trou">◯</span>' : x).join('') : b}</span>`).join(' ');
+  zone.innerHTML = `<div class="vers-cache${unite.entier ? ' entier' : ''}"><div class="emoji">${dessin(unite.emoji)}</div><div class="hanzi">${texte}</div>${unite.entier ? `<div class="fr">${unite.frs.join('<br>')}</div>` : `<div class="fr">${unite.fr}</div>`}
+    <div class="langues"><button class="btn-langue" data-l="en" aria-label="Écouter en anglais">🇬🇧<small>English</small></button><button class="btn-langue" data-l="fr" aria-label="Écouter en français">🇫🇷<small>français</small></button></div></div>
+    <div class="choix trois">${choix.map((c, j) => `<button class="carte-choix" data-j="${j}"><span class="hanzi${long(c)}">${c}</span></button>`).join('')}</div>`;
+  zone.querySelectorAll('.btn-langue').forEach(b => b.onclick = () => { stopTout(); if (b.dataset.l === 'en') unite.en(); else unite.frv(); });
+  zone.querySelectorAll('[data-j]').forEach(b => b.onclick = () => {
+    if (jeu.bloque) return;
+    jeu.bloque = true;
+    const c = choix[+b.dataset.j];
+    if (c === bon) {
+      jeu.score++; points(); sonBravo(); b.classList.add('bon');
+      if (jeu.premierEssai) gagnerMiel(b);
+      const t = zone.querySelector('.trou'); t.textContent = bon; t.classList.add('rempli');
+      setTimeout(() => unite.dire(suite), 300);
+    } else {
+      sonOups(); b.classList.add('faux'); jeu.premierEssai = false;
+      setTimeout(() => parler(ERREUR, 'fr', () => parler(c, 'en', () => parler('Écoute encore.', 'fr', () => {
+        b.classList.remove('faux'); jeu.bloque = false; unite.dire();
+      }))), 300);
+    }
+  });
+  jeu.consigne = "Écoute la chanson. Quel mot manque ?";
+  if (premiere) parler(jeu.consigne, 'fr', () => setTimeout(() => unite.dire(), 250)); else setTimeout(() => unite.dire(), 500);
+}
+function direConsigne() { if (jeu.consigne) { stopTout(); parler(jeu.consigne, 'fr'); } }
+function rejouerSon() {
+  stopTout();
+  if (jeu.type === 'cache' && jeu.unite) jeu.unite.dire();
+  else if (jeu.type === 'memory') parler("Retrouve les paires : le dessin et son mot.", 'fr');
+  else if (jeu.cible) jouer(jeu.cible);
+}
+
+// ---------- Récompenses et album ----------
+// Miel 🍯 : un pot par bonne réponse du premier coup. Il fait grandir l'ourson.
+const STADES = [
+  { min: 0, nom: 'Bébé ourson', taille: 3 }, { min: 15, nom: 'Petit ourson', taille: 4.2 },
+  { min: 40, nom: 'Ourson moyen', taille: 5.4 }, { min: 80, nom: 'Grand ours', taille: 6.6 },
+  { min: 140, nom: 'Ours champion 👑', taille: 7.8 }
+];
+const stade = b => { let k = 0; STADES.forEach((st, i) => { if (b >= st.min) k = i; }); return k; };
+const MEDAILLES = ['', '🥉', '🥈', '🥇'];
+function gagnerMiel(el) {
+  etat.miel++; jeu.mielPartie = (jeu.mielPartie || 0) + 1; store.set('miel', etat.miel);
+  const pl = store.get('mielLecon', {}); pl[etat.lecon] = (pl[etat.lecon] || 0) + 1; store.set('mielLecon', pl);
+  if (!el) return;
+  const r = el.getBoundingClientRect(), d = document.createElement('div');
+  d.className = 'plus-bambou'; d.textContent = '+1 🍯';
+  d.style.left = (r.left + r.width / 2 - 30) + 'px'; d.style.top = (r.top + 10) + 'px';
+  document.body.appendChild(d); setTimeout(() => d.remove(), 1000);
+}
+function recompense() {
+  const avantStade = stade(etat.miel - (jeu.mielPartie || 0));
+  const s = hasard(AUTOCOLLANTS); etat.album.push(s); store.set('album', etat.album);
+  // badge de la leçon : le meilleur niveau réussi
+  const niv = jeu.niveau || 1, cle = String(etat.lecon), ancien = etat.badges[cle] || 0;
+  const nouveauBadge = niv > ancien;
+  if (nouveauBadge) { etat.badges[cle] = niv; store.set('badges', etat.badges); }
+  const grandi = stade(etat.miel) > avantStade;
+  document.getElementById('sticker').innerHTML = dessin(grandi ? '🧸' : s);
+  document.getElementById('bilan').innerHTML = [
+    `🍯 <b>+${jeu.mielPartie || 0}</b> pots de miel (total ${etat.miel})`,
+    grandi ? `🧸 Ton ourson a grandi : <b>${STADES[stade(etat.miel)].nom}</b> !` : '',
+    nouveauBadge ? `${MEDAILLES[niv]} Nouveau badge pour la leçon ${etat.lecon + 1} !` : '',
+    `${s} Un autocollant pour ton album`
+  ].filter(Boolean).join('<br>');
+  document.getElementById('recompense').classList.add('visible');
+  bip([[523, 0, .15], [659, .15, .15], [784, .3, .3]]);
+  const phrases = ['Bravo ! Un nouvel autocollant pour ton album.'];
+  if (grandi) phrases.push('Ton ourson a grandi !');
+  if (nouveauBadge) phrases.push('Tu as gagné un nouveau badge !');
+  setTimeout(() => parler('Well done!', 'en', () => enchainer(phrases.map(t => n => parler(t, 'fr', () => setTimeout(n, 250))))), 700);
+}
+function fermerRecompense() { document.getElementById('recompense').classList.remove('visible'); aller('jeux'); }
+function rejouer() { document.getElementById('recompense').classList.remove('visible'); lancerJeu(jeu.type); }
+function ouvrirParents() {
+  document.getElementById('reglages').classList.remove('visible');
+  aller('album');
+  const d = document.getElementById('parents'); d.open = true;
+  setTimeout(() => d.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+}
+function rendreParents() {
+  const parLecon = store.get('mielLecon', {});
+  const lignes = LECONS.map((l, i) => {
+    const n = etat.badges[i] || 0, bb = parLecon[i] || 0;
+    const cles = [...new Set(l.mots.map(m => m.lettre ? m.lettre + m.lettre.toLowerCase() : m.en))];
+    const ec = cles.filter(c => ecrits.has(c)).length;
+    return `<tr><td>${l.nom ? '🔁 ' + l.nom : (i + 1) + '. ' + l.titre.split(' · ')[1]}</td><td class="n">${n ? MEDAILLES[n] : '—'}</td><td class="n">${bb} 🍯</td><td class="n">✍️ ${ec}/${cles.length}</td></tr>`;
+  }).join('');
+  const tous = tousLesItems();
+  const top = Object.entries(rates).sort((a, b) => b[1] - a[1]).slice(0, 10)
+    .map(([h]) => tous.find(m => dit(m) === h) || { en: h });
+  document.getElementById('contenu-parents').innerHTML = `
+    <h4>🎤 Ses enregistrements</h4>
+    <div id="voix-parents"></div>
+    <h4>Par leçon : badge, miel gagné, mots écrits</h4>
+    <table>${lignes}</table>
+    <h4>Les mots qui posent problème</h4>
+    ${top.length ? top.map((m, k) => `<div class="rate"><span class="hanzi">${m.en}</span><span>${m.fr || ''}</span><button data-k="${k}" aria-label="Écouter">🔊</button></div>`).join('')
+      : '<p class="note">Rien pour l\'instant : les erreurs des jeux de l\'ourson et des bulles s\'afficheront ici.</p>'}`;
+  document.querySelectorAll('#contenu-parents .rate button[data-k]').forEach(b => b.onclick = () => jouerAvecFr(top[+b.dataset.k]));
+  rendreVoixParents();
+}
+function rendreAlbum() {
+  rendreParents();
+  const b = etat.miel, k = stade(b), st = STADES[k], suivant = STADES[k + 1];
+  const pct = suivant ? Math.round(100 * (b - st.min) / (suivant.min - st.min)) : 100;
+  document.getElementById('mon-panda').innerHTML = `<div class="gros-panda" style="font-size:${st.taille}rem">${dessin('🧸')}</div>
+    <div class="nom-stade">${st.nom}</div>
+    <div class="jauge"><span style="width:${pct}%"></span></div>
+    <div class="note">🍯 ${b} pots de miel${suivant ? ` · encore ${suivant.min - b} pour devenir « ${suivant.nom} »` : ' · ton ourson est au maximum !'}</div>`;
+  document.getElementById('grille-badges').innerHTML = LECONS.map((l, i) => {
+    const n = etat.badges[String(i)] || 0;
+    return `<div class="badge${n ? '' : ' vide'}"><span class="med">${n ? MEDAILLES[n] : '🏅'}</span><span>${l.nom ? l.nom : 'Leçon ' + (i + 1)}<br><small>${l.nom ? l.de : l.titre.split(' · ')[1]}</small></span></div>`;
+  }).join('');
+  const n = Math.max(12, Math.ceil((etat.album.length + 1) / 12) * 12);
+  document.getElementById('grille-album').innerHTML = Array.from({ length: n }, (_, i) => etat.album[i] ? `<div class="case pleine">${dessin(etat.album[i])}</div>` : '<div class="case"></div>').join('');
+}
+
+// ---------- Démarrage ----------
+function rendreLecons() {
+  const s = document.getElementById('choix-lecon');
+  s.innerHTML = LECONS.map((l, i) => `<option value="${i}">${l.nom ? '🔁 ' + l.titre : `Leçon ${i + 1} · ${l.titre}`}</option>`).join('');
+  s.value = etat.lecon;
+  s.onchange = () => changerLecon(+s.value);
+}
+document.getElementById('lecon-prec').onclick = () => changerLecon(etat.lecon - 1);
+document.getElementById('lecon-suiv').onclick = () => changerLecon(etat.lecon + 1);
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => aller(b.dataset.s));
+const btnLent = document.getElementById('btn-lent'), btnRapide = document.getElementById('btn-rapide');
+function majVitesse() { btnLent.classList.toggle('on', etat.lent); btnRapide.classList.toggle('on', etat.rapide); store.set('rapide', etat.rapide); }
+btnLent.onclick = () => { etat.lent = !etat.lent; if (etat.lent) etat.rapide = false; majVitesse(); };
+btnRapide.onclick = () => { etat.rapide = !etat.rapide; if (etat.rapide) etat.lent = false; majVitesse(); };
+majVitesse();
+function majConsignes() { document.querySelectorAll('.choix-consignes .petit-btn').forEach(b => b.classList.toggle('on', b.dataset.c === etat.consignes)); store.set('consignes', etat.consignes); }
+document.querySelectorAll('.choix-consignes .petit-btn').forEach(b => b.onclick = () => { etat.consignes = b.dataset.c; majConsignes(); parler('Bravo !', 'fr'); });
+majConsignes();
+const btnAide = document.getElementById('btn-aide');
+function majAide() { document.body.classList.toggle('cache-aide', !etat.aide); btnAide.classList.toggle('on', etat.aide); }
+btnAide.onclick = () => { etat.aide = !etat.aide; store.set('aide', etat.aide); majAide(); };
+document.getElementById('btn-reglages').onclick = () => document.getElementById('reglages').classList.toggle('visible');
+majAide(); rendreLecons(); rendreMots(); rendrePoeme();
+// « Mettre à jour » : ne touche qu'à l'appli d'anglais (jamais à celle de chinois)
+document.getElementById('maj-appli').onclick = async () => {
+  try {
+    if ('serviceWorker' in navigator) for (const r of await navigator.serviceWorker.getRegistrations()) if (/\/anglais\/$/.test(r.scope)) await r.unregister();
+    if (window.caches) for (const k of await caches.keys()) if (k.startsWith('anglais-')) await caches.delete(k);
+  } catch (e) {}
+  location.replace(location.pathname + '?maj=' + Date.now());
+};
+if ('serviceWorker' in navigator) {
+  // Mise à jour automatique : quand une nouvelle version est installée, la page se recharge toute seule.
+  const avaitControleur = !!navigator.serviceWorker.controller; let recharge = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (avaitControleur && !recharge) { recharge = true; location.reload(); } });
+  navigator.serviceWorker.register('sw.js', { scope: './', updateViaCache: 'none' }).then(r => {
+    r.update().catch(() => {});
+    // Si l'appli de chinois a vidé nos fichiers gardés, on les remet (quand il y a internet).
+    navigator.serviceWorker.ready.then(reg => { if (reg.active && navigator.onLine) reg.active.postMessage('reparer'); });
+  }).catch(() => {});
+}
+</script>
+<script src="lettres.js"></script>
+</body>
+</html>

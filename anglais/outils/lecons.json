@@ -1,0 +1,1780 @@
+[
+ {
+  "titre": "Alphabet · L'alphabet",
+  "semaines": "1-4",
+  "mots": [
+   {
+    "en": "apple",
+    "fr": "pomme",
+    "emoji": "🍎",
+    "semaine": 1,
+    "lettre": "A"
+   },
+   {
+    "en": "boy",
+    "fr": "garçon",
+    "emoji": "👦",
+    "semaine": 1,
+    "lettre": "B"
+   },
+   {
+    "en": "cat",
+    "fr": "chat",
+    "emoji": "🐱",
+    "semaine": 1,
+    "lettre": "C"
+   },
+   {
+    "en": "dog",
+    "fr": "chien",
+    "emoji": "🐶",
+    "semaine": 1,
+    "lettre": "D"
+   },
+   {
+    "en": "egg",
+    "fr": "œuf",
+    "emoji": "🥚",
+    "semaine": 1,
+    "lettre": "E"
+   },
+   {
+    "en": "flower",
+    "fr": "fleur",
+    "emoji": "🌼",
+    "semaine": 1,
+    "lettre": "F"
+   },
+   {
+    "en": "girl",
+    "fr": "fille",
+    "emoji": "👧",
+    "semaine": 1,
+    "lettre": "G"
+   },
+   {
+    "en": "hat",
+    "fr": "chapeau",
+    "emoji": "🎩",
+    "semaine": 2,
+    "lettre": "H"
+   },
+   {
+    "en": "ice cream",
+    "fr": "glace",
+    "emoji": "🍦",
+    "semaine": 2,
+    "lettre": "I"
+   },
+   {
+    "en": "joy",
+    "fr": "joie",
+    "emoji": "😄",
+    "semaine": 2,
+    "lettre": "J"
+   },
+   {
+    "en": "kite",
+    "fr": "cerf-volant",
+    "emoji": "🪁",
+    "semaine": 2,
+    "lettre": "K"
+   },
+   {
+    "en": "lion",
+    "fr": "lion",
+    "emoji": "🦁",
+    "semaine": 2,
+    "lettre": "L"
+   },
+   {
+    "en": "mango",
+    "fr": "mangue",
+    "emoji": "🥭",
+    "semaine": 2,
+    "lettre": "M"
+   },
+   {
+    "en": "nose",
+    "fr": "nez",
+    "emoji": "👃",
+    "semaine": 2,
+    "lettre": "N"
+   },
+   {
+    "en": "octopus",
+    "fr": "pieuvre",
+    "emoji": "🐙",
+    "semaine": 3,
+    "lettre": "O"
+   },
+   {
+    "en": "pig",
+    "fr": "cochon",
+    "emoji": "🐷",
+    "semaine": 3,
+    "lettre": "P"
+   },
+   {
+    "en": "queen",
+    "fr": "reine",
+    "emoji": "👸",
+    "semaine": 3,
+    "lettre": "Q"
+   },
+   {
+    "en": "rabbit",
+    "fr": "lapin",
+    "emoji": "🐰",
+    "semaine": 3,
+    "lettre": "R"
+   },
+   {
+    "en": "sun",
+    "fr": "soleil",
+    "emoji": "☀️",
+    "semaine": 3,
+    "lettre": "S"
+   },
+   {
+    "en": "turtle",
+    "fr": "tortue",
+    "emoji": "🐢",
+    "semaine": 3,
+    "lettre": "T"
+   },
+   {
+    "en": "umbrella",
+    "fr": "parapluie",
+    "emoji": "☂️",
+    "semaine": 4,
+    "lettre": "U"
+   },
+   {
+    "en": "volcano",
+    "fr": "volcan",
+    "emoji": "🌋",
+    "semaine": 4,
+    "lettre": "V"
+   },
+   {
+    "en": "watermelon",
+    "fr": "pastèque",
+    "emoji": "🍉",
+    "semaine": 4,
+    "lettre": "W"
+   },
+   {
+    "en": "X-ray",
+    "fr": "radiographie",
+    "emoji": "🩻",
+    "semaine": 4,
+    "lettre": "X"
+   },
+   {
+    "en": "yoga",
+    "fr": "yoga",
+    "emoji": "🧘",
+    "semaine": 4,
+    "lettre": "Y"
+   },
+   {
+    "en": "zebra",
+    "fr": "zèbre",
+    "emoji": "🦓",
+    "semaine": 4,
+    "lettre": "Z"
+   }
+  ],
+  "phrases": [],
+  "poeme": {
+   "titre": "🎶 The ABC Song",
+   "origine": "traditionnelle",
+   "lignes": [
+    {
+     "en": "A B C D E F G,",
+     "fr": "A B C D E F G,",
+     "emoji": "🔤",
+     "morceaux": [
+      [
+       "A B C D",
+       "A B C D"
+      ],
+      [
+       "E F G",
+       "E F G"
+      ]
+     ]
+    },
+    {
+     "en": "H I J K L M N O P,",
+     "fr": "H I J K L M N O P,",
+     "emoji": "🔤",
+     "morceaux": [
+      [
+       "H I J K",
+       "H I J K"
+      ],
+      [
+       "L M N O P",
+       "L M N O P"
+      ]
+     ]
+    },
+    {
+     "en": "Q R S, T U V,",
+     "fr": "Q R S, T U V,",
+     "emoji": "🔤",
+     "morceaux": [
+      [
+       "Q R S",
+       "Q R S"
+      ],
+      [
+       "T U V",
+       "T U V"
+      ]
+     ]
+    },
+    {
+     "en": "W X, Y and Z.",
+     "fr": "W X, Y et Z.",
+     "emoji": "🔤",
+     "morceaux": [
+      [
+       "W X",
+       "W X"
+      ],
+      [
+       "Y and Z",
+       "Y et Z"
+      ]
+     ]
+    },
+    {
+     "en": "Now I know my ABCs,",
+     "fr": "Maintenant je connais mon alphabet,",
+     "emoji": "😊",
+     "morceaux": [
+      [
+       "Now I know",
+       "Maintenant je connais"
+      ],
+      [
+       "my ABCs",
+       "mon alphabet"
+      ]
+     ]
+    },
+    {
+     "en": "Next time won't you sing with me?",
+     "fr": "La prochaine fois, tu chantes avec moi ?",
+     "emoji": "🎶",
+     "morceaux": [
+      [
+       "Next time",
+       "La prochaine fois"
+      ],
+      [
+       "sing with me",
+       "chante avec moi"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "titre": "Numbers · Les nombres",
+  "semaines": "5-7",
+  "mots": [
+   {
+    "en": "one",
+    "fr": "un",
+    "emoji": "1️⃣",
+    "semaine": 5
+   },
+   {
+    "en": "two",
+    "fr": "deux",
+    "emoji": "2️⃣",
+    "semaine": 5
+   },
+   {
+    "en": "three",
+    "fr": "trois",
+    "emoji": "3️⃣",
+    "semaine": 5
+   },
+   {
+    "en": "four",
+    "fr": "quatre",
+    "emoji": "4️⃣",
+    "semaine": 5
+   },
+   {
+    "en": "five",
+    "fr": "cinq",
+    "emoji": "5️⃣",
+    "semaine": 6
+   },
+   {
+    "en": "six",
+    "fr": "six",
+    "emoji": "6️⃣",
+    "semaine": 6
+   },
+   {
+    "en": "seven",
+    "fr": "sept",
+    "emoji": "7️⃣",
+    "semaine": 6
+   },
+   {
+    "en": "eight",
+    "fr": "huit",
+    "emoji": "8️⃣",
+    "semaine": 7
+   },
+   {
+    "en": "nine",
+    "fr": "neuf",
+    "emoji": "9️⃣",
+    "semaine": 7
+   },
+   {
+    "en": "ten",
+    "fr": "dix",
+    "emoji": "🔟",
+    "semaine": 7
+   }
+  ],
+  "phrases": [
+   {
+    "en": "How old are you?",
+    "fr": "Quel âge as-tu ?",
+    "emoji": "🎂❓",
+    "semaine": 5
+   },
+   {
+    "en": "I am five years old.",
+    "fr": "J'ai cinq ans.",
+    "emoji": "🎂5️⃣",
+    "semaine": 5
+   },
+   {
+    "en": "How many books are there?",
+    "fr": "Combien y a-t-il de livres ?",
+    "emoji": "📚❓",
+    "semaine": 6
+   },
+   {
+    "en": "There are eight books.",
+    "fr": "Il y a huit livres.",
+    "emoji": "📚8️⃣",
+    "semaine": 6
+   },
+   {
+    "en": "Count your fingers!",
+    "fr": "Compte tes doigts !",
+    "emoji": "🖐️🖐️",
+    "semaine": 7
+   },
+   {
+    "en": "I have ten fingers.",
+    "fr": "J'ai dix doigts.",
+    "emoji": "🔟🖐️",
+    "semaine": 7
+   }
+  ],
+  "poeme": {
+   "titre": "🎶 Ten Little Fingers",
+   "origine": "traditionnelle",
+   "lignes": [
+    {
+     "en": "One little, two little, three little fingers,",
+     "fr": "Un petit, deux petits, trois petits doigts,",
+     "emoji": "1️⃣2️⃣3️⃣",
+     "morceaux": [
+      [
+       "one little",
+       "un petit"
+      ],
+      [
+       "two little",
+       "deux petits"
+      ],
+      [
+       "three little fingers",
+       "trois petits doigts"
+      ]
+     ]
+    },
+    {
+     "en": "Four little, five little, six little fingers,",
+     "fr": "Quatre petits, cinq petits, six petits doigts,",
+     "emoji": "4️⃣5️⃣6️⃣",
+     "morceaux": [
+      [
+       "four little",
+       "quatre petits"
+      ],
+      [
+       "five little",
+       "cinq petits"
+      ],
+      [
+       "six little fingers",
+       "six petits doigts"
+      ]
+     ]
+    },
+    {
+     "en": "Seven little, eight little, nine little fingers,",
+     "fr": "Sept petits, huit petits, neuf petits doigts,",
+     "emoji": "7️⃣8️⃣9️⃣",
+     "morceaux": [
+      [
+       "seven little",
+       "sept petits"
+      ],
+      [
+       "eight little",
+       "huit petits"
+      ],
+      [
+       "nine little fingers",
+       "neuf petits doigts"
+      ]
+     ]
+    },
+    {
+     "en": "Ten little fingers on my hands!",
+     "fr": "Dix petits doigts sur mes mains !",
+     "emoji": "🔟✋",
+     "morceaux": [
+      [
+       "ten little fingers",
+       "dix petits doigts"
+      ],
+      [
+       "on my hands",
+       "sur mes mains"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "titre": "Colours · Les couleurs",
+  "semaines": "8-9",
+  "mots": [
+   {
+    "en": "red",
+    "fr": "rouge",
+    "emoji": "🔴",
+    "semaine": 8
+   },
+   {
+    "en": "orange",
+    "fr": "orange",
+    "emoji": "🟠",
+    "semaine": 8
+   },
+   {
+    "en": "yellow",
+    "fr": "jaune",
+    "emoji": "🟡",
+    "semaine": 8
+   },
+   {
+    "en": "green",
+    "fr": "vert",
+    "emoji": "🟢",
+    "semaine": 8
+   },
+   {
+    "en": "blue",
+    "fr": "bleu",
+    "emoji": "🔵",
+    "semaine": 8
+   },
+   {
+    "en": "purple",
+    "fr": "violet",
+    "emoji": "🟣",
+    "semaine": 9
+   },
+   {
+    "en": "pink",
+    "fr": "rose",
+    "emoji": "🩷",
+    "semaine": 9
+   },
+   {
+    "en": "brown",
+    "fr": "marron",
+    "emoji": "🟤",
+    "semaine": 9
+   },
+   {
+    "en": "white",
+    "fr": "blanc",
+    "emoji": "⚪",
+    "semaine": 9
+   },
+   {
+    "en": "black",
+    "fr": "noir",
+    "emoji": "⚫",
+    "semaine": 9
+   }
+  ],
+  "phrases": [
+   {
+    "en": "What colour is the sky?",
+    "fr": "De quelle couleur est le ciel ?",
+    "emoji": "🌤️❓",
+    "semaine": 8
+   },
+   {
+    "en": "It's blue.",
+    "fr": "Il est bleu.",
+    "emoji": "🔵",
+    "semaine": 8
+   },
+   {
+    "en": "What is your favorite colour?",
+    "fr": "Quelle est ta couleur préférée ?",
+    "emoji": "🎨❓",
+    "semaine": 9
+   },
+   {
+    "en": "My favorite colour is red.",
+    "fr": "Ma couleur préférée est le rouge.",
+    "emoji": "❤️🔴",
+    "semaine": 9
+   }
+  ],
+  "poeme": {
+   "titre": "🎶 Rainbow Colours",
+   "origine": "comptine de l'appli",
+   "lignes": [
+    {
+     "en": "Red and orange, yellow and green,",
+     "fr": "Rouge et orange, jaune et vert,",
+     "emoji": "🔴🟠🟡🟢",
+     "morceaux": [
+      [
+       "red and orange",
+       "rouge et orange"
+      ],
+      [
+       "yellow and green",
+       "jaune et vert"
+      ]
+     ]
+    },
+    {
+     "en": "Blue and purple, the rainbow is seen!",
+     "fr": "Bleu et violet, voici l'arc-en-ciel !",
+     "emoji": "🔵🟣🌈",
+     "morceaux": [
+      [
+       "blue and purple",
+       "bleu et violet"
+      ],
+      [
+       "the rainbow",
+       "l'arc-en-ciel"
+      ]
+     ]
+    },
+    {
+     "en": "Pink and brown, black and white,",
+     "fr": "Rose et marron, noir et blanc,",
+     "emoji": "🩷🟤⚫⚪",
+     "morceaux": [
+      [
+       "pink and brown",
+       "rose et marron"
+      ],
+      [
+       "black and white",
+       "noir et blanc"
+      ]
+     ]
+    },
+    {
+     "en": "I love colours, shining bright!",
+     "fr": "J'aime les couleurs qui brillent !",
+     "emoji": "🎨✨",
+     "morceaux": [
+      [
+       "I love colours",
+       "j'aime les couleurs"
+      ],
+      [
+       "shining bright",
+       "qui brillent fort"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "titre": "Family · La famille",
+  "semaines": "10-11",
+  "mots": [
+   {
+    "en": "mother",
+    "fr": "mère",
+    "emoji": "👩",
+    "semaine": 10
+   },
+   {
+    "en": "father",
+    "fr": "père",
+    "emoji": "👨",
+    "semaine": 10
+   },
+   {
+    "en": "brother",
+    "fr": "frère",
+    "emoji": "👦",
+    "semaine": 10
+   },
+   {
+    "en": "sister",
+    "fr": "sœur",
+    "emoji": "👧",
+    "semaine": 10
+   },
+   {
+    "en": "grandfather",
+    "fr": "grand-père",
+    "emoji": "👴",
+    "semaine": 10
+   },
+   {
+    "en": "grandmother",
+    "fr": "grand-mère",
+    "emoji": "👵",
+    "semaine": 11
+   },
+   {
+    "en": "aunt",
+    "fr": "tante",
+    "emoji": "👩‍🦰",
+    "semaine": 11
+   },
+   {
+    "en": "uncle",
+    "fr": "oncle",
+    "emoji": "🧔",
+    "semaine": 11
+   },
+   {
+    "en": "cousin",
+    "fr": "cousin / cousine",
+    "emoji": "🧒",
+    "semaine": 11
+   },
+   {
+    "en": "family",
+    "fr": "famille",
+    "emoji": "👨‍👩‍👧‍👦",
+    "semaine": 11
+   }
+  ],
+  "phrases": [
+   {
+    "en": "I love my family!",
+    "fr": "J'aime ma famille !",
+    "emoji": "❤️👨‍👩‍👧‍👦",
+    "semaine": 10
+   },
+   {
+    "en": "My family is small.",
+    "fr": "Ma famille est petite.",
+    "emoji": "👨‍👩‍👧",
+    "semaine": 11
+   }
+  ],
+  "poeme": {
+   "titre": "🎶 This Is My Family",
+   "origine": "comptine de l'appli",
+   "lignes": [
+    {
+     "en": "This is my mother, this is my father,",
+     "fr": "Voici ma mère, voici mon père,",
+     "emoji": "👩👨",
+     "morceaux": [
+      [
+       "this is my mother",
+       "voici ma mère"
+      ],
+      [
+       "this is my father",
+       "voici mon père"
+      ]
+     ]
+    },
+    {
+     "en": "This is my sister, this is my brother,",
+     "fr": "Voici ma sœur, voici mon frère,",
+     "emoji": "👧👦",
+     "morceaux": [
+      [
+       "this is my sister",
+       "voici ma sœur"
+      ],
+      [
+       "this is my brother",
+       "voici mon frère"
+      ]
+     ]
+    },
+    {
+     "en": "Grandmother, grandfather, aunt and uncle,",
+     "fr": "Grand-mère, grand-père, tante et oncle,",
+     "emoji": "👵👴🧔",
+     "morceaux": [
+      [
+       "grandmother, grandfather",
+       "grand-mère, grand-père"
+      ],
+      [
+       "aunt and uncle",
+       "tante et oncle"
+      ]
+     ]
+    },
+    {
+     "en": "I love my family!",
+     "fr": "J'aime ma famille !",
+     "emoji": "❤️👨‍👩‍👧‍👦",
+     "morceaux": [
+      [
+       "I love",
+       "j'aime"
+      ],
+      [
+       "my family",
+       "ma famille"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "titre": "Animals · Les animaux",
+  "semaines": "12-13",
+  "mots": [
+   {
+    "en": "dog",
+    "fr": "chien",
+    "emoji": "🐶",
+    "semaine": 12
+   },
+   {
+    "en": "cat",
+    "fr": "chat",
+    "emoji": "🐱",
+    "semaine": 12
+   },
+   {
+    "en": "rabbit",
+    "fr": "lapin",
+    "emoji": "🐰",
+    "semaine": 12
+   },
+   {
+    "en": "bird",
+    "fr": "oiseau",
+    "emoji": "🐦",
+    "semaine": 12
+   },
+   {
+    "en": "cow",
+    "fr": "vache",
+    "emoji": "🐮",
+    "semaine": 12
+   },
+   {
+    "en": "horse",
+    "fr": "cheval",
+    "emoji": "🐴",
+    "semaine": 13
+   },
+   {
+    "en": "pig",
+    "fr": "cochon",
+    "emoji": "🐷",
+    "semaine": 13
+   },
+   {
+    "en": "duck",
+    "fr": "canard",
+    "emoji": "🦆",
+    "semaine": 13
+   },
+   {
+    "en": "sheep",
+    "fr": "mouton",
+    "emoji": "🐑",
+    "semaine": 13
+   },
+   {
+    "en": "chicken",
+    "fr": "poulet",
+    "emoji": "🐔",
+    "semaine": 13
+   }
+  ],
+  "phrases": [
+   {
+    "en": "The cat says \"meow\".",
+    "fr": "Le chat fait « miaou ».",
+    "emoji": "🐱💬",
+    "semaine": 12
+   },
+   {
+    "en": "A rabbit likes to hop!",
+    "fr": "Le lapin aime sauter !",
+    "emoji": "🐰",
+    "semaine": 12
+   },
+   {
+    "en": "I see a bird flying in the sky.",
+    "fr": "Je vois un oiseau voler dans le ciel.",
+    "emoji": "🐦☁️",
+    "semaine": 12
+   },
+   {
+    "en": "What is your favorite animal?",
+    "fr": "Quel est ton animal préféré ?",
+    "emoji": "🐾❓",
+    "semaine": 13
+   },
+   {
+    "en": "My favorite animal is a rabbit.",
+    "fr": "Mon animal préféré est le lapin.",
+    "emoji": "❤️🐾",
+    "semaine": 13
+   }
+  ],
+  "poeme": {
+   "titre": "🎶 Old MacDonald",
+   "origine": "traditionnelle",
+   "lignes": [
+    {
+     "en": "Old MacDonald had a farm,",
+     "fr": "Le vieux MacDonald avait une ferme,",
+     "emoji": "👴🚜",
+     "morceaux": [
+      [
+       "Old MacDonald",
+       "le vieux MacDonald"
+      ],
+      [
+       "had a farm",
+       "avait une ferme"
+      ]
+     ]
+    },
+    {
+     "en": "E-I-E-I-O!",
+     "fr": "I-A-I-A-O !",
+     "emoji": "🎶",
+     "morceaux": [
+      [
+       "E-I-E-I-O",
+       "I-A-I-A-O"
+      ]
+     ]
+    },
+    {
+     "en": "And on his farm he had a cow,",
+     "fr": "Et dans sa ferme il avait une vache,",
+     "emoji": "🐮",
+     "morceaux": [
+      [
+       "on his farm",
+       "dans sa ferme"
+      ],
+      [
+       "he had a cow",
+       "il avait une vache"
+      ]
+     ]
+    },
+    {
+     "en": "With a moo moo here and a moo moo there,",
+     "fr": "Avec un meuh meuh ici et un meuh meuh là,",
+     "emoji": "🐮👈👉",
+     "morceaux": [
+      [
+       "a moo moo here",
+       "un meuh meuh ici"
+      ],
+      [
+       "a moo moo there",
+       "un meuh meuh là"
+      ]
+     ]
+    },
+    {
+     "en": "Here a moo, there a moo, everywhere a moo moo,",
+     "fr": "Ici un meuh, là un meuh, partout des meuh meuh,",
+     "emoji": "🐮🐮🐮",
+     "morceaux": [
+      [
+       "here a moo",
+       "ici un meuh"
+      ],
+      [
+       "there a moo",
+       "là un meuh"
+      ],
+      [
+       "everywhere",
+       "partout"
+      ]
+     ]
+    },
+    {
+     "en": "Old MacDonald had a farm, E-I-E-I-O!",
+     "fr": "Le vieux MacDonald avait une ferme, I-A-I-A-O !",
+     "emoji": "👴🚜",
+     "morceaux": [
+      [
+       "had a farm",
+       "avait une ferme"
+      ],
+      [
+       "E-I-E-I-O",
+       "I-A-I-A-O"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "titre": "Fruit · Les fruits",
+  "semaines": "14-16",
+  "mots": [
+   {
+    "en": "apple",
+    "fr": "pomme",
+    "emoji": "🍎",
+    "semaine": 14
+   },
+   {
+    "en": "pear",
+    "fr": "poire",
+    "emoji": "🍐",
+    "semaine": 14
+   },
+   {
+    "en": "cherry",
+    "fr": "cerise",
+    "emoji": "🍒",
+    "semaine": 14
+   },
+   {
+    "en": "mango",
+    "fr": "mangue",
+    "emoji": "🥭",
+    "semaine": 14
+   },
+   {
+    "en": "grapes",
+    "fr": "raisins",
+    "emoji": "🍇",
+    "semaine": 15
+   },
+   {
+    "en": "berries",
+    "fr": "baies",
+    "emoji": "🫐",
+    "semaine": 15
+   },
+   {
+    "en": "strawberry",
+    "fr": "fraise",
+    "emoji": "🍓",
+    "semaine": 15
+   },
+   {
+    "en": "banana",
+    "fr": "banane",
+    "emoji": "🍌",
+    "semaine": 16
+   },
+   {
+    "en": "orange",
+    "fr": "orange",
+    "emoji": "🍊",
+    "semaine": 16
+   },
+   {
+    "en": "watermelon",
+    "fr": "pastèque",
+    "emoji": "🍉",
+    "semaine": 16
+   }
+  ],
+  "phrases": [
+   {
+    "en": "What fruit do you like?",
+    "fr": "Quel fruit aimes-tu ?",
+    "emoji": "🍓❓",
+    "semaine": 14
+   },
+   {
+    "en": "I like cherries and bananas.",
+    "fr": "J'aime les cerises et les bananes.",
+    "emoji": "🍒🍌",
+    "semaine": 14
+   },
+   {
+    "en": "What colour are strawberries?",
+    "fr": "De quelle couleur sont les fraises ?",
+    "emoji": "🍓🎨",
+    "semaine": 15
+   },
+   {
+    "en": "They are red.",
+    "fr": "Elles sont rouges.",
+    "emoji": "🔴",
+    "semaine": 15
+   },
+   {
+    "en": "Which fruit tastes sweet?",
+    "fr": "Quel fruit est sucré ?",
+    "emoji": "🍯🍉",
+    "semaine": 16
+   },
+   {
+    "en": "Which fruit tastes sour?",
+    "fr": "Quel fruit est acide ?",
+    "emoji": "🍋",
+    "semaine": 16
+   }
+  ],
+  "poeme": {
+   "titre": "🎶 I Eat Fruit",
+   "origine": "comptine de l'appli",
+   "lignes": [
+    {
+     "en": "I eat apples, I eat pears,",
+     "fr": "Je mange des pommes, je mange des poires,",
+     "emoji": "🍎🍐",
+     "morceaux": [
+      [
+       "I eat apples",
+       "je mange des pommes"
+      ],
+      [
+       "I eat pears",
+       "je mange des poires"
+      ]
+     ]
+    },
+    {
+     "en": "Cherries, mangoes, yum yum yum!",
+     "fr": "Des cerises, des mangues, miam miam miam !",
+     "emoji": "🍒🥭😋",
+     "morceaux": [
+      [
+       "cherries, mangoes",
+       "des cerises, des mangues"
+      ],
+      [
+       "yum yum yum",
+       "miam miam miam"
+      ]
+     ]
+    },
+    {
+     "en": "Bananas, oranges, grapes and more,",
+     "fr": "Des bananes, des oranges, du raisin et plus encore,",
+     "emoji": "🍌🍊🍇",
+     "morceaux": [
+      [
+       "bananas, oranges",
+       "des bananes, des oranges"
+      ],
+      [
+       "grapes and more",
+       "du raisin et plus encore"
+      ]
+     ]
+    },
+    {
+     "en": "I eat fruit, I love fruit!",
+     "fr": "Je mange des fruits, j'aime les fruits !",
+     "emoji": "🍉❤️",
+     "morceaux": [
+      [
+       "I eat fruit",
+       "je mange des fruits"
+      ],
+      [
+       "I love fruit",
+       "j'aime les fruits"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "titre": "Body Part · Le corps",
+  "semaines": "17-20",
+  "mots": [
+   {
+    "en": "head",
+    "fr": "tête",
+    "emoji": "🧑",
+    "semaine": 17
+   },
+   {
+    "en": "eyes",
+    "fr": "yeux",
+    "emoji": "👀",
+    "semaine": 17
+   },
+   {
+    "en": "ears",
+    "fr": "oreilles",
+    "emoji": "👂",
+    "semaine": 17
+   },
+   {
+    "en": "nose",
+    "fr": "nez",
+    "emoji": "👃",
+    "semaine": 18
+   },
+   {
+    "en": "mouth",
+    "fr": "bouche",
+    "emoji": "👄",
+    "semaine": 18
+   },
+   {
+    "en": "shoulder",
+    "fr": "épaule",
+    "emoji": "🤷",
+    "semaine": 18
+   },
+   {
+    "en": "hand",
+    "fr": "main",
+    "emoji": "✋",
+    "semaine": 19
+   },
+   {
+    "en": "finger",
+    "fr": "doigt",
+    "emoji": "☝️",
+    "semaine": 19
+   },
+   {
+    "en": "arm",
+    "fr": "bras",
+    "emoji": "💪",
+    "semaine": 19
+   },
+   {
+    "en": "leg",
+    "fr": "jambe",
+    "emoji": "🦵",
+    "semaine": 20
+   },
+   {
+    "en": "knee",
+    "fr": "genou",
+    "emoji": "🧎",
+    "semaine": 20
+   },
+   {
+    "en": "toe",
+    "fr": "orteil",
+    "emoji": "🦶",
+    "semaine": 20
+   }
+  ],
+  "phrases": [],
+  "poeme": {
+   "titre": "🎶 Head, Shoulders, Knees and Toes",
+   "origine": "traditionnelle",
+   "lignes": [
+    {
+     "en": "Head, shoulders, knees and toes, knees and toes,",
+     "fr": "Tête, épaules, genoux et orteils, genoux et orteils,",
+     "emoji": "🧑🤷🧎🦶",
+     "morceaux": [
+      [
+       "head, shoulders",
+       "tête, épaules"
+      ],
+      [
+       "knees and toes",
+       "genoux et orteils"
+      ]
+     ]
+    },
+    {
+     "en": "Head, shoulders, knees and toes, knees and toes,",
+     "fr": "Tête, épaules, genoux et orteils, genoux et orteils,",
+     "emoji": "🧑🤷🧎🦶",
+     "morceaux": []
+    },
+    {
+     "en": "And eyes and ears and mouth and nose,",
+     "fr": "Et les yeux, les oreilles, la bouche et le nez,",
+     "emoji": "👀👂👄👃",
+     "morceaux": [
+      [
+       "eyes and ears",
+       "les yeux et les oreilles"
+      ],
+      [
+       "mouth and nose",
+       "la bouche et le nez"
+      ]
+     ]
+    },
+    {
+     "en": "Head, shoulders, knees and toes, knees and toes!",
+     "fr": "Tête, épaules, genoux et orteils, genoux et orteils !",
+     "emoji": "🧑🤷🧎🦶",
+     "morceaux": []
+    }
+   ]
+  }
+ },
+ {
+  "titre": "Weather · La météo",
+  "semaines": "21-23",
+  "mots": [
+   {
+    "en": "sunny",
+    "fr": "ensoleillé",
+    "emoji": "☀️",
+    "semaine": 21
+   },
+   {
+    "en": "cloudy",
+    "fr": "nuageux",
+    "emoji": "☁️",
+    "semaine": 21
+   },
+   {
+    "en": "rainy",
+    "fr": "pluvieux",
+    "emoji": "🌧️",
+    "semaine": 21
+   },
+   {
+    "en": "windy",
+    "fr": "venteux",
+    "emoji": "💨",
+    "semaine": 21
+   },
+   {
+    "en": "stormy",
+    "fr": "orageux",
+    "emoji": "⛈️",
+    "semaine": 22
+   },
+   {
+    "en": "snowy",
+    "fr": "neigeux",
+    "emoji": "❄️",
+    "semaine": 22
+   },
+   {
+    "en": "foggy",
+    "fr": "brumeux",
+    "emoji": "🌫️",
+    "semaine": 22
+   },
+   {
+    "en": "hot",
+    "fr": "chaud",
+    "emoji": "🥵",
+    "semaine": 23
+   },
+   {
+    "en": "cold",
+    "fr": "froid",
+    "emoji": "🥶",
+    "semaine": 23
+   },
+   {
+    "en": "rainbow",
+    "fr": "arc-en-ciel",
+    "emoji": "🌈",
+    "semaine": 23
+   }
+  ],
+  "phrases": [
+   {
+    "en": "What is the weather like?",
+    "fr": "Quel temps fait-il ?",
+    "emoji": "🌦️❓",
+    "semaine": 21
+   },
+   {
+    "en": "It's sunny.",
+    "fr": "Il y a du soleil.",
+    "emoji": "☀️",
+    "semaine": 21
+   },
+   {
+    "en": "It's cloudy.",
+    "fr": "Il y a des nuages.",
+    "emoji": "☁️",
+    "semaine": 21
+   },
+   {
+    "en": "It's rainy.",
+    "fr": "Il pleut.",
+    "emoji": "🌧️",
+    "semaine": 21
+   },
+   {
+    "en": "It's windy.",
+    "fr": "Il y a du vent.",
+    "emoji": "💨",
+    "semaine": 22
+   },
+   {
+    "en": "It's stormy.",
+    "fr": "Il y a de l'orage.",
+    "emoji": "⛈️",
+    "semaine": 22
+   },
+   {
+    "en": "It's snowy.",
+    "fr": "Il neige.",
+    "emoji": "❄️",
+    "semaine": 22
+   },
+   {
+    "en": "It's foggy.",
+    "fr": "Il y a du brouillard.",
+    "emoji": "🌫️",
+    "semaine": 23
+   },
+   {
+    "en": "How's the weather? It's sunny today.",
+    "fr": "Quel temps fait-il ? Il y a du soleil aujourd'hui.",
+    "emoji": "☀️😊",
+    "semaine": 23
+   }
+  ],
+  "poeme": {
+   "titre": "🎶 How's the Weather?",
+   "origine": "comptine de l'appli",
+   "lignes": [
+    {
+     "en": "How's the weather, how's the weather today?",
+     "fr": "Quel temps fait-il, quel temps fait-il aujourd'hui ?",
+     "emoji": "🌦️❓",
+     "morceaux": [
+      [
+       "how's the weather",
+       "quel temps fait-il"
+      ],
+      [
+       "today",
+       "aujourd'hui"
+      ]
+     ]
+    },
+    {
+     "en": "It's sunny, it's sunny, let's go out and play!",
+     "fr": "Il fait soleil, il fait soleil, allons jouer dehors !",
+     "emoji": "☀️😊",
+     "morceaux": [
+      [
+       "it's sunny",
+       "il fait soleil"
+      ],
+      [
+       "let's go out and play",
+       "allons jouer dehors"
+      ]
+     ]
+    },
+    {
+     "en": "It's cloudy, it's rainy, it's windy, it's snowy,",
+     "fr": "Il y a des nuages, il pleut, il y a du vent, il neige,",
+     "emoji": "☁️🌧️💨❄️",
+     "morceaux": [
+      [
+       "it's cloudy",
+       "il y a des nuages"
+      ],
+      [
+       "it's rainy",
+       "il pleut"
+      ],
+      [
+       "it's windy",
+       "il y a du vent"
+      ],
+      [
+       "it's snowy",
+       "il neige"
+      ]
+     ]
+    },
+    {
+     "en": "Look up, look up, there's a rainbow!",
+     "fr": "Regarde en haut, regarde, il y a un arc-en-ciel !",
+     "emoji": "👀🌈",
+     "morceaux": [
+      [
+       "look up",
+       "regarde en haut"
+      ],
+      [
+       "there's a rainbow",
+       "il y a un arc-en-ciel"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "titre": "Feelings · Les émotions",
+  "semaines": "24-27",
+  "mots": [
+   {
+    "en": "happy",
+    "fr": "content",
+    "emoji": "😊",
+    "semaine": 24
+   },
+   {
+    "en": "sad",
+    "fr": "triste",
+    "emoji": "😢",
+    "semaine": 24
+   },
+   {
+    "en": "angry",
+    "fr": "en colère",
+    "emoji": "😠",
+    "semaine": 24
+   },
+   {
+    "en": "hungry",
+    "fr": "qui a faim",
+    "emoji": "🍽️",
+    "semaine": 25
+   },
+   {
+    "en": "sleepy",
+    "fr": "qui a sommeil",
+    "emoji": "😴",
+    "semaine": 25
+   },
+   {
+    "en": "tired",
+    "fr": "fatigué",
+    "emoji": "🥱",
+    "semaine": 25
+   },
+   {
+    "en": "surprised",
+    "fr": "surpris",
+    "emoji": "😲",
+    "semaine": 26
+   },
+   {
+    "en": "fine",
+    "fr": "bien",
+    "emoji": "👍",
+    "semaine": 26
+   },
+   {
+    "en": "hot",
+    "fr": "chaud",
+    "emoji": "🥵",
+    "semaine": 27
+   },
+   {
+    "en": "cold",
+    "fr": "froid",
+    "emoji": "🥶",
+    "semaine": 27
+   }
+  ],
+  "phrases": [
+   {
+    "en": "How are you?",
+    "fr": "Comment vas-tu ?",
+    "emoji": "🙂❓",
+    "semaine": 24
+   },
+   {
+    "en": "I am fine, thank you.",
+    "fr": "Je vais bien, merci.",
+    "emoji": "👍",
+    "semaine": 24
+   },
+   {
+    "en": "I am tired, I want to go to sleep.",
+    "fr": "Je suis fatigué, je veux aller dormir.",
+    "emoji": "🥱🛏️",
+    "semaine": 25
+   },
+   {
+    "en": "Surprised, thank you for the surprise party.",
+    "fr": "Surpris, merci pour la fête surprise.",
+    "emoji": "😲🎉",
+    "semaine": 26
+   },
+   {
+    "en": "I am hungry, when will we eat?",
+    "fr": "J'ai faim, quand mange-t-on ?",
+    "emoji": "🍽️❓",
+    "semaine": 27
+   }
+  ],
+  "poeme": {
+   "titre": "🎶 Feelings",
+   "origine": "comptine de l'appli",
+   "lignes": [
+    {
+     "en": "When I'm happy, I smile, I smile,",
+     "fr": "Quand je suis content, je souris, je souris,",
+     "emoji": "😊",
+     "morceaux": [
+      [
+       "when I'm happy",
+       "quand je suis content"
+      ],
+      [
+       "I smile",
+       "je souris"
+      ]
+     ]
+    },
+    {
+     "en": "When I'm sad, I cry, I cry,",
+     "fr": "Quand je suis triste, je pleure, je pleure,",
+     "emoji": "😢",
+     "morceaux": [
+      [
+       "when I'm sad",
+       "quand je suis triste"
+      ],
+      [
+       "I cry",
+       "je pleure"
+      ]
+     ]
+    },
+    {
+     "en": "When I'm angry, I stamp my feet,",
+     "fr": "Quand je suis en colère, je tape des pieds,",
+     "emoji": "😠🦶",
+     "morceaux": [
+      [
+       "when I'm angry",
+       "quand je suis en colère"
+      ],
+      [
+       "I stamp my feet",
+       "je tape des pieds"
+      ]
+     ]
+    },
+    {
+     "en": "When I'm sleepy, I say good night!",
+     "fr": "Quand j'ai sommeil, je dis bonne nuit !",
+     "emoji": "😴🌙",
+     "morceaux": [
+      [
+       "when I'm sleepy",
+       "quand j'ai sommeil"
+      ],
+      [
+       "good night",
+       "bonne nuit"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "titre": "Days of the week · Les jours de la semaine",
+  "semaines": "28-30",
+  "mots": [
+   {
+    "en": "Monday",
+    "fr": "lundi",
+    "emoji": "1️⃣",
+    "semaine": 28
+   },
+   {
+    "en": "Tuesday",
+    "fr": "mardi",
+    "emoji": "2️⃣",
+    "semaine": 28
+   },
+   {
+    "en": "Wednesday",
+    "fr": "mercredi",
+    "emoji": "3️⃣",
+    "semaine": 28
+   },
+   {
+    "en": "Thursday",
+    "fr": "jeudi",
+    "emoji": "4️⃣",
+    "semaine": 29
+   },
+   {
+    "en": "Friday",
+    "fr": "vendredi",
+    "emoji": "5️⃣",
+    "semaine": 29
+   },
+   {
+    "en": "Saturday",
+    "fr": "samedi",
+    "emoji": "6️⃣",
+    "semaine": 29
+   },
+   {
+    "en": "Sunday",
+    "fr": "dimanche",
+    "emoji": "7️⃣",
+    "semaine": 30
+   },
+   {
+    "en": "day",
+    "fr": "jour",
+    "emoji": "🌞",
+    "semaine": 30
+   },
+   {
+    "en": "week",
+    "fr": "semaine",
+    "emoji": "📆",
+    "semaine": 30
+   }
+  ],
+  "phrases": [
+   {
+    "en": "What day is it today?",
+    "fr": "Quel jour sommes-nous aujourd'hui ?",
+    "emoji": "📅❓",
+    "semaine": 28
+   },
+   {
+    "en": "It's Friday.",
+    "fr": "C'est vendredi.",
+    "emoji": "5️⃣",
+    "semaine": 28
+   },
+   {
+    "en": "The weekend is Saturday and Sunday.",
+    "fr": "Le week-end, c'est samedi et dimanche.",
+    "emoji": "6️⃣7️⃣",
+    "semaine": 29
+   },
+   {
+    "en": "The day after Monday is Tuesday.",
+    "fr": "Le jour après lundi, c'est mardi.",
+    "emoji": "1️⃣➡️2️⃣",
+    "semaine": 30
+   }
+  ],
+  "poeme": {
+   "titre": "🎶 Days of the Week",
+   "origine": "comptine de l'appli",
+   "lignes": [
+    {
+     "en": "Monday, Tuesday, Wednesday,",
+     "fr": "Lundi, mardi, mercredi,",
+     "emoji": "1️⃣2️⃣3️⃣",
+     "morceaux": [
+      [
+       "Monday",
+       "lundi"
+      ],
+      [
+       "Tuesday",
+       "mardi"
+      ],
+      [
+       "Wednesday",
+       "mercredi"
+      ]
+     ]
+    },
+    {
+     "en": "Thursday, Friday too,",
+     "fr": "Jeudi, vendredi aussi,",
+     "emoji": "4️⃣5️⃣",
+     "morceaux": [
+      [
+       "Thursday",
+       "jeudi"
+      ],
+      [
+       "Friday too",
+       "vendredi aussi"
+      ]
+     ]
+    },
+    {
+     "en": "Saturday and Sunday,",
+     "fr": "Samedi et dimanche,",
+     "emoji": "6️⃣7️⃣",
+     "morceaux": [
+      [
+       "Saturday",
+       "samedi"
+      ],
+      [
+       "and Sunday",
+       "et dimanche"
+      ]
+     ]
+    },
+    {
+     "en": "Seven days for me and you!",
+     "fr": "Sept jours pour moi et toi !",
+     "emoji": "7️⃣🧸",
+     "morceaux": [
+      [
+       "seven days",
+       "sept jours"
+      ],
+      [
+       "for me and you",
+       "pour moi et toi"
+      ]
+     ]
+    }
+   ]
+  }
+ }
+]
