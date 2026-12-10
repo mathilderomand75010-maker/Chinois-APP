@@ -121,7 +121,10 @@ nav button.active{opacity:1;background:var(--bg)}
   <b>Voix chinoise</b>
   <select id="choix-voix"></select>
   <button id="test-voix" class="petit-btn">🔊 Tester la voix</button>
-  <p class="note">Pour une voix plus agréable : sur iPhone, Réglages › Accessibilité › Contenu énoncé › Voix › Chinois, puis téléchargez une voix « améliorée » ou « premium ». Sur Android : Paramètres › Synthèse vocale › Google › installer les données vocales chinoises. Rechargez ensuite la page et choisissez la voix ici.</p>
+  <br><br><b>Voix française</b>
+  <select id="choix-voix-fr"></select>
+  <button id="test-voix-fr" class="petit-btn">🔊 Tester la voix</button>
+  <p class="note">Pour une voix plus agréable : sur iPhone, Réglages › Accessibilité › Contenu énoncé › Voix › Chinois (puis Français), et téléchargez une voix « améliorée » ou « premium ». Sur Android : Paramètres › Synthèse vocale › Google › installer les données vocales chinoises et françaises. Rechargez ensuite la page et choisissez la voix ici.</p>
 </div>
 
 <div id="alerte-voix" class="alerte">⚠️ Aucune voix chinoise trouvée sur cet appareil. Installez une voix chinoise (Mandarin) dans les réglages du téléphone (voir ⚙️).</div>
@@ -512,7 +515,10 @@ function chargerVoix() {
   zh.sort((a, b) => scoreVoix(b) - scoreVoix(a));
   const choisie = store.get('voix', null);
   voixZh = zh.find(v => v.name === choisie) || zh[0] || null;
-  voixFr = toutes.filter(v => /^fr/i.test(v.lang)).sort((a, b) => scoreVoix(b) - scoreVoix(a))[0] || null;
+  const fr = toutes.filter(v => /^fr/i.test(v.lang)).sort((a, b) => scoreVoix(b) - scoreVoix(a));
+  const choisieFr = store.get('voixFr', null);
+  voixFr = fr.find(v => v.name === choisieFr) || fr[0] || null;
+  document.getElementById('choix-voix-fr').innerHTML = fr.length ? fr.map(v => `<option ${v === voixFr ? 'selected' : ''}>${v.name}</option>`).join('') : '<option>Aucune voix française</option>';
   const sel = document.getElementById('choix-voix');
   sel.innerHTML = zh.length ? zh.map(v => `<option ${v === voixZh ? 'selected' : ''}>${v.name}</option>`).join('') : '<option>Aucune voix chinoise</option>';
   document.getElementById('alerte-voix').style.display = (toutes.length && !zh.length) ? 'block' : 'none';
@@ -527,7 +533,7 @@ function parler(texte, lang = 'zh', fin) {
   u.lang = lang === 'zh' ? 'zh-CN' : 'fr-FR';
   const v = lang === 'zh' ? voixZh : voixFr; if (v) u.voice = v;
   u.rate = lang === 'zh' ? (etat.lent ? 0.55 : 0.85) : 0.95;
-  u.pitch = 1.1;
+  u.pitch = lang === 'zh' ? 1.1 : 1;
   u.onend = finir; u.onerror = finir;
   speechSynthesis.speak(u);
   setTimeout(finir, 1500 + texte.length * (lang === 'zh' ? 650 : 90) / u.rate);
@@ -807,6 +813,8 @@ function majAide() { document.body.classList.toggle('cache-aide', !etat.aide); b
 btnAide.onclick = () => { etat.aide = !etat.aide; store.set('aide', etat.aide); majAide(); };
 document.getElementById('btn-reglages').onclick = () => document.getElementById('reglages').classList.toggle('visible');
 document.getElementById('choix-voix').onchange = e => { store.set('voix', e.target.value); chargerVoix(); };
+document.getElementById('choix-voix-fr').onchange = e => { store.set('voixFr', e.target.value); chargerVoix(); };
+document.getElementById('test-voix-fr').onclick = () => parler('Bonjour ! On apprend le chinois ensemble ?', 'fr');
 document.getElementById('test-voix').onclick = () => parler('你好！我们一起学中文吧！');
 if (aSynthese) { speechSynthesis.onvoiceschanged = chargerVoix; chargerVoix(); setTimeout(chargerVoix, 800); }
 majAide(); rendreLecons(); rendreMots(); rendrePoeme();
