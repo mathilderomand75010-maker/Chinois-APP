@@ -44,17 +44,16 @@ h2{font-size:1.1rem;text-align:center;font-weight:600;margin-bottom:6px}
 .pinyin{color:var(--terra);font-weight:600;font-size:1rem}
 .fr{color:var(--doux);font-size:.85rem}
 body.cache-aide .pinyin,body.cache-aide .fr{display:none}
+.sous-titre{font-size:1rem;font-weight:600;color:var(--sauge);text-align:center;margin:18px 0 4px}
+#grille-morceaux{margin-bottom:8px}
+#grille-morceaux .mot .hanzi{font-size:2.4rem}
+.mot.allume-m{border-color:var(--terra);background:#fff;transform:scale(1.05)}
 .vers{background:var(--carte);border:1.5px solid var(--bord);border-radius:20px;padding:12px;margin-bottom:10px;text-align:center;cursor:pointer;transition:border-color .2s}
 .vers.actif{border-color:var(--terra);background:#fff}
 .vers .emoji{font-size:1.8rem}
 .vers .hanzi{font-size:2rem;letter-spacing:.04em}
 .vers .hanzi span{display:inline-block;transition:transform .15s,color .15s}
 .vers .hanzi span.allume{color:var(--terra);transform:scale(1.2) translateY(-2px)}
-.morceaux{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 0}
-.morceau{background:var(--bg);border:1.5px solid var(--bord);border-radius:16px;padding:6px 10px 4px;cursor:pointer;color:var(--texte);display:flex;flex-direction:column;align-items:center}
-.morceau .hanzi{font-size:1.9rem;line-height:1.2;letter-spacing:.02em}
-.morceau .pinyin{font-size:.85rem}
-.morceau.joue{border-color:var(--terra);background:#fff;transform:scale(1.06)}
 .a-toi{display:none;position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--sauge);color:#fff;font-size:1.5rem;padding:14px 26px;border-radius:30px;z-index:15;animation:pulse 1s infinite}
 .a-toi.visible{display:block}
 @keyframes pulse{50%{transform:translateX(-50%) scale(1.08)}}
@@ -149,6 +148,14 @@ nav button.active{opacity:1;background:var(--bg)}
 
 <section id="poeme" class="section">
   <h2 id="titre-poeme"></h2>
+  <h3 class="sous-titre">🧩 D'abord, les petits morceaux</h3>
+  <div class="barre">
+    <button class="gros-btn" onclick="ecouterMorceaux()">▶️<small>Écouter</small></button>
+    <button class="gros-btn" onclick="repeteMorceaux()">🗣️<small>Répète</small></button>
+    <button class="gros-btn" onclick="stopTout()">⏹️<small>Stop</small></button>
+  </div>
+  <div class="grille" id="grille-morceaux"></div>
+  <h3 class="sous-titre">📜 Puis le poème entier</h3>
   <div class="barre">
     <button class="gros-btn" onclick="toutEcouter()">▶️<small>Écouter</small></button>
     <button class="gros-btn" onclick="repeteApresMoi()">🗣️<small>Répète</small></button>
@@ -594,7 +601,7 @@ function trouverMot(c) {
   for (const l of LECONS) { const m = l.mots.find(x => x.hanzi === c); if (m) return m; }
   return { hanzi: c };
 }
-function stopTout() { jeton++; arreterKaraoke(); if (aSynthese) speechSynthesis.cancel(); if (audioEnCours) audioEnCours.pause(); }
+function stopTout() { jeton++; if (typeof morceauxActif !== 'undefined' && morceauxActif) { morceauxActif = false; document.querySelectorAll('.allume-m').forEach(c => c.classList.remove('allume-m')); document.getElementById('a-toi').classList.remove('visible'); } arreterKaraoke(); if (aSynthese) speechSynthesis.cancel(); if (audioEnCours) audioEnCours.pause(); }
 
 // ---------- Petits sons ----------
 let ctxAudio = null;
@@ -655,37 +662,61 @@ function tousLesMots() {
   suivant();
 }
 
-// ---------- Poème (karaoké) ----------
-// Chaque vers découpé en petits groupes de 2-3 caractères : [caractères, pinyin]
+// ---------- Poème : petits morceaux de 2-3 caractères ----------
 const MORCEAUX = {"一片一片又一片，": [["一片", "yī piàn"], ["一片", "yī piàn"], ["又一片", "yòu yī piàn"]], "两片三片四五片。": [["两片", "liǎng piàn"], ["三片", "sān piàn"], ["四五片", "sì wǔ piàn"]], "六片七片八九片，": [["六片", "liù piàn"], ["七片", "qī piàn"], ["八九片", "bā jiǔ piàn"]], "落入水中看不见。": [["落入", "luò rù"], ["水中", "shuǐ zhōng"], ["看不见", "kàn bù jiàn"]], "一个大，一个小，": [["一个大", "yí gè dà"], ["一个小", "yí gè xiǎo"]], "一只老虎一只猫。": [["一只", "yì zhī"], ["老虎", "lǎo hǔ"], ["一只猫", "yì zhī māo"]], "一个多，一个少，": [["一个多", "yí gè duō"], ["一个少", "yí gè shǎo"]], "一群大雁一只鸟。": [["一群", "yì qún"], ["大雁", "dà yàn"], ["一只鸟", "yì zhī niǎo"]], "数一数，瞧一瞧，": [["数一数", "shǔ yi shǔ"], ["瞧一瞧", "qiáo yi qiáo"]], "大小多少记得牢。": [["大小", "dà xiǎo"], ["多少", "duō shǎo"], ["记得牢", "jì de láo"]], "锄禾日当午，": [["锄禾", "chú hé"], ["日当午", "rì dāng wǔ"]], "汗滴禾下土。": [["汗滴", "hàn dī"], ["禾下土", "hé xià tǔ"]], "谁知盘中餐，": [["谁知", "shéi zhī"], ["盘中餐", "pán zhōng cān"]], "粒粒皆辛苦。": [["粒粒", "lì lì"], ["皆辛苦", "jiē xīn kǔ"]], "太阳大，地球小，": [["太阳大", "tài yáng dà"], ["地球小", "dì qiú xiǎo"]], "地球绕着太阳跑。": [["地球", "dì qiú"], ["绕着", "rào zhe"], ["太阳跑", "tài yáng pǎo"]], "地球大，月亮小，": [["地球大", "dì qiú dà"], ["月亮小", "yuè liang xiǎo"]], "月亮绕着地球跑。": [["月亮", "yuè liang"], ["绕着", "rào zhe"], ["地球跑", "dì qiú pǎo"]], "男孩伸左手，女孩伸右手。": [["男孩", "nán hái"], ["伸左手", "shēn zuǒ shǒu"], ["女孩", "nǚ hái"], ["伸右手", "shēn yòu shǒu"]], "左手拉右手，右手拉左手。": [["左手", "zuǒ shǒu"], ["拉右手", "lā yòu shǒu"], ["右手", "yòu shǒu"], ["拉左手", "lā zuǒ shǒu"]], "大家手拉手，做个好朋友。": [["大家", "dà jiā"], ["手拉手", "shǒu lā shǒu"], ["做个", "zuò gè"], ["好朋友", "hǎo péng you"]], "左边来了一只小白羊，": [["左边", "zuǒ biān"], ["来了", "lái le"], ["一只", "yī zhī"], ["小白羊", "xiǎo bái yáng"]], "右边来了一只小黑羊，一起走到小桥上。": [["右边", "yòu biān"], ["来了", "lái le"], ["一只", "yī zhī"], ["小黑羊", "xiǎo hēi yáng"], ["一起", "yī qǐ"], ["走到", "zǒu dào"], ["小桥上", "xiǎo qiáo shàng"]], "小白羊不让小黑羊，小黑羊不让小白羊。": [["小白羊", "xiǎo bái yáng"], ["不让", "bù ràng"], ["小黑羊", "xiǎo hēi yáng"], ["小黑羊", "xiǎo hēi yáng"], ["不让", "bù ràng"], ["小白羊", "xiǎo bái yáng"]], "噗通一声掉到水中央。": [["噗通", "pū tōng"], ["一声", "yī shēng"], ["掉到", "diào dào"], ["水中央", "shuǐ zhōng yāng"]], "春眠不觉晓，": [["春眠", "chūn mián"], ["不觉晓", "bù jué xiǎo"]], "处处闻啼鸟。": [["处处", "chù chù"], ["闻啼鸟", "wén tí niǎo"]], "夜来风雨声，": [["夜来", "yè lái"], ["风雨声", "fēng yǔ shēng"]], "花落知多少。": [["花落", "huā luò"], ["知多少", "zhī duō shǎo"]], "小草说，春天是绿色的。": [["小草说", "xiǎo cǎo shuō"], ["春天是", "chūn tiān shì"], ["绿色的", "lǜ sè de"]], "花儿说，春天是红色的。": [["花儿说", "huār shuō"], ["春天是", "chūn tiān shì"], ["红色的", "hóng sè de"]], "小鸟说，春天是黄色的。": [["小鸟说", "xiǎo niǎo shuō"], ["春天是", "chūn tiān shì"], ["黄色的", "huáng sè de"]], "妈妈说，春天是五颜六色的。": [["妈妈说", "mā ma shuō"], ["春天是", "chūn tiān shì"], ["五颜", "wǔ yán"], ["六色的", "liù sè de"]], "小朋友说，我爱春天。": [["小朋友", "xiǎo péng yǒu"], ["说", "shuō"], ["我爱", "wǒ ài"], ["春天", "chūn tiān"]], "三层小洋房，分为上中下。": [["三层", "sān céng"], ["小洋房", "xiǎo yáng fáng"], ["分为", "fēn wéi"], ["上中下", "shàng zhōng xià"]], "下面住爷奶，中间住爸妈。": [["下面", "xià miàn"], ["住爷奶", "zhù yé nǎi"], ["中间", "zhōng jiān"], ["住爸妈", "zhù bà mā"]], "我住最上面，开心一个家。": [["我住", "wǒ zhù"], ["最上面", "zuì shàng miàn"], ["开心", "kāi xīn"], ["一个家", "yí gè jiā"]], "哥哥和弟弟，坐下分果果。": [["哥哥", "gē ge"], ["和弟弟", "hé dì di"], ["坐下", "zuò xià"], ["分果果", "fēn guǒ guo"]], "弟弟说：“大的给哥哥，小的留给我。”": [["弟弟说", "dì di shuō"], ["大的", "dà de"], ["给哥哥", "gěi gē ge"], ["小的", "xiǎo de"], ["留给我", "liú gěi wǒ"]], "姐姐和妹妹，坐下过家家。": [["姐姐", "jiě jie"], ["和妹妹", "hé mèi mei"], ["坐下", "zuò xià"], ["过家家", "guò jiā jiā"]], "妹妹说：“你来做妈妈，我来做宝宝。”": [["妹妹说", "mèi mei shuō"], ["你来做", "nǐ lái zuò"], ["妈妈", "mā ma"], ["我来做", "wǒ lái zuò"], ["宝宝", "bǎo bao"]], "太阳当空照，花儿对我笑。": [["太阳", "tài yáng"], ["当空照", "dāng kōng zhào"], ["花儿", "huār"], ["对我笑", "duì wǒ xiào"]], "小鸟说：“早早早，你为什么背上小书包？”": [["小鸟说", "xiǎo niǎo shuō"], ["早早早", "zǎo zǎo zǎo"], ["你", "nǐ"], ["为什么", "wèi shén me"], ["背上", "bēi shàng"], ["小书包", "xiǎo shū bāo"]], "我对小鸟说：“我是小学生，我去上学校。”": [["我对", "wǒ duì"], ["小鸟说", "xiǎo niǎo shuō"], ["我是", "wǒ shì"], ["小学生", "xiǎo xué shēng"], ["我去", "wǒ qù"], ["上学校", "shàng xué xiào"]], "我有一个小书包，": [["我有", "wǒ yǒu"], ["一个", "yī gè"], ["小书包", "xiǎo shū bāo"]], "什么都想往里装。": [["什么", "shén me"], ["都想", "dōu xiǎng"], ["往里装", "wǎng lǐ zhuāng"]], "书本剪刀笔和尺，": [["书本", "shū běn"], ["剪刀", "jiǎn dāo"], ["笔和尺", "bǐ hé chǐ"]], "挤得包包开口笑。": [["挤得", "jǐ de"], ["包包", "bāo bao"], ["开口笑", "kāi kǒu xiào"]], "背上我的小书包，": [["背上", "bēi shàng"], ["我的", "wǒ de"], ["小书包", "xiǎo shū bāo"]], "早早上学不迟到。": [["早早", "zǎo zǎo"], ["上学", "shàng xué"], ["不迟到", "bù chí dào"]], "远看山有色，": [["远看", "yuǎn kàn"], ["山有色", "shān yǒu sè"]], "近听水无声。": [["近听", "jìn tīng"], ["水无声", "shuǐ wú shēng"]], "春去花还在，": [["春去", "chūn qù"], ["花还在", "huā hái zài"]], "人来鸟不惊。": [["人来", "rén lái"], ["鸟不惊", "niǎo bù jīng"]], "自来水，清又清，": [["自来水", "zì lái shuǐ"], ["清又清", "qīng yòu qīng"]], "小朋友，爱干净。": [["小朋友", "xiǎo péng yǒu"], ["爱干净", "ài gān jìng"]], "伸出小手洗一洗，": [["伸出", "shēn chū"], ["小手", "xiǎo shǒu"], ["洗一洗", "xǐ yi xǐ"]], "看谁洗得最干净。": [["看谁", "kàn shuí"], ["洗得", "xǐ de"], ["最干净", "zuì gān jìng"]], "吃饭前，要洗手，": [["吃饭前", "chī fàn qián"], ["要洗手", "yào xǐ shǒu"]], "讲卫生，不得病。": [["讲卫生", "jiǎng wèi shēng"], ["不得病", "bù dé bìng"]]};
-const morceauxDe = l => MORCEAUX[l.hanzi] || [[l.hanzi.replace(/[^\u4e00-\u9fff]/g, ''), l.pinyin]];
+function morceauxPoeme() {
+  const p = L().poeme, vus = new Set(), res = [];
+  if (!p) return res;
+  p.lignes.forEach(l => (MORCEAUX[l.hanzi] || []).forEach(([h, py]) => { if (!vus.has(h)) { vus.add(h); res.push({ hanzi: h, pinyin: py }); } }));
+  return res;
+}
+function rendreMorceaux() {
+  const g = document.getElementById('grille-morceaux'); g.innerHTML = '';
+  morceauxPoeme().forEach(m => {
+    const d = document.createElement('div'); d.className = 'mot';
+    d.innerHTML = `<div class="hanzi">${m.hanzi}</div><div class="pinyin">${m.pinyin}</div>`;
+    d.onclick = () => { stopTout(); parler(m.hanzi, 'zh'); d.classList.add('joue'); setTimeout(() => d.classList.remove('joue'), 450); };
+    g.appendChild(d);
+  });
+}
+var morceauxActif = false;
+function parcourirMorceaux(aToi) {
+  stopTout(); morceauxActif = true;
+  const ms = morceauxPoeme(), cartes = [...document.querySelectorAll('#grille-morceaux .mot')], at = document.getElementById('a-toi');
+  let i = 0;
+  const fin = () => { morceauxActif = false; cartes.forEach(c => c.classList.remove('allume-m')); at.classList.remove('visible'); };
+  const suivant = () => {
+    if (!morceauxActif) return;
+    if (i >= ms.length) return fin();
+    const c = cartes[i], h = ms[i].hanzi;
+    cartes.forEach(x => x.classList.remove('allume-m')); c.classList.add('allume-m'); c.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    parler(h, 'zh', () => {
+      if (!morceauxActif) return;
+      if (!aToi) { i++; setTimeout(suivant, 500); return; }
+      at.classList.add('visible');
+      setTimeout(() => { at.classList.remove('visible'); i++; if (morceauxActif) setTimeout(suivant, 300); }, 1400 + h.length * (etat.lent ? 900 : 700));
+    });
+  };
+  if (aToi) parler("Écoute, puis répète après moi en chinois.", 'fr', () => { if (morceauxActif) setTimeout(suivant, 200); });
+  else suivant();
+}
+const ecouterMorceaux = () => parcourirMorceaux(false);
+const repeteMorceaux = () => parcourirMorceaux(true);
+
+// ---------- Poème (karaoké) ----------
 let karaokeTimer = null, karaokeActif = false;
 function rendrePoeme() {
+  rendreMorceaux();
   const p = L().poeme, z = document.getElementById('liste-vers');
   document.getElementById('titre-poeme').textContent = p ? p.titre : 'Pas de poème';
   if (!p) { z.innerHTML = ''; return; }
-  z.innerHTML = p.lignes.map((l, i) => `<div class="vers" data-i="${i}"><div class="emoji">${l.emoji || ''}</div>
-    <div class="morceaux">${morceauxDe(l).map(([h, py], j) => `<button class="morceau" data-j="${j}"><span class="hanzi">${[...h].map(c => `<span class="c">${c}</span>`).join('')}</span><span class="pinyin">${py}</span></button>`).join('')}</div>
-    <div class="fr">${l.fr}</div>
-    <div class="langues"><button class="btn-langue" data-l="zh" aria-label="Écouter le vers en chinois">🇨🇳<small>中文</small></button><button class="btn-langue" data-l="fr" aria-label="Écouter en français">🇫🇷<small>français</small></button></div></div>`).join('');
-  z.querySelectorAll('.vers').forEach(v => {
-    const l = p.lignes[+v.dataset.i];
-    v.onclick = () => { stopTout(); karaokeActif = true; karaokeLigne(+v.dataset.i, arreterKaraoke); };
-    v.querySelectorAll('.morceau').forEach(b => b.onclick = e => {
-      e.stopPropagation(); stopTout(); allumerBref(b); parler(morceauxDe(l)[+b.dataset.j][0], 'zh');
-    });
-    v.querySelectorAll('.btn-langue').forEach(b => b.onclick = e => {
-      e.stopPropagation(); stopTout(); allumerBref(b);
-      if (b.dataset.l === 'zh') jouerLigne(l); else parler(l.fr, 'fr');
-    });
-  });
+  z.innerHTML = p.lignes.map((l, i) => `<div class="vers" data-i="${i}"><div class="emoji">${l.emoji || ''}</div><div class="hanzi">${[...l.hanzi].map(c => estHanzi(c) ? `<span class="c">${c}</span>` : `<span>${c}</span>`).join('')}</div><div class="pinyin">${l.pinyin}</div><div class="fr">${l.fr}</div></div>`).join('');
+  z.querySelectorAll('.vers').forEach(v => v.onclick = () => { stopTout(); karaokeActif = true; karaokeLigne(+v.dataset.i, arreterKaraoke); });
 }
-function allumerBref(el) { el.classList.add('joue'); setTimeout(() => el.classList.remove('joue'), 600); }
 function arreterKaraoke() {
   karaokeActif = false; clearInterval(karaokeTimer);
   document.querySelectorAll('.vers').forEach(v => v.classList.remove('actif'));
   document.querySelectorAll('.vers span.allume').forEach(s => s.classList.remove('allume'));
-  document.querySelectorAll('.morceau.joue').forEach(s => s.classList.remove('joue'));
   document.getElementById('a-toi').classList.remove('visible');
 }
 // Un vers : chinois (karaoké) puis français
@@ -710,20 +741,13 @@ function toutEcouter() {
 }
 function repeteApresMoi() {
   stopTout(); if (!L().poeme) return; karaokeActif = true;
-  const lignes = L().poeme.lignes, at = document.getElementById('a-toi');
-  let i = 0, j = 0;
+  const lignes = L().poeme.lignes; let i = 0;
   const suivant = () => {
     if (!karaokeActif) return;
-    if (i >= lignes.length) { arreterKaraoke(); return; }
-    const el = document.querySelectorAll('.vers')[i], ms = morceauxDe(lignes[i]);
-    if (j >= ms.length) { el.classList.remove('actif'); i++; j = 0; setTimeout(suivant, 400); return; }
-    el.classList.add('actif'); if (j === 0) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    const b = el.querySelectorAll('.morceau')[j], [h] = ms[j];
-    b.classList.add('joue');
-    parler(h, 'zh', () => {
-      if (!karaokeActif) return;
-      at.classList.add('visible');
-      setTimeout(() => { at.classList.remove('visible'); b.classList.remove('joue'); j++; if (karaokeActif) setTimeout(suivant, 300); }, 1400 + h.length * (etat.lent ? 900 : 700));
+    karaokeLigne(i, () => {
+      const at = document.getElementById('a-toi'); at.classList.add('visible');
+      const nb = [...lignes[i].hanzi].filter(estHanzi).length;
+      setTimeout(() => { at.classList.remove('visible'); i++; if (i < lignes.length && karaokeActif) setTimeout(suivant, 300); else arreterKaraoke(); }, 1200 + nb * (etat.lent ? 800 : 600));
     });
   };
   parler("Écoute, puis répète après moi en chinois.", 'fr', () => { if (karaokeActif) setTimeout(suivant, 200); });
