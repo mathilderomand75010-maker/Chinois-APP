@@ -199,7 +199,7 @@ nav button.active{opacity:1;background:var(--bg)}
   <div class="choix-consignes"><button class="petit-btn" data-c="fr">🇫🇷 en français</button><button class="petit-btn" data-c="zh">🇨🇳 en chinois</button></div>
   <br><button id="maj-appli" class="petit-btn">🔄 Mettre à jour l'appli</button>
   <br><button class="petit-btn" style="margin-top:14px" onclick="ouvrirParents()">👪 Pour les parents</button>
-  <p class="note" id="version-appli">Version du 10/12, 16h10</p>
+  <p class="note" id="version-appli">Version du 10/12, 16h15</p>
   <div hidden><button id="test-voix"></button><select id="choix-voix"></select><button id="test-voix-fr"></button><select id="choix-voix-fr"></select></div>
 </div>
 
@@ -1357,10 +1357,10 @@ function rendreParents() {
   const top = Object.entries(rates).sort((a, b) => b[1] - a[1]).slice(0, 10)
     .map(([h]) => tous.find(m => m.hanzi === h) || { hanzi: h });
   document.getElementById('contenu-parents').innerHTML = `
-    <h4>Par leçon : badge, bambous gagnés, caractères écrits</h4>
-    <table>${lignes}</table>
     <h4>🎤 Ses enregistrements</h4>
     <div id="voix-parents"></div>
+    <h4>Par leçon : badge, bambous gagnés, caractères écrits</h4>
+    <table>${lignes}</table>
     <h4>Les mots qui posent problème</h4>
     ${top.length ? top.map((m, k) => `<div class="rate"><span class="hanzi">${m.hanzi}</span><span><b>${m.pinyin || ''}</b> ${m.fr || ''}</span><button data-k="${k}" aria-label="Écouter">🔊</button></div>`).join('')
       : '<p class="note">Rien pour l\'instant : les erreurs des jeux du panda et des bulles s\'afficheront ici.</p>'}`;
