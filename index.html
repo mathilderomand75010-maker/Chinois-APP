@@ -735,8 +735,16 @@ function rendrePoeme() {
   const p = L().poeme, z = document.getElementById('liste-vers');
   document.getElementById('titre-poeme').textContent = p ? p.titre : 'Pas de poème';
   if (!p) { z.innerHTML = ''; return; }
-  z.innerHTML = p.lignes.map((l, i) => `<div class="vers" data-i="${i}"><div class="emoji">${l.emoji || ''}</div><div class="hanzi">${[...l.hanzi].map(c => estHanzi(c) ? `<span class="c">${c}</span>` : `<span>${c}</span>`).join('')}</div><div class="pinyin">${l.pinyin}</div><div class="fr">${l.fr}</div></div>`).join('');
-  z.querySelectorAll('.vers').forEach(v => v.onclick = () => { stopTout(); karaokeActif = true; karaokeLigne(+v.dataset.i, arreterKaraoke); });
+  z.innerHTML = p.lignes.map((l, i) => `<div class="vers" data-i="${i}"><div class="emoji">${l.emoji || ''}</div><div class="hanzi">${[...l.hanzi].map(c => estHanzi(c) ? `<span class="c">${c}</span>` : `<span>${c}</span>`).join('')}</div><div class="pinyin">${l.pinyin}</div><div class="fr">${l.fr}</div>
+    <div class="langues"><button class="btn-langue" data-l="zh" aria-label="Écouter le vers en chinois">🇨🇳<small>中文</small></button><button class="btn-langue" data-l="fr" aria-label="Écouter en français">🇫🇷<small>français</small></button></div></div>`).join('');
+  z.querySelectorAll('.vers').forEach(v => {
+    const l = p.lignes[+v.dataset.i];
+    v.onclick = () => { stopTout(); karaokeActif = true; karaokeLigne(+v.dataset.i, arreterKaraoke); };
+    v.querySelectorAll('.btn-langue').forEach(b => b.onclick = e => {
+      e.stopPropagation(); stopTout(); b.classList.add('joue'); setTimeout(() => b.classList.remove('joue'), 450);
+      if (b.dataset.l === 'zh') jouerLigne(l); else parler(l.fr, 'fr');
+    });
+  });
 }
 function arreterKaraoke() {
   karaokeActif = false; clearInterval(karaokeTimer);
