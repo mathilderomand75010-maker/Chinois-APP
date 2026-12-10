@@ -134,6 +134,7 @@ nav button.active{opacity:1;background:var(--bg)}
   </div>
   <div class="outils">
     <button class="btn-icone" id="btn-lent" title="Voix lente">🐢</button>
+    <button class="btn-icone" id="btn-rapide" title="Voix plus rapide">🐇</button>
     <button class="btn-icone on" id="btn-aide" title="Afficher pinyin et français">👁️</button>
     <button class="btn-icone" id="btn-reglages" title="Réglages">⚙️</button>
   </div>
@@ -520,7 +521,7 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem('lpt_' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem('lpt_' + k, JSON.stringify(v)); } catch (e) {} }
 };
-const etat = { lecon: store.get('lecon', 0), lent: false, aide: store.get('aide', true), album: store.get('album', []) };
+const etat = { lecon: store.get('lecon', 0), lent: false, rapide: store.get('rapide', false), aide: store.get('aide', true), album: store.get('album', []) };
 if (etat.lecon >= LECONS.length) etat.lecon = 0;
 const L = () => LECONS[etat.lecon];
 const hasard = a => a[Math.floor(Math.random() * a.length)];
@@ -576,9 +577,11 @@ function chargerVoix() {
   sel.innerHTML = zh.length ? zh.map(v => `<option ${v === voixZh ? 'selected' : ''}>${v.name}</option>`).join('') : '<option>Aucune voix chinoise</option>';
   document.getElementById('alerte-voix').style.display = 'none';
 }
+// Vitesse des voix : 🐢 ralentit le chinois, 🐇 accélère tout
+function vitesse(lang) { return etat.lent && lang === 'zh' ? 0.75 : etat.rapide ? 1.25 : 1; }
 function parler(texte, lang = 'zh', fin) {
   const cle = cleSon(texte, lang);
-  if (SONS.has(cle)) { jouerFichier('sons/' + cle + '.mp3?v=' + VERSION_SONS, lang === 'zh' && etat.lent ? 0.75 : 1, fin, () => parlerSynthese(texte, lang, fin)); return; }
+  if (SONS.has(cle)) { jouerFichier('sons/' + cle + '.mp3?v=' + VERSION_SONS, vitesse(lang), fin, () => parlerSynthese(texte, lang, fin)); return; }
   parlerSynthese(texte, lang, fin);
 }
 function parlerSynthese(texte, lang, fin) {
@@ -590,14 +593,14 @@ function parlerSynthese(texte, lang, fin) {
   const u = new SpeechSynthesisUtterance(texte);
   u.lang = lang === 'zh' ? 'zh-CN' : 'fr-FR';
   const v = lang === 'zh' ? voixZh : voixFr; if (v) u.voice = v;
-  u.rate = lang === 'zh' ? (etat.lent ? 0.55 : 0.85) : 0.95;
+  u.rate = (lang === 'zh' ? (etat.lent ? 0.55 : 0.85) : 0.95) * (etat.rapide ? 1.25 : 1);
   u.pitch = lang === 'zh' ? 1.1 : 1;
   u.onend = finir; u.onerror = finir;
   speechSynthesis.speak(u);
   setTimeout(finir, 1500 + texte.length * (lang === 'zh' ? 650 : 90) / u.rate);
 }
 function jouer(item, fin) {
-  if (item.audio) { jouerFichier(item.audio, etat.lent ? 0.75 : 1, fin, () => parlerSynthese(item.hanzi, 'zh', fin)); return; }
+  if (item.audio) { jouerFichier(item.audio, vitesse('zh'), fin, () => parlerSynthese(item.hanzi, 'zh', fin)); return; }
   parler(item.hanzi, 'zh', fin);
 }
 // Toujours : chinois, puis français
@@ -743,7 +746,7 @@ function karaokeLigne(i, fin) {
   const el = document.querySelectorAll('.vers')[i], spans = [...el.querySelectorAll('span.c')], ligne = L().poeme.lignes[i];
   el.classList.add('actif'); el.scrollIntoView({ behavior: 'smooth', block: 'center' });
   let k = 0; clearInterval(karaokeTimer);
-  const pas = etat.lent ? 650 : 420;
+  const pas = etat.lent ? 650 : etat.rapide ? 340 : 420;
   const allumer = () => { if (k < spans.length) spans[k++].classList.add('allume'); else clearInterval(karaokeTimer); };
   setTimeout(() => { if (!karaokeActif) return; allumer(); karaokeTimer = setInterval(allumer, pas); }, 250);
   const terminer = () => { el.classList.remove('actif'); spans.forEach(s => s.classList.remove('allume')); if (karaokeActif && fin) fin(); };
@@ -934,7 +937,11 @@ function rendreLecons() {
 document.getElementById('lecon-prec').onclick = () => changerLecon(etat.lecon - 1);
 document.getElementById('lecon-suiv').onclick = () => changerLecon(etat.lecon + 1);
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => aller(b.dataset.s));
-document.getElementById('btn-lent').onclick = e => { etat.lent = !etat.lent; e.currentTarget.classList.toggle('on', etat.lent); };
+const btnLent = document.getElementById('btn-lent'), btnRapide = document.getElementById('btn-rapide');
+function majVitesse() { btnLent.classList.toggle('on', etat.lent); btnRapide.classList.toggle('on', etat.rapide); store.set('rapide', etat.rapide); }
+btnLent.onclick = () => { etat.lent = !etat.lent; if (etat.lent) etat.rapide = false; majVitesse(); };
+btnRapide.onclick = () => { etat.rapide = !etat.rapide; if (etat.rapide) etat.lent = false; majVitesse(); };
+majVitesse();
 const btnAide = document.getElementById('btn-aide');
 function majAide() { document.body.classList.toggle('cache-aide', !etat.aide); btnAide.classList.toggle('on', etat.aide); }
 btnAide.onclick = () => { etat.aide = !etat.aide; store.set('aide', etat.aide); majAide(); };
