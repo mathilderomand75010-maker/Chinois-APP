@@ -178,7 +178,9 @@ nav button.active{opacity:1;background:var(--bg)}
   <b>Consignes des jeux</b>
   <div class="choix-consignes"><button class="petit-btn" data-c="fr">🇫🇷 en français</button><button class="petit-btn" data-c="zh">🇨🇳 en chinois</button></div>
   <br><button id="maj-appli" class="petit-btn">🔄 Mettre à jour l'appli</button>
-  <p class="note" id="version-appli">Version du 10/12, 14h30</p>
+  <br><button id="raz-recompenses" class="petit-btn" onclick="remettreAZero()">🧹 Remettre les récompenses à zéro</button>
+  <p class="note" id="raz-info"></p>
+  <p class="note" id="version-appli">Version du 10/12, 14h45</p>
   <div hidden><button id="test-voix"></button><select id="choix-voix"></select><button id="test-voix-fr"></button><select id="choix-voix-fr"></select></div>
 </div>
 
@@ -962,6 +964,25 @@ function aToiEcrire() {
 function carSuivant() {
   const cars = carsEcrire(), i = cars.indexOf(carCourant);
   choisirCar(cars[(i + 1) % cars.length]);
+}
+
+// ---------- Remise à zéro des récompenses (2 appuis pour confirmer) ----------
+let razArme = null;
+function remettreAZero() {
+  const b = document.getElementById('raz-recompenses'), info = document.getElementById('raz-info');
+  if (!razArme) {
+    b.textContent = '⚠️ Appuie encore pour confirmer'; info.textContent = 'Bambous, panda, badges, autocollants et caractères écrits seront effacés.';
+    razArme = setTimeout(() => { razArme = null; b.textContent = '🧹 Remettre les récompenses à zéro'; info.textContent = ''; }, 5000);
+    return;
+  }
+  clearTimeout(razArme); razArme = null;
+  etat.bambous = 0; etat.badges = {}; etat.album = []; ecrits.clear();
+  Object.keys(rates).forEach(k => delete rates[k]);
+  ['bambous', 'badges', 'album', 'ecrits', 'rates'].forEach(k => store.set(k, k === 'bambous' ? 0 : (k === 'badges' || k === 'rates') ? {} : []));
+  b.textContent = '🧹 Remettre les récompenses à zéro'; info.textContent = '✅ C\'est fait, tout est remis à zéro.';
+  setTimeout(() => { info.textContent = ''; }, 4000);
+  if (document.getElementById('album').classList.contains('visible')) rendreAlbum();
+  if (document.getElementById('ecrire').classList.contains('visible')) rendreEcrire();
 }
 
 // ---------- Jeux ----------
