@@ -151,6 +151,65 @@ body.cache-aide .pinyin,body.cache-aide .fr{display:none}
 .memory-cotes>div{display:grid;gap:8px}
 .memory-cotes .carte-mem{aspect-ratio:auto;height:96px;min-height:0;font-size:2rem}
 .cote-titre{text-align:center;font-size:1.3rem;color:var(--doux)}
+
+/* ---------- Fiches à imprimer (A4) ---------- */
+.fiches{position:fixed;inset:0;z-index:55;background:#d9d4cb;overflow-y:auto;display:none;padding:64px 0 30px}
+.fiches.visible{display:block}
+.barre-fiches{position:fixed;top:0;left:0;right:0;z-index:56;display:flex;gap:8px;justify-content:center;padding:10px;background:var(--bg);box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.barre-fiches .petit-btn{font-size:.9rem;padding:8px 10px}
+.barre-fiches .fermer{background:var(--carte);color:var(--texte);border:1.5px solid var(--bord)}
+.page-cadre{margin:0 auto 14px;overflow:hidden}
+.page-a4{width:210mm;height:297mm;background:#fff;color:#222;box-sizing:border-box;padding:12mm 14mm;transform-origin:top left;display:flex;flex-direction:column;font-family:"Nunito","Avenir Next","Helvetica Neue",Arial,sans-serif;box-shadow:0 3px 12px rgba(0,0,0,.2)}
+.page-a4 .entete{display:flex;align-items:center;gap:5mm;border-bottom:1mm solid #3F6FA8;padding-bottom:3mm}
+.page-a4 .entete .ours{font-size:16mm;line-height:1}
+.page-a4 .entete .titre{flex:1}
+.page-a4 .entete h1{margin:0;font-size:7mm;color:#3F6FA8}
+.page-a4 .entete .lecon{font-size:4.2mm;color:#666;margin-top:1mm}
+.page-a4 .champs{font-size:4.5mm;line-height:2.2;white-space:nowrap}
+.page-a4 .champs span{display:inline-block;border-bottom:.3mm solid #999;width:42mm}
+.page-a4 .consigne{font-size:5.5mm;font-weight:700;margin:6mm 0 4mm;color:#C7821F}
+.page-a4 .corps{flex:1;display:flex;flex-direction:column}
+.page-a4 .pied{text-align:center;font-size:5.5mm;font-weight:700;color:#3F6FA8;border-top:.5mm dashed #3F6FA8;padding-top:3mm}
+.page-a4 .dessin{height:1em}
+.ecrit{font-family:"Chalkboard SE","Comic Sans MS","Comic Neue",cursive}
+/* relier */
+.relier{flex:1;display:flex;justify-content:space-between;align-items:stretch;padding:0 8mm}
+.relier .col{display:flex;flex-direction:column;justify-content:space-around}
+.relier .item{display:flex;align-items:center;gap:5mm;font-size:9mm}
+.relier .item.motr{font-size:8mm}
+.relier .gauche .item{justify-content:space-between;min-width:55mm}
+.relier .point{width:4mm;height:4mm;border-radius:50%;background:#222;flex-shrink:0}
+.relier .dessin-g{font-size:22mm;line-height:1}
+/* écrire */
+.ecrire-mot{border:.4mm solid #e2dccf;border-radius:4mm;padding:3mm 4mm;margin-bottom:4mm}
+.ecrire-mot .modele{display:flex;align-items:center;gap:4mm;font-size:8mm}
+.ecrire-mot .modele .em{font-size:12mm;line-height:1}
+.ecrire-mot .modele b{font-size:10mm}
+.ecrire-mot .modele small{font-size:5mm;color:#777}
+.lignes{display:flex;gap:3mm;margin-top:2mm;flex-wrap:wrap}
+.lignes .l{flex:1 1 0;min-width:28mm;height:14mm;box-sizing:border-box;border-bottom:.5mm solid #555;border-top:.3mm dashed #cfd8e6;display:flex;align-items:flex-end;justify-content:center;padding-bottom:.6mm;font-size:9mm;line-height:1;color:#bdbdbd;white-space:nowrap;overflow:hidden}
+.lignes.longs .l{font-size:6.5mm}
+/* entourer */
+.entourer{flex:1;display:flex;flex-direction:column;justify-content:space-around}
+.entourer .ligne{display:flex;align-items:center;gap:8mm}
+.entourer .em{font-size:20mm;line-height:1;width:26mm;text-align:center}
+.entourer .choix{display:flex;gap:6mm;flex-wrap:wrap}
+.entourer .choix span{font-size:8mm;padding:2mm 4mm}
+/* comptine à trous */
+.trous{font-size:7mm;line-height:1.9}
+.trous .case{display:inline-block;width:34mm;height:9mm;border:.5mm solid #555;border-radius:2mm;vertical-align:middle}
+.cadre-dessin{flex:1;border:.8mm dashed #C7821F;border-radius:5mm;margin-top:5mm;position:relative;min-height:60mm}
+.cadre-dessin span{position:absolute;top:3mm;left:5mm;font-size:5.5mm;font-weight:700;color:#C7821F}
+@media print{
+  @page{size:A4;margin:0}
+  html,body{background:#fff !important;padding:0 !important;margin:0 !important}
+  body>*:not(#fiches){display:none !important}
+  .fiches{position:static;display:block !important;padding:0;background:#fff;overflow:visible}
+  .barre-fiches{display:none !important}
+  .page-cadre{width:auto !important;height:auto !important;margin:0;overflow:visible}
+  .page-a4{transform:none !important;box-shadow:none;break-after:page;page-break-after:always}
+  .page-cadre:last-child .page-a4{break-after:auto;page-break-after:auto}
+}
 /* Memory : les dessins toujours en haut (cartes bleues), les mots toujours en bas (cartes miel) */
 .mem-zone{margin-top:10px;padding:8px;border-radius:18px}
 .mem-zone .memory{margin-top:6px}
@@ -257,11 +316,11 @@ nav button.active{opacity:1;background:var(--bg)}
   <div class="choix-consignes choix-trad"><button class="petit-btn" data-t="fr">🇫🇷 en français</button><button class="petit-btn" data-t="zh">🇨🇳 en chinois</button></div>
   <br><button id="maj-appli" class="petit-btn">🔄 Mettre à jour l'appli</button>
   <br><button class="petit-btn" style="margin-top:14px" onclick="ouvrirParents()">👪 Pour les parents</button>
-  <p class="note" id="version-appli">Version du 12/12, 15h20</p>
+  <p class="note" id="version-appli">Version du 12/12, 17h45</p>
 </div>
 
 <section id="mots" class="section visible">
-  <div class="barre"><button class="gros-btn" onclick="tousLesMots()">▶️<small>Tous les mots</small></button></div>
+  <div class="barre"><button class="gros-btn" onclick="tousLesMots()">▶️<small>Tous les mots</small></button><button class="gros-btn" onclick="ouvrirFiches()">🖨️<small>À imprimer</small></button></div>
   <div class="grille" id="grille-mots"></div>
   <div id="bloc-vocab">
     <h3 class="sous-titre">💬 Les phrases à retenir</h3>
@@ -380,7 +439,13 @@ nav button.active{opacity:1;background:var(--bg)}
   <button data-s="poeme">🎶</button>
   <button data-s="jeux">🎲</button>
   <button data-s="album">📒</button>
+  <button data-s="fiches" aria-label="Fiches à imprimer">🖨️</button>
 </nav>
+<!-- Fiches à imprimer : 5 pages A4 pour la leçon choisie (tirées au hasard à chaque ouverture) -->
+<div id="fiches" class="fiches">
+  <div class="barre-fiches"><button class="petit-btn" onclick="window.print()">🖨️ Imprimer</button><button class="petit-btn" onclick="ouvrirFiches()">🎲 Autres exercices</button><button class="petit-btn fermer" onclick="fermerFiches()">✕ Fermer</button></div>
+  <div id="pages-fiches"></div>
+</div>
 
 <script>
 // LES LEÇONS (fabriquées par outils/construire.py à partir des fiches)
@@ -790,6 +855,76 @@ function repeteApresMoi() {
   parler("Écoute, puis répète après moi en anglais.", 'fr', () => { if (karaokeActif) setTimeout(suivant, 200); });
 }
 
+
+// ---------- Fiches à imprimer ----------
+// 5 pages A4 pour la leçon choisie. Les exercices sont tirés au hasard à chaque ouverture.
+function motsFiches(n) {
+  const res = [];
+  melanger(L().mots.filter(m => m.emoji && m.en)).forEach(m => { if (res.length < n && !res.some(x => x.emoji === m.emoji || x.en === m.en)) res.push(m); });
+  return res;
+}
+function pageA4(consigne, corps) {
+  const l = L();
+  return `<div class="page-cadre"><div class="page-a4">
+    <div class="entete"><div class="ours">${dessin('🧸')}</div><div class="titre"><h1>Petit Ours Anglais</h1><div class="lecon">${l.titre || l.nom || ''}</div></div>
+      <div class="champs">Prénom : <span></span><br>Date : <span></span></div></div>
+    <div class="consigne">${consigne}</div>
+    <div class="corps">${corps}</div>
+    <div class="pied">⭐ Bravo, tu as bien travaillé ! ⭐</div></div></div>`;
+}
+function ficheRelier(gauche, droite) {
+  return `<div class="relier"><div class="col gauche">${gauche.map(x => `<div class="item">${x}<span class="point"></span></div>`).join('')}</div>
+    <div class="col droite">${droite.map(x => `<div class="item motr"><span class="point"></span><span class="ecrit">${x}</span></div>`).join('')}</div></div>`;
+}
+function ouvrirFiches() {
+  stopTout();
+  const nomTrad = enChinois() ? 'chinois' : 'français';
+  // Page 1 : relie le dessin à son mot
+  const m1 = motsFiches(5);
+  const p1 = pageA4('✏️ Relie chaque dessin à son mot.', ficheRelier(m1.map(m => `<span class="dessin-g">${dessin(m.emoji)}</span>`), melanger(m1).map(m => m.en)));
+  // Page 2 : j'écris les mots (modèle + traduction, 2 fois en gris, puis 4 fois seul)
+  const m2 = motsFiches(4);
+  const p2 = pageA4('✍️ J\'écris les mots : je repasse sur le gris, puis j\'écris tout seul.', m2.map(m => {
+    const lg = m.en.length > 8 ? ' longs' : '';
+    return `<div class="ecrire-mot"><div class="modele"><span class="em">${dessin(m.emoji)}</span><b class="ecrit">${m.en}</b><small>${trad(m)}</small></div>
+      <div class="lignes${lg}"><div class="l ecrit">${m.en}</div><div class="l ecrit">${m.en}</div></div>
+      <div class="lignes${lg}"><div class="l"></div><div class="l"></div><div class="l"></div><div class="l"></div></div></div>`;
+  }).join(''));
+  // Page 3 : entoure le bon mot (3 mots proposés)
+  const m3 = motsFiches(5), tous = L().mots;
+  const p3 = pageA4('⭕ Entoure le bon mot.', `<div class="entourer">${m3.map(m => {
+    const autres = melanger(tous.filter(x => x.en !== m.en && x.emoji !== m.emoji)).slice(0, 2).map(x => x.en);
+    return `<div class="ligne"><span class="em">${dessin(m.emoji)}</span><div class="choix">${melanger([m.en, ...autres]).map(w => `<span class="ecrit">${w}</span>`).join('')}</div></div>`;
+  }).join('')}</div>`);
+  // Page 4 : relie le mot anglais à sa traduction (langue choisie dans ⚙️)
+  const m4 = motsFiches(5);
+  const p4 = pageA4(`🔗 Relie le mot anglais à sa traduction en ${nomTrad}.`, ficheRelier(m4.map(m => `<span class="ecrit">${m.en}</span>`), melanger(m4).map(m => trad(m))));
+  // Page 5 : la comptine à trous, puis « Dessine la comptine »
+  const lignes = L().poeme ? L().poeme.lignes.slice(0, 6) : [];
+  const trou = t => {
+    const morceaux = t.split(/([A-Za-z][A-Za-z']*(?:-[A-Za-z']+)*)/);
+    const idx = morceaux.map((x, j) => estMot(x) && x.length > 1 ? j : -1).filter(j => j >= 0);
+    if (!idx.length) return t;
+    const k = hasard(idx); return morceaux.map((x, j) => j === k ? '<span class="case"></span>' : x).join('');
+  };
+  const p5 = pageA4('🎶 La comptine : écris le mot qui manque.', `<div class="trous ecrit">${lignes.map(l => `<div>${trou(l.en)}</div>`).join('')}</div>
+    <div class="cadre-dessin"><span>🖍️ Dessine la comptine</span></div>`);
+  document.getElementById('pages-fiches').innerHTML = p1 + p2 + p3 + p4 + p5;
+  document.getElementById('fiches').classList.add('visible');
+  document.getElementById('fiches').scrollTop = 0;
+  ajusterFiches();
+}
+// Sur le téléphone, les pages sont réduites pour tenir dans l'écran (elles s'impriment en vraie taille A4)
+function ajusterFiches() {
+  const f = document.getElementById('fiches'); if (!f.classList.contains('visible')) return;
+  f.querySelectorAll('.page-cadre').forEach(c => {
+    const p = c.firstElementChild; p.style.transform = '';
+    const w = p.offsetWidth, h = p.offsetHeight, e = Math.min(1, (window.innerWidth - 20) / w);
+    p.style.transform = `scale(${e})`; c.style.width = w * e + 'px'; c.style.height = h * e + 'px';
+  });
+}
+window.addEventListener('resize', ajusterFiches);
+function fermerFiches() { document.getElementById('fiches').classList.remove('visible'); }
 // ---------- Écrire : tracer les lettres (lettres.js) ----------
 // Alphabet : la majuscule puis la minuscule. Autres leçons : le mot, lettre par lettre.
 var trace = null;
@@ -1317,7 +1452,7 @@ function rendreLecons() {
 }
 document.getElementById('lecon-prec').onclick = () => changerLecon(etat.lecon - 1);
 document.getElementById('lecon-suiv').onclick = () => changerLecon(etat.lecon + 1);
-document.querySelectorAll('nav button').forEach(b => b.onclick = () => aller(b.dataset.s));
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => b.dataset.s === 'fiches' ? ouvrirFiches() : aller(b.dataset.s));
 const btnLent = document.getElementById('btn-lent'), btnRapide = document.getElementById('btn-rapide'), btnNormal = document.getElementById('btn-normal');
 // La vitesse choisie est toujours entourée en vert : 🚶 quand ni 🐢 ni 🐇
 function majVitesse() { btnLent.classList.toggle('on', etat.lent); btnRapide.classList.toggle('on', etat.rapide); btnNormal.classList.toggle('on', !etat.lent && !etat.rapide); store.set('rapide', etat.rapide); }
