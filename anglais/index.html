@@ -245,7 +245,7 @@ nav button.active{opacity:1;background:var(--bg)}
   <div class="choix-consignes choix-trad"><button class="petit-btn" data-t="fr">🇫🇷 en français</button><button class="petit-btn" data-t="zh">🇨🇳 en chinois</button></div>
   <br><button id="maj-appli" class="petit-btn">🔄 Mettre à jour l'appli</button>
   <br><button class="petit-btn" style="margin-top:14px" onclick="ouvrirParents()">👪 Pour les parents</button>
-  <p class="note" id="version-appli">Version du 12/12, 13h30</p>
+  <p class="note" id="version-appli">Version du 12/12, 14h00</p>
 </div>
 
 <section id="mots" class="section visible">
@@ -1057,7 +1057,7 @@ function memory() {
   const commencer = attendre(() => {
     boutons.forEach(b => b.classList.remove('ouverte', 'montre'));
     melangerSousLesYeux(zone);
-    plusTard(() => { bloque = false; parler('À toi ! Retrouve les paires.', 'fr'); }, 1150);
+    plusTard(() => { bloque = false; parler('À toi ! Retrouve les paires.', 'fr'); }, TOURS_MELANGE * DUREE_TOUR + 300);
   });
   const montrer = (m, n) => {
     const deux = paireDe(m);
@@ -1067,20 +1067,24 @@ function memory() {
   parler('Regarde bien les cartes, et écoute.', 'fr', () => setTimeout(() =>
     enchainer(haut.map(c => n => montrer(c.m, n)), () => setTimeout(commencer, 500)), 300));
 }
-// Les cartes glissent à leur nouvelle place (environ 1 s) : dessins toujours en haut, mots en bas, ordre toujours différent
+// Mélange sous les yeux, vite et fort : 5 tours d'échanges rapides (0,35 s chacun, 2 s en tout).
+// À la fin, aucune carte n'est à sa place de départ. Dessins toujours en haut, mots toujours en bas.
+const TOURS_MELANGE = 5, DUREE_TOUR = 350;
 function melangerSousLesYeux(zone) {
   zone.querySelectorAll('.mem-zone .memory').forEach(g => {
-    const cartes = [...g.children]; if (cartes.length < 2) return;
-    const avant = new Map(cartes.map(c => [c, c.getBoundingClientRect()]));
-    let ordre; do { ordre = melanger(cartes.slice()); } while (ordre.every((c, i) => c === cartes[i]));
-    ordre.forEach(c => g.appendChild(c));
-    ordre.forEach(c => {
-      const a = avant.get(c), b = c.getBoundingClientRect();
-      c.style.transition = 'none'; c.style.transform = `translate(${a.left - b.left}px, ${a.top - b.top}px)`;
-    });
-    g.getBoundingClientRect();
-    ordre.forEach(c => { c.style.transition = 'transform 1s ease-in-out'; c.style.transform = ''; });
-    setTimeout(() => ordre.forEach(c => { c.style.transition = ''; }), 1100);
+    const depart = [...g.children]; if (depart.length < 2) return;
+    const glisser = ordre => {
+      const avant = new Map(ordre.map(c => [c, c.getBoundingClientRect()]));
+      ordre.forEach(c => g.appendChild(c));
+      ordre.forEach(c => { const a = avant.get(c), b = c.getBoundingClientRect(); c.style.transition = 'none'; c.style.transform = `translate(${a.left - b.left}px, ${a.top - b.top}px)`; });
+      g.getBoundingClientRect();
+      ordre.forEach(c => { c.style.transition = `transform ${DUREE_TOUR - 20}ms ease-in-out`; c.style.transform = ''; });
+    };
+    // chaque tour : toutes les cartes bougent ; le dernier tour : aucune carte à sa place de départ
+    const nouvelOrdre = (actuel, dernier) => { let o; do { o = melanger(actuel); } while (o.some((c, i) => c === actuel[i] || (dernier && c === depart[i]))); return o; };
+    let actuel = depart;
+    for (let t = 0; t < TOURS_MELANGE; t++) setTimeout(() => { actuel = nouvelOrdre([...g.children], t === TOURS_MELANGE - 1); glisser(actuel); }, t * DUREE_TOUR);
+    setTimeout(() => [...g.children].forEach(c => { c.style.transition = ''; c.style.transform = ''; }), TOURS_MELANGE * DUREE_TOUR + 50);
   });
 }
 // Mot caché : niveau 1 = un petit morceau, 2 = un vers, 3 = deux vers à la suite
