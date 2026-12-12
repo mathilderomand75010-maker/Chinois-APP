@@ -41,6 +41,7 @@ h2{font-size:1.1rem;text-align:center;font-weight:600;margin-bottom:6px}
 .gros-btn{background:var(--carte);border:2px solid var(--bord);border-radius:20px;padding:10px 14px;font-size:1.6rem;cursor:pointer;min-width:72px;color:var(--texte)}
 .gros-btn small{display:block;font-size:.7rem;color:var(--doux);margin-top:2px}
 .gros-btn:active{transform:scale(.95)}
+.barre.cinq{gap:6px;flex-wrap:nowrap}.barre.cinq .gros-btn{min-width:0;flex:1;max-width:76px;padding:8px 2px;font-size:1.45rem}
 .grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
 /* Une carte par ligne : plus facile à toucher pour les petits doigts */
 .grille{grid-template-columns:1fr;gap:14px}
@@ -289,7 +290,7 @@ nav button.active{opacity:1;background:var(--bg)}
     <button class="niv-ch" data-n="2"><span>🌿</span><b>Niveau 2</b><small>phrase par phrase</small></button>
     <button class="niv-ch" data-n="3"><span>🌳</span><b>Niveau 3</b><small>la comptine entière</small></button>
   </div>
-  <div class="barre">
+  <div class="barre cinq">
     <button class="gros-btn" onclick="chansonEcouter()">▶️<small>Écouter</small></button>
     <button class="gros-btn" onclick="chansonRepete()">🗣️<small>Répète</small></button>
     <button class="gros-btn" onclick="chansonEnEntier()">🎵<small>En entier</small></button>
