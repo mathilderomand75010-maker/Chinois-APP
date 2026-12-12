@@ -156,6 +156,8 @@ body.cache-aide .pinyin,body.cache-aide .fr{display:none}
 .fiches{position:fixed;inset:0;z-index:55;background:#d9d4cb;overflow-y:auto;display:none;padding:64px 0 30px}
 .fiches.visible{display:block}
 .barre-fiches{position:fixed;top:0;left:0;right:0;z-index:56;display:flex;gap:8px;justify-content:center;padding:10px;background:var(--bg);box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.pdf-pret{display:none;position:fixed;top:62px;left:10px;right:10px;z-index:57;background:#3F6FA8;color:#fff;border:none;border-radius:16px;padding:14px;font-size:1.05rem;font-weight:700;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.pdf-pret.visible{display:block}
 .barre-fiches .petit-btn{font-size:.9rem;padding:8px 10px}
 .barre-fiches .fermer{background:var(--carte);color:var(--texte);border:1.5px solid var(--bord)}
 .page-cadre{margin:0 auto 14px;overflow:hidden}
@@ -201,6 +203,7 @@ body.cache-aide .pinyin,body.cache-aide .fr{display:none}
 .cadre-dessin{flex:1;border:.8mm dashed #C7821F;border-radius:5mm;margin-top:5mm;position:relative;min-height:60mm}
 .cadre-dessin span{position:absolute;top:3mm;left:5mm;font-size:5.5mm;font-weight:700;color:#C7821F}
 @media print{
+  .pdf-pret{display:none !important}
   @page{size:A4;margin:0}
   html,body{background:#fff !important;padding:0 !important;margin:0 !important}
   body>*:not(#fiches){display:none !important}
@@ -316,7 +319,7 @@ nav button.active{opacity:1;background:var(--bg)}
   <div class="choix-consignes choix-trad"><button class="petit-btn" data-t="fr">🇫🇷 en français</button><button class="petit-btn" data-t="zh">🇨🇳 en chinois</button></div>
   <br><button id="maj-appli" class="petit-btn">🔄 Mettre à jour l'appli</button>
   <br><button class="petit-btn" style="margin-top:14px" onclick="ouvrirParents()">👪 Pour les parents</button>
-  <p class="note" id="version-appli">Version du 12/12, 17h45</p>
+  <p class="note" id="version-appli">Version du 12/12, 17h55</p>
 </div>
 
 <section id="mots" class="section visible">
@@ -443,7 +446,8 @@ nav button.active{opacity:1;background:var(--bg)}
 </nav>
 <!-- Fiches à imprimer : 5 pages A4 pour la leçon choisie (tirées au hasard à chaque ouverture) -->
 <div id="fiches" class="fiches">
-  <div class="barre-fiches"><button class="petit-btn" onclick="window.print()">🖨️ Imprimer</button><button class="petit-btn" onclick="ouvrirFiches()">🎲 Autres exercices</button><button class="petit-btn fermer" onclick="fermerFiches()">✕ Fermer</button></div>
+  <div class="barre-fiches"><button class="petit-btn" onclick="imprimerFiches()">🖨️ Imprimer</button><button class="petit-btn" onclick="ouvrirFiches()">🎲 Autres exercices</button><button class="petit-btn fermer" onclick="fermerFiches()">✕ Fermer</button></div>
+  <div id="pdf-pret" class="pdf-pret"></div>
   <div id="pages-fiches"></div>
 </div>
 
@@ -912,7 +916,10 @@ function ouvrirFiches() {
   document.getElementById('pages-fiches').innerHTML = p1 + p2 + p3 + p4 + p5;
   document.getElementById('fiches').classList.add('visible');
   document.getElementById('fiches').scrollTop = 0;
+  document.getElementById('pdf-pret').classList.remove('visible');
   ajusterFiches();
+  // sur iPhone, on prépare le PDF tout de suite : « Imprimer » ouvrira le partage sans attendre
+  if (surIOS()) setTimeout(preparerPdf, 300); else { pdfFiches = null; pdfEnCours = null; }
 }
 // Sur le téléphone, les pages sont réduites pour tenir dans l'écran (elles s'impriment en vraie taille A4)
 function ajusterFiches() {
@@ -924,6 +931,53 @@ function ajusterFiches() {
   });
 }
 window.addEventListener('resize', ajusterFiches);
+// Sur iPhone (surtout ouverte depuis l'écran d'accueil), l'impression directe ne marche pas :
+// on fabrique le PDF des fiches, puis on ouvre le menu de partage (où il y a « Imprimer »). Sinon, on ouvre le PDF.
+const surIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) || navigator.standalone === true;
+let pdfFiches = null, pdfEnCours = null;
+function chargerScript(src) { return new Promise((ok, ko) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = ko; document.head.appendChild(s); }); }
+async function fabriquerPdf() {
+  if (!window.jspdf) await chargerScript('pdf/jspdf.umd.min.js');
+  if (!window.html2canvas) await chargerScript('pdf/html2canvas.min.js');
+  const doc = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4', compress: true });
+  const pages = [...document.querySelectorAll('#pages-fiches .page-a4')];
+  const atelier = document.createElement('div'); atelier.style.cssText = 'position:fixed;left:-3000px;top:0;width:210mm;background:#fff';
+  document.body.appendChild(atelier);
+  try {
+    for (let k = 0; k < pages.length; k++) {
+      const copie = pages[k].cloneNode(true); copie.style.transform = 'none'; copie.style.boxShadow = 'none';
+      atelier.innerHTML = ''; atelier.appendChild(copie);
+      const toile = await window.html2canvas(copie, { scale: 2, backgroundColor: '#ffffff', useCORS: true, logging: false });
+      if (k) doc.addPage('a4');
+      doc.addImage(toile.toDataURL('image/jpeg', 0.9), 'JPEG', 0, 0, 210, 297);
+    }
+  } finally { atelier.remove(); }
+  return doc.output('blob');
+}
+function preparerPdf() { pdfFiches = null; const moi = pdfEnCours = fabriquerPdf().then(b => { if (pdfEnCours === moi) pdfFiches = b; return b; }); moi.catch(() => {}); return moi; }
+function ouvrirPdf(blob) {
+  const url = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href = url; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove();
+}
+function partagerPdf(blob) {
+  const fichier = new File([blob], 'fiches-petit-ours-anglais.pdf', { type: 'application/pdf' });
+  const bouton = document.getElementById('pdf-pret');
+  if (navigator.canShare && navigator.canShare({ files: [fichier] })) {
+    navigator.share({ files: [fichier], title: 'Fiches Petit Ours Anglais' }).then(() => bouton.classList.remove('visible')).catch(e => {
+      if (e && e.name === 'AbortError') return; // l'utilisateur a fermé le menu
+      // le téléphone veut un nouveau toucher : on affiche un gros bouton
+      bouton.textContent = '📤 Le PDF est prêt : touche ici pour l\'imprimer'; bouton.onclick = () => partagerPdf(blob); bouton.classList.add('visible');
+    });
+  } else ouvrirPdf(blob);
+}
+async function imprimerFiches() {
+  if (!surIOS()) return window.print(); // sur ordinateur : l'impression normale
+  const bouton = document.getElementById('pdf-pret');
+  if (pdfFiches) return partagerPdf(pdfFiches);
+  bouton.onclick = null; bouton.textContent = '⏳ Je prépare le PDF des fiches…'; bouton.classList.add('visible');
+  try { const b = await (pdfEnCours || preparerPdf()); partagerPdf(b); }
+  catch (e) { bouton.textContent = '😕 Le PDF n\'a pas pu être fait. Réessaie.'; bouton.onclick = () => { bouton.classList.remove('visible'); preparerPdf(); }; }
+}
 function fermerFiches() { document.getElementById('fiches').classList.remove('visible'); }
 // ---------- Écrire : tracer les lettres (lettres.js) ----------
 // Alphabet : la majuscule puis la minuscule. Autres leçons : le mot, lettre par lettre.
