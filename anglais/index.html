@@ -149,6 +149,7 @@ body.cache-aide .pinyin,body.cache-aide .fr{display:none}
 .carte-mem.c-mot{background:#ffcfe0;border-color:#e27aa3;color:#4a1830}
 .carte-mem .dos-mot{font-weight:800;font-size:1.3rem;opacity:.6}
 .memory.six .carte-mem{aspect-ratio:1/1}
+#btn-lent.on,#btn-normal.on,#btn-rapide.on{box-shadow:0 0 0 3px #3aa655;border-color:#3aa655;background:#e6f6ea}
 .carte-mem.montre{transform:scale(1.06);box-shadow:0 0 0 5px #ffd21f;transition:transform .2s}
 .carte-mem .face{display:none}
 .carte-mem.ouverte .face{display:inline}
@@ -230,6 +231,7 @@ nav button.active{opacity:1;background:var(--bg)}
   </div>
   <div class="outils">
     <button class="btn-icone" id="btn-lent" title="Voix lente">🐢</button>
+    <button class="btn-icone" id="btn-normal" title="Voix normale">🚶</button>
     <button class="btn-icone" id="btn-rapide" title="Voix plus rapide">🐇</button>
     <button class="btn-icone on" id="btn-aide" title="Afficher le français">👁️</button>
     <button class="btn-icone" id="btn-reglages" title="Réglages">⚙️</button>
@@ -243,7 +245,7 @@ nav button.active{opacity:1;background:var(--bg)}
   <div class="choix-consignes choix-trad"><button class="petit-btn" data-t="fr">🇫🇷 en français</button><button class="petit-btn" data-t="zh">🇨🇳 en chinois</button></div>
   <br><button id="maj-appli" class="petit-btn">🔄 Mettre à jour l'appli</button>
   <br><button class="petit-btn" style="margin-top:14px" onclick="ouvrirParents()">👪 Pour les parents</button>
-  <p class="note" id="version-appli">Version du 12/12, 13h15</p>
+  <p class="note" id="version-appli">Version du 12/12, 13h30</p>
 </div>
 
 <section id="mots" class="section visible">
@@ -1054,8 +1056,8 @@ function memory() {
   const paireDe = m => boutons.filter(b => cartes[+b.dataset.i].m === m);
   const commencer = attendre(() => {
     boutons.forEach(b => b.classList.remove('ouverte', 'montre'));
-    bloque = false;
-    parler('À toi ! Retrouve les paires.', 'fr');
+    melangerSousLesYeux(zone);
+    plusTard(() => { bloque = false; parler('À toi ! Retrouve les paires.', 'fr'); }, 1150);
   });
   const montrer = (m, n) => {
     const deux = paireDe(m);
@@ -1064,6 +1066,22 @@ function memory() {
   };
   parler('Regarde bien les cartes, et écoute.', 'fr', () => setTimeout(() =>
     enchainer(haut.map(c => n => montrer(c.m, n)), () => setTimeout(commencer, 500)), 300));
+}
+// Les cartes glissent à leur nouvelle place (environ 1 s) : dessins toujours en haut, mots en bas, ordre toujours différent
+function melangerSousLesYeux(zone) {
+  zone.querySelectorAll('.mem-zone .memory').forEach(g => {
+    const cartes = [...g.children]; if (cartes.length < 2) return;
+    const avant = new Map(cartes.map(c => [c, c.getBoundingClientRect()]));
+    let ordre; do { ordre = melanger(cartes.slice()); } while (ordre.every((c, i) => c === cartes[i]));
+    ordre.forEach(c => g.appendChild(c));
+    ordre.forEach(c => {
+      const a = avant.get(c), b = c.getBoundingClientRect();
+      c.style.transition = 'none'; c.style.transform = `translate(${a.left - b.left}px, ${a.top - b.top}px)`;
+    });
+    g.getBoundingClientRect();
+    ordre.forEach(c => { c.style.transition = 'transform 1s ease-in-out'; c.style.transform = ''; });
+    setTimeout(() => ordre.forEach(c => { c.style.transition = ''; }), 1100);
+  });
 }
 // Mot caché : niveau 1 = un petit morceau, 2 = un vers, 3 = deux vers à la suite
 function enchainer(actions, fin) { let k = 0; const suivant = () => k < actions.length ? actions[k++](suivant) : (fin && fin()); suivant(); }
@@ -1232,8 +1250,11 @@ function rendreLecons() {
 document.getElementById('lecon-prec').onclick = () => changerLecon(etat.lecon - 1);
 document.getElementById('lecon-suiv').onclick = () => changerLecon(etat.lecon + 1);
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => aller(b.dataset.s));
-const btnLent = document.getElementById('btn-lent'), btnRapide = document.getElementById('btn-rapide');
-function majVitesse() { btnLent.classList.toggle('on', etat.lent); btnRapide.classList.toggle('on', etat.rapide); store.set('rapide', etat.rapide); }
+const btnLent = document.getElementById('btn-lent'), btnRapide = document.getElementById('btn-rapide'), btnNormal = document.getElementById('btn-normal');
+// La vitesse choisie est toujours entourée en vert : 🚶 quand ni 🐢 ni 🐇
+function majVitesse() { btnLent.classList.toggle('on', etat.lent); btnRapide.classList.toggle('on', etat.rapide); btnNormal.classList.toggle('on', !etat.lent && !etat.rapide); store.set('rapide', etat.rapide); }
+btnNormal.onclick = () => { etat.lent = false; etat.rapide = false; majVitesse(); };
+majVitesse();
 btnLent.onclick = () => { etat.lent = !etat.lent; if (etat.lent) etat.rapide = false; majVitesse(); };
 btnRapide.onclick = () => { etat.rapide = !etat.rapide; if (etat.rapide) etat.lent = false; majVitesse(); };
 majVitesse();
