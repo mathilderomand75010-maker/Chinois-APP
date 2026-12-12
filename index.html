@@ -217,7 +217,7 @@ nav button.active{opacity:1;background:var(--bg)}
   <div class="choix-consignes"><button class="petit-btn" data-c="fr">🇫🇷 en français</button><button class="petit-btn" data-c="zh">🇨🇳 en chinois</button></div>
   <br><button id="maj-appli" class="petit-btn">🔄 Mettre à jour l'appli</button>
   <br><button class="petit-btn" style="margin-top:14px" onclick="ouvrirParents()">👪 Pour les parents</button>
-  <p class="note" id="version-appli">Version du 10/12, 17h30</p>
+  <p class="note" id="version-appli">Version du 12/12, 9h30</p>
   <div hidden><button id="test-voix"></button><select id="choix-voix"></select><button id="test-voix-fr"></button><select id="choix-voix-fr"></select></div>
 </div>
 
@@ -662,8 +662,11 @@ function cleSon(texte, lang) {
 const VERSION_SONS = 2; // à augmenter quand on refait des sons
 const lecteur = new Audio();
 function jouerFichier(src, vitesse, fin, secours) {
-  const mon = ++jeton; let fini = false;
-  const finir = () => { if (fini || mon !== jeton) return; fini = true; if (fin) fin(); };
+  const mon = ++jeton; let fini = false, chien = null;
+  const finir = () => { clearTimeout(chien); if (fini || mon !== jeton) return; fini = true; if (fin) fin(); };
+  // Chien de garde : si le téléphone ne dit jamais « son fini » (son coincé, appli mise en arrière-plan…), on continue quand même
+  chien = setTimeout(finir, 12000);
+  lecteur.onloadedmetadata = () => { if (mon !== jeton || !isFinite(lecteur.duration)) return; clearTimeout(chien); chien = setTimeout(finir, lecteur.duration / vitesse * 1000 + 2500); };
   if (aSynthese) speechSynthesis.cancel();
   lecteur.pause();
   lecteur.onended = finir;
@@ -808,7 +811,7 @@ const sonOups = () => bip([[290, 0, .25]]);
 
 // ---------- Navigation ----------
 function aller(id) {
-  stopTout();
+  stopTout(); if (typeof jeu !== 'undefined') { jeu.partie++; jeu.bloque = false; }
   document.querySelectorAll('.section').forEach(s => s.classList.toggle('visible', s.id === id));
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('active', b.dataset.s === id || (id === 'jeu' && b.dataset.s === 'jeux')));
   window.scrollTo(0, 0);
@@ -1210,7 +1213,15 @@ function debloquer() {
 }
 
 // ---------- Jeux ----------
-const jeu = { type: null, score: 0, total: 5, cible: null, ligne: null, bloque: false };
+const jeu = { type: null, score: 0, total: 5, cible: null, ligne: null, bloque: false, partie: 0 };
+// garde(fn, ms) : fn ne s'exécute qu'une fois, seulement si on est toujours dans la même partie,
+// et au plus tard après ms millisecondes (pour que le jeu ne reste jamais bloqué si un son est coupé)
+function garde(fn, ms) {
+  const p = jeu.partie; let fait = false;
+  const g = (...a) => { if (fait || p !== jeu.partie) return; fait = true; fn(...a); };
+  if (ms) setTimeout(g, ms);
+  return g;
+}
 let derniereCible = null;
 // « Écoute et touche » : 3 niveaux (1 = dessin + caractère, 2 = caractère seul, 3 = dessin seul)
 const NIVEAUX = {
@@ -1237,7 +1248,7 @@ function lancerJeu(type) {
   question(true);
 }
 function points() { document.getElementById('points').innerHTML = Array.from({ length: jeu.total }, (_, i) => `<span class="${i < jeu.score ? 'plein' : ''}"></span>`).join(''); }
-function suite() { setTimeout(() => { if (jeu.score >= jeu.total) recompense(); else question(false); }, 600); }
+function suite() { setTimeout(garde(() => { if (jeu.score >= jeu.total) recompense(); else question(false); }), 600); }
 // Avec quoi jouer : caractères, vocabulaire des fiches, ou les deux
 const SOURCES = [['car', '🔤', 'Les caractères'], ['voc', '📚', 'Le vocabulaire'], ['tout', '🔀', 'Les deux']];
 function motsJeu() {
@@ -1247,6 +1258,12 @@ function motsJeu() {
   const ajoute = l => l.forEach(m => { if (!vus.has(m.hanzi)) { vus.add(m.hanzi); res.push(m); } });
   ajoute(VOC());
   if (src === 'tout' || res.length < 5) ajoute(L().mots);
+  return res;
+}
+// Choisit n mots dont les dessins et les caractères sont tous différents (sinon deux cartes se ressemblent et l'enfant ne peut pas savoir)
+function differents(liste, n, deja = []) {
+  const res = [], vus = new Set(deja.map(m => m.emoji || m.hanzi)), hz = new Set(deja.map(m => m.hanzi));
+  for (const m of liste) { if (res.length >= n) break; const e = m.emoji || m.hanzi; if (vus.has(e) || hz.has(m.hanzi)) continue; vus.add(e); hz.add(m.hanzi); res.push(m); }
   return res;
 }
 function choisirSource(type, src) { etat.source = src; store.set('source', src); choisirNiveau(type); }
@@ -1261,7 +1278,7 @@ function tirage(n) {
   };
   do { cible = tirer(); } while (mots.length > 1 && cible === derniereCible);
   derniereCible = cible;
-  return { cible, choix: melanger([cible, ...melanger(mots.filter(m => m !== cible)).slice(0, n - 1)]) };
+  return { cible, choix: melanger([cible, ...differents(melanger(mots.filter(m => m !== cible)), n - 1, [cible])]) };
 }
 const CONSIGNES = { ecoute: "Écoute, et touche le bon dessin.", panda: "Donne au panda le bon caractère.", bulles: "Éclate la bonne bulle !" };
 function question(premiere) {
@@ -1294,19 +1311,21 @@ function repondre(m, btn) {
     if (jeu.premierEssai) { gagnerBambou(btn); noterRate(m, false); }
     if (panda) { panda.innerHTML = dessin('😋'); btn.classList.add('mange'); }
     if (jeu.type === 'bulles') btn.classList.add('pop');
-    setTimeout(() => jouerAvecFr(m, suite), 300);
+    const apres = garde(suite, 15000);
+    setTimeout(garde(() => jouerAvecFr(m, apres)), 300);
   } else {
     sonOups(); btn.classList.add('faux'); if (jeu.premierEssai) noterRate(jeu.cible, true); jeu.premierEssai = false;
     if (panda) panda.innerHTML = dessin('🙈');
-    setTimeout(() => parler(ERREUR, 'fr', () => jouerAvecFr(m, () => parler('Écoute encore.', 'fr', () => {
+    const reprendre = garde(() => {
       btn.classList.remove('faux'); if (panda) panda.innerHTML = dessin('🐼');
       jeu.bloque = false; jouer(jeu.cible);
-    }))), 300);
+    }, 20000);
+    setTimeout(garde(() => parler(ERREUR, 'fr', () => jouerAvecFr(m, () => parler('Écoute encore.', 'fr', reprendre)))), 300);
   }
 }
 function memory() {
   const niv = jeu.niveau || 2, nbPaires = niv === 1 ? 3 : 4;
-  const mots = melanger(motsJeu()).slice(0, Math.min(nbPaires, motsJeu().length));
+  const mots = differents(melanger(motsJeu()), nbPaires);
   jeu.total = mots.length; jeu.score = 0; points();
   const bouton = (c, i) => `<button class="carte-mem" data-i="${i}"><span class="dos">${dessin('🏮')}</span><span class="face ${c.face === 'hanzi' ? 'hanzi' : 'emoji-geant'}">${c.face === 'hanzi' ? c.m.hanzi : dessin(c.m.emoji || '❔')}</span></button>`;
   const zone = document.getElementById('zone-jeu');
@@ -1320,25 +1339,31 @@ function memory() {
     zone.innerHTML = `<div class="memory${niv === 1 ? ' trois-col' : ''}">${cartes.map(bouton).join('')}</div>`;
   }
   ajusterHanzi(zone);
-  let ouvertes = [], bloque = false;
+  let ouvertes = [];
+  jeu.bloque = false;
   zone.querySelectorAll('.carte-mem').forEach(b => b.onclick = () => {
-    if (bloque || b.classList.contains('ouverte')) return;
+    if (jeu.bloque || b.classList.contains('ouverte') || b.classList.contains('trouvee')) return;
     const c = cartes[+b.dataset.i]; b.classList.add('ouverte'); ouvertes.push({ b, c });
     if (ouvertes.length === 1) { jouerAvecFr(c.m); return; }
-    bloque = true;
+    jeu.bloque = true;
     const [x, y] = ouvertes; ouvertes = [];
-    jouerAvecFr(y.c.m, () => {
-      if (x.c.m === y.c.m) {
-        x.b.classList.add('trouvee'); y.b.classList.add('trouvee'); sonBravo(); gagnerBambou(y.b);
-        jeu.score++; points();
-        parler('Bravo, une paire !', 'fr', () => { bloque = false; if (jeu.score >= jeu.total) setTimeout(recompense, 400); });
+    const memePaire = x.c.m === y.c.m;
+    if (memePaire) {
+      // la paire est trouvée tout de suite : on n'attend pas la fin du son pour pouvoir rejouer
+      x.b.classList.add('trouvee'); y.b.classList.add('trouvee'); jeu.score++;
+    }
+    const continuer = garde(() => {
+      if (memePaire) {
+        sonBravo(); gagnerBambou(y.b); points();
+        const fin = garde(() => { jeu.bloque = false; if (jeu.score >= jeu.total) setTimeout(garde(recompense), 400); }, 6000);
+        parler('Bravo, une paire !', 'fr', fin);
       } else {
         x.b.classList.add('faux'); y.b.classList.add('faux'); sonOups();
-        parler("Oups, ce n'est pas la même.", 'fr', () => setTimeout(() => {
-          [x.b, y.b].forEach(e => e.classList.remove('ouverte', 'faux')); bloque = false;
-        }, 400));
+        const retourner = garde(() => { [x.b, y.b].forEach(e => e.classList.remove('ouverte', 'faux')); jeu.bloque = false; }, 6000);
+        parler("Oups, ce n'est pas la même.", 'fr', () => setTimeout(retourner, 400));
       }
-    });
+    }, 10000);
+    jouerAvecFr(y.c.m, continuer);
   });
   jeu.consigne = "Retrouve les paires : le dessin et son caractère.";
   parler(jeu.consigne, 'fr');
@@ -1379,7 +1404,7 @@ function questionCache(premiere) {
   zone.innerHTML = `<div class="vers-cache${unite.entier ? ' entier' : ''}"><div class="emoji">${dessin(unite.emoji)}</div><div class="hanzi">${texte}</div>${unite.entier ? `<div class="fr">${unite.frs.join('<br>')}</div>` : `<div class="fr">${unite.fr}</div>`}
     <div class="langues"><button class="btn-langue" data-l="zh" aria-label="Écouter en chinois">🇨🇳<small>中文</small></button><button class="btn-langue" data-l="fr" aria-label="Écouter en français">🇫🇷<small>français</small></button></div></div>
     <div class="choix trois">${choix.map((c, j) => `<button class="carte-choix" data-j="${j}"><span class="hanzi">${c}</span></button>`).join('')}</div>`;
-  zone.querySelectorAll('.btn-langue').forEach(b => b.onclick = () => { stopTout(); if (b.dataset.l === 'zh') unite.zh(); else unite.frv(); });
+  zone.querySelectorAll('.btn-langue').forEach(b => b.onclick = () => { if (jeu.bloque) return; stopTout(); if (b.dataset.l === 'zh') unite.zh(); else unite.frv(); });
   zone.querySelectorAll('[data-j]').forEach(b => b.onclick = () => {
     if (jeu.bloque) return;
     jeu.bloque = true;
@@ -1388,19 +1413,20 @@ function questionCache(premiere) {
       jeu.score++; points(); sonBravo(); b.classList.add('bon');
       if (jeu.premierEssai) gagnerBambou(b);
       const t = zone.querySelector('.trou'); t.textContent = bon; t.classList.add('rempli');
-      setTimeout(() => unite.dire(suite), 300);
+      const apres = garde(suite, 40000);
+      setTimeout(garde(() => unite.dire(apres)), 300);
     } else {
       sonOups(); b.classList.add('faux'); jeu.premierEssai = false;
-      setTimeout(() => parler(ERREUR, 'fr', () => jouerAvecFr(trouverMot(c), () => parler('Écoute encore.', 'fr', () => {
-        b.classList.remove('faux'); jeu.bloque = false; unite.dire();
-      }))), 300);
+      const reprendre = garde(() => { b.classList.remove('faux'); jeu.bloque = false; unite.dire(); }, 20000);
+      setTimeout(garde(() => parler(ERREUR, 'fr', () => jouerAvecFr(trouverMot(c), () => parler('Écoute encore.', 'fr', reprendre)))), 300);
     }
   });
   jeu.consigne = "Écoute le poème. Quel caractère manque ?";
   if (premiere) parler(jeu.consigne, 'fr', () => setTimeout(() => unite.dire(), 250)); else setTimeout(() => unite.dire(), 500);
 }
-function direConsigne() { if (jeu.consigne) { stopTout(); parler(jeu.consigne, 'fr'); } }
+function direConsigne() { if (jeu.consigne && !jeu.bloque) { stopTout(); parler(jeu.consigne, 'fr'); } }
 function rejouerSon() {
+  if (jeu.bloque) return;
   if (jeu.type === 'cache' && jeu.unite) jeu.unite.dire();
   else if (jeu.type === 'memory') parler("Retrouve les paires : le dessin et son caractère.", 'fr');
   else if (jeu.cible) jouer(jeu.cible);
