@@ -41,6 +41,7 @@ h2{font-size:1.1rem;text-align:center;font-weight:600;margin-bottom:6px}
 .gros-btn{background:var(--carte);border:2px solid var(--bord);border-radius:20px;padding:10px 14px;font-size:1.6rem;cursor:pointer;min-width:72px;color:var(--texte)}
 .gros-btn small{display:block;font-size:.7rem;color:var(--doux);margin-top:2px}
 .gros-btn:active{transform:scale(.95)}
+.barre.cinq{gap:6px;flex-wrap:nowrap}.barre.cinq .gros-btn{min-width:0;flex:1;max-width:76px;padding:8px 2px;font-size:1.45rem}
 .grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
 /* Une carte par ligne : plus facile à toucher pour les petits doigts */
 .grille{grid-template-columns:1fr;gap:14px}
@@ -69,10 +70,21 @@ body.cache-aide .pinyin,body.cache-aide .fr{display:none}
 .mot.allume-m{border-color:var(--terra);background:#fff;transform:scale(1.05)}
 .vers{background:var(--carte);border:1.5px solid var(--bord);border-radius:20px;padding:12px;margin-bottom:10px;text-align:center;cursor:pointer;transition:border-color .2s}
 .vers.actif{border-color:var(--terra);background:#fff}
+.niveaux-chanson{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 6px}
+.niv-ch{background:var(--carte);border:2px solid var(--bord);border-radius:16px;padding:8px 4px;cursor:pointer;color:var(--texte);display:flex;flex-direction:column;align-items:center;gap:1px}
+.niv-ch span{font-size:1.6rem}.niv-ch b{font-size:.95rem}.niv-ch small{font-size:.75rem;color:var(--doux)}
+.niv-ch.on{border-color:var(--sauge);background:var(--ok);box-shadow:0 0 0 2px var(--sauge)}
+.niv-bloc{display:none}.niv-bloc.visible{display:block}
+.vers.entiere{cursor:pointer}
+.vers.entiere .vers-l{margin:2px 0}
+.vers.entiere .hanzi{font-size:1.3rem}
+.vers.entiere .fr{margin-top:8px;line-height:1.5}
 .vers .emoji{font-size:1.8rem}
 .vers .hanzi{font-size:1.5rem;line-height:1.5}
 .vers .hanzi span{display:inline-block;transition:transform .15s,color .15s}
 .vers .hanzi span.allume{color:var(--terra);transform:scale(1.12) translateY(-2px)}
+.vers .hanzi span:not(.c){display:inline;white-space:pre-wrap}
+.vers.entiere .hanzi span.allume{transform:none}
 .a-toi{display:none;position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--sauge);color:#fff;font-size:1.5rem;padding:14px 26px;border-radius:30px;z-index:15;animation:pulse 1s infinite}
 .a-toi.visible{display:block}
 @keyframes pulse{50%{transform:translateX(-50%) scale(1.08)}}
@@ -245,7 +257,7 @@ nav button.active{opacity:1;background:var(--bg)}
   <div class="choix-consignes choix-trad"><button class="petit-btn" data-t="fr">🇫🇷 en français</button><button class="petit-btn" data-t="zh">🇨🇳 en chinois</button></div>
   <br><button id="maj-appli" class="petit-btn">🔄 Mettre à jour l'appli</button>
   <br><button class="petit-btn" style="margin-top:14px" onclick="ouvrirParents()">👪 Pour les parents</button>
-  <p class="note" id="version-appli">Version du 12/12, 14h00</p>
+  <p class="note" id="version-appli">Version du 12/12, 15h20</p>
 </div>
 
 <section id="mots" class="section visible">
@@ -272,22 +284,22 @@ nav button.active{opacity:1;background:var(--bg)}
 
 <section id="poeme" class="section">
   <h2 id="titre-poeme"></h2>
-  <h3 class="sous-titre">🧩 D'abord, les petits morceaux</h3>
-  <div class="barre">
-    <button class="gros-btn" onclick="ecouterMorceaux()">▶️<small>Écouter</small></button>
-    <button class="gros-btn" onclick="repeteMorceaux()">🗣️<small>Répète</small></button>
+  <!-- 3 niveaux, comme les jeux : on n'en voit qu'un à la fois, l'appli se souvient du dernier choisi -->
+  <div class="niveaux-chanson">
+    <button class="niv-ch" data-n="1"><span>🌱</span><b>Niveau 1</b><small>petits morceaux</small></button>
+    <button class="niv-ch" data-n="2"><span>🌿</span><b>Niveau 2</b><small>phrase par phrase</small></button>
+    <button class="niv-ch" data-n="3"><span>🌳</span><b>Niveau 3</b><small>la comptine entière</small></button>
+  </div>
+  <div class="barre cinq">
+    <button class="gros-btn" onclick="chansonEcouter()">▶️<small>Écouter</small></button>
+    <button class="gros-btn" onclick="chansonRepete()">🗣️<small>Répète</small></button>
+    <button class="gros-btn" onclick="chansonEnEntier()">🎵<small>En entier</small></button>
+    <button class="gros-btn" onclick="chansonMotCache()">🧩<small>Mot caché</small></button>
     <button class="gros-btn" onclick="stopTout()">⏹️<small>Stop</small></button>
   </div>
-  <div class="grille" id="grille-morceaux"></div>
-  <h3 class="sous-titre">🎶 Puis la chanson entière</h3>
-  <div class="barre">
-    <button class="gros-btn" onclick="chansonEntiere()">🎵<small>En entier</small></button>
-    <button class="gros-btn" onclick="toutEcouter()">▶️<small>Avec traduction</small></button>
-    <button class="gros-btn" onclick="repeteApresMoi()">🗣️<small>Répète</small></button>
-    <button class="gros-btn" onclick="choisirNiveau('cache')">🧩<small>Mot caché</small></button>
-    <button class="gros-btn" onclick="stopTout()">⏹️<small>Stop</small></button>
-  </div>
-  <div id="liste-vers"></div>
+  <div class="niv-bloc" data-n="1"><div class="grille" id="grille-morceaux"></div></div>
+  <div class="niv-bloc" data-n="2"><div id="liste-vers"></div></div>
+  <div class="niv-bloc" data-n="3"><div id="comptine-entiere"></div></div>
 </section>
 
 <section id="jeux" class="section">
@@ -660,9 +672,10 @@ let karaokeTimer = null, karaokeActif = false;
 const motsEnSpans = t => t.split(/([A-Za-z][A-Za-z']*(?:-[A-Za-z']+)*)/).map(x => estMot(x) ? `<span class="c">${x}</span>` : x ? `<span>${x}</span>` : '').join('');
 function rendrePoeme() {
   rendreMorceaux();
-  const p = L().poeme, z = document.getElementById('liste-vers');
+  const p = L().poeme, z = document.getElementById('liste-vers'), ze = document.getElementById('comptine-entiere');
   document.getElementById('titre-poeme').textContent = p ? p.titre : 'Pas de chanson';
-  if (!p) { z.innerHTML = ''; return; }
+  majNiveauChanson();
+  if (!p) { z.innerHTML = ''; ze.innerHTML = ''; return; }
   z.innerHTML = p.lignes.map((l, i) => `<div class="vers" data-i="${i}"><div class="emoji">${dessin(l.emoji || '')}</div><div class="hanzi">${motsEnSpans(l.en)}</div><div class="fr">${trad(l)}</div>
     ${BOUTONS_LANGUES(l.en)}</div>`).join('');
   z.querySelectorAll('.vers').forEach(v => {
@@ -673,16 +686,43 @@ function rendrePoeme() {
       if (b.dataset.l === 'en') jouerLigne(l); else if (b.dataset.l === 'zh') parler(l.zh, 'zh'); else parler(l.fr, 'fr');
     });
   });
+  // Niveau 3 : toute la comptine dans une seule carte
+  const emojis = (p.lignes.find(l => l.emoji) || {}).emoji || '';
+  ze.innerHTML = `<div class="vers entiere"><div class="emoji">${dessin(emojis)}</div>
+    <div class="hanzi">${p.lignes.map((l, i) => `<div class="vers-l" data-i="${i}">${motsEnSpans(l.en)}</div>`).join('')}</div>
+    <div class="fr">${p.lignes.map(l => trad(l)).join('<br>')}</div>${BOUTONS_LANGUES(p.lignes.map(l => l.en).join(' '))}</div>`;
+  const carte = ze.querySelector('.vers.entiere');
+  carte.onclick = () => comptineEntiere(false);
+  carte.querySelectorAll('.btn-langue[data-l]').forEach(b => b.onclick = e => {
+    e.stopPropagation(); b.classList.add('joue'); setTimeout(() => b.classList.remove('joue'), 450);
+    if (b.dataset.l === 'en') comptineEntiere(false);
+    else { stopTout(); enchainer(p.lignes.map(l => n => parler(b.dataset.l === 'zh' ? l.zh : l.fr, b.dataset.l, () => setTimeout(n, 200)))); }
+  });
 }
+// Le niveau de la page Chansons (1, 2 ou 3), gardé dans le téléphone
+function niveauChanson() { return store.get('niveauChanson', 1); }
+function majNiveauChanson() {
+  const n = niveauChanson();
+  document.querySelectorAll('.niv-ch').forEach(b => b.classList.toggle('on', +b.dataset.n === n));
+  document.querySelectorAll('.niv-bloc').forEach(b => b.classList.toggle('visible', +b.dataset.n === n));
+}
+document.querySelectorAll('.niv-ch').forEach(b => b.onclick = () => { stopTout(); store.set('niveauChanson', +b.dataset.n); majNiveauChanson(); });
+// Mêmes boutons à chaque niveau
+function chansonEcouter() { const n = niveauChanson(); if (n === 1) ecouterMorceaux(); else if (n === 2) toutEcouter(); else comptineEntiere(true); }
+function chansonRepete() { const n = niveauChanson(); if (n === 1) repeteMorceaux(); else if (n === 2) repeteApresMoi(); else repeteComptine(); }
+// 🎵 En entier : toute la chanson en anglais, sans traduction
+function chansonEnEntier() { if (niveauChanson() === 3) comptineEntiere(false); else chansonEntiere(); }
+function chansonMotCache() { if (!L().poeme) return; jeu.niveau = niveauChanson(); lancerJeu('cache'); }
 function arreterKaraoke() {
   karaokeActif = false; clearInterval(karaokeTimer);
-  document.querySelectorAll('.vers').forEach(v => v.classList.remove('actif'));
+  document.querySelectorAll('.vers, .vers-l').forEach(v => v.classList.remove('actif'));
   document.querySelectorAll('.vers span.allume').forEach(s => s.classList.remove('allume'));
   document.getElementById('a-toi').classList.remove('visible');
 }
 // Un vers : anglais (les mots s'allument au rythme de la voix) puis français
-function karaokeLigne(i, fin, sansTrad) {
-  const el = document.querySelectorAll('.vers')[i], spans = [...el.querySelectorAll('span.c')], ligne = L().poeme.lignes[i];
+function karaokeLigne(i, fin, sansTrad) { karaokeSur(document.querySelectorAll('#liste-vers .vers')[i], L().poeme.lignes[i], fin, sansTrad); }
+function karaokeSur(el, ligne, fin, sansTrad) {
+  const spans = [...el.querySelectorAll('span.c')];
   el.classList.add('actif'); el.scrollIntoView({ behavior: 'smooth', block: 'center' });
   let k = 0; clearInterval(karaokeTimer);
   const allumer = () => { if (k < spans.length) spans[k++].classList.add('allume'); else clearInterval(karaokeTimer); };
@@ -698,6 +738,30 @@ function karaokeLigne(i, fin, sansTrad) {
     allumer(); karaokeTimer = setInterval(allumer, pas);
   };
   lecteur.addEventListener('playing', demarrer, { once: true });
+}
+// Niveau 3 : la comptine entière en anglais d'un seul trait (les mots s'allument), puis la traduction choisie
+function lignesComptine() { return [...document.querySelectorAll('#comptine-entiere .vers-l')]; }
+function anglaisComptine(fin) {
+  const p = L().poeme, els = lignesComptine(); let i = 0;
+  const carte = document.querySelector('#comptine-entiere .vers.entiere'); carte.classList.add('actif');
+  const suivant = () => { if (!karaokeActif) return; karaokeSur(els[i], p.lignes[i], () => { i++; if (i < els.length) setTimeout(suivant, 120); else { carte.classList.add('actif'); fin && fin(); } }, true); };
+  suivant();
+}
+function comptineEntiere(avecTrad) {
+  stopTout(); if (!L().poeme) return; karaokeActif = true;
+  anglaisComptine(() => {
+    if (!avecTrad) return arreterKaraoke();
+    setTimeout(() => enchainer(L().poeme.lignes.map(l => n => { if (karaokeActif) traduire(l, () => setTimeout(n, 200)); }), arreterKaraoke), 400);
+  });
+}
+function repeteComptine() {
+  stopTout(); if (!L().poeme) return; karaokeActif = true;
+  const nb = L().poeme.lignes.reduce((t, l) => t + motsDe(l.en).length, 0);
+  parler("Écoute, puis répète après moi en anglais.", 'fr', () => { if (karaokeActif) setTimeout(() => anglaisComptine(() => {
+    const at = document.getElementById('a-toi'); at.classList.add('visible');
+    // assez longtemps pour redire toute la comptine
+    setTimeout(() => { if (karaokeActif) arreterKaraoke(); }, 2500 + nb * (etat.lent ? 850 : 650));
+  }), 200); });
 }
 // La chanson entière en anglais, d'un seul coup, sans traduction
 function chansonEntiere() {
