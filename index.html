@@ -237,7 +237,7 @@ nav button.active{opacity:1;background:var(--bg)}
   <div class="choix-consignes"><button class="petit-btn" data-c="fr">🇫🇷 en français</button><button class="petit-btn" data-c="zh">🇨🇳 en chinois</button></div>
   <br><button id="maj-appli" class="petit-btn">🔄 Mettre à jour l'appli</button>
   <br><button class="petit-btn" style="margin-top:14px" onclick="ouvrirParents()">👪 Pour les parents</button>
-  <p class="note" id="version-appli">Version du 12/12, 12h45</p>
+  <p class="note" id="version-appli">Version du 12/12, 13h15</p>
   <div hidden><button id="test-voix"></button><select id="choix-voix"></select><button id="test-voix-fr"></button><select id="choix-voix-fr"></select></div>
 </div>
 
@@ -1394,7 +1394,26 @@ function memory() {
     const fermer = garde(() => { duo.forEach(el => el.classList.remove('ouverte', 'montre')); setTimeout(garde(n), 300); }, 9000);
     jouerAvecFr(m, () => setTimeout(fermer, 500));
   };
-  enchainer(haut.map(c => montrer(c.m)), garde(() => { jeu.bloque = false; parler(jeu.consigne, 'fr'); }));
+  // Puis on mélange les cartes sous les yeux de l'enfant (les dessins restent en haut, les caractères en bas)
+  const remelanger = fin => {
+    const grilles = [...zone.querySelectorAll('.mem-bloc .memory')];
+    const avant = new Map(boutons.map(el => [el, el.getBoundingClientRect()]));
+    grilles.forEach(g => {
+      const enfants = [...g.children]; let ordre;
+      do { ordre = melanger(enfants); } while (enfants.length > 1 && ordre.every((el, k) => el === enfants[k]));
+      ordre.forEach(el => g.appendChild(el));
+    });
+    boutons.forEach(el => {
+      const a = avant.get(el), b = el.getBoundingClientRect();
+      el.style.transition = 'none'; el.style.transform = `translate(${a.left - b.left}px, ${a.top - b.top}px)`;
+    });
+    requestAnimationFrame(() => requestAnimationFrame(() => boutons.forEach(el => {
+      el.style.transition = 'transform .9s ease-in-out'; el.style.transform = '';
+    })));
+    setTimeout(fin, 1100);
+  };
+  enchainer([...haut.map(c => montrer(c.m)), n => setTimeout(garde(() => remelanger(garde(n))), 300)],
+    garde(() => { boutons.forEach(el => { el.style.transition = ''; }); jeu.bloque = false; parler(jeu.consigne, 'fr'); }));
 }
 // Mot caché : niveau 1 = un petit morceau, 2 = un vers, 3 = le poème entier
 function enchainer(actions, fin) { let k = 0; const suivant = () => k < actions.length ? actions[k++](suivant) : (fin && fin()); suivant(); }
@@ -1586,7 +1605,7 @@ document.getElementById('maj-appli').onclick = async () => {
 };
 // Nouvelle version en ligne ? On compare avec version.txt sur internet (sans internet : rien ne s'affiche).
 // ⚠️ À chaque envoi : mettre la même date ici, dans #version-appli et dans version.txt
-const VERSION_APPLI = '12/12, 12h45';
+const VERSION_APPLI = '12/12, 13h15';
 function verifierVersion() {
   if (!navigator.onLine) return;
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : null).then(t => {
