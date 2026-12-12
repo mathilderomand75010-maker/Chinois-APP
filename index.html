@@ -205,6 +205,10 @@ body.cache-aide .pinyin,body.cache-aide .fr{display:none}
 nav{position:fixed;bottom:0;left:0;right:0;background:var(--carte);border-top:1.5px solid var(--bord);display:flex;justify-content:center;padding:6px 0 calc(6px + env(safe-area-inset-bottom));z-index:10}
 nav button{flex:1;max-width:170px;background:none;border:none;font-size:1.9rem;padding:6px 0;cursor:pointer;border-radius:14px;opacity:.45}
 nav button.active{opacity:1;background:var(--bg)}
+.bandeau-maj{display:none;position:fixed;left:0;right:0;top:0;z-index:9999;background:#3F6E99;color:#fff;text-align:center;padding:calc(14px + env(safe-area-inset-top)) 16px 14px;box-shadow:0 4px 16px rgba(0,0,0,.25);font-size:1.05rem;font-weight:600}
+.bandeau-maj.visible{display:block}
+.bandeau-maj button{display:block;margin:10px auto 6px;font-size:1.15rem;font-weight:700;padding:12px 22px;border-radius:30px;border:none;background:#fff;color:#3F6E99;cursor:pointer}
+.bandeau-maj small{font-weight:400;opacity:.9}
 </style>
 </head>
 <body>
@@ -228,7 +232,7 @@ nav button.active{opacity:1;background:var(--bg)}
   <div class="choix-consignes"><button class="petit-btn" data-c="fr">🇫🇷 en français</button><button class="petit-btn" data-c="zh">🇨🇳 en chinois</button></div>
   <br><button id="maj-appli" class="petit-btn">🔄 Mettre à jour l'appli</button>
   <br><button class="petit-btn" style="margin-top:14px" onclick="ouvrirParents()">👪 Pour les parents</button>
-  <p class="note" id="version-appli">Version du 12/12, 11h30</p>
+  <p class="note" id="version-appli">Version du 12/12, 12h00</p>
   <div hidden><button id="test-voix"></button><select id="choix-voix"></select><button id="test-voix-fr"></button><select id="choix-voix-fr"></select></div>
 </div>
 
@@ -308,6 +312,7 @@ nav button.active{opacity:1;background:var(--bg)}
 
 <div id="a-toi" class="a-toi">🎤 À toi !</div>
 
+<div id="bandeau-maj" class="bandeau-maj" role="alert"><div>🆕 Une nouvelle version de l'appli est prête.</div><button onclick="document.getElementById('maj-appli').click()">🔄 Mettre à jour maintenant</button><small>Les bambous, badges et autocollants sont gardés.</small></div>
 <div id="ecrans-page" class="ecrans-page" role="dialog" aria-label="Les écrans et votre enfant">
   <button class="ecrans-x" onclick="fermerEcrans()" aria-label="Fermer">✕</button>
   <div class="ecrans-contenu">
@@ -1566,6 +1571,17 @@ document.getElementById('maj-appli').onclick = async () => {
   } catch (e) {}
   location.replace(location.pathname + '?maj=' + Date.now());
 };
+// Nouvelle version en ligne ? On compare avec version.txt sur internet (sans internet : rien ne s'affiche).
+// ⚠️ À chaque envoi : mettre la même date ici, dans #version-appli et dans version.txt
+const VERSION_APPLI = '12/12, 12h00';
+function verifierVersion() {
+  if (!navigator.onLine) return;
+  fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : null).then(t => {
+    if (t && t.trim() && t.trim() !== VERSION_APPLI) document.getElementById('bandeau-maj').classList.add('visible');
+  }).catch(() => {});
+}
+verifierVersion();
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') verifierVersion(); });
 if ('serviceWorker' in navigator) {
   // Mise à jour automatique : quand une nouvelle version est installée, la page se recharge toute seule.
   const avaitControleur = !!navigator.serviceWorker.controller; let recharge = false;
