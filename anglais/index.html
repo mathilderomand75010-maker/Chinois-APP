@@ -256,7 +256,7 @@ nav button.active{opacity:1;background:var(--bg)}
   <div class="choix-consignes choix-trad"><button class="petit-btn" data-t="fr">🇫🇷 en français</button><button class="petit-btn" data-t="zh">🇨🇳 en chinois</button></div>
   <br><button id="maj-appli" class="petit-btn">🔄 Mettre à jour l'appli</button>
   <br><button class="petit-btn" style="margin-top:14px" onclick="ouvrirParents()">👪 Pour les parents</button>
-  <p class="note" id="version-appli">Version du 12/12, 15h15</p>
+  <p class="note" id="version-appli">Version du 12/12, 15h20</p>
 </div>
 
 <section id="mots" class="section visible">
@@ -292,6 +292,7 @@ nav button.active{opacity:1;background:var(--bg)}
   <div class="barre">
     <button class="gros-btn" onclick="chansonEcouter()">▶️<small>Écouter</small></button>
     <button class="gros-btn" onclick="chansonRepete()">🗣️<small>Répète</small></button>
+    <button class="gros-btn" onclick="chansonEnEntier()">🎵<small>En entier</small></button>
     <button class="gros-btn" onclick="chansonMotCache()">🧩<small>Mot caché</small></button>
     <button class="gros-btn" onclick="stopTout()">⏹️<small>Stop</small></button>
   </div>
@@ -708,6 +709,8 @@ document.querySelectorAll('.niv-ch').forEach(b => b.onclick = () => { stopTout()
 // Mêmes boutons à chaque niveau
 function chansonEcouter() { const n = niveauChanson(); if (n === 1) ecouterMorceaux(); else if (n === 2) toutEcouter(); else comptineEntiere(true); }
 function chansonRepete() { const n = niveauChanson(); if (n === 1) repeteMorceaux(); else if (n === 2) repeteApresMoi(); else repeteComptine(); }
+// 🎵 En entier : toute la chanson en anglais, sans traduction
+function chansonEnEntier() { if (niveauChanson() === 3) comptineEntiere(false); else chansonEntiere(); }
 function chansonMotCache() { if (!L().poeme) return; jeu.niveau = niveauChanson(); lancerJeu('cache'); }
 function arreterKaraoke() {
   karaokeActif = false; clearInterval(karaokeTimer);
