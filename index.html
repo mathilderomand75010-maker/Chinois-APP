@@ -265,6 +265,31 @@ nav button.active{opacity:1;background:var(--bg)}
 .trous .tzg{display:inline-flex}
 .cadre{border:2px dashed #D98C74;border-radius:6mm;height:100mm;margin-top:2mm}
 .relier{margin-top:6mm}
+.tzg.clair{color:#E8E4DD}
+.ecrire{gap:1.6mm}
+.ecrire .ligne .tzg.petite{width:15mm;height:15mm;font-size:32pt}
+.colorie{display:grid;gap:6mm;margin-top:6mm}
+.colorie .q{display:flex;align-items:center;gap:12mm;border:1.5px dashed #E6DFD3;border-radius:5mm;padding:3mm 6mm}
+.colorie .hz{font-size:36pt;font-family:"Kaiti SC","STKaiti","KaiTi",serif;color:var(--terra);min-width:18mm}
+.colorie .opts{display:flex;gap:14mm}.colorie .opts img{width:24mm;height:24mm}
+.pareils{display:grid;gap:7mm;margin-top:8mm}
+.pareils .lp{display:flex;align-items:center;gap:7mm}
+.pareils .hz,.pareils .rond{font-size:28pt;font-family:"Kaiti SC","STKaiti","KaiTi",serif}
+.pareils .rond{border:2.5px solid var(--terra);border-radius:50%;width:17mm;height:17mm;display:inline-flex;align-items:center;justify-content:center;color:var(--terra);margin-right:6mm}
+.legende{display:flex;justify-content:center;gap:10mm;font-size:14pt;margin:4mm 0}
+.legende .hz{font-size:22pt;font-family:"Kaiti SC","STKaiti","KaiTi",serif}
+.pastille{display:inline-block;width:6mm;height:6mm;border-radius:50%;margin-right:2mm;vertical-align:middle;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.magique{display:grid;grid-template-columns:repeat(6,26mm);grid-auto-rows:26mm;justify-content:center;border:2px solid #2C2A29;width:max-content;margin:0 auto}
+.magique .hz{border:1px solid #999;display:flex;align-items:center;justify-content:center;font-size:26pt;font-family:"Kaiti SC","STKaiti","KaiTi",serif}
+.sousdessin{display:grid;grid-template-columns:repeat(5,1fr);gap:8mm 4mm;margin-top:10mm;text-align:center}
+.sousdessin .sd{display:flex;flex-direction:column;align-items:center;gap:2mm}
+.sousdessin img{width:22mm;height:22mm}.sousdessin .py{font-size:11pt;color:#6B8E78}
+.dico{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:4mm}
+.dico .dc{border:1.5px solid #E2A08B;border-radius:4mm;height:38mm;display:flex;flex-direction:column}
+.dico .tete{padding:1mm 3mm;border-bottom:1px dashed #E2A08B}
+.dico .hz{font-size:20pt;font-family:"Kaiti SC","STKaiti","KaiTi",serif;color:var(--terra)}.dico .py{color:#6B8E78}
+.dico .zone{flex:1}
+.cadre{height:90mm}
 @page{size:A4;margin:0}
 @media print{
   body{background:#fff !important;padding:0 !important;margin:0 !important;max-width:none !important}
@@ -298,7 +323,7 @@ nav button.active{opacity:1;background:var(--bg)}
   <div class="choix-consignes"><button class="petit-btn" data-c="fr">🇫🇷 en français</button><button class="petit-btn" data-c="zh">🇨🇳 en chinois</button></div>
   <br><button id="maj-appli" class="petit-btn">🔄 Mettre à jour l'appli</button>
   <br><button class="petit-btn" style="margin-top:14px" onclick="ouvrirParents()">👪 Pour les parents</button>
-  <p class="note" id="version-appli">Version du 12/12, 18h00</p>
+  <p class="note" id="version-appli">Version du 12/12, 21h45</p>
   <div hidden><button id="test-voix"></button><select id="choix-voix"></select><button id="test-voix-fr"></button><select id="choix-voix-fr"></select></div>
 </div>
 
@@ -1630,31 +1655,55 @@ const piedFiche = '<div class="fiche-pied">🐼 加油！ Bravo, tu as bien trav
 function fichesLecon() {
   const tous = L().mots.filter(m => [...m.hanzi].length === 1);
   const mots = L().revision ? melanger(tous).slice(0, 10) : tous.slice(0, 10);
-  const cinq = differents(melanger(mots), 5), pages = [];
-  // 1. Relier dessin ↔ caractère
-  const d1 = melanger(cinq);
-  pages.push((k, n) => `${ficheTete(k, n, 'Relie le dessin à son caractère', 'Trace un trait entre chaque dessin et le bon caractère.')}
-    <div class="relier">${cinq.map((m, i) => `<div class="item g">${imgFiche(m)}<span class="pt"></span></div><div class="item"><span class="pt"></span><span class="hz">${d1[i].hanzi}</span></div>`).join('')}</div>`);
-  // 2. Écrire (repasser puis seul)
-  pages.push((k, n) => `${ficheTete(k, n, "J'écris les caractères", 'Repasse sur les caractères gris, puis écris-les tout seul.')}
-    <div class="ecrire">${mots.map(m => `<div class="ligne"><div class="modele"><div class="hz">${m.hanzi}</div><div class="py">${m.pinyin || ''}</div><div class="fr">${m.fr || ''}</div></div>${[0, 1, 2, 3, 4, 5].map(j => `<div class="tzg petite">${j < 2 ? m.hanzi : ''}</div>`).join('')}</div>`).join('')}</div>`);
-  // 3. Entourer le bon caractère
-  const six = differents(melanger(mots), 5);
-  pages.push((k, n) => `${ficheTete(k, n, 'Entoure le bon caractère', 'Regarde le dessin, puis entoure le caractère qui va avec.')}
-    <div class="entoure">${six.map(m => `<div class="q">${imgFiche(m)}<div class="opts">${melanger([m, ...differents(melanger(mots.filter(x => x !== m)), 2, [m])]).map(x => `<span class="hz">${x.hanzi}</span>`).join('')}</div></div>`).join('')}</div>`);
-  // 4. Relier caractère ↔ pinyin
-  const py = differents(melanger(mots), 5), d4 = melanger(py);
-  pages.push((k, n) => `${ficheTete(k, n, 'Relie le caractère à son pinyin', 'Dis le mot à voix haute, puis relie-le à son pinyin.')}
-    <div class="relier">${py.map((m, i) => `<div class="item g"><span class="hz">${m.hanzi}</span><span class="pt"></span></div><div class="item"><span class="pt"></span><span class="pyg">${d4[i].pinyin}</span></div>`).join('')}</div>`);
-  // 5. La comptine à trous + dessin
+  const groupes = [mots.slice(0, 5), mots.slice(5, 10)].filter(g => g.length);
+  const pages = [];
+  const relier = (g, gauche, droite, titre, consigne) => {
+    const d = melanger(g);
+    pages.push((k, n) => `${ficheTete(k, n, titre, consigne)}
+      <div class="relier">${g.map((m, i) => `<div class="item g">${gauche(m)}<span class="pt"></span></div><div class="item"><span class="pt"></span>${droite(d[i])}</div>`).join('')}</div>`);
+  };
+  // 1-2. Relier dessin ↔ caractère
+  groupes.forEach(g => relier(g, imgFiche, m => `<span class="hz">${m.hanzi}</span>`, 'Relie le dessin à son caractère', 'Trace un trait entre chaque dessin et le bon caractère.'));
+  // 3-4. Écrire : chaque caractère sur 2 lignes (4 modèles gris, puis 2 modèles plus clairs)
+  groupes.forEach(g => pages.push((k, n) => `${ficheTete(k, n, "J'écris les caractères", 'Repasse sur les caractères gris, puis écris-les tout seul dans les cases vides.')}
+    <div class="ecrire">${g.map(m => [0, 1].map(r => `<div class="ligne"><div class="modele">${r ? '' : `<div class="hz">${m.hanzi}</div><div class="py">${m.pinyin || ''}</div><div class="fr">${m.fr || ''}</div>`}</div>${[0, 1, 2, 3, 4, 5, 6, 7].map(j => `<div class="tzg petite${r && j < 2 ? ' clair' : ''}">${(r ? j < 2 : j < 4) ? m.hanzi : ''}</div>`).join('')}</div>`).join('')).join('')}</div>`));
+  // 5-6. Entourer le bon caractère
+  groupes.forEach(g => pages.push((k, n) => `${ficheTete(k, n, 'Entoure le bon caractère', 'Regarde le dessin, puis entoure le caractère qui va avec.')}
+    <div class="entoure">${g.map(m => `<div class="q">${imgFiche(m)}<div class="opts">${melanger([m, ...differents(melanger(mots.filter(x => x !== m)), 2, [m])]).map(x => `<span class="hz">${x.hanzi}</span>`).join('')}</div></div>`).join('')}</div>`));
+  // 7-8. Pinyin, avec un parent
+  groupes.forEach(g => relier(g, m => `<span class="hz">${m.hanzi}</span>`, m => `<span class="pyg">${m.pinyin}</span>`, 'Relie le caractère à son pinyin', '👪 Avec un parent : le parent lit le pinyin à voix haute, l\'enfant dit le mot et relie.'));
+  // 9-10. La comptine en deux moitiés
   const po = L().poeme;
   if (po) {
-    const lignes = po.lignes.slice(0, 6);
-    const trous = lignes.map(l => { const ix = [...l.hanzi].map((c, j) => estHanzi(c) ? j : -1).filter(j => j >= 0); return hasard(ix); });
-    pages.push((k, n) => `${ficheTete(k, n, 'La comptine : écris le caractère qui manque', 'Récite la comptine et écris le caractère caché dans la case.')}
-      <div class="trous">${lignes.map((l, x) => `<div class="vt">${[...l.hanzi].map((c, j) => j === trous[x] ? '<span class="tzg petite"></span>' : `<span>${c}</span>`).join('')}</div>`).join('')}</div>
-      <div class="ex-titre" style="margin-top:6mm">🖍️ Dessine la comptine</div><div class="cadre"></div>`);
+    const ls = po.lignes, mil = Math.ceil(ls.length / 2);
+    const moities = ls.length > 1 ? [ls.slice(0, mil), ls.slice(mil)] : [ls, ls];
+    moities.forEach((lignes, h) => {
+      lignes = lignes.slice(0, 6);
+      const trous = lignes.map(l => hasard([...l.hanzi].map((c, j) => estHanzi(c) ? j : -1).filter(j => j >= 0)));
+      pages.push((k, n) => `${ficheTete(k, n, `La comptine (${h ? 'deuxième' : 'première'} partie) : écris le caractère qui manque`, 'Récite la comptine et écris le caractère caché dans la case.')}
+        <div class="trous">${lignes.map((l, x) => `<div class="vt">${[...l.hanzi].map((c, j) => j === trous[x] ? '<span class="tzg petite"></span>' : `<span>${c}</span>`).join('')}</div>`).join('')}</div>
+        <div class="ex-titre" style="margin-top:6mm">🖍️ Dessine ce passage de la comptine</div><div class="cadre"></div>`);
+    });
   }
+  // 11. Colorie le bon dessin (caractère → 3 dessins)
+  pages.push((k, n) => `${ficheTete(k, n, 'Colorie le bon dessin', 'Lis le caractère, puis colorie ou entoure le dessin qui va avec.')}
+    <div class="colorie">${differents(melanger(mots), 5).map(m => `<div class="q"><span class="hz">${m.hanzi}</span><div class="opts">${melanger([m, ...differents(melanger(mots.filter(x => x !== m)), 2, [m])]).map(imgFiche).join('')}</div></div>`).join('')}</div>`);
+  // 12. Trouve les caractères pareils
+  pages.push((k, n) => `${ficheTete(k, n, 'Trouve les caractères pareils', 'Regarde le caractère dans le rond. Entoure tous les mêmes sur la ligne.')}
+    <div class="pareils">${melanger(mots).slice(0, 7).map(m => { const autres = mots.filter(x => x !== m); const nb = 2 + Math.floor(Math.random() * 2);
+      const ligne = melanger([...Array(nb).fill(m), ...Array(7 - nb).fill(0).map(() => hasard(autres))]);
+      return `<div class="lp"><span class="rond">${m.hanzi}</span>${ligne.map(x => `<span class="hz">${x.hanzi}</span>`).join('')}</div>`; }).join('')}</div>`);
+  // 13. Coloriage magique
+  const couleurs = [['rouge', '#E25C4B'], ['bleu', '#4A86C5'], ['vert', '#5FA35F']], cibles = differents(melanger(mots), 3);
+  pages.push((k, n) => `${ficheTete(k, n, 'Le coloriage magique', 'Colorie chaque case de la bonne couleur. Les autres cases restent blanches.')}
+    <div class="legende">${cibles.map((m, i) => `<span><span class="pastille" style="background:${couleurs[i][1]}"></span><b class="hz">${m.hanzi}</b> = ${couleurs[i][0]}</span>`).join('')}</div>
+    <div class="magique">${Array.from({ length: 36 }, () => `<span class="hz">${(Math.random() < 0.6 ? hasard(cibles) : hasard(mots)).hanzi}</span>`).join('')}</div>`);
+  // 14. Écris le caractère sous le dessin
+  pages.push((k, n) => `${ficheTete(k, n, 'Écris le caractère sous le dessin', 'Dis le mot, puis écris son caractère dans la case. Le pinyin peut t\'aider.')}
+    <div class="sousdessin">${melanger(mots).map(m => `<div class="sd">${imgFiche(m)}<div class="tzg"></div><div class="py">${m.pinyin}</div></div>`).join('')}</div>`);
+  // 15. Mon petit dictionnaire
+  pages.push((k, n) => `${ficheTete(k, n, 'Mon petit dictionnaire', 'Dessine ce que veut dire chaque caractère.')}
+    <div class="dico">${mots.map(m => `<div class="dc"><div class="tete"><span class="hz">${m.hanzi}</span> <span class="py">${m.pinyin}</span></div><div class="zone"></div></div>`).join('')}</div>`);
   return pages;
 }
 function ouvrirImpression() {
@@ -1839,7 +1888,7 @@ document.getElementById('maj-appli').onclick = async () => {
 };
 // Nouvelle version en ligne ? On compare avec version.txt sur internet (sans internet : rien ne s'affiche).
 // ⚠️ À chaque envoi : mettre la même date ici, dans #version-appli et dans version.txt
-const VERSION_APPLI = '12/12, 18h00';
+const VERSION_APPLI = '12/12, 21h45';
 function verifierVersion() {
   if (!navigator.onLine) return;
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : null).then(t => {
