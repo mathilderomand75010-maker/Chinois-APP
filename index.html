@@ -443,6 +443,7 @@ nav button.active{opacity:1;background:var(--bg)}
   <button data-s="poeme">📜</button>
   <button data-s="jeux">🎲</button>
   <button data-s="album">📒</button>
+  <button data-imp="1" aria-label="Fiches à imprimer">🖨️</button>
 </nav>
 
 <script>
@@ -1773,7 +1774,7 @@ function rendreLecons() {
 }
 document.getElementById('lecon-prec').onclick = () => changerLecon(etat.lecon - 1);
 document.getElementById('lecon-suiv').onclick = () => changerLecon(etat.lecon + 1);
-document.querySelectorAll('nav button').forEach(b => b.onclick = () => aller(b.dataset.s));
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => b.dataset.imp ? ouvrirImpression() : aller(b.dataset.s));
 const btnLent = document.getElementById('btn-lent'), btnRapide = document.getElementById('btn-rapide');
 const btnNormal = document.getElementById('btn-normal');
 btnNormal.onclick = () => { etat.lent = false; etat.rapide = false; majVitesse(); };
