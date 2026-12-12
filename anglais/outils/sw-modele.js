@@ -60,6 +60,8 @@ self.addEventListener('fetch', e => {
     e.respondWith(fetch(e.request, { cache: 'no-store' }).then(r => r.ok ? r : gardee().then(g => g || r)).catch(gardee));
     return;
   }
+  // version.txt : toujours sur internet (pour savoir si une nouvelle version est en ligne)
+  if (new URL(e.request.url).pathname.endsWith('/version.txt')) return;
   const plage = e.request.headers.get('range');
   e.respondWith(caches.open(VERSION).then(c => c.match(e.request, { ignoreSearch: true })).then(async r => {
     if (!r) return fetch(e.request).then(rep => {

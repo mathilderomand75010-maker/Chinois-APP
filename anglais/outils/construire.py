@@ -160,6 +160,9 @@ def main():
     modele = open(os.path.join(ICI, 'outils', 'sw-modele.js'), encoding='utf-8').read()
     sw = modele.replace('__VERSION__', 'anglais-' + h.hexdigest()[:10]).replace('__FICHIERS__', json.dumps(fichiers))
     open(os.path.join(ICI, 'sw.js'), 'w', encoding='utf-8').write(sw)
+    # version.txt : la même date que « Version du … » dans ⚙️ (sert au bandeau « Nouvelle version »)
+    v = re.search(r'id="version-appli">Version du ([^<]+)<', html).group(1).strip()
+    open(os.path.join(ICI, 'version.txt'), 'w', encoding='utf-8').write(v + '\n')
     print(f'OK : {len(lecons)} leçons, {len(sons)} sons, {len(images)} dessins.')
 
 main()
