@@ -138,6 +138,17 @@ body.cache-aide .pinyin,body.cache-aide .fr{display:none}
 .bulle.pop{opacity:0;transition:opacity .35s;pointer-events:none}
 @keyframes monte{from{transform:translateY(0)}to{transform:translateY(calc(-62vh - 130px))}}
 .memory{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.mem-bloc{border-radius:18px;padding:8px 10px 12px;margin-top:10px}
+.mem-bloc .memory{margin-top:4px;gap:8px}
+.mem-bloc .carte-mem{aspect-ratio:auto;height:100px}
+.mem-bloc.six .carte-mem{height:78px}
+.mem-bloc.six .carte-mem .face.emoji-geant,.mem-bloc.six .carte-mem .face.hanzi{font-size:1.8rem}
+.mem-titre{font-size:1rem;font-weight:600;text-align:center}
+.mem-dessins{background:#E4EEF8}.mem-dessins .mem-titre{color:#3F6E99}
+.mem-hanzi{background:#FBE6DF}.mem-hanzi .mem-titre{color:var(--terra)}
+.mem-dessins .carte-mem{background:#F3F8FD;border-color:#8DB2D6}
+.mem-hanzi .carte-mem{background:#FFF6F2;border-color:#E2A08B}
+.mem-hanzi .carte-mem .dos{font-size:1.8rem;color:var(--terra);font-weight:700}
 .carte-mem{aspect-ratio:3/4;border-radius:16px;border:2px solid var(--bord);background:var(--carte);cursor:pointer;font-size:1.6rem;color:var(--texte)}
 .memory.trois-col{grid-template-columns:repeat(3,1fr)}
 .memory-cotes{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:12px}
@@ -217,7 +228,7 @@ nav button.active{opacity:1;background:var(--bg)}
   <div class="choix-consignes"><button class="petit-btn" data-c="fr">🇫🇷 en français</button><button class="petit-btn" data-c="zh">🇨🇳 en chinois</button></div>
   <br><button id="maj-appli" class="petit-btn">🔄 Mettre à jour l'appli</button>
   <br><button class="petit-btn" style="margin-top:14px" onclick="ouvrirParents()">👪 Pour les parents</button>
-  <p class="note" id="version-appli">Version du 12/12, 9h30</p>
+  <p class="note" id="version-appli">Version du 12/12, 11h30</p>
   <div hidden><button id="test-voix"></button><select id="choix-voix"></select><button id="test-voix-fr"></button><select id="choix-voix-fr"></select></div>
 </div>
 
@@ -1228,7 +1239,7 @@ const NIVEAUX = {
   panda: { titre: '🐼 Nourris le panda', desc: ['le dessin et le caractère', 'le caractère seul', 'le dessin seul'] },
   bulles: { titre: '🫧 Les bulles', desc: ['le dessin et le caractère', 'le caractère seul', 'le dessin seul'] },
   cache: { titre: '🧩 Mot caché du poème', desc: ['un petit morceau', 'un vers', 'deux vers à la suite'] },
-  memory: { titre: '🃏 Memory', desc: ['3 paires (6 cartes)', '4 paires (8 cartes)', 'les caractères d\'un côté, les dessins de l\'autre'] }
+  memory: { titre: '🃏 Memory', desc: ['3 paires (6 cartes)', '4 paires (8 cartes)', '6 paires (12 cartes)'] }
 };
 function choisirNiveau(type) {
   stopTout(); aller('jeu'); jeu.type = null; jeu.cible = null; jeu.consigne = null;
@@ -1324,26 +1335,25 @@ function repondre(m, btn) {
   }
 }
 function memory() {
-  const niv = jeu.niveau || 2, nbPaires = niv === 1 ? 3 : 4;
+  const niv = jeu.niveau || 2, nbPaires = niv === 1 ? 3 : niv === 2 ? 4 : 6;
   const mots = differents(melanger(motsJeu()), nbPaires);
   jeu.total = mots.length; jeu.score = 0; points();
-  const bouton = (c, i) => `<button class="carte-mem" data-i="${i}"><span class="dos">${dessin('🏮')}</span><span class="face ${c.face === 'hanzi' ? 'hanzi' : 'emoji-geant'}">${c.face === 'hanzi' ? c.m.hanzi : dessin(c.m.emoji || '❔')}</span></button>`;
+  // Toujours : les dessins en haut (cartes bleues), les caractères en bas (cartes rouges)
+  const bouton = (c, i) => `<button class="carte-mem" data-i="${i}"><span class="dos">${c.face === 'hanzi' ? '字' : dessin('🎨')}</span><span class="face ${c.face === 'hanzi' ? 'hanzi' : 'emoji-geant'}">${c.face === 'hanzi' ? c.m.hanzi : dessin(c.m.emoji || '❔')}</span></button>`;
   const zone = document.getElementById('zone-jeu');
-  let cartes;
-  if (niv === 3) {
-    const gauche = melanger(mots).map(m => ({ m, face: 'hanzi' })), droite = melanger(mots).map(m => ({ m, face: 'emoji' }));
-    cartes = gauche.concat(droite);
-    zone.innerHTML = `<div class="memory-cotes"><div><div class="cote-titre">字</div>${gauche.map((c, i) => bouton(c, i)).join('')}</div><div><div class="cote-titre">🖼️</div>${droite.map((c, i) => bouton(c, i + gauche.length)).join('')}</div></div>`;
-  } else {
-    cartes = melanger(mots.flatMap(m => [{ m, face: 'emoji' }, { m, face: 'hanzi' }]));
-    zone.innerHTML = `<div class="memory${niv === 1 ? ' trois-col' : ''}">${cartes.map(bouton).join('')}</div>`;
-  }
+  const haut = melanger(mots).map(m => ({ m, face: 'emoji' })), bas = melanger(mots).map(m => ({ m, face: 'hanzi' }));
+  const cartes = haut.concat(bas), col = mots.length === 4 ? 4 : 3;
+  zone.innerHTML = `<div class="mem-bloc mem-dessins${mots.length > 4 ? ' six' : ''}"><div class="mem-titre">🖼️ Les dessins</div><div class="memory" style="grid-template-columns:repeat(${col},1fr)">${haut.map((c, i) => bouton(c, i)).join('')}</div></div>
+    <div class="mem-bloc mem-hanzi${mots.length > 4 ? ' six' : ''}"><div class="mem-titre">字 Les caractères</div><div class="memory" style="grid-template-columns:repeat(${col},1fr)">${bas.map((c, i) => bouton(c, i + haut.length)).join('')}</div></div>`;
   ajusterHanzi(zone);
   let ouvertes = [];
   jeu.bloque = false;
   zone.querySelectorAll('.carte-mem').forEach(b => b.onclick = () => {
     if (jeu.bloque || b.classList.contains('ouverte') || b.classList.contains('trouvee')) return;
-    const c = cartes[+b.dataset.i]; b.classList.add('ouverte'); ouvertes.push({ b, c });
+    const c = cartes[+b.dataset.i];
+    // deux cartes du même côté : on referme la première, on garde la nouvelle
+    if (ouvertes.length === 1 && ouvertes[0].c.face === c.face) { ouvertes[0].b.classList.remove('ouverte'); ouvertes = []; }
+    b.classList.add('ouverte'); ouvertes.push({ b, c });
     if (ouvertes.length === 1) { jouerAvecFr(c.m); return; }
     jeu.bloque = true;
     const [x, y] = ouvertes; ouvertes = [];
