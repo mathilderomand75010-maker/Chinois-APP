@@ -26,6 +26,9 @@ select{font-size:1rem;padding:9px 10px;border-radius:12px;border:1.5px solid var
 .choix-consignes{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .choix-consignes .petit-btn{background:var(--carte);color:var(--texte);border:1.5px solid var(--bord)}
 .choix-consignes .petit-btn.on{background:var(--sauge);color:#fff;border-color:var(--sauge)}
+.maj-banniere{position:fixed;left:10px;right:10px;bottom:84px;z-index:60;display:none;align-items:center;gap:10px;background:#fff3d6;border:2px solid #e3a73a;border-radius:18px;padding:10px 12px;box-shadow:0 6px 20px rgba(0,0,0,.18);font-weight:600;color:#3b2a10}
+.maj-banniere.visible{display:flex}
+.maj-banniere span{flex:1}
 .petit-btn{background:var(--sauge);color:#fff;border:none;border-radius:12px;padding:8px 14px;font-size:.95rem;cursor:pointer}
 .note{color:var(--doux);margin-top:10px;font-size:.85rem}
 .alerte{display:none;background:#FFF3E0;border:1px solid #FFCC80;color:#8D4900;padding:12px;border-radius:12px;font-size:.9rem;margin-bottom:14px}
@@ -234,7 +237,7 @@ nav button.active{opacity:1;background:var(--bg)}
   <div class="choix-consignes choix-trad"><button class="petit-btn" data-t="fr">🇫🇷 en français</button><button class="petit-btn" data-t="zh">🇨🇳 en chinois</button></div>
   <br><button id="maj-appli" class="petit-btn">🔄 Mettre à jour l'appli</button>
   <br><button class="petit-btn" style="margin-top:14px" onclick="ouvrirParents()">👪 Pour les parents</button>
-  <p class="note" id="version-appli">Version du 12/12, 11h30</p>
+  <p class="note" id="version-appli">Version du 12/12, 12h15</p>
 </div>
 
 <section id="mots" class="section visible">
@@ -354,6 +357,7 @@ nav button.active{opacity:1;background:var(--bg)}
   <button class="petit-btn ok-btn" onclick="fermerEcrans()">✅ J'ai compris</button>
 </div></div>
 
+<div id="maj-banniere" class="maj-banniere"><span>🎉 Une nouvelle version de l'appli est prête !</span><button class="petit-btn" onclick="activerNouvelle()">🔄 Mettre à jour</button></div>
 <div id="pause" class="pause">
   <div class="ours" id="pause-ours"></div>
   <div class="titre">C'est fini !</div>
@@ -1276,20 +1280,40 @@ function debloquer() {
 }
 ouvrirEcrans();
 // « Mettre à jour » : ne touche qu'à l'appli d'anglais (jamais à celle de chinois)
+// Les sons déjà gardés ne sont pas effacés : seule la nouveauté est téléchargée (sinon GitHub bloque : « Rate limit exceeded »).
+let enregistrement = null, rechargeDemandee = false;
+function activerNouvelle() {
+  const w = enregistrement && enregistrement.waiting;
+  if (w) { rechargeDemandee = true; w.postMessage('activer'); setTimeout(() => location.reload(), 4000); }
+  else location.reload();
+}
+function montrerBanniere() { document.getElementById('maj-banniere').classList.add('visible'); }
 document.getElementById('maj-appli').onclick = async () => {
   try {
+    if (enregistrement) {
+      await enregistrement.update();
+      if (enregistrement.installing) await new Promise(ok => { const sw = enregistrement.installing; sw.addEventListener('statechange', () => { if (sw.state !== 'installing') ok(); }); setTimeout(ok, 60000); });
+      if (enregistrement.waiting) return activerNouvelle();
+    }
     if ('serviceWorker' in navigator) for (const r of await navigator.serviceWorker.getRegistrations()) if (/\/anglais\/$/.test(r.scope)) await r.unregister();
-    if (window.caches) for (const k of await caches.keys()) if (k.startsWith('anglais-')) await caches.delete(k);
   } catch (e) {}
   location.replace(location.pathname + '?maj=' + Date.now());
 };
 if ('serviceWorker' in navigator) {
-  // Mise à jour automatique : quand une nouvelle version est installée, la page se recharge toute seule.
   const avaitControleur = !!navigator.serviceWorker.controller; let recharge = false;
-  navigator.serviceWorker.addEventListener('controllerchange', () => { if (avaitControleur && !recharge) { recharge = true; location.reload(); } });
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (avaitControleur && !recharge && rechargeDemandee) { recharge = true; location.reload(); } });
   navigator.serviceWorker.register('sw.js', { scope: './', updateViaCache: 'none' }).then(r => {
+    enregistrement = r;
+    // Quand une nouvelle version est prête, on affiche « Mettre à jour » (un toucher suffit).
+    const surveiller = sw => sw && sw.addEventListener('statechange', () => { if (sw.state === 'installed' && navigator.serviceWorker.controller) montrerBanniere(); });
+    if (r.waiting && navigator.serviceWorker.controller) montrerBanniere();
+    surveiller(r.installing);
+    r.addEventListener('updatefound', () => surveiller(r.installing));
+    // On regarde s'il y a du nouveau à l'ouverture, puis au plus une fois par heure quand on revient dans l'appli.
+    let derniereVerif = Date.now();
     r.update().catch(() => {});
-    // Si l'appli de chinois a vidé nos fichiers gardés, on les remet (quand il y a internet).
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - derniereVerif > 3600000) { derniereVerif = Date.now(); r.update().catch(() => {}); } });
+    // Si l'appli de chinois a vidé nos fichiers gardés, on les remet (quand il y a internet), doucement.
     navigator.serviceWorker.ready.then(reg => { if (reg.active && navigator.onLine) reg.active.postMessage('reparer'); });
   }).catch(() => {});
 }
