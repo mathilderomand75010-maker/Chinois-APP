@@ -224,7 +224,7 @@ nav button.active{opacity:1;background:var(--bg)}
   <div class="choix-consignes choix-trad"><button class="petit-btn" data-t="fr">🇫🇷 en français</button><button class="petit-btn" data-t="zh">🇨🇳 en chinois</button></div>
   <br><button id="maj-appli" class="petit-btn">🔄 Mettre à jour l'appli</button>
   <br><button class="petit-btn" style="margin-top:14px" onclick="ouvrirParents()">👪 Pour les parents</button>
-  <p class="note" id="version-appli">Version du 10/12, 17h30</p>
+  <p class="note" id="version-appli">Version du 12/12, 10h30</p>
 </div>
 
 <section id="mots" class="section visible">
@@ -551,7 +551,7 @@ const sonOups = () => bip([[290, 0, .25]]);
 
 // ---------- Navigation ----------
 function aller(id) {
-  stopTout();
+  stopTout(); reprise = null;
   document.querySelectorAll('.section').forEach(s => s.classList.toggle('visible', s.id === id));
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('active', b.dataset.s === id || (id === 'jeu' && b.dataset.s === 'jeux')));
   window.scrollTo(0, 0);
@@ -895,6 +895,21 @@ async function rendreVoixParents() {
 // ---------- Jeux ----------
 const jeu = { type: null, score: 0, total: 5, cible: null, ligne: null, bloque: false };
 let derniereCible = null;
+// Garde-fou : si un son est coupé (❓, 🔊, 🇬🇧🇫🇷🇨🇳, fin du temps…) ou ne se termine jamais,
+// le jeu reprend tout seul après 1,5 s de silence, au lieu de rester bloqué.
+let reprise = null, silence = 0, dernierePos = -1;
+function attendre(fin) {
+  const f = () => { if (f.fait) return; f.fait = true; if (reprise === f) reprise = null; if (fin) fin(); };
+  reprise = f; silence = 0; return f;
+}
+setInterval(() => {
+  const ouvert = id => { const e = document.getElementById(id); return e && e.classList.contains('visible'); };
+  if (!reprise || !ouvert('jeu') || ouvert('pause') || ouvert('page-ecrans') || ouvert('recompense')) { silence = 0; return; }
+  const a = audioEnCours, pos = a ? a.currentTime : -1;
+  const joue = a && !a.paused && !a.ended && pos !== dernierePos; dernierePos = pos;
+  silence = joue ? 0 : silence + 1;
+  if (silence >= 3) { silence = 0; reprise(); }
+}, 500);
 // « Écoute et touche » : 3 niveaux (1 = dessin + mot, 2 = mot seul, 3 = dessin seul)
 const NIVEAUX = {
   panda: { titre: '🧸 Nourris l\'ourson', desc: ['le dessin et le mot', 'le mot seul', 'le dessin seul'] },
@@ -979,14 +994,16 @@ function repondre(m, btn) {
     if (jeu.premierEssai) { gagnerMiel(btn); noterRate(m, false); }
     if (panda) { panda.innerHTML = dessin('😋'); btn.classList.add('mange'); }
     if (jeu.type === 'bulles') btn.classList.add('pop');
-    setTimeout(() => jouerAvecFr(m, suite), 300);
+    const ok = attendre(suite);
+    setTimeout(() => jouerAvecFr(m, ok), 300);
   } else {
     sonOups(); btn.classList.add('faux'); if (jeu.premierEssai) noterRate(jeu.cible, true); jeu.premierEssai = false;
     if (panda) panda.innerHTML = dessin('🙈');
-    setTimeout(() => parler(ERREUR, 'fr', () => jouerAvecFr(m, () => parler('Écoute encore.', 'fr', () => {
-      btn.classList.remove('faux'); if (panda) panda.innerHTML = dessin('🧸');
+    const reessayer = attendre(() => {
+      btn.classList.remove('faux'); const pd = document.getElementById('panda'); if (pd) pd.innerHTML = dessin('🧸');
       jeu.bloque = false; jouer(jeu.cible);
-    }))), 300);
+    });
+    setTimeout(() => parler(ERREUR, 'fr', () => jouerAvecFr(m, () => parler('Écoute encore.', 'fr', reessayer))), 300);
   }
 }
 function memory() {
@@ -1011,18 +1028,20 @@ function memory() {
     if (ouvertes.length === 1) { jouerAvecFr(c.m); return; }
     bloque = true;
     const [x, y] = ouvertes; ouvertes = [];
-    jouerAvecFr(y.c.m, () => {
-      if (x.c.m === y.c.m) {
-        x.b.classList.add('trouvee'); y.b.classList.add('trouvee'); sonBravo(); gagnerMiel(y.b);
-        jeu.score++; points();
-        parler('Bravo, une paire !', 'fr', () => { bloque = false; if (jeu.score >= jeu.total) setTimeout(recompense, 400); });
-      } else {
-        x.b.classList.add('faux'); y.b.classList.add('faux'); sonOups();
-        parler("Oups, ce n'est pas la même.", 'fr', () => setTimeout(() => {
-          [x.b, y.b].forEach(e => e.classList.remove('ouverte', 'faux')); bloque = false;
-        }, 400));
-      }
+    const paire = x.c.m === y.c.m;
+    // ce qui se passe après la paire ; garanti même si le son est coupé
+    let marque = false;
+    const marquer = () => {
+      if (marque) return; marque = true;
+      if (paire) { x.b.classList.add('trouvee'); y.b.classList.add('trouvee'); sonBravo(); gagnerMiel(y.b); jeu.score++; points(); }
+      else { x.b.classList.add('faux'); y.b.classList.add('faux'); sonOups(); }
+    };
+    const fin = attendre(() => {
+      marquer();
+      if (paire) { bloque = false; if (jeu.score >= jeu.total) setTimeout(recompense, 400); }
+      else setTimeout(() => { [x.b, y.b].forEach(e => e.classList.remove('ouverte', 'faux')); bloque = false; }, 400);
     });
+    jouerAvecFr(y.c.m, () => { marquer(); parler(paire ? 'Bravo, une paire !' : "Oups, ce n'est pas la même.", 'fr', fin); });
   });
   jeu.consigne = "Retrouve les paires : le dessin et son mot.";
   parler(jeu.consigne, 'fr');
@@ -1075,12 +1094,12 @@ function questionCache(premiere) {
       jeu.score++; points(); sonBravo(); b.classList.add('bon');
       if (jeu.premierEssai) gagnerMiel(b);
       const t = zone.querySelector('.trou'); t.textContent = bon; t.classList.add('rempli');
-      setTimeout(() => unite.dire(suite), 300);
+      const ok = attendre(suite);
+      setTimeout(() => unite.dire(ok), 300);
     } else {
       sonOups(); b.classList.add('faux'); jeu.premierEssai = false;
-      setTimeout(() => parler(ERREUR, 'fr', () => parler(c, 'en', () => parler('Écoute encore.', 'fr', () => {
-        b.classList.remove('faux'); jeu.bloque = false; unite.dire();
-      }))), 300);
+      const reessayer = attendre(() => { b.classList.remove('faux'); jeu.bloque = false; unite.dire(); });
+      setTimeout(() => parler(ERREUR, 'fr', () => parler(c, 'en', () => parler('Écoute encore.', 'fr', reessayer))), 300);
     }
   });
   jeu.consigne = "Écoute la chanson. Quel mot manque ?";
