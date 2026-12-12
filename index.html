@@ -226,6 +226,7 @@ nav button.active{opacity:1;background:var(--bg)}
   </div>
   <div class="outils">
     <button class="btn-icone" id="btn-lent" title="Voix lente">🐢</button>
+    <button class="btn-icone" id="btn-normal" title="Voix normale">🚶</button>
     <button class="btn-icone" id="btn-rapide" title="Voix plus rapide">🐇</button>
     <button class="btn-icone on" id="btn-aide" title="Afficher pinyin et français">👁️</button>
     <button class="btn-icone" id="btn-reglages" title="Réglages">⚙️</button>
@@ -1578,7 +1579,9 @@ document.getElementById('lecon-prec').onclick = () => changerLecon(etat.lecon - 
 document.getElementById('lecon-suiv').onclick = () => changerLecon(etat.lecon + 1);
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => aller(b.dataset.s));
 const btnLent = document.getElementById('btn-lent'), btnRapide = document.getElementById('btn-rapide');
-function majVitesse() { btnLent.classList.toggle('on', etat.lent); btnRapide.classList.toggle('on', etat.rapide); store.set('rapide', etat.rapide); }
+const btnNormal = document.getElementById('btn-normal');
+btnNormal.onclick = () => { etat.lent = false; etat.rapide = false; majVitesse(); };
+function majVitesse() { btnLent.classList.toggle('on', etat.lent); btnRapide.classList.toggle('on', etat.rapide); btnNormal.classList.toggle('on', !etat.lent && !etat.rapide); store.set('rapide', etat.rapide); }
 btnLent.onclick = () => { etat.lent = !etat.lent; if (etat.lent) etat.rapide = false; majVitesse(); };
 btnRapide.onclick = () => { etat.rapide = !etat.rapide; if (etat.rapide) etat.lent = false; majVitesse(); };
 majVitesse();
