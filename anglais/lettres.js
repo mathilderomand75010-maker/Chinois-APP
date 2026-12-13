@@ -115,9 +115,13 @@ const Trace = (() => {
     }
 
     // ✍️ À toi : l'enfant trace chaque trait dans l'ordre et dans le bon sens
+    // opts.libre : les traits dans n'importe quel ordre et n'importe quel sens (niveau 1) ; opts.aide : Mode aide (plus tolérant)
     function quiz(opts) {
+      opts = opts || {};
       vider(); annulerQuiz(); montrer(false); encre.innerHTML = '';
-      const q = { i: 0, fautes: 0, ratesIci: 0, dessin: null, points: [] };
+      const q = { i: 0, fautes: 0, ratesIci: 0, dessin: null, points: [], restants: new Set(chemins.map((_, k) => k)) };
+      const marge = opts.aide ? 1.4 : 1, indiceApres = opts.aide ? 1 : 2;
+      encre.setAttribute('stroke-width', opts.aide ? 11 : 8);
       quizActif = q;
       const versSvg = e => { const m = svg.getScreenCTM().inverse(), pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const r = pt.matrixTransform(m); return { x: r.x, y: r.y }; };
       const bas = e => {
@@ -133,7 +137,22 @@ const Trace = (() => {
       };
       const haut = e => {
         if (quizActif !== q || !q.dessin) return;
-        const ok = verifier(q.points, q.i);
+        if (opts.libre) {
+          // le trait est comparé à tous les traits qui restent, dans les deux sens
+          let trouve = -1;
+          q.restants.forEach(k => { if (trouve < 0 && (verifier(q.points, k, marge) || verifier([...q.points].reverse(), k, marge))) trouve = k; });
+          q.dessin.remove(); q.dessin = null;
+          if (trouve >= 0) {
+            const p = chemins[trouve]; p.style.opacity = 1; p.style.strokeDasharray = 'none';
+            q.restants.delete(trouve); q.ratesIci = 0;
+            if (!q.restants.size) { annulerQuiz(); if (opts.onComplete) opts.onComplete({ totalMistakes: q.fautes }); }
+          } else if (q.points.length > 1 || [...q.restants].some(k => longueurs[k] < 6)) {
+            q.fautes++; q.ratesIci++;
+            if (q.ratesIci >= indiceApres) { q.ratesIci = 0; indice([...q.restants][0]); }
+          }
+          return;
+        }
+        const ok = verifier(q.points, q.i, marge);
         q.dessin.remove(); q.dessin = null;
         if (ok) {
           const p = chemins[q.i]; p.style.opacity = 1; p.style.strokeDasharray = 'none';
@@ -141,7 +160,7 @@ const Trace = (() => {
           if (q.i >= chemins.length) { annulerQuiz(); if (opts && opts.onComplete) opts.onComplete({ totalMistakes: q.fautes }); }
         } else if (q.points.length > 1 || longueurs[q.i] < 6) {
           q.fautes++; q.ratesIci++;
-          if (q.ratesIci >= 2) indice(q.i);
+          if (q.ratesIci >= indiceApres) indice(q.i);
         }
       };
       svg.addEventListener('pointerdown', bas); svg.addEventListener('pointermove', bouge);
@@ -149,15 +168,15 @@ const Trace = (() => {
       q.retirer = () => { svg.removeEventListener('pointerdown', bas); svg.removeEventListener('pointermove', bouge); svg.removeEventListener('pointerup', haut); svg.removeEventListener('pointercancel', haut); };
     }
     // un trait est bon s'il part du bon endroit, finit au bon endroit et suit le modèle (avec de la marge pour les petits doigts)
-    function verifier(tr, i) {
+    function verifier(tr, i, marge = 1) {
       const modele = pts[i], L = longueurs[i];
-      if (L < 6) return procheDe(tr[0], modele) < 16; // le point du i et du j
+      if (L < 6) return procheDe(tr[0], modele) < 16 * marge; // le point du i et du j
       if (tr.length < 2) return false;
       const debut = modele[0], fin = modele[modele.length - 1];
-      if (dist(tr[0], debut) > 22 || dist(tr[tr.length - 1], fin) > 22) return false;
+      if (dist(tr[0], debut) > 22 * marge || dist(tr[tr.length - 1], fin) > 22 * marge) return false;
       const moyen1 = modele.reduce((s, p) => s + procheDe(p, tr), 0) / modele.length;
       const moyen2 = tr.reduce((s, p) => s + procheDe(p, modele), 0) / tr.length;
-      return moyen1 < 13 && moyen2 < 13;
+      return moyen1 < 13 * marge && moyen2 < 13 * marge;
     }
     function annulerQuiz() {
       if (quizActif) { if (quizActif.retirer) quizActif.retirer(); quizActif = null; encre.innerHTML = ''; montrer(true); }

@@ -35,6 +35,11 @@ def textes(lecons, html):
         assert fr in consignes, fr
         t.add(('zh', z))
     t.add(('en', 'Well done!'))
+    # jeux avec les parents (lus à voix haute avec 🔊 Écouter)
+    jp = json.loads(re.search(r'^const JEUX_PARENTS = (\[.*\]);$', html, re.M).group(1))
+    for g in jp:
+        for x in [g['titre']] + g['etapes']:
+            t.add(('fr', x))
     for l in lecons:
         for m in l['mots'] + l.get('phrases', []):
             t.add(('en', dit(m))); t.add(('fr', m['fr']))
