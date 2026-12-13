@@ -522,7 +522,7 @@ nav button.active{opacity:1;background:var(--bg)}
   <br><br><b>Aide pour les enfants avec TDAH ou troubles dys</b>
   <div><button class="petit-btn" id="btn-mode-aide">🧩 Mode aide</button></div>
   <p class="note">Texte plus grand et plus espacé, parties plus courtes (5 questions), bulles plus lentes, plus de temps pour répéter, tracé des caractères plus tolérant, moins d'animations.</p>
-  <p class="note" id="version-appli">Version du 13/12, 10h50</p>
+  <p class="note" id="version-appli">Version du 13/12, 11h30</p>
   <div hidden><button id="test-voix"></button><select id="choix-voix"></select><button id="test-voix-fr"></button><select id="choix-voix-fr"></select></div>
       <br><div class="choix-consignes"><button class="petit-btn" id="btn-aide">👁️ Pinyin et traduction</button></div>
       <br><button class="petit-btn" onclick="ouvrirImpression()">🖨️ Fiches à imprimer</button>
@@ -1825,8 +1825,8 @@ function memory() {
     const avant = new Map(boutons.map(el => [el, el.getBoundingClientRect()]));
     grilles.forEach((g, k) => {
       const actuel = [...g.children], depart = departs[k]; let ordre, essais = 0;
-      do { ordre = melanger(actuel); essais++; }
-      while (actuel.length > 1 && essais < 200 && ordre.some((el, x) => el === actuel[x] || (dernier && el === depart[x])));
+      if (dernier) ordre = bienMelange(depart);
+      else do { ordre = melanger(actuel); essais++; } while (actuel.length > 1 && essais < 200 && ordre.some((el, x) => el === actuel[x]));
       ordre.forEach(el => g.appendChild(el));
     });
     boutons.forEach(el => {
@@ -1836,6 +1836,13 @@ function memory() {
     requestAnimationFrame(() => requestAnimationFrame(() => boutons.forEach(el => {
       el.style.transition = 'transform .32s ease-in-out'; el.style.transform = '';
     })));
+  };
+  // Ordre final vraiment différent du départ : aucune carte à sa place, et aucune carte qui garde sa voisine de droite
+  const bienMelange = depart => {
+    const note = o => o.reduce((s, el, x) => s + (el === depart[x] ? 1 : 0) + (x && depart.indexOf(el) === depart.indexOf(o[x - 1]) + 1 ? 1 : 0), 0);
+    let meilleurs = [], min = Infinity;
+    for (let e = 0; e < 300; e++) { const o = melanger(depart), n = note(o); if (n < min) { min = n; meilleurs = [o]; } else if (n === min) meilleurs.push(o); }
+    return hasard(meilleurs);
   };
   const TOURS = 5;
   const remelanger = fin => {
@@ -2393,7 +2400,7 @@ document.getElementById('maj-appli').onclick = async () => {
 };
 // Nouvelle version en ligne ? On compare avec version.txt sur internet (sans internet : rien ne s'affiche).
 // ⚠️ À chaque envoi : mettre la même date ici, dans #version-appli et dans version.txt
-const VERSION_APPLI = '13/12, 10h50';
+const VERSION_APPLI = '13/12, 11h30';
 function verifierVersion() {
   if (!navigator.onLine) return;
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : null).then(t => {
