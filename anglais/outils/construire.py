@@ -64,7 +64,7 @@ def ssml(texte, lang):
     return (f'<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="{loc}">'
             f'<voice name="{voix}"><prosody rate="{vitesse}">{corps}</prosody></voice></speak>')
 
-def fabriquer_sons(liste):
+def fabriquer_sons(liste, garder_aussi=()):
     cle = os.environ.get('AZURE_SPEECH_KEY')
     os.makedirs(os.path.join(ICI, 'sons'), exist_ok=True)
     manquants = [(lang, t) for lang, t in sorted(liste) if not os.path.exists(os.path.join(ICI, 'sons', cle_son(t, lang) + '.mp3'))]
@@ -84,7 +84,7 @@ def fabriquer_sons(liste):
             sys.exit(f'Échec Azure pour {lang}: {t!r}')
         print(f'  son {k + 1}/{len(manquants)} {lang}: {t}')
     # on enlève les sons qui ne servent plus
-    garder = {cle_son(t, lang) + '.mp3' for lang, t in liste}
+    garder = {cle_son(t, lang) + '.mp3' for lang, t in liste} | {k + '.mp3' for k in garder_aussi}
     for f in os.listdir(os.path.join(ICI, 'sons')):
         if f not in garder: os.remove(os.path.join(ICI, 'sons', f))
     return sorted(f[:-4] for f in garder)
@@ -144,10 +144,17 @@ def main():
     lecons = json.load(open(os.path.join(ICI, 'outils', 'lecons.json'), encoding='utf-8'))
     p = os.path.join(ICI, 'index.html')
     html = open(p, encoding='utf-8').read()
-    sons = fabriquer_sons(textes(lecons, html))
+    # sons de la langue des parents (langues/xx.js, fabriqués par outils/langues.py) : gardés à part, hors de sw.js
+    sons_langues = set()
+    for f in sorted(os.listdir(os.path.join(ICI, 'langues'))):
+        m = re.search(r'^SONS_LANGUE = (\[.*\]);$', open(os.path.join(ICI, 'langues', f), encoding='utf-8').read(), re.M)
+        if m: sons_langues |= set(json.loads(m.group(1)))
+    tous = fabriquer_sons(textes(lecons, html), garder_aussi=sons_langues)
+    base = {cle_son(t, l) for l, t in textes(lecons, html)}
+    sons = [x for x in tous if x in base]
     autocollants = json.loads(re.search(r'const AUTOCOLLANTS = (\[.*?\]);', html).group(1))
     chaines = [m.get('emoji', '') for l in lecons for m in l['mots'] + l.get('phrases', []) + l['poeme']['lignes']]
-    chaines += autocollants + ['🧸😋🙈🍯']
+    chaines += autocollants + ['🧸😋🙈🍯🥉🥈🥇']
     images = recuperer_dessins(chaines)
     def remplace(motif, nouveau):
         assert re.search(motif, html, flags=re.M), motif
@@ -158,6 +165,7 @@ def main():
     open(p, 'w', encoding='utf-8').write(html)
     # sw.js
     fichiers = ['./', 'index.html', 'lettres.js', 'manifest.json', 'icone-192.png', 'icone-512.png', 'pdf/jspdf.umd.min.js', 'pdf/html2canvas.min.js'] + \
+               ['langues/' + f for f in sorted(os.listdir(os.path.join(ICI, 'langues')))] + \
                [f'sons/{s}.mp3' for s in sons] + [f'images/{i}.webp' for i in images]
     h = hashlib.sha1()
     for f in fichiers[1:]:
