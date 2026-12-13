@@ -1313,7 +1313,8 @@ function choisirCar(c, sansVoix) {
   // À chaque caractère : on montre d'abord comment le tracer, puis la case se vide et c'est à l'enfant
   const moi = ++demoEcrire;
   const demo = () => { if (moi !== demoEcrire || carCourant !== c) return; montrerPuisAToi(moi); };
-  if (!sansVoix) jouer({ hanzi: c }, () => setTimeout(demo, 300)); else setTimeout(demo, 300);
+  // le caractère en chinois, puis sa traduction dans la langue des parents, puis la démonstration
+  jouerAvecFr(motDe(c), () => setTimeout(demo, 300));
 }
 let demoEcrire = 0;
 function montrerPuisAToi(moi) {
