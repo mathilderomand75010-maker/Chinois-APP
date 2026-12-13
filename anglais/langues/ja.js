@@ -1,6 +1,20 @@
 // Langue des parents : ja. Fichier fabriqué par outils/langues.py (ne pas modifier à la main).
 // Traductions faites par Claude : à faire relire par une personne de cette langue avant toute vente.
 TRADUCTIONS = {
+"Fiches de la leçon": "レッスンのプリント",
+"Autocollants et diplômes": "シールと賞状",
+"Imprimer mes autocollants": "シールを印刷する",
+"Autocollants et diplômes à imprimer": "印刷用シールと賞状",
+"Les nouveaux autocollants gagnés depuis la dernière impression (ou tous, s'il n'y en a pas de nouveaux), et un diplôme pour chaque badge.": "前回の印刷のあとに集めた新しいシール（なければ全部）と、バッジごとの賞状。",
+"Mes autocollants": "わたしのシール",
+"Découpe les ronds en suivant les pointillés, ou imprime sur du papier autocollant.": "点線にそって丸を切りとるか、シール用紙に印刷してね。",
+"Pas encore d'autocollant : joue pour en gagner !": "まだシールがないよ。あそんで集めよう！",
+"Diplôme": "賞状",
+"Bravo": "よくできました",
+"Badge de bronze": "銅バッジ",
+"Badge d'argent": "銀バッジ",
+"Badge d'or": "金バッジ",
+"Date": "日付",
 "Choisis ce que tu veux faire.": "やりたいことをえらんでね。",
 "environ {n} min": "約{n}分",
 "{n} à {n} min": "{n}〜{n}分",

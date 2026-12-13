@@ -154,6 +154,14 @@ body.cache-aide .pinyin,body.cache-aide .fr{display:none}
 .cote-titre{text-align:center;font-size:1.3rem;color:var(--doux)}
 
 /* ---------- Fiches à imprimer (A4) ---------- */
+.page-a4 .rec-titre{font-size:11mm;font-weight:800;text-align:center;margin:4mm 0 2mm;color:#3F6FA8}.page-a4 .rec-titre img{width:14mm;height:14mm;vertical-align:middle}
+.page-a4 .planche{display:grid;grid-template-columns:repeat(3,1fr);gap:8mm;margin-top:8mm;justify-items:center}
+.page-a4 .rond-auto{width:52mm;height:52mm;border:.5mm dashed #999;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30mm}
+.page-a4 .rond-auto img{width:36mm;height:36mm}
+.page-a4 .rec-phrase{font-size:5.5mm;font-weight:700;text-align:center;color:#C7821F;margin:2mm 0}
+.page-a4 .diplome{flex:1;display:flex}.page-a4 .dip-cadre{flex:1;border:2mm double #C7821F;border-radius:10mm;text-align:center;padding:12mm 10mm;display:flex;flex-direction:column;align-items:center;justify-content:space-around}
+.page-a4 .dip-titre{font-size:16mm;font-weight:800;color:#C7821F;letter-spacing:.06em}.page-a4 .dip-ours img{width:45mm;height:45mm}.page-a4 .dip-med{font-size:22mm;line-height:1}.page-a4 .dip-med img{width:40mm;height:40mm}
+.page-a4 .dip-texte{font-size:7.5mm;font-weight:700;margin:0}.page-a4 .dip-lecon{font-size:6.5mm;margin:0}.page-a4 .dip-sens{font-size:5.5mm;color:#3F6FA8;margin:0}.page-a4 .dip-date{font-size:5mm;color:#777;margin:0}.page-a4 .dip-bravo{font-size:12mm;font-weight:800;color:#C7821F}
 .fiches{position:fixed;inset:0;z-index:55;background:#d9d4cb;overflow-y:auto;display:none;padding:64px 0 30px}
 .fiches.visible{display:block}
 .barre-fiches{position:fixed;top:0;left:0;right:0;z-index:56;display:flex;gap:8px;justify-content:center;padding:10px;background:var(--bg);box-shadow:0 2px 8px rgba(0,0,0,.15)}
@@ -508,11 +516,13 @@ body.mode-aide .btn-revise.brille,body.mode-aide .a-toi,body.mode-aide .indice,b
       <p class="note">Texte plus grand et plus espacé, parties plus courtes (5 questions), bulles plus lentes, plus de temps pour répéter, tracé des lettres plus tolérant, moins d'animations.</p>
       <br><div class="choix-consignes"><button class="petit-btn" id="btn-aide">👁️ Afficher la traduction</button></div>
       <br><button class="petit-btn" onclick="ouvrirFiches()">🖨️ Fiches à imprimer</button>
-      <br><br><button id="maj-appli" class="petit-btn">🔄 Mettre à jour l'appli</button>
+      <br><br><button class="petit-btn" onclick="imprimerRecompenses()">🖨️ Autocollants et diplômes à imprimer</button>
+      <p class="note">Les nouveaux autocollants gagnés depuis la dernière impression (ou tous, s'il n'y en a pas de nouveaux), et un diplôme pour chaque badge.</p>
+      <br><button id="maj-appli" class="petit-btn">🔄 Mettre à jour l'appli</button>
       <p class="note" id="maj-info"></p>
       <div class="zone-raz"><button id="raz-recompenses" class="petit-btn" onclick="remettreAZero()">🧹 Remettre les récompenses à zéro</button>
       <p class="note" id="raz-info"></p></div>
-      <p class="note" id="version-appli">Version du 13/12, 15h30</p>
+      <p class="note" id="version-appli">Version du 13/12, 16h</p>
     </div>
   </div>
 </section>
@@ -571,7 +581,7 @@ body.mode-aide .btn-revise.brille,body.mode-aide .a-toi,body.mode-aide .indice,b
 </nav>
 <!-- Fiches à imprimer : 5 pages A4 pour la leçon choisie (tirées au hasard à chaque ouverture) -->
 <div id="fiches" class="fiches">
-  <div class="barre-fiches"><button class="petit-btn fermer fermer-fiches-gros" onclick="fermerFiches()">⬅️ Retour à l'appli</button><button class="petit-btn" onclick="imprimerFiches()">🖨️ Imprimer</button><button class="petit-btn" onclick="telechargerFiches()">📥 PDF</button><button class="petit-btn" onclick="ouvrirFiches()" aria-label="Autres fiches">🎲</button></div>
+  <div class="barre-fiches"><button class="petit-btn fermer fermer-fiches-gros" onclick="fermerFiches()">⬅️ Retour à l'appli</button><button class="petit-btn" onclick="imprimerFiches()">🖨️ Imprimer</button><button class="petit-btn" onclick="telechargerFiches()">📥 PDF</button><button class="petit-btn" id="autres-fiches" onclick="ouvrirFiches()" aria-label="Autres fiches">🎲</button></div>
   <div id="pdf-pret" class="pdf-pret"><button class="pdf-fermer" onclick="fermerPanneauPdf()" aria-label="Fermer">✕</button>
     <div id="pdf-msg"></div>
     <div class="pdf-actions">
@@ -808,7 +818,7 @@ function noterRate(m, rate) {
   store.set('rates', rates);
 }
 // Dessins 3D (Fluent Emoji de Microsoft, licence MIT) : images/<code>.webp, sinon l'emoji du téléphone
-const IMAGES = new Set(["1f308", "1f30b", "1f31e", "1f324", "1f326", "1f327", "1f32b", "1f338", "1f33c", "1f347", "1f349", "1f34a", "1f34b", "1f34c", "1f34e", "1f350", "1f352", "1f353", "1f366", "1f36f", "1f37d", "1f382", "1f388", "1f389", "1f3a8", "1f3a9", "1f3b6", "1f411", "1f414", "1f419", "1f41d", "1f41e", "1f41f", "1f422", "1f426", "1f427", "1f428", "1f42e", "1f430", "1f431", "1f433", "1f434", "1f436", "1f437", "1f438", "1f43b", "1f43e", "1f440", "1f442", "1f443", "1f444", "1f448", "1f449", "1f44d", "1f466", "1f467", "1f468", "1f469", "1f469-200d-1f9b0", "1f474", "1f475", "1f478", "1f4a8", "1f4aa", "1f4ac", "1f4c5", "1f4c6", "1f4da", "1f51f", "1f524", "1f534", "1f535", "1f590", "1f604", "1f60a", "1f60b", "1f620", "1f622", "1f632", "1f634", "1f642", "1f648", "1f682", "1f69c", "1f6cf", "1f7e0", "1f7e1", "1f7e2", "1f7e3", "1f7e4", "1f937", "1f955", "1f95a", "1f96d", "1f971", "1f975", "1f976", "1f981", "1f984", "1f986", "1f989", "1f98a", "1f98b", "1f993", "1f9a9", "1f9b5", "1f9b6", "1f9c1", "1f9ce", "1f9d1", "1f9d2", "1f9d4", "1f9d8", "1f9f8", "1fa77", "1fa7b", "1fa81", "1fad0", "2600", "2601", "2602", "261d", "26aa", "26ab", "26c8", "270b", "2744", "2753", "2764", "27a1", "2b50", "31-20e3", "32-20e3", "33-20e3", "34-20e3", "35-20e3", "36-20e3", "37-20e3", "38-20e3", "39-20e3"]);
+const IMAGES = new Set(["1f308", "1f30b", "1f31e", "1f324", "1f326", "1f327", "1f32b", "1f338", "1f33c", "1f347", "1f349", "1f34a", "1f34b", "1f34c", "1f34e", "1f350", "1f352", "1f353", "1f366", "1f36f", "1f37d", "1f382", "1f388", "1f389", "1f3a8", "1f3a9", "1f3b6", "1f411", "1f414", "1f419", "1f41d", "1f41e", "1f41f", "1f422", "1f426", "1f427", "1f428", "1f42e", "1f430", "1f431", "1f433", "1f434", "1f436", "1f437", "1f438", "1f43b", "1f43e", "1f440", "1f442", "1f443", "1f444", "1f448", "1f449", "1f44d", "1f466", "1f467", "1f468", "1f469", "1f469-200d-1f9b0", "1f474", "1f475", "1f478", "1f4a8", "1f4aa", "1f4ac", "1f4c5", "1f4c6", "1f4da", "1f51f", "1f524", "1f534", "1f535", "1f590", "1f604", "1f60a", "1f60b", "1f620", "1f622", "1f632", "1f634", "1f642", "1f648", "1f682", "1f69c", "1f6cf", "1f7e0", "1f7e1", "1f7e2", "1f7e3", "1f7e4", "1f937", "1f947", "1f948", "1f949", "1f955", "1f95a", "1f96d", "1f971", "1f975", "1f976", "1f981", "1f984", "1f986", "1f989", "1f98a", "1f98b", "1f993", "1f9a9", "1f9b5", "1f9b6", "1f9c1", "1f9ce", "1f9d1", "1f9d2", "1f9d4", "1f9d8", "1f9f8", "1fa77", "1fa7b", "1fa81", "1fad0", "2600", "2601", "2602", "261d", "26aa", "26ab", "26c8", "270b", "2744", "2753", "2764", "27a1", "2b50", "31-20e3", "32-20e3", "33-20e3", "34-20e3", "35-20e3", "36-20e3", "37-20e3", "38-20e3", "39-20e3"]);
 const segEmoji = typeof Intl !== 'undefined' && Intl.Segmenter ? new Intl.Segmenter() : null;
 const codeEmoji = g => [...g].map(c => c.codePointAt(0)).filter(c => c !== 0xfe0f).map(c => c.toString(16)).join('-');
 function dessin(txt) {
@@ -1126,7 +1136,15 @@ function ouvrirFiches() {
     const autres = melanger(tous.filter(x => x.en !== m.en && x.emoji && x.emoji !== m.emoji)).slice(0, 2);
     return `<div class="ligne"><span class="ecrit" style="font-size:9mm;min-width:48mm">${m.en}</span><div class="choix">${melanger([m, ...autres]).map(x => `<span class="em" style="font-size:22mm;padding:0">${dessin(x.emoji).replace(/<img /g, '<img data-contour="1" ')}</span>`).join('')}</div></div>`;
   }).join('')}</div>`);
-  document.getElementById('pages-fiches').innerHTML = p1 + p2 + p3 + p4 + p5 + p6;
+  montrerPages(p1 + p2 + p3 + p4 + p5 + p6, 'fiches-petit-ours-anglais.pdf');
+}
+// Ouvre l'écran d'impression (fiches, ou autocollants et diplômes) avec ses pages A4
+let nomPdf = 'fiches-petit-ours-anglais.pdf';
+function montrerPages(html, nom) {
+  nomPdf = nom;
+  document.getElementById('pdf-telecharger').setAttribute('download', nom);
+  document.getElementById('autres-fiches').style.display = nom.includes('autocollants') ? 'none' : '';
+  document.getElementById('pages-fiches').innerHTML = html;
   document.getElementById('fiches').classList.add('visible');
   document.getElementById('fiches').scrollTop = 0;
   // le geste « retour » du téléphone ferme les fiches (au lieu de quitter l'appli)
@@ -1138,6 +1156,30 @@ function ouvrirFiches() {
   const moi = ++fichesJeton;
   mettreContours().then(() => { if (moi === fichesJeton && surIOS()) setTimeout(preparerPdf, 300); });
 }
+// ---------- Autocollants et diplômes à imprimer (planche à découper ou papier autocollant A4) ----------
+// « albumImprime » = nombre d'autocollants déjà imprimés : on imprime les nouveaux, sinon tous.
+const pageSimple = corps => `<div class="page-cadre"><div class="page-a4">${corps}</div></div>`;
+function pagesRecompenses() {
+  const pages = [], nouveaux = etat.album.slice(store.get('albumImprime', 0)), liste = nouveaux.length ? nouveaux : etat.album;
+  for (let k = 0; k < Math.max(1, liste.length); k += 12) {
+    const lot = liste.slice(k, k + 12);
+    pages.push(pageSimple(`<div class="rec-titre">${dessin('🧸')} Mes autocollants</div><p class="rec-phrase">Découpe les ronds en suivant les pointillés, ou imprime sur du papier autocollant.</p>
+      <div class="planche">${lot.length ? lot.map(x => `<div class="rond-auto">${dessin(x)}</div>`).join('') : ''}</div>${lot.length ? '' : `<p class="rec-phrase">Pas encore d'autocollant : joue pour en gagner !</p>`}`));
+  }
+  LECONS.forEach((l, i) => {
+    const n = etat.badges[String(i)] || 0; if (!n) return;
+    const sens = ['', 'Je reconnais les mots', 'Je reconnais les mots écrits seuls', 'Je sais aussi la comptine et écrire'][n];
+    pages.push(pageSimple(`<div class="diplome"><div class="dip-cadre">
+      <div class="dip-titre">Diplôme</div><div class="dip-ours">${dessin('🧸')}</div>
+      <div class="dip-med">${dessin(MEDAILLES[n])}</div>
+      <p class="dip-texte">Bravo <span>____________________</span> !</p>
+      <p class="dip-texte">${['', 'Badge de bronze', "Badge d'argent", "Badge d'or"][n]} · ${i < NB_LECONS ? 'Leçon ' + (i + 1) : l.nom}</p>
+      <p class="dip-lecon">${l.titre}</p><p class="dip-sens">${sens}</p>
+      <p class="dip-date">Date : <span>____________</span></p><div class="dip-bravo" translate="no">Well done!</div></div></div>`));
+  });
+  return pages.join('');
+}
+function imprimerRecompenses() { stopTout(); const html = pagesRecompenses(); store.set('albumImprime', etat.album.length); montrerPages(html, 'petit-ours-anglais-autocollants.pdf'); }
 // Pour colorier : le dessin en couleur devient des contours noirs sur fond blanc (filtre de Sobel sur la luminosité, seuil 110)
 let fichesJeton = 0;
 const contours = {};
@@ -1203,7 +1245,7 @@ function preparerPdf() { pdfFiches = null; const moi = pdfEnCours = fabriquerPdf
 // Le panneau bleu « PDF » : 3 gros boutons que l'on touche soi-même (le téléphone accepte mieux qu'un menu ouvert tout seul)
 let urlPdf = null, blobUrlPdf = null;
 function lienPdf(blob) { if (blobUrlPdf !== blob) { if (urlPdf) URL.revokeObjectURL(urlPdf); urlPdf = URL.createObjectURL(blob); blobUrlPdf = blob; } return urlPdf; }
-function fichierPdf(blob) { return new File([blob], 'fiches-petit-ours-anglais.pdf', { type: 'application/pdf' }); }
+function fichierPdf(blob) { return new File([blob], nomPdf, { type: 'application/pdf' }); }
 const peutPartager = blob => { try { return !!(navigator.share && navigator.canShare && navigator.canShare({ files: [fichierPdf(blob)] })); } catch (e) { return false; } };
 function panneauPdf(msg, blob, erreur) {
   const p = document.getElementById('pdf-pret');

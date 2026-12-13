@@ -154,7 +154,7 @@ def main():
     sons = [x for x in tous if x in base]
     autocollants = json.loads(re.search(r'const AUTOCOLLANTS = (\[.*?\]);', html).group(1))
     chaines = [m.get('emoji', '') for l in lecons for m in l['mots'] + l.get('phrases', []) + l['poeme']['lignes']]
-    chaines += autocollants + ['🧸😋🙈🍯']
+    chaines += autocollants + ['🧸😋🙈🍯🥉🥈🥇']
     images = recuperer_dessins(chaines)
     def remplace(motif, nouveau):
         assert re.search(motif, html, flags=re.M), motif

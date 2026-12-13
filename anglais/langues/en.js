@@ -1,6 +1,20 @@
 // Langue des parents : en. Fichier fabriqué par outils/langues.py (ne pas modifier à la main).
 // Traductions faites par Claude : à faire relire par une personne de cette langue avant toute vente.
 TRADUCTIONS = {
+"Fiches de la leçon": "Lesson worksheets",
+"Autocollants et diplômes": "Stickers and certificates",
+"Imprimer mes autocollants": "Print my stickers",
+"Autocollants et diplômes à imprimer": "Stickers and certificates to print",
+"Les nouveaux autocollants gagnés depuis la dernière impression (ou tous, s'il n'y en a pas de nouveaux), et un diplôme pour chaque badge.": "The new stickers won since the last print (or all of them if there are none), and a certificate for each badge.",
+"Mes autocollants": "My stickers",
+"Découpe les ronds en suivant les pointillés, ou imprime sur du papier autocollant.": "Cut out the circles along the dotted lines, or print on sticker paper.",
+"Pas encore d'autocollant : joue pour en gagner !": "No stickers yet: play to win some!",
+"Diplôme": "Certificate",
+"Bravo": "Well done",
+"Badge de bronze": "Bronze badge",
+"Badge d'argent": "Silver badge",
+"Badge d'or": "Gold badge",
+"Date": "Date",
 "Choisis ce que tu veux faire.": "Choose what you want to do.",
 "environ {n} min": "about {n} min",
 "{n} à {n} min": "{n} to {n} min",
