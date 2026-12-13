@@ -1310,19 +1310,31 @@ function choisirCar(c, sansVoix) {
     drawingWidth: etat.modeAide ? 30 : 22, strokeAnimationSpeed: etat.lent ? 0.6 : 1, delayBetweenStrokes: 350,
     charDataLoader: (ch, ok, err) => TRAITS[ch] ? ok(TRAITS[ch]) : err()
   });
-  if (!sansVoix) jouer({ hanzi: c });
+  // À chaque caractère : on montre d'abord comment le tracer, puis la case se vide et c'est à l'enfant
+  const moi = ++demoEcrire;
+  const demo = () => { if (moi !== demoEcrire || carCourant !== c) return; montrerPuisAToi(moi); };
+  if (!sansVoix) jouer({ hanzi: c }, () => setTimeout(demo, 300)); else setTimeout(demo, 300);
+}
+let demoEcrire = 0;
+function montrerPuisAToi(moi) {
+  if (!ecriture || !document.getElementById('ecrire').classList.contains('visible')) return;
+  parler("Regarde bien l'ordre des traits.", 'fr');
+  ecriture.animateCharacter({ onComplete: () => setTimeout(() => {
+    if (moi !== demoEcrire || !document.getElementById('ecrire').classList.contains('visible')) return;
+    ecriture.hideCharacter(); setTimeout(() => moi === demoEcrire && aToiEcrire(), 500);
+  }, 700) });
 }
 function regarderTraits() {
   if (!ecriture) return;
-  stopTout(); arreterLibre(); ecriture.cancelQuiz();
-  parler("Regarde bien l'ordre des traits.", 'fr', () => ecriture.animateCharacter());
+  stopTout(); arreterLibre(); ecriture.cancelQuiz(); ecriture.showCharacter();
+  montrerPuisAToi(++demoEcrire);
 }
 // Niveau 1 : les traits dans l'ordre que l'enfant veut ; niveau 2 : l'ordre officiel (quiz de HanziWriter)
 let niveauEcrire = store.get('niveauEcrire', 1), libre = null;
 function choisirNiveauEcrire(n) {
   niveauEcrire = n; store.set('niveauEcrire', n); arreterLibre();
   document.querySelectorAll('#niveaux-ecrire button').forEach(b => b.classList.toggle('on', +b.dataset.n === n));
-  if (ecriture) { ecriture.cancelQuiz(); ecriture.showCharacter(); }
+  if (ecriture) { ecriture.cancelQuiz(); ecriture.showCharacter(); montrerPuisAToi(++demoEcrire); }
 }
 function finEcriture(c, erreurs) {
   sonBravo();
@@ -1374,7 +1386,7 @@ function aToiLibre() {
 }
 function aToiEcrire() {
   if (!ecriture) return;
-  stopTout(); arreterLibre(); ecriture.cancelQuiz(); ecriture.hideCharacter();
+  stopTout(); arreterLibre(); demoEcrire++; ecriture.cancelQuiz(); ecriture.hideCharacter();
   const c = carCourant;
   if (niveauEcrire === 1) { parler(CONSIGNE_LIBRE, 'fr'); return aToiLibre(); }
   parler("À toi ! Trace les traits dans l'ordre.", 'fr');
