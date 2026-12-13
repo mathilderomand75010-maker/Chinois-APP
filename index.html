@@ -105,6 +105,26 @@ body.cache-aide .pinyin,body.cache-aide .fr{display:none}
 .jeux-parents summary{font-weight:700;cursor:pointer}
 .ligne-ecran{text-align:center;margin:-4px 0 10px}
 .ligne-ecran button{background:none;border:none;color:var(--doux);font-size:.85rem;text-decoration:underline;cursor:pointer}
+body:has(#jour.visible) header .outils,body:has(#espace-parents.visible) header .outils{display:none}
+#jour-lecon{display:none}
+.btn-parcours,.btn-parents{display:flex;align-items:center;gap:14px;width:100%;background:var(--carte);border:2px solid var(--bord);border-radius:22px;padding:14px 16px;margin:10px 0;font:inherit;color:var(--texte);text-align:left;cursor:pointer}
+.btn-parcours .ic,.btn-parents .ic{font-size:2.4rem}
+.btn-parcours b,.btn-parents b{font-size:1.15rem;display:block}
+.btn-parcours small,.btn-parents small{color:var(--doux)}
+.btn-parents{background:#eef3fa;border-color:#b9cde6}
+.barre-retour{margin:4px 0 6px}
+.suivi{background:var(--carte);border:2px solid var(--bord);border-radius:20px;padding:12px 14px;margin:8px 0}
+.suivi h4{margin:4px 0 8px}
+.semaine{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;margin-bottom:10px}
+.semaine .j{font-size:.75rem;color:var(--doux)}
+.semaine .rond{width:34px;height:34px;border-radius:50%;margin:3px auto;display:flex;align-items:center;justify-content:center;background:#eee;font-size:.75rem}
+.semaine .rond.oui{background:#cfe6d4}
+.suivi-chiffres{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}
+.suivi-chiffres b{font-size:1.5rem;display:block}
+.suivi-chiffres small{color:var(--doux);font-size:.75rem}
+.raccourcis-parents{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.raccourcis-parents .tuile{padding:12px 4px}
+.raccourcis-parents .tuile span{font-size:2rem}
 .nav-mots{display:flex;justify-content:center;gap:10px;margin-top:10px}
 .etape.suivante{border-color:var(--terra);box-shadow:0 0 0 4px rgba(214,120,90,.25);animation:brille 1.6s infinite}
 @keyframes brille{50%{transform:scale(1.03)}}
@@ -476,10 +496,18 @@ nav button.active{opacity:1;background:var(--bg)}
   <div id="grille-album" class="album"></div>
   <div class="zone-raz"><button id="raz-recompenses" class="petit-btn" onclick="remettreAZero()">🧹 Remettre les récompenses à zéro</button>
   <p class="note" id="raz-info"></p></div>
-  <details class="parents" id="parents">
-    <summary>👪 Pour les parents</summary>
-    <div id="contenu-parents"></div>
-  </details>
+</section>
+
+<section id="espace-parents" class="section">
+  <div class="barre-retour"><button class="petit-btn" onclick="aller('jour')">⬅️ Retour</button></div>
+  <h2>👪 Espace parents</h2>
+  <div id="suivi" class="suivi"></div>
+  <div class="raccourcis-parents">
+    <button class="tuile" onclick="ouvrirEcrans(false)"><span>⏱</span><small id="rac-temps">Temps d'écran</small></button>
+    <button class="tuile" onclick="ouvrirLangues()"><span>🌍</span><small>Langue</small></button>
+    <button class="tuile" onclick="document.getElementById('reglages').classList.add('visible');window.scrollTo(0,0)"><span>⚙️</span><small>Réglages</small></button>
+  </div>
+  <div class="parents" id="parents"><div id="contenu-parents"></div></div>
 </section>
 
 <div id="a-toi" class="a-toi">🎤 À toi !</div>
@@ -1069,6 +1097,7 @@ function aller(id) {
   if (id === 'album') rendreAlbum();
   if (id === 'ecrire') rendreEcrire();
   if (id === 'jour') rendreJour();
+  if (id === 'espace-parents') { rendreParents(); rendreSuivi(); }
 }
 function changerLecon(i) {
   stopTout();
@@ -1554,6 +1583,7 @@ function demarrerMinuteur() {
     if (document.getElementById('ecrans-page').classList.contains('visible')) return;
     const t = store.get('tempsSeance', 0) + 1, lim = store.get('limite', 15);
     store.set('tempsSeance', t); store.set('vu', Date.now());
+    if (typeof aujourdhui === 'function') { const js = store.get('jours', {}), d = aujourdhui(); js[d] = (js[d] || 0) + 1; store.set('jours', js); }
     if (lim && t >= lim * 60) bloquerTemps(true);
   }, 1000);
 }
@@ -2020,6 +2050,7 @@ function retourJeu() { if (jeu.parcours) { jeu.parcours = null; jeu.revueCibles 
 function fermerRecompense() { document.getElementById('recompense').classList.remove('visible'); if (jeu.parcours) { jeu.parcours = null; jeu.revueCibles = null; aller('jour'); setTimeout(direJour, 400); } else aller('jeux'); }
 function rejouer() { document.getElementById('recompense').classList.remove('visible'); lancerJeu(jeu.type); }
 function ouvrirParents() {
+  document.getElementById('reglages').classList.remove('visible'); aller('espace-parents'); return;
   document.getElementById('reglages').classList.remove('visible');
   aller('album');
   const d = document.getElementById('parents'); d.open = true;
@@ -2098,7 +2129,21 @@ const motsDus = () => Object.entries(revue).filter(([, r]) => r.d <= aujourdhui(
   .map(([h]) => motParHanzi(h)).filter(Boolean).slice(0, 8);
 function journee() { const j = store.get('jourFait', {}); return j.n === aujourdhui() ? j : { n: aujourdhui(), faits: [] }; }
 function marquerEtape(id) { const j = journee(); if (!j.faits.includes(id)) j.faits.push(id); store.set('jourFait', j); }
-var jourJeton = 0;
+var jourJeton = 0, parcoursOuvert = false;
+// Suivi pour les parents : jours d'activité, temps, mots
+function rendreSuivi() {
+  const jours = store.get('jours', {}), auj = aujourdhui(), code = (typeof INFO_LP !== 'undefined' && INFO_LP.code) || 'fr-FR';
+  const sem = [...Array(7).keys()].map(i => auj - 6 + i).map(d => {
+    const sec = jours[d] || 0, nom = new Date(d * 86400000).toLocaleDateString(code, { weekday: 'short', timeZone: 'UTC' });
+    return `<div><div class="j">${nom}</div><div class="rond${sec >= 60 ? ' oui' : ''}">${sec >= 60 ? Math.round(sec / 60) + ' min' : '·'}</div></div>`;
+  }).join('');
+  const r = Object.values(revue), sus = r.filter(x => x.b >= 2).length, arevoir = r.filter(x => x.d <= auj).length;
+  const actifs = [...Array(7).keys()].filter(i => (jours[auj - i] || 0) >= 60).length;
+  document.getElementById('suivi').innerHTML = `<h4>📅 Cette semaine : ${actifs} jour${actifs > 1 ? 's' : ''} sur 7</h4><div class="semaine">${sem}</div>
+    <div class="suivi-chiffres"><div><b>${r.length}</b><small>mots travaillés</small></div><div><b>${sus}</b><small>mots bien sus</small></div><div><b>${arevoir}</b><small>mots à revoir</small></div>
+    <div><b>${ecrits.size}</b><small>caractères écrits</small></div><div><b>${Object.keys(etat.badges).length}</b><small>leçons avec un badge</small></div><div><b>${etat.bambous}</b><small>bambous</small></div></div>`;
+  const lim = store.get('limite', 15); document.getElementById('rac-temps').textContent = `Temps d'écran : ${lim ? lim + ' min' : 'Sans limite'}`;
+}
 const ETAPES = [
   { id: 'mots', ic: '👂', titre: "J'écoute et je répète les mots", voix: "Écoute, et répète chaque mot." },
   { id: 'comptine', ic: '🎵', titre: 'La comptine en petits morceaux', voix: "Maintenant, la comptine en petits morceaux." },
@@ -2135,12 +2180,13 @@ function rendreJour() {
   const sous = { defi: JEUX_PARENTS[jeuDuJour()].titre, revue: motsDus().length ? `${aRevoir.length} mot${aRevoir.length > 1 ? 's' : ''} des jours d'avant` : aRevoir.length ? 'des mots de la leçon d\'avant' : 'pas encore de mots à revoir', mots: `${l.mots.length} caractères`, comptine: l.poeme ? l.poeme.titre.replace(/^📜\s*/, '') : '', panda: 'choisis ton niveau' };
   const tuile = (ic, t, f) => `<button class="tuile" onclick="${f}"><span>${ic}</span><small>${t}</small></button>`;
   const lim = store.get('limite', 15);
-  document.getElementById('jour-zone').innerHTML = `<div class="ligne-ecran"><button onclick="ouvrirEcrans(false)">⏱ Temps d'écran : ${lim ? lim + ' min' : 'Sans limite'}</button></div><h2>🐼 Que veux-tu faire ?</h2>
+  document.getElementById('jour-zone').innerHTML = `<h2>🐼 Que veux-tu faire ?</h2>
     <div class="libre">${tuile('🐼', 'Nourris le panda', "choisirNiveau('panda')")}${tuile('🃏', 'Memory', "choisirNiveau('memory')")}${tuile('🫧', 'Les bulles', "choisirNiveau('bulles')")}${tuile('🧩', 'Mot caché', "choisirNiveau('cache')")}${tuile('🔤', 'Les mots', "aller('mots')")}${tuile('📜', 'La comptine', "aller('poeme')")}${tuile('✍️', "J'écris", "aller('ecrire')")}${tuile('📒', 'Mon album', "aller('album')")}</div>
-    <h2>☀️ Mon petit parcours <button class="btn-icone" style="vertical-align:middle" onclick="direJour()" aria-label="Écouter">🔊</button></h2>
-    <p class="note">Une idée de parcours pour aujourd'hui. Tu peux faire les étapes dans l'ordre que tu veux.</p>
-    <div class="jour-etapes">${ETAPES.filter(e => e.id !== 'revue' || aRevoir.length).map((e, k) => `<button class="etape${j.faits.includes(e.id) ? ' faite' : ''}${prochaine === e ? ' suivante' : ''}" onclick="lancerEtape('${e.id}')"><span class="ic">${e.ic}</span><span><b>${k + 1}. ${e.titre}</b><small>${sous[e.id]}</small></span><span class="ok">${j.faits.includes(e.id) ? '✅' : ''}</span></button>`).join('')}</div>
-    ${prochaine ? '' : `<div class="jour-carte jour-fini">🎉 <b>Petit parcours terminé !</b><br>À demain pour la suite.</div>`}`;
+    <button class="btn-parcours" onclick="parcoursOuvert=!parcoursOuvert;rendreJour();if(parcoursOuvert)direJour()"><span class="ic">☀️</span><span><b>Mon petit parcours</b><small>${ETAPES.filter(e => j.faits.includes(e.id)).length} / ${ETAPES.length} ✅</small></span><span style="margin-left:auto;font-size:1.4rem">${parcoursOuvert ? '▲' : '▼'}</span></button>
+    ${parcoursOuvert ? '<p class="note">Une idée de parcours pour aujourd\'hui. Tu peux faire les étapes dans l\'ordre que tu veux.</p>' : ''}
+    ${parcoursOuvert ? `<div class="jour-etapes">${ETAPES.filter(e => e.id !== 'revue' || aRevoir.length).map((e, k) => `<button class="etape${j.faits.includes(e.id) ? ' faite' : ''}${prochaine === e ? ' suivante' : ''}" onclick="lancerEtape('${e.id}')"><span class="ic">${e.ic}</span><span><b>${k + 1}. ${e.titre}</b><small>${sous[e.id]}</small></span><span class="ok">${j.faits.includes(e.id) ? '✅' : ''}</span></button>`).join('')}</div>
+    ${prochaine ? '' : `<div class="jour-carte jour-fini">🎉 <b>Petit parcours terminé !</b><br>À demain pour la suite.</div>`}` : ''}
+    <button class="btn-parents" onclick="aller('espace-parents')"><span class="ic">👪</span><span><b>Espace parents</b><small>Suivi, jeux à faire ensemble, temps d'écran, réglages</small></span></button>`;
 }
 function direJour() {
   const j = journee(), e = ETAPES.find(x => !j.faits.includes(x.id));
