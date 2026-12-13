@@ -91,6 +91,9 @@ body.cache-aide .pinyin,body.cache-aide .fr{display:none}
 .jour-carte .hanzi{font-size:4.5rem}
 .jour-carte .emoji-geant{font-size:4rem}
 .jour-fini{font-size:1.15rem;line-height:1.5}
+body.mode-aide .fr,body.mode-aide .pinyin,body.mode-aide small,body.mode-aide .note,body.mode-aide p,body.mode-aide .etape b,body.mode-aide .jour-fini{letter-spacing:.04em;word-spacing:.12em;line-height:1.6}
+body.mode-aide .fr,body.mode-aide .pinyin{font-size:1.12em}
+body.mode-aide .etape.suivante,body.mode-aide .a-toi,body.mode-aide .indice{animation:none}
 .indice{box-shadow:0 0 0 6px #f5c542 !important;animation:saute .9s infinite}
 @keyframes pulse{50%{transform:translateX(-50%) scale(1.08)}}
 .menu-jeux{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -335,9 +338,12 @@ nav button.active{opacity:1;background:var(--bg)}
 <div id="reglages" class="panneau">
   <b>Consignes des jeux</b>
   <div class="choix-consignes"><button class="petit-btn" data-c="fr">🇫🇷 en français</button><button class="petit-btn" data-c="zh">🇨🇳 en chinois</button></div>
-  <br><button id="maj-appli" class="petit-btn">🔄 Mettre à jour l'appli</button>
+  <br><b>Aide pour les enfants avec TDAH ou troubles dys</b>
+  <div><button class="petit-btn" id="btn-mode-aide">🧩 Mode aide</button></div>
+  <p class="note">Texte plus grand et plus espacé, parties plus courtes (5 questions), bulles plus lentes, plus de temps pour répéter, tracé des caractères plus tolérant, moins d'animations.</p>
+  <button id="maj-appli" class="petit-btn">🔄 Mettre à jour l'appli</button>
   <br><button class="petit-btn" style="margin-top:14px" onclick="ouvrirParents()">👪 Pour les parents</button>
-  <p class="note" id="version-appli">Version du 13/12, 6h30</p>
+  <p class="note" id="version-appli">Version du 13/12, 6h45</p>
   <div hidden><button id="test-voix"></button><select id="choix-voix"></select><button id="test-voix-fr"></button><select id="choix-voix-fr"></select></div>
 </div>
 
@@ -793,7 +799,7 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem('lpt_' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem('lpt_' + k, JSON.stringify(v)); } catch (e) {} }
 };
-const etat = { lecon: store.get('lecon', 0), lent: false, consignes: store.get('consignes', 'fr'), rapide: store.get('rapide', false), aide: store.get('aide', true), album: store.get('album', []), bambous: store.get('bambous', 0), badges: store.get('badges', {}), source: store.get('source', 'car') };
+const etat = { modeAide: store.get('modeAide', false), lecon: store.get('lecon', 0), lent: false, consignes: store.get('consignes', 'fr'), rapide: store.get('rapide', false), aide: store.get('aide', true), album: store.get('album', []), bambous: store.get('bambous', 0), badges: store.get('badges', {}), source: store.get('source', 'car') };
 const L = () => LECONS[etat.lecon];
 const hasard = a => a[Math.floor(Math.random() * a.length)];
 const melanger = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -1070,7 +1076,7 @@ function parcourirMorceaux(aToi, apres) {
       if (!morceauxActif) return;
       if (!aToi) { i++; setTimeout(suivant, 500); return; }
       at.classList.add('visible');
-      setTimeout(() => { at.classList.remove('visible'); i++; if (morceauxActif) setTimeout(suivant, 300); }, 1400 + h.length * (etat.lent ? 900 : 700));
+      setTimeout(() => { at.classList.remove('visible'); i++; if (morceauxActif) setTimeout(suivant, 300); }, (1400 + h.length * (etat.lent ? 900 : 700)) * (etat.modeAide ? 1.5 : 1));
     });
   };
   if (aToi) parler("Écoute, puis répète après moi en chinois.", 'fr', () => { if (morceauxActif) setTimeout(suivant, 200); });
@@ -1215,7 +1221,7 @@ function choisirCar(c, sansVoix) {
   ecriture = HanziWriter.create(t, c, {
     width: taille, height: taille, padding: 14, showOutline: true, showCharacter: true,
     strokeColor: '#2C2A29', outlineColor: '#E6DFD3', drawingColor: '#C86D51', highlightColor: '#6B8E78',
-    drawingWidth: 22, strokeAnimationSpeed: etat.lent ? 0.6 : 1, delayBetweenStrokes: 350,
+    drawingWidth: etat.modeAide ? 30 : 22, strokeAnimationSpeed: etat.lent ? 0.6 : 1, delayBetweenStrokes: 350,
     charDataLoader: (ch, ok, err) => TRAITS[ch] ? ok(TRAITS[ch]) : err()
   });
   if (!sansVoix) jouer({ hanzi: c });
@@ -1231,7 +1237,7 @@ function aToiEcrire() {
   const c = carCourant;
   parler("À toi ! Trace les traits dans l'ordre.", 'fr');
   ecriture.quiz({
-    showHintAfterMisses: 2, highlightOnComplete: true,
+    showHintAfterMisses: etat.modeAide ? 1 : 2, leniency: etat.modeAide ? 1.6 : 1, highlightOnComplete: true,
     onComplete: r => {
       sonBravo();
       if (r.totalMistakes <= 2) gagnerBambou(document.getElementById('tableau'));
@@ -1440,7 +1446,7 @@ function choisirNiveau(type) {
 }
 const choisirNiveauEcoute = () => choisirNiveau('panda');
 function lancerJeu(type) {
-  jeu.type = type; jeu.score = 0; jeu.total = jeu.revueCibles ? jeu.revueCibles.length : type === 'cache' ? 6 : 8; jeu.bambousPartie = 0;
+  jeu.type = type; jeu.score = 0; jeu.total = jeu.revueCibles ? jeu.revueCibles.length : type === 'cache' ? (etat.modeAide ? 4 : 6) : (etat.modeAide ? 5 : 8); jeu.bambousPartie = 0;
   if (type === 'cache' && !L().poeme) return;
   aller('jeu');
   if (type === 'memory') return memory();
@@ -1497,7 +1503,7 @@ function question(premiere) {
     zone.innerHTML = `<div class="panda" id="panda">${dessin('🐼')}</div><div class="choix trois">${choix.map((m, i) => `<button class="carte-choix" data-i="${i}">${carte(m)}</button>`).join('')}</div>`;
   } else {
     const nb = jeu.niveau || 2, contenu = m => nb === 1 ? `<span class="emoji-bulle">${dessin(m.emoji || '❔')}</span><span class="hanzi">${m.hanzi}</span>` : nb === 2 ? `<span class="hanzi">${m.hanzi}</span>` : `<span class="emoji-bulle">${dessin(m.emoji || '❔')}</span>`;
-    zone.innerHTML = `<div class="ciel">${choix.map((m, i) => `<button class="bulle${nb === 1 ? ' double' : ''}" data-i="${i}" style="left:${4 + i * 24}%;animation-duration:${7 + Math.random() * 3}s;animation-delay:-${(Math.random() * 6).toFixed(1)}s">${contenu(m)}</button>`).join('')}</div>`;
+    zone.innerHTML = `<div class="ciel">${choix.map((m, i) => `<button class="bulle${nb === 1 ? ' double' : ''}" data-i="${i}" style="left:${4 + i * 24}%;animation-duration:${(7 + Math.random() * 3) * (etat.modeAide ? 1.6 : 1)}s;animation-delay:-${(Math.random() * 6).toFixed(1)}s">${contenu(m)}</button>`).join('')}</div>`;
   }
   zone.querySelectorAll('[data-i]').forEach(b => b.onclick = () => repondre(choix[+b.dataset.i], b));
   ajusterHanzi(zone);
@@ -1966,7 +1972,7 @@ function ecouteRepeteMots(mon) {
     jouerAvecFr(m, () => vivant() && setTimeout(() => vivant() && jouer(m, () => {
       if (!vivant()) return;
       at.classList.add('visible');
-      setTimeout(() => { at.classList.remove('visible'); i++; setTimeout(suivant, 300); }, etat.lent ? 2800 : 2200);
+      setTimeout(() => { at.classList.remove('visible'); i++; setTimeout(suivant, 300); }, (etat.lent ? 2800 : 2200) * (etat.modeAide ? 1.5 : 1));
     }), 300));
   };
   parler(ETAPES[1].voix, 'fr', () => setTimeout(suivant, 200));
@@ -1994,6 +2000,10 @@ document.querySelectorAll('.choix-consignes .petit-btn').forEach(b => b.onclick 
 majConsignes();
 const btnAide = document.getElementById('btn-aide');
 function majAide() { document.body.classList.toggle('cache-aide', !etat.aide); btnAide.classList.toggle('on', etat.aide); }
+const btnModeAide = document.getElementById('btn-mode-aide');
+function majModeAide() { document.body.classList.toggle('mode-aide', etat.modeAide); btnModeAide.classList.toggle('on', etat.modeAide); btnModeAide.textContent = etat.modeAide ? '🧩 Mode aide : activé' : '🧩 Mode aide : désactivé'; }
+btnModeAide.onclick = () => { etat.modeAide = !etat.modeAide; store.set('modeAide', etat.modeAide); majModeAide(); };
+majModeAide();
 btnAide.onclick = () => { etat.aide = !etat.aide; store.set('aide', etat.aide); majAide(); };
 document.getElementById('btn-reglages').onclick = () => document.getElementById('reglages').classList.toggle('visible');
 document.getElementById('choix-voix').onchange = e => { store.set('voix', e.target.value); chargerVoix(); };
@@ -2012,7 +2022,7 @@ document.getElementById('maj-appli').onclick = async () => {
 };
 // Nouvelle version en ligne ? On compare avec version.txt sur internet (sans internet : rien ne s'affiche).
 // ⚠️ À chaque envoi : mettre la même date ici, dans #version-appli et dans version.txt
-const VERSION_APPLI = '13/12, 6h30';
+const VERSION_APPLI = '13/12, 6h45';
 function verifierVersion() {
   if (!navigator.onLine) return;
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : null).then(t => {
