@@ -244,6 +244,7 @@ nav button.active{opacity:1;background:var(--bg)}
 .impression{display:none;position:fixed;inset:0;z-index:60;background:#e9e6df;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 0 30px}
 .impression.visible{display:block}
 .imp-barre{position:sticky;top:0;display:flex;justify-content:space-between;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:#e9e6df;z-index:2}
+.imp-barre .imp-retour{font-size:1.1rem;font-weight:700;padding:10px 16px}
 .imp-barre .imp-go{background:var(--sauge);color:#fff;border-color:var(--sauge);font-weight:700}
 .fiche{background:#fff;width:210mm;height:297mm;overflow:hidden;margin:10px auto;padding:13mm 14mm;box-sizing:border-box;color:#2C2A29;font-family:-apple-system,"Segoe UI",Roboto,"PingFang SC","Noto Sans SC",sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.15);transform-origin:top left}
 .fiche-tete{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid var(--terra);padding-bottom:6px}
@@ -343,7 +344,7 @@ nav button.active{opacity:1;background:var(--bg)}
   <p class="note">Texte plus grand et plus espacé, parties plus courtes (5 questions), bulles plus lentes, plus de temps pour répéter, tracé des caractères plus tolérant, moins d'animations.</p>
   <button id="maj-appli" class="petit-btn">🔄 Mettre à jour l'appli</button>
   <br><button class="petit-btn" style="margin-top:14px" onclick="ouvrirParents()">👪 Pour les parents</button>
-  <p class="note" id="version-appli">Version du 13/12, 6h45</p>
+  <p class="note" id="version-appli">Version du 13/12, 7h00</p>
   <div hidden><button id="test-voix"></button><select id="choix-voix"></select><button id="test-voix-fr"></button><select id="choix-voix-fr"></select></div>
 </div>
 
@@ -485,7 +486,7 @@ nav button.active{opacity:1;background:var(--bg)}
 </div>
 
 <div id="impression" class="impression">
-  <div class="imp-barre"><button class="petit-btn" onclick="fermerImpression()">✕ Fermer</button><button class="petit-btn imp-go" id="imp-go" onclick="imprimerFiches()">🖨️ Imprimer</button></div>
+  <div class="imp-barre"><button class="petit-btn imp-retour" onclick="fermerImpression()">⬅️ Retour à l'appli</button><button class="petit-btn imp-go" id="imp-go" onclick="imprimerFiches()">🖨️ Imprimer</button></div>
   <div id="imp-fiches"></div>
 </div>
 <nav>
@@ -1754,6 +1755,7 @@ function ouvrirImpression() {
   document.getElementById('imp-fiches').innerHTML = pages.map((f, k) => `<div class="fiche">${f(k + 1, pages.length)}${piedFiche}</div>`).join('');
   const im = document.getElementById('impression'); im.classList.add('visible'); im.scrollTop = 0;
   ajusterFiches(); preparerPdf();
+  if (!(history.state && history.state.imp)) history.pushState({ imp: 1 }, '');
 }
 // Sur un téléphone, la fiche A4 est réduite pour tenir dans l'écran (l'impression reste en A4)
 function ajusterFiches() {
@@ -1795,10 +1797,16 @@ async function imprimerFiches() {
   try {
     if (navigator.canShare && navigator.canShare({ files: [pdfFiches] })) { await navigator.share({ files: [pdfFiches], title: pdfFiches.name }); return; }
   } catch (e) { if (e && e.name === 'AbortError') return; }
-  // secours : on ouvre le PDF, puis bouton Partager ⬆️ > Imprimer
-  const url = URL.createObjectURL(pdfFiches); const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.download = pdfFiches.name; document.body.appendChild(a); a.click(); a.remove();
+  // secours : impression directe (on n'ouvre plus le PDF dans un autre onglet, on s'y perdait)
+  window.print();
 }
-function fermerImpression() { document.getElementById('impression').classList.remove('visible'); }
+function fermerImpression(depuisRetour) {
+  const im = document.getElementById('impression'); if (!im.classList.contains('visible')) return;
+  im.classList.remove('visible');
+  if (!depuisRetour && history.state && history.state.imp) history.back();
+}
+// Le geste « retour » du téléphone ferme les fiches au lieu de quitter l'appli
+window.addEventListener('popstate', () => fermerImpression(true));
 window.addEventListener('beforeprint', () => document.querySelectorAll('.fiche').forEach(f => { f.dataset.t = f.style.transform; f.style.transform = ''; }));
 window.addEventListener('afterprint', ajusterFiches);
 
@@ -1911,7 +1919,13 @@ function motParHanzi(h) {
   if (!tousMots) { tousMots = {}; LECONS.forEach(l => l.mots.forEach(m => tousMots[m.hanzi] = tousMots[m.hanzi] || m)); VOCAB.forEach(v => v.forEach(m => tousMots[m.hanzi] = tousMots[m.hanzi] || m)); }
   return tousMots[h];
 }
-const motsARevoir = () => Object.entries(revue).filter(([, r]) => r.d <= aujourdhui()).sort((a, b) => a[1].d - b[1].d || a[1].b - b[1].b)
+function motsARevoir() {
+  const dus = motsDus(); if (dus.length) return dus;
+  // Rien de prévu aujourd'hui : on revoit quelques mots de la leçon d'avant (ou de la révision en cours)
+  const l = L(), avant = l.revision ? l : etat.lecon > 0 ? LECONS[etat.lecon - 1] : null;
+  return avant ? melanger(avant.mots).slice(0, 6) : [];
+}
+const motsDus = () => Object.entries(revue).filter(([, r]) => r.d <= aujourdhui()).sort((a, b) => a[1].d - b[1].d || a[1].b - b[1].b)
   .map(([h]) => motParHanzi(h)).filter(Boolean).slice(0, 8);
 function journee() { const j = store.get('jourFait', {}); return j.n === aujourdhui() ? j : { n: aujourdhui(), faits: [] }; }
 function marquerEtape(id) { const j = journee(); if (!j.faits.includes(id)) j.faits.push(id); store.set('jourFait', j); }
@@ -1929,10 +1943,11 @@ const RIEN_A_REVOIR = "Rien à réviser aujourd'hui. On passe à la suite !";
 function rendreJour() {
   const l = L(), j = journee(), aRevoir = motsARevoir();
   document.getElementById('jour-lecon').textContent = l.nom ? `🔁 ${l.titre}` : `Leçon ${etat.lecon + 1} · ${l.titre}`;
+  if (!aRevoir.length && !j.faits.includes('revue')) { marquerEtape('revue'); j.faits.push('revue'); }
   const prochaine = ETAPES.find(e => !j.faits.includes(e.id));
-  const sous = { revue: aRevoir.length ? `${aRevoir.length} mot${aRevoir.length > 1 ? 's' : ''} à revoir` : 'rien à revoir aujourd\'hui', mots: `${l.mots.length} caractères`, comptine: l.poeme ? l.poeme.titre.replace(/^📜\s*/, '') : '', panda: 'niveau 1', defi: 'apprendre 3 mots à quelqu\'un' };
+  const sous = { revue: motsDus().length ? `${aRevoir.length} mot${aRevoir.length > 1 ? 's' : ''} des jours d'avant` : aRevoir.length ? 'des mots de la leçon d\'avant' : 'pas encore de mots à revoir', mots: `${l.mots.length} caractères`, comptine: l.poeme ? l.poeme.titre.replace(/^📜\s*/, '') : '', panda: 'niveau 1', defi: 'apprendre 3 mots à quelqu\'un' };
   document.getElementById('jour-zone').innerHTML = `<div class="barre"><button class="gros-btn" onclick="direJour()">🔊<small>Écouter</small></button></div>
-    <div class="jour-etapes">${ETAPES.map((e, k) => `<button class="etape${j.faits.includes(e.id) ? ' faite' : ''}${prochaine === e ? ' suivante' : ''}" onclick="lancerEtape('${e.id}')"><span class="ic">${e.ic}</span><span><b>${k + 1}. ${e.titre}</b><small>${sous[e.id]}</small></span><span class="ok">${j.faits.includes(e.id) ? '✅' : ''}</span></button>`).join('')}</div>
+    <div class="jour-etapes">${ETAPES.filter(e => e.id !== 'revue' || aRevoir.length).map((e, k) => `<button class="etape${j.faits.includes(e.id) ? ' faite' : ''}${prochaine === e ? ' suivante' : ''}" onclick="lancerEtape('${e.id}')"><span class="ic">${e.ic}</span><span><b>${k + 1}. ${e.titre}</b><small>${sous[e.id]}</small></span><span class="ok">${j.faits.includes(e.id) ? '✅' : ''}</span></button>`).join('')}</div>
     ${prochaine ? '' : `<div class="jour-carte jour-fini">🎉 <b>Leçon du jour terminée !</b><br>À demain pour la suite.</div>`}`;
 }
 function direJour() {
@@ -1944,7 +1959,7 @@ function lancerEtape(id) {
   stopTout(); const e = ETAPES.find(x => x.id === id), mon = ++jourJeton;
   if (id === 'revue') {
     const aRevoir = motsARevoir();
-    if (!aRevoir.length) { marquerEtape('revue'); rendreJour(); return parler(RIEN_A_REVOIR, 'fr'); }
+    if (!aRevoir.length) { marquerEtape('revue'); rendreJour(); return direJour(); }
     jeu.niveau = 1; jeu.revueCibles = melanger(aRevoir); jeu.parcours = 'revue';
     return parler(e.voix, 'fr', () => lancerJeu('panda'));
   }
@@ -2022,7 +2037,7 @@ document.getElementById('maj-appli').onclick = async () => {
 };
 // Nouvelle version en ligne ? On compare avec version.txt sur internet (sans internet : rien ne s'affiche).
 // ⚠️ À chaque envoi : mettre la même date ici, dans #version-appli et dans version.txt
-const VERSION_APPLI = '13/12, 6h45';
+const VERSION_APPLI = '13/12, 7h00';
 function verifierVersion() {
   if (!navigator.onLine) return;
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : null).then(t => {
