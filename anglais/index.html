@@ -9,6 +9,7 @@
 <link rel="apple-touch-icon" href="icone-192.png">
 <meta name="theme-color" content="#FAF7F0">
 <title>Petit Ours Anglais</title>
+<script src="langues/langues.js"></script>
 <style>
 :root{--bg:#FBF6EC;--carte:#FFFDF8;--texte:#2C2A29;--doux:#8A857F;--terra:#C7821F;--sauge:#3F6FA8;--bord:#E9DFCC;--ok:#DDE7F3;--rouge:#C0392B;--rouge-fond:#F6D5CC}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -188,7 +189,7 @@ body.cache-aide .pinyin,body.cache-aide .fr{display:none}
 .page-a4 .corps{flex:1;display:flex;flex-direction:column}
 .page-a4 .pied{text-align:center;font-size:5.5mm;font-weight:700;color:#3F6FA8;border-top:.5mm dashed #3F6FA8;padding-top:3mm}
 .page-a4 .dessin{height:1em}
-.ecrit{font-family:"Chalkboard SE","Comic Sans MS","Comic Neue",cursive}
+.ecrit,.ecrit-trad{font-family:"Chalkboard SE","Comic Sans MS","Comic Neue",cursive}
 /* relier */
 .relier{flex:1;display:flex;justify-content:space-between;align-items:stretch;padding:0 8mm}
 .relier .col{display:flex;flex-direction:column;justify-content:space-around}
@@ -368,6 +369,12 @@ nav button.active{opacity:1;background:var(--bg)}
 .choix-parents{font-size:1.05rem;padding:8px 10px;border-radius:12px;border:1.5px solid var(--bord);background:var(--carte);color:var(--texte);margin:6px 0}
 .barre-fiches .petit-btn{font-size:.85rem !important;padding:8px 8px !important}
 .fermer-fiches-gros{font-size:1.05rem !important;font-weight:700;background:var(--carte) !important;color:var(--texte) !important;border:2px solid var(--sauge) !important}
+.langues-page{position:fixed;inset:0;background:var(--bg);z-index:60;overflow-y:auto;display:none;padding:22px 18px;text-align:center}
+.langues-page.visible{display:block}
+.langues-liste{display:grid;gap:10px;max-width:360px;margin:0 auto}
+.langues-liste button{display:flex;align-items:center;gap:14px;font-size:1.25rem;padding:12px 16px;border-radius:16px;border:2px solid var(--bord);background:var(--carte);color:var(--texte)}
+.langues-liste button.on{border-color:var(--sauge);background:var(--ok)}
+.langues-liste .drap{font-size:1.9rem}
 /* Mode aide (TDAH, dys) : texte plus grand et plus espacé, pas d'animations qui clignotent ou qui sautent */
 body.mode-aide .fr,body.mode-aide small,body.mode-aide .note,body.mode-aide p,body.mode-aide .etape b,body.mode-aide .jour-fini{letter-spacing:.04em;word-spacing:.12em;line-height:1.6}
 body.mode-aide .fr{font-size:1.12em}
@@ -417,7 +424,7 @@ body.mode-aide .btn-revise.brille,body.mode-aide .a-toi,body.mode-aide .indice,b
 </section>
 
 <section id="poeme" class="section">
-  <h2 id="titre-poeme"></h2>
+  <h2 id="titre-poeme" translate="no"></h2>
   <!-- 3 niveaux, comme les jeux : on n'en voit qu'un à la fois, l'appli se souvient du dernier choisi -->
   <div class="niveaux-chanson">
     <button class="niv-ch" data-n="1"><span>🌱</span><b>Niveau 1</b><small>petits morceaux</small></button>
@@ -489,6 +496,9 @@ body.mode-aide .btn-revise.brille,body.mode-aide .a-toi,body.mode-aide .indice,b
     <div class="parents" id="parents"><div id="contenu-parents"></div></div>
     <div class="suivi" id="reglages">
       <h4>⚙️ Réglages</h4>
+      <b>🌍 Langue des parents</b>
+      <div><select id="choix-parents" class="choix-parents" translate="no"></select></div>
+      <p class="note">Les explications, les consignes, les traductions et la voix passent dans cette langue. L'enfant apprend toujours l'anglais.</p>
       <b>Consignes des jeux</b>
       <div class="choix-consignes"><button class="petit-btn" data-c="fr">🇫🇷 en français</button><button class="petit-btn" data-c="en">🇬🇧 en anglais</button><button class="petit-btn" data-c="zh">🇨🇳 en chinois</button></div>
       <br><b>Traduction des mots</b>
@@ -502,7 +512,7 @@ body.mode-aide .btn-revise.brille,body.mode-aide .a-toi,body.mode-aide .indice,b
       <p class="note" id="maj-info"></p>
       <div class="zone-raz"><button id="raz-recompenses" class="petit-btn" onclick="remettreAZero()">🧹 Remettre les récompenses à zéro</button>
       <p class="note" id="raz-info"></p></div>
-      <p class="note" id="version-appli">Version du 13/12, 12h</p>
+      <p class="note" id="version-appli">Version du 13/12, 15h</p>
     </div>
   </div>
 </section>
@@ -511,7 +521,7 @@ body.mode-aide .btn-revise.brille,body.mode-aide .a-toi,body.mode-aide .indice,b
 
 <div id="recompense" class="recompense">
   <div class="sticker" id="sticker"></div>
-  <div class="bravo">Well done!</div>
+  <div class="bravo" translate="no">Well done!</div>
   <div id="bilan" class="bilan"></div>
   <div class="barre">
     <button class="gros-btn" onclick="rejouer()">🔁</button>
@@ -534,6 +544,11 @@ body.mode-aide .btn-revise.brille,body.mode-aide .a-toi,body.mode-aide .indice,b
   <details class="sources"><summary>📚 Les sources</summary><a href="https://www.who.int/fr/news/item/24-04-2019-to-grow-up-healthy-children-need-to-sit-less-and-play-more" target="_blank" rel="noopener">OMS 2019</a> · <a href="https://solidarites.gouv.fr/enfants-et-ecrans-des-risques-sanitaires-reels-un-accompagnement-necessaire" target="_blank" rel="noopener">Ministère de la Santé</a> · <a href="https://www.vidal.fr/actualites/31867-enfants-des-experts-demandent-a-proscrire-les-ecrans-tres-nefastes-avant-six-ans.html" target="_blank" rel="noopener">Pédiatres, 2025</a></details>
 </div></div>
 
+<!-- Premier lancement : la langue des parents, chaque langue écrite dans sa propre langue -->
+<div id="langues-page" class="langues-page" role="dialog" aria-label="Langue des parents">
+  <div style="font-size:3rem;margin:10px 0 18px">🌍</div>
+  <div class="langues-liste" id="langues-liste" translate="no"></div>
+</div>
 <div id="maj-banniere" class="maj-banniere"><span>🎉 Une nouvelle version de l'appli est prête</span><button class="petit-btn" onclick="activerNouvelle()">🔄 Mettre à jour maintenant</button></div>
 <div id="pause" class="pause">
   <div class="ours" id="pause-ours"></div>
@@ -689,9 +704,60 @@ const CONSIGNES_ZH = {
   "Cette appli. Pas de publicité, pas de vidéo. L'enfant écoute, répète et écrit.": "这个应用：没有广告，没有视频。孩子听一听、说一说、写一写。",
   "Nos conseils. 10 à 15 minutes par jour, avec vous. Jamais pendant les repas, ni avant le coucher.": "我们的建议：每天10到15分钟，有您陪伴。吃饭时和睡觉前都不要看。"
 };
+// ---------- Langue des parents (voir langues/langues.js) ----------
+// Seul ce qui est en français change : consignes, traductions des mots et des chansons, pages parents, fiches, et la voix.
+const LP = LANGUE_PARENTS, INFO_LP = LANGUES[LP];
+// Phrases avec des nombres ou des textes : « Leçon {n} », « encore {n} pour devenir « {x} » »…
+const MOTIFS = Object.keys(TRADUCTIONS).filter(k => k.includes('{')).map(k => {
+  const ordre = []; const re = new RegExp('^' + k.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{([nx])\}/g, (m, t) => { ordre.push(t); return t === 'n' ? '(\\d+)' : '(.+?)'; }) + '$');
+  return { re, ordre, v: TRADUCTIONS[k] };
+});
+function trMorceau(t) {
+  if (TRADUCTIONS[t] != null) return TRADUCTIONS[t];
+  for (const m of MOTIFS) { const r = m.re.exec(t); if (r) { let i = 0; return m.v.replace(/\{[nx]\}/g, () => { i++; return m.ordre[i - 1] === 'x' ? tr(r[i]) : r[i]; }); } }
+  return null;
+}
+function tr(s) {
+  if (LP === 'fr' || !s) return s;
+  const k = s.trim(); if (!k) return s;
+  const d = trMorceau(k); if (d != null) return s.replace(k, d);
+  if (k.includes(' · ')) return s.replace(k, k.split(' · ').map(tr).join(' · '));
+  // Sinon on traduit morceau par morceau (nombres, ponctuation et emoji gardés)
+  return s.split(/(\d+|[()+:!?«»"“”\/=]|\p{Extended_Pictographic}️?)/u)
+    .map(p => { const t = p.trim(); const d = t && trMorceau(t); return d != null && d !== false ? p.replace(t, d) : p; }).join('');
+}
+// Ce qui est en anglais (le contenu appris) n'est jamais traduit
+const PAS_TRADUIRE = '[translate="no"], .hanzi, .lettre-geante, .mot-ecrit, .ecrit, .trou, #choix-car, script, style';
+function traduireNoeud(n) {
+  if (n.nodeType === 3) {
+    const v = n.nodeValue; if (!/[A-Za-zÀ-ÿ\u{1F1EB}]/u.test(v)) return;
+    if (n.parentElement && n.parentElement.closest(PAS_TRADUIRE)) return;
+    const t = tr(v).replaceAll('🇫🇷', INFO_LP.drapeau);
+    if (t !== v) { n.nodeValue = t; if (INFO_LP.rtl && n.parentElement) n.parentElement.dir = 'auto'; }
+  } else if (n.nodeType === 1) {
+    if (n.matches(PAS_TRADUIRE)) return;
+    ['aria-label', 'title', 'placeholder'].forEach(a => { const v = n.getAttribute(a); if (v) { const t = tr(v); if (t !== v) n.setAttribute(a, t); } });
+    n.childNodes.forEach(traduireNoeud);
+  }
+}
+if (LP !== 'fr') {
+  document.documentElement.lang = LP;
+  SONS_LANGUE.forEach(k => SONS.add(k));
+  traduireNoeud(document.body);
+  new MutationObserver(ms => ms.forEach(m => m.type === 'characterData' ? traduireNoeud(m.target) : m.addedNodes.forEach(traduireNoeud)))
+    .observe(document.body, { childList: true, subtree: true, characterData: true });
+  // Sons de la langue gardés sur le téléphone (cache à part, jamais effacé par « Mettre à jour »), pour marcher sans internet
+  if ('caches' in window && navigator.onLine) setTimeout(() => caches.open('anglais-langue-' + LP).then(async c => {
+    for (const k of SONS_LANGUE) { const f = 'sons/' + k + '.mp3'; if (!(await c.match(f))) try { await c.add(f); } catch (e) {} }
+  }), 4000);
+}
+function ouvrirLangues() { document.getElementById('langues-page').classList.add('visible'); }
+// Changer de langue recharge l'appli
+function choisirLangue(k) { const avant = store.get('parents', null); store.set('parents', k); if (k !== LP || avant === null) location.reload(); }
 function parler(texte, lang = 'en', fin) {
   if (lang === 'fr' && etat.consignes === 'en' && CONSIGNES_EN[texte]) { texte = CONSIGNES_EN[texte]; lang = 'en'; }
   else if (lang === 'fr' && etat.consignes === 'zh' && CONSIGNES_ZH[texte]) { texte = CONSIGNES_ZH[texte]; lang = 'zh'; }
+  else if (lang === 'fr' && LP !== 'fr') { texte = tr(texte); lang = LP; }
   const cle = cleSon(texte, lang);
   if (SONS.has(cle)) { jouerFichier('sons/' + cle + '.mp3?v=' + VERSION_SONS, vitesse(lang), fin); return; }
   console.warn('Son manquant :', lang, texte);
@@ -1017,9 +1083,9 @@ function pageA4(consigne, corps) {
     <div class="corps">${corps}</div>
     <div class="pied">⭐ Bravo, tu as bien travaillé ! ⭐</div></div></div>`;
 }
-function ficheRelier(gauche, droite) {
+function ficheRelier(gauche, droite, droiteTraduite) {
   return `<div class="relier"><div class="col gauche">${gauche.map(x => `<div class="item">${x}<span class="point"></span></div>`).join('')}</div>
-    <div class="col droite">${droite.map(x => `<div class="item motr"><span class="point"></span><span class="ecrit">${x}</span></div>`).join('')}</div></div>`;
+    <div class="col droite">${droite.map(x => `<div class="item motr"><span class="point"></span><span class="${droiteTraduite ? 'ecrit-trad' : 'ecrit'}">${x}</span></div>`).join('')}</div></div>`;
 }
 function ouvrirFiches() {
   stopTout();
@@ -1043,7 +1109,7 @@ function ouvrirFiches() {
   }).join('')}</div>`);
   // Page 4 : relie le mot anglais à sa traduction (langue choisie dans ⚙️)
   const m4 = motsFiches(5);
-  const p4 = pageA4(`🔗 Relie le mot anglais à sa traduction en ${nomTrad}.`, ficheRelier(m4.map(m => `<span class="ecrit">${m.en}</span>`), melanger(m4).map(m => trad(m))));
+  const p4 = pageA4(`🔗 Relie le mot anglais à sa traduction en ${nomTrad}.`, ficheRelier(m4.map(m => `<span class="ecrit">${m.en}</span>`), melanger(m4).map(m => trad(m)), true));
   // Page 5 : la comptine à trous, puis « Dessine la comptine »
   const lignes = L().poeme ? L().poeme.lignes.slice(0, 6) : [];
   const trou = t => {
@@ -1206,7 +1272,7 @@ function rendreEcrire() {
 }
 function afficherLettre() {
   const it = itemEcrire, c = it.lettres[posLettre];
-  document.getElementById('info-car').innerHTML = `<div class="mot-ecrit">${it.lettres.map((x, k) => `<span class="${k === posLettre ? 'cur' : k < posLettre ? 'ok' : ''}">${x}</span>`).join(it.mot.lettre ? ' ' : '')}</div><span class="fr">${it.mot.lettre ? it.mot.en + ' · ' : ''}${trad(it.mot)}</span>`;
+  document.getElementById('info-car').innerHTML = `<div class="mot-ecrit">${it.lettres.map((x, k) => `<span class="${k === posLettre ? 'cur' : k < posLettre ? 'ok' : ''}">${x}</span>`).join(it.mot.lettre ? ' ' : '')}</div>${it.mot.lettre ? `<span class="fr" translate="no">${it.mot.en} · </span>` : ''}<span class="fr">${trad(it.mot)}</span>`;
   const t = document.getElementById('tableau'), taille = Math.min(240, window.innerWidth - 90);
   t.style.width = taille + 'px'; t.style.height = Math.round(taille * 1.25) + 'px';
   if (trace) trace.arreterAnimation();
@@ -1994,7 +2060,15 @@ function debloquer() {
   ouvrirEcrans(); // l'adulte choisit un nouveau temps
 }
 // La page sur les écrans s'ouvre une seule fois, au premier lancement ; ensuite, depuis l'Espace parents
-if (!store.get('ecransVus', false)) ouvrirEcrans();
+(function () {
+  const s = document.getElementById('choix-parents');
+  s.innerHTML = Object.entries(LANGUES).map(([k, l]) => `<option value="${k}" ${k === LP ? 'selected' : ''}>${l.drapeau} ${l.nom}</option>`).join('');
+  s.onchange = () => { store.set('parents', s.value); location.reload(); };
+  document.getElementById('langues-liste').innerHTML = Object.entries(LANGUES).map(([k, l]) => `<button class="${k === LP ? 'on' : ''}" onclick="choisirLangue('${k}')"><span class="drap">${l.drapeau}</span><span>${l.nom}</span></button>`).join('');
+})();
+// Premier lancement : d'abord la langue des parents, puis la page sur les écrans (une seule fois) ; ensuite, depuis l'Espace parents
+if (store.get('parents', null) === null) ouvrirLangues();
+else if (!store.get('ecransVus', false)) ouvrirEcrans();
 // « Mettre à jour » : ne touche qu'à l'appli d'anglais (jamais à celle de chinois)
 // Les sons déjà gardés ne sont pas effacés : seule la nouveauté est téléchargée (sinon GitHub bloque : « Rate limit exceeded »).
 let enregistrement = null, rechargeDemandee = false;
@@ -2007,7 +2081,7 @@ function activerNouvelle() {
 // version.txt (en ligne) contient la même date que « Version du … » dans ⚙️ : si elle est différente, une nouvelle version est prête.
 function verifierVersion() {
   if (!navigator.onLine) return;
-  const ici = document.getElementById('version-appli').textContent.replace('Version du', '').trim();
+  const m = document.getElementById('version-appli').textContent.match(/\d+\/\d+(, \d+h\d*)?/), ici = m ? m[0] : ''; // (le texte peut être traduit)
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
     t = (t || '').trim(); if (t && t !== ici) montrerBanniere();
   }).catch(() => {});
