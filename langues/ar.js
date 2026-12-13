@@ -1,5 +1,16 @@
 // Traductions pour les parents (ar), clé = texte français exact
 TRADUCTIONS = {
+"Autocollants et diplômes à imprimer": "ملصقات وشهادات للطباعة",
+"Les nouveaux autocollants gagnés depuis la dernière impression (ou tous, s'il n'y en a pas de nouveaux), et un diplôme pour chaque badge.": "الملصقات الجديدة منذ آخر طباعة (أو كلها إن لم يكن هناك جديد)، وشهادة لكل شارة.",
+"Mes autocollants": "ملصقاتي",
+"Découpe les ronds en suivant les pointillés, ou imprime sur du papier autocollant.": "قصّ الدوائر على طول الخط المنقّط، أو اطبع على ورق لاصق.",
+"Pas encore d'autocollant : joue pour en gagner !": "لا توجد ملصقات بعد: العب لتربح!",
+"Diplôme": "شهادة",
+"Bravo": "أحسنت",
+"Badge de bronze": "شارة برونزية",
+"Badge d'argent": "شارة فضية",
+"Badge d'or": "شارة ذهبية",
+"Date": "التاريخ",
 "Choisis ce que tu veux faire.": "اختر ما تريد أن تفعله.",
 "environ {n} min": "حوالي {n} د",
 "{n} à {n} min": "من {n} إلى {n} د",

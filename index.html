@@ -347,6 +347,13 @@ nav button.active{opacity:1;background:var(--bg)}
 }
 /* Espace parents, accueil simple (13/12) */
 .vitesses{display:flex;gap:8px;justify-content:center}
+.rec-titre{font-size:26pt;font-weight:700;text-align:center;margin:4mm 0 2mm}.rec-titre img{width:14mm;vertical-align:middle}
+.planche{display:grid;grid-template-columns:repeat(3,1fr);gap:8mm;margin-top:8mm;justify-items:center}
+.rond-auto{width:52mm;height:52mm;border:1.5px dashed #999;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30mm}
+.rond-auto img{width:36mm;height:36mm}
+.diplome{height:100%;display:flex}.dip-cadre{flex:1;border:6px double var(--terra);border-radius:10mm;text-align:center;padding:14mm 10mm;display:flex;flex-direction:column;align-items:center;justify-content:space-around}
+.dip-titre{font-size:44pt;font-weight:800;color:var(--terra);letter-spacing:.06em}.dip-panda img{width:45mm;height:45mm}.dip-med{font-size:60pt;line-height:1}.dip-med img{width:40mm;height:40mm}
+.dip-texte{font-size:20pt;font-weight:600}.dip-lecon{font-size:18pt}.dip-sens{font-size:15pt;color:#6B8E78}.dip-date{font-size:13pt;color:#8A857F}.dip-bravo{font-size:34pt;color:var(--terra)}
 #jour-lecon{display:none}
 .btn-revise{display:flex;align-items:center;gap:16px;width:100%;background:#FFF4E6;border:3px solid var(--terra);border-radius:28px;padding:20px 18px;margin:6px 0 10px;font:inherit;color:var(--texte);text-align:left;cursor:pointer}
 .btn-revise .ic{font-size:3.4rem}
@@ -526,6 +533,8 @@ nav button.active{opacity:1;background:var(--bg)}
   <div hidden><button id="test-voix"></button><select id="choix-voix"></select><button id="test-voix-fr"></button><select id="choix-voix-fr"></select></div>
       <br><div class="choix-consignes"><button class="petit-btn" id="btn-aide">👁️ Pinyin et traduction</button></div>
       <br><button class="petit-btn" onclick="ouvrirImpression()">🖨️ Fiches à imprimer</button>
+      <br><br><button class="petit-btn" onclick="imprimerRecompenses()">🖨️ Autocollants et diplômes à imprimer</button>
+      <p class="note">Les nouveaux autocollants gagnés depuis la dernière impression (ou tous, s'il n'y en a pas de nouveaux), et un diplôme pour chaque badge.</p>
       <br><br><button id="maj-appli" class="petit-btn">🔄 Mettre à jour l'appli</button>
       <p class="note" id="maj-info"></p>
       <div class="zone-raz"><button id="raz-recompenses" class="petit-btn" onclick="remettreAZero()">🧹 Remettre les récompenses à zéro</button>
@@ -1085,7 +1094,7 @@ function noterRate(m, rate) {
   store.set('rates', rates);
 }
 // Dessins 3D (Fluent Emoji de Microsoft, licence MIT) : images/<code>.webp, sinon l'emoji du téléphone
-const IMAGES = new Set(['1f305', '1f308', '1f309', '1f30a', '1f310', '1f319', '1f31e', '1f324', '1f327', '1f329', '1f32c', '1f331', '1f333', '1f335', '1f337', '1f338', '1f339', '1f33c', '1f33e', '1f33f', '1f342', '1f343', '1f347', '1f34e', '1f351', '1f352', '1f35a', '1f35c', '1f37c', '1f37d', '1f388', '1f38b', '1f392', '1f393', '1f3a7', '1f3a8', '1f3af', '1f3b6', '1f3c3', '1f3e0', '1f3e1', '1f3e2', '1f3eb', '1f3ee', '1f3fa', '1f40c', '1f411', '1f418', '1f419', '1f41b', '1f41e', '1f41f', '1f422', '1f423', '1f426', '1f427', '1f428', '1f42d', '1f42e', '1f42f', '1f430', '1f431', '1f432', '1f433', '1f434', '1f438', '1f43c', '1f43e', '1f440', '1f441', '1f442', '1f444', '1f445', '1f44d', '1f466', '1f467', '1f468', '1f469', '1f469-200d-1f9b0', '1f474', '1f475', '1f476', '1f487', '1f490', '1f4a1', '1f4a6', '1f4a7', '1f4aa', '1f4ac', '1f4cd', '1f4cf', '1f4d2', '1f4d6', '1f4da', '1f4dc', '1f4e5', '1f4e6', '1f501', '1f504', '1f50d', '1f513', '1f517', '1f51f', '1f522', '1f525', '1f526', '1f52a', '1f52d', '1f534', '1f56f', '1f58a', '1f5bc', '1f5e3', '1f604', '1f606', '1f60a', '1f60b', '1f622', '1f632', '1f634', '1f642', '1f648', '1f64b', '1f64c', '1f69c', '1f6aa', '1f6ab', '1f6b0', '1f6b6', '1f6b8', '1f6e1', '1f6eb', '1f6ec', '1f7e1', '1f7e2', '1f7eb', '1f90f', '1f912', '1f917', '1f91a', '1f91d', '1f932', '1f95f', '1f981', '1f984', '1f989', '1f98a', '1f98b', '1f9cd', '1f9d1', '1f9d1-200d-1f393', '1f9d2', '1f9d4', '1f9e0', '1f9f4', '1f9fc', '1fa91', '1fa9e', '1faa8', '1fab5', '1fabf', '1fac2', '1faf4', '1faf5', '23ee', '23f0', '23f3', '2600', '2601', '26a1', '26aa', '26ab', '26f0', '2702', '2705', '270b', '270c', '270f', '2728', '2744', '2753', '2754', '2764', '2795', '27a1', '2b05', '2b06', '2b07', '2b50', '31-20e3', '32-20e3', '33-20e3', '34-20e3', '35-20e3', '36-20e3', '37-20e3', '38-20e3', '39-20e3']);
+const IMAGES = new Set(['1f947', '1f948', '1f949', '1f305', '1f308', '1f309', '1f30a', '1f310', '1f319', '1f31e', '1f324', '1f327', '1f329', '1f32c', '1f331', '1f333', '1f335', '1f337', '1f338', '1f339', '1f33c', '1f33e', '1f33f', '1f342', '1f343', '1f347', '1f34e', '1f351', '1f352', '1f35a', '1f35c', '1f37c', '1f37d', '1f388', '1f38b', '1f392', '1f393', '1f3a7', '1f3a8', '1f3af', '1f3b6', '1f3c3', '1f3e0', '1f3e1', '1f3e2', '1f3eb', '1f3ee', '1f3fa', '1f40c', '1f411', '1f418', '1f419', '1f41b', '1f41e', '1f41f', '1f422', '1f423', '1f426', '1f427', '1f428', '1f42d', '1f42e', '1f42f', '1f430', '1f431', '1f432', '1f433', '1f434', '1f438', '1f43c', '1f43e', '1f440', '1f441', '1f442', '1f444', '1f445', '1f44d', '1f466', '1f467', '1f468', '1f469', '1f469-200d-1f9b0', '1f474', '1f475', '1f476', '1f487', '1f490', '1f4a1', '1f4a6', '1f4a7', '1f4aa', '1f4ac', '1f4cd', '1f4cf', '1f4d2', '1f4d6', '1f4da', '1f4dc', '1f4e5', '1f4e6', '1f501', '1f504', '1f50d', '1f513', '1f517', '1f51f', '1f522', '1f525', '1f526', '1f52a', '1f52d', '1f534', '1f56f', '1f58a', '1f5bc', '1f5e3', '1f604', '1f606', '1f60a', '1f60b', '1f622', '1f632', '1f634', '1f642', '1f648', '1f64b', '1f64c', '1f69c', '1f6aa', '1f6ab', '1f6b0', '1f6b6', '1f6b8', '1f6e1', '1f6eb', '1f6ec', '1f7e1', '1f7e2', '1f7eb', '1f90f', '1f912', '1f917', '1f91a', '1f91d', '1f932', '1f95f', '1f981', '1f984', '1f989', '1f98a', '1f98b', '1f9cd', '1f9d1', '1f9d1-200d-1f393', '1f9d2', '1f9d4', '1f9e0', '1f9f4', '1f9fc', '1fa91', '1fa9e', '1faa8', '1fab5', '1fabf', '1fac2', '1faf4', '1faf5', '23ee', '23f0', '23f3', '2600', '2601', '26a1', '26aa', '26ab', '26f0', '2702', '2705', '270b', '270c', '270f', '2728', '2744', '2753', '2754', '2764', '2795', '27a1', '2b05', '2b06', '2b07', '2b50', '31-20e3', '32-20e3', '33-20e3', '34-20e3', '35-20e3', '36-20e3', '37-20e3', '38-20e3', '39-20e3']);
 const segEmoji = typeof Intl !== 'undefined' && Intl.Segmenter ? new Intl.Segmenter() : null;
 const codeEmoji = g => [...g].map(c => c.codePointAt(0)).filter(c => c !== 0xfe0f).map(c => c.toString(16)).join('-');
 function dessin(txt) {
@@ -2011,10 +2020,33 @@ function contour(src) {
 async function mettreContours() {
   await Promise.all([...document.querySelectorAll('#imp-fiches img[data-contour]')].map(async i => { i.src = await contour(i.getAttribute('src')); }));
 }
-async function ouvrirImpression() {
+// Autocollants et diplômes à imprimer (planche à découper ou papier autocollant A4)
+let nomImpression = null;
+function pagesRecompenses() {
+  const pages = [], nouveaux = etat.album.slice(store.get('albumImprime', 0)), liste = nouveaux.length ? nouveaux : etat.album;
+  for (let k = 0; k < Math.max(1, liste.length); k += 12) {
+    const lot = liste.slice(k, k + 12);
+    pages.push(() => `<div class="rec-titre">${dessin('🐼')} Mes autocollants</div><p class="ex-consigne">Découpe les ronds en suivant les pointillés, ou imprime sur du papier autocollant.</p>
+      <div class="planche">${lot.length ? lot.map(s => `<div class="rond-auto">${dessin(s)}</div>`).join('') : '<p class="ex-consigne">Pas encore d\'autocollant : joue pour en gagner !</p>'}</div>`);
+  }
+  LECONS.forEach((l, i) => {
+    const n = etat.badges[String(i)] || 0; if (!n) return;
+    const sens = ['', 'Je reconnais les mots', 'Je reconnais les caractères seuls', 'Je sais aussi la comptine et écrire'][n];
+    pages.push(() => `<div class="diplome"><div class="dip-cadre">
+      <div class="dip-titre">Diplôme</div><div class="dip-panda">${dessin('🐼')}</div>
+      <div class="dip-med">${dessin(MEDAILLES[n])}</div>
+      <p class="dip-texte">Bravo <span>____________________</span> !</p>
+      <p class="dip-texte">Badge ${['', 'de bronze', "d'argent", "d'or"][n]} · ${l.nom || 'Leçon ' + (i + 1)}</p>
+      <p class="dip-lecon">${l.titre}</p><p class="dip-sens">${sens}</p>
+      <p class="dip-date">Date : ____________</p><div class="dip-bravo">很棒！</div></div></div>`);
+  });
+  return pages;
+}
+function imprimerRecompenses() { store.set('albumImprime', etat.album.length); ouvrirImpression(pagesRecompenses(), 'Petit-Panda-autocollants.pdf'); }
+async function ouvrirImpression(liste, nom) {
   stopTout();
-  const pages = fichesLecon();
-  document.getElementById('imp-fiches').innerHTML = pages.map((f, k) => `<div class="fiche">${f(k + 1, pages.length)}${piedFiche}</div>`).join('');
+  const pages = liste || fichesLecon(); nomImpression = nom || null;
+  document.getElementById('imp-fiches').innerHTML = pages.map((f, k) => `<div class="fiche">${f(k + 1, pages.length)}${liste ? '' : piedFiche}</div>`).join('');
   const im = document.getElementById('impression'); im.classList.add('visible'); im.scrollTop = 0;
   ajusterFiches(); await mettreContours(); preparerPdf();
   if (!(history.state && history.state.imp)) history.pushState({ imp: 1 }, '');
@@ -2043,7 +2075,7 @@ async function fabriquerPdf() {
     if (k) doc.addPage();
     doc.addImage(canvas.toDataURL('image/jpeg', 0.9), 'JPEG', 0, 0, 210, 297);
   }
-  const nom = 'Petit-Panda-lecon-' + (etat.lecon + 1) + '-' + (L().nom || 'fiches').replace(/[^\wÀ-ÿ]+/g, '-') + '.pdf';
+  const nom = nomImpression || 'Petit-Panda-lecon-' + (etat.lecon + 1) + '-' + (L().nom || 'fiches').replace(/[^\wÀ-ÿ]+/g, '-') + '.pdf';
   return new File([doc.output('blob')], nom, { type: 'application/pdf' });
 }
 function preparerPdf() {

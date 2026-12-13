@@ -1,5 +1,16 @@
 // Traductions pour les parents (zh), clé = texte français exact
 TRADUCTIONS = {
+"Autocollants et diplômes à imprimer": "打印贴纸和奖状",
+"Les nouveaux autocollants gagnés depuis la dernière impression (ou tous, s'il n'y en a pas de nouveaux), et un diplôme pour chaque badge.": "上次打印后新得到的贴纸（没有新的就打印全部），以及每个徽章的奖状。",
+"Mes autocollants": "我的贴纸",
+"Découpe les ronds en suivant les pointillés, ou imprime sur du papier autocollant.": "沿虚线剪下圆圈，或打印在不干胶纸上。",
+"Pas encore d'autocollant : joue pour en gagner !": "还没有贴纸：玩游戏赢贴纸吧！",
+"Diplôme": "奖状",
+"Bravo": "真棒",
+"Badge de bronze": "铜徽章",
+"Badge d'argent": "银徽章",
+"Badge d'or": "金徽章",
+"Date": "日期",
 "Choisis ce que tu veux faire.": "选你想做的事。",
 "environ {n} min": "大约{n}分钟",
 "{n} à {n} min": "{n}到{n}分钟",
