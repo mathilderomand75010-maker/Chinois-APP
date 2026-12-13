@@ -9,6 +9,7 @@
 <link rel="apple-touch-icon" href="icone-192.png">
 <meta name="theme-color" content="#FAF7F0">
 <title>Petit Panda Chinois</title>
+<script src="langues/langues.js"></script>
 <style>
 :root{--bg:#FAF7F0;--carte:#FFFDF9;--texte:#2C2A29;--doux:#8A857F;--terra:#C86D51;--sauge:#6B8E78;--bord:#E6DFD3;--ok:#DCE8DF;--rouge:#C0392B;--rouge-fond:#F6D5CC}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -23,6 +24,7 @@ select{font-size:1rem;padding:9px 10px;border-radius:12px;border:1.5px solid var
 .panneau{display:none;background:var(--carte);border:1.5px solid var(--bord);border-radius:16px;padding:12px;margin-bottom:14px;font-size:.9rem}
 .panneau.visible{display:block}
 .panneau select{width:100%;margin:6px 0 10px}
+.choix-parents{font-size:1.05rem;padding:8px 10px;border-radius:12px;border:1.5px solid var(--bord);background:var(--carte);color:var(--texte);margin:6px 0}
 .choix-consignes{display:flex;gap:8px;margin-top:6px}
 .choix-consignes .petit-btn{background:var(--carte);color:var(--texte);border:1.5px solid var(--bord)}
 .choix-consignes .petit-btn.on{background:var(--sauge);color:#fff;border-color:var(--sauge)}
@@ -118,6 +120,13 @@ body.mode-aide .etape.suivante,body.mode-aide .a-toi,body.mode-aide .indice{anim
 .emoji-geant{font-size:3.4rem}
 .carte-choix .emoji-moyen{font-size:2.4rem;line-height:1.1;display:block}
 .carte-choix:has(.emoji-moyen){flex-direction:column;gap:4px}
+.langues-page{position:fixed;inset:0;background:var(--bg);z-index:60;overflow-y:auto;display:none;padding:22px 18px;text-align:center}
+.langues-page.visible{display:block}
+.langues-page h2{font-size:1.15rem;line-height:1.5;margin:6px 0 16px}
+.langues-liste{display:grid;gap:10px;max-width:360px;margin:0 auto}
+.langues-liste button{display:flex;align-items:center;gap:14px;font-size:1.25rem;padding:12px 16px;border-radius:16px;border:2px solid var(--bord);background:var(--carte);color:var(--texte)}
+.langues-liste button.on{border-color:var(--sauge);background:#e8f1ea}
+.langues-liste .drap{font-size:1.9rem}
 .ecrans-page{position:fixed;inset:0;background:var(--bg);z-index:40;overflow-y:auto;display:none;-webkit-overflow-scrolling:touch}
 .ecrans-page.visible{display:block}
 .ecrans-contenu{max-width:620px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 16px 24px}
@@ -337,11 +346,15 @@ nav button.active{opacity:1;background:var(--bg)}
     <button class="btn-icone" id="btn-normal" title="Voix normale">🚶</button>
     <button class="btn-icone" id="btn-rapide" title="Voix plus rapide">🐇</button>
     <button class="btn-icone on" id="btn-aide" title="Afficher pinyin et français">👁️</button>
+    <button class="btn-icone" id="btn-langue" title="Langue · Language · Idioma · اللغة · 语言 · 言語" onclick="ouvrirLangues()">🌍</button>
     <button class="btn-icone" id="btn-reglages" title="Réglages">⚙️</button>
   </div>
 </header>
 
 <div id="reglages" class="panneau">
+  <b>🌍 Langue des parents</b>
+  <div><select id="choix-parents" class="choix-parents"></select></div>
+  <p class="note">Les explications, les consignes, les traductions et la voix passent dans cette langue. L'enfant apprend toujours le chinois.</p>
   <b>Consignes des jeux</b>
   <div class="choix-consignes"><button class="petit-btn" data-c="fr">🇫🇷 en français</button><button class="petit-btn" data-c="zh">🇨🇳 en chinois</button></div>
   <br><b>Aide pour les enfants avec TDAH ou troubles dys</b>
@@ -349,7 +362,7 @@ nav button.active{opacity:1;background:var(--bg)}
   <p class="note">Texte plus grand et plus espacé, parties plus courtes (5 questions), bulles plus lentes, plus de temps pour répéter, tracé des caractères plus tolérant, moins d'animations.</p>
   <button id="maj-appli" class="petit-btn">🔄 Mettre à jour l'appli</button>
   <br><button class="petit-btn" style="margin-top:14px" onclick="ouvrirParents()">👪 Pour les parents</button>
-  <p class="note" id="version-appli">Version du 13/12, 7h15</p>
+  <p class="note" id="version-appli">Version du 13/12, 7h20</p>
   <div hidden><button id="test-voix"></button><select id="choix-voix"></select><button id="test-voix-fr"></button><select id="choix-voix-fr"></select></div>
 </div>
 
@@ -454,6 +467,10 @@ nav button.active{opacity:1;background:var(--bg)}
 <div id="a-toi" class="a-toi">🎤 À toi !</div>
 
 <div id="bandeau-maj" class="bandeau-maj" role="alert"><div>🆕 Une nouvelle version de l'appli est prête.</div><button onclick="document.getElementById('maj-appli').click()">🔄 Mettre à jour maintenant</button><small>Les bambous, badges et autocollants sont gardés.</small></div>
+<div id="langues-page" class="langues-page" role="dialog" aria-label="Langue des parents">
+  <div style="font-size:3rem;margin:10px 0 18px">🌍</div>
+  <div class="langues-liste" id="langues-liste"></div>
+</div>
 <div id="ecrans-page" class="ecrans-page" role="dialog" aria-label="Les écrans et votre enfant">
   <button class="ecrans-x" onclick="fermerEcrans()" aria-label="Fermer">✕</button>
   <div class="ecrans-contenu">
@@ -866,8 +883,62 @@ function chargerVoix() {
 function vitesse(lang) { return etat.lent && lang === 'zh' ? 0.75 : etat.rapide ? 1.25 : 1; }
 // Consignes du jeu en chinois si choisi dans les réglages
 const CONSIGNES_ZH = {"Écoute, puis répète après moi en chinois.": "听一听，然后跟我说。", "Bravo !": "真棒！", "Écoute encore.": "再听一遍。", "Bravo, une paire !": "真棒，找到一对！", "Oups, ce n'est pas la même.": "哎呀，不一样。", "Retrouve les paires : le dessin et son caractère.": "找一找，把图画和汉字配成对。", "Écoute le poème. Quel caractère manque ?": "听一听。少了哪个字？", "Bravo ! Un nouvel autocollant pour ton album.": "真棒！你得到一张新贴纸。", "Oups, tu t'es trompée. Ça, c'est :": "哎呀，不对。这是：", "Écoute, et touche le bon dessin.": "听一听，点一点对的图画。", "Donne au panda le bon caractère.": "把对的字给熊猫。", "Éclate la bonne bulle !": "戳破对的泡泡！", "Écoute, et donne au panda le bon dessin.": "听一听，把对的图画给熊猫。", "Écoute, et touche le bon caractère.": "听一听，点一点对的字。", "Ton panda a grandi !": "你的熊猫长大了！", "Tu as gagné un nouveau badge !": "你得到一个新奖章！", "Regarde bien l'ordre des traits.": "仔细看笔顺。", "À toi ! Trace les traits dans l'ordre.": "该你了！按笔顺写一写。"};
+// ---------- Langue des parents (voir langues/langues.js) ----------
+const LP = LANGUE_PARENTS, INFO_LP = LANGUES[LP];
+SONS_LANGUE.forEach(k => SONS.add(k));
+// Phrases avec des nombres : « Leçon {n} », « encore {n} pour devenir « {x} » »…
+const MOTIFS = Object.keys(TRADUCTIONS).filter(k => k.includes('{')).map(k => {
+  const ordre = []; const re = new RegExp('^' + k.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{([nx])\}/g, (m, t) => { ordre.push(t); return t === 'n' ? '(\\d+)' : '(.+?)'; }) + '$');
+  return { re, ordre, v: TRADUCTIONS[k] };
+});
+function trMorceau(t) {
+  if (TRADUCTIONS[t] != null) return TRADUCTIONS[t];
+  for (const m of MOTIFS) { const r = m.re.exec(t); if (r) { let i = 0; return m.v.replace(/\{[nx]\}/g, () => { i++; return m.ordre[i - 1] === 'x' ? tr(r[i]) : r[i]; }); } }
+  return null;
+}
+function tr(s) {
+  if (LP === 'fr' || !s) return s;
+  const k = s.trim(); if (!k) return s;
+  const d = trMorceau(k); if (d != null) return s.replace(k, d);
+  if (k.includes(' · ')) return s.replace(k, k.split(' · ').map(tr).join(' · '));
+  // Sinon on traduit morceau par morceau (nombres, caractères chinois et emoji gardés)
+  return s.split(/(\d+|[()+:!?«»"“”\/=]|\p{Extended_Pictographic}️?|[㐀-鿿，。！？、]+)/u)
+    .map(p => { const t = p.trim(); const d = t && trMorceau(t); return d != null && d !== false ? p.replace(t, d) : p; }).join('');
+}
+function traduireNoeud(n) {
+  if (n.nodeType === 3) {
+    const v = n.nodeValue; if (!/[A-Za-zÀ-ÿ\u{1F1EB}]/u.test(v)) return;
+    if (n.parentElement && n.parentElement.closest('#choix-parents')) return;
+    const t = tr(v).replaceAll('🇫🇷', INFO_LP.drapeau);
+    if (t !== v) { n.nodeValue = t; if (INFO_LP.rtl && n.parentElement) n.parentElement.dir = 'auto'; }
+  } else if (n.nodeType === 1 && n.tagName !== 'SCRIPT' && n.tagName !== 'STYLE') {
+    ['aria-label', 'title', 'placeholder'].forEach(a => { const v = n.getAttribute(a); if (v) { const t = tr(v); if (t !== v) n.setAttribute(a, t); } });
+    n.childNodes.forEach(traduireNoeud);
+  }
+}
+if (LP !== 'fr') {
+  document.documentElement.lang = LP;
+  traduireNoeud(document.body);
+  new MutationObserver(ms => ms.forEach(m => m.type === 'characterData' ? traduireNoeud(m.target) : m.addedNodes.forEach(traduireNoeud)))
+    .observe(document.body, { childList: true, subtree: true, characterData: true });
+  // Sons de la langue gardés sur le téléphone, pour marcher sans internet
+  if ('caches' in window && navigator.onLine) setTimeout(() => caches.open('langue-' + LP).then(async c => {
+    for (const k of SONS_LANGUE) { const f = 'sons/' + k + '.mp3'; if (!(await c.match(f))) try { await c.add(f); } catch (e) {} }
+  }), 3000);
+}
+(function () {
+  const s = document.getElementById('choix-parents'); if (!s) return;
+  s.innerHTML = Object.entries(LANGUES).map(([k, l]) => `<option value="${k}" ${k === LP ? 'selected' : ''}>${l.drapeau} ${l.nom}</option>`).join('');
+  s.onchange = () => { store.set('parents', s.value); location.reload(); };
+  document.getElementById('langues-liste').innerHTML = Object.entries(LANGUES).map(([k, l]) => `<button class="${k === LP ? 'on' : ''}" onclick="choisirLangue('${k}')"><span class="drap">${l.drapeau}</span><span>${l.nom}</span></button>`).join('');
+  // Premier lancement : on demande la langue des parents, écrite dans chaque langue
+  if (store.get('parents', null) === null) ouvrirLangues();
+})();
+function ouvrirLangues() { document.getElementById('langues-page').classList.add('visible'); }
+function choisirLangue(k) { const avant = store.get('parents', null); store.set('parents', k); if (k !== LP || avant === null) location.reload(); }
 function parler(texte, lang = 'zh', fin) {
   if (lang === 'fr' && etat.consignes === 'zh' && CONSIGNES_ZH[texte]) { texte = CONSIGNES_ZH[texte]; lang = 'zh'; }
+  else if (lang === 'fr' && LP !== 'fr') { texte = tr(texte); lang = LP; }
   const cle = cleSon(texte, lang);
   if (SONS.has(cle)) { jouerFichier('sons/' + cle + '.mp3?v=' + VERSION_SONS, vitesse(lang), fin, () => parlerSynthese(texte, lang, fin)); return; }
   parlerSynthese(texte, lang, fin);
@@ -879,8 +950,8 @@ function parlerSynthese(texte, lang, fin) {
   if (!aSynthese) { setTimeout(finir, 800); return; }
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(texte);
-  u.lang = lang === 'zh' ? 'zh-CN' : 'fr-FR';
-  const v = lang === 'zh' ? voixZh : voixFr; if (v) u.voice = v;
+  u.lang = lang === 'zh' ? 'zh-CN' : lang === 'fr' ? 'fr-FR' : INFO_LP.code;
+  const v = lang === 'zh' ? voixZh : lang === 'fr' ? voixFr : null; if (v) u.voice = v;
   u.rate = (lang === 'zh' ? (etat.lent ? 0.55 : 0.85) : 0.95) * (etat.rapide ? 1.25 : 1);
   u.pitch = lang === 'zh' ? 1.1 : 1;
   u.onend = finir; u.onerror = finir;
