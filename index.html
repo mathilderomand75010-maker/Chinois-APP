@@ -2229,7 +2229,7 @@ document.getElementById('maj-appli').onclick = async () => {
 };
 // Nouvelle version en ligne ? On compare avec version.txt sur internet (sans internet : rien ne s'affiche).
 // ⚠️ À chaque envoi : mettre la même date ici, dans #version-appli et dans version.txt
-const VERSION_APPLI = '13/12, 7h15';
+const VERSION_APPLI = '13/12, 7h45';
 function verifierVersion() {
   if (!navigator.onLine) return;
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : null).then(t => {
