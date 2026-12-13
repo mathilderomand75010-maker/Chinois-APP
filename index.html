@@ -84,7 +84,12 @@ body.cache-aide .pinyin,body.cache-aide .fr{display:none}
 .etape b{font-size:1.1rem;display:block}
 .etape small{color:var(--doux)}
 .etape .ok{margin-left:auto;font-size:1.8rem}
-.etape.faite{opacity:.55}
+.etape.faite{background:#f1f6f2}
+.libre{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 18px}
+.libre .tuile{padding:12px 4px;border-radius:18px}
+.libre .tuile span{font-size:2.3rem}
+.libre .tuile small{font-size:.75rem;display:block;line-height:1.2}
+.nav-mots{display:flex;justify-content:center;gap:10px;margin-top:10px}
 .etape.suivante{border-color:var(--terra);box-shadow:0 0 0 4px rgba(214,120,90,.25);animation:brille 1.6s infinite}
 @keyframes brille{50%{transform:scale(1.03)}}
 .jour-carte{background:var(--carte);border:2px solid var(--bord);border-radius:26px;padding:20px;text-align:center;margin:10px 0}
@@ -344,14 +349,13 @@ nav button.active{opacity:1;background:var(--bg)}
   <p class="note">Texte plus grand et plus espacé, parties plus courtes (5 questions), bulles plus lentes, plus de temps pour répéter, tracé des caractères plus tolérant, moins d'animations.</p>
   <button id="maj-appli" class="petit-btn">🔄 Mettre à jour l'appli</button>
   <br><button class="petit-btn" style="margin-top:14px" onclick="ouvrirParents()">👪 Pour les parents</button>
-  <p class="note" id="version-appli">Version du 13/12, 7h00</p>
+  <p class="note" id="version-appli">Version du 13/12, 7h15</p>
   <div hidden><button id="test-voix"></button><select id="choix-voix"></select><button id="test-voix-fr"></button><select id="choix-voix-fr"></select></div>
 </div>
 
 <div id="alerte-voix" class="alerte">⚠️ Aucune voix chinoise trouvée sur cet appareil. Installez une voix chinoise (Mandarin) dans les réglages du téléphone (voir ⚙️).</div>
 
 <section id="jour" class="section visible">
-  <h2>☀️ Ma leçon du jour</h2>
   <p class="note" id="jour-lecon"></p>
   <div id="jour-zone"></div>
 </section>
@@ -425,7 +429,7 @@ nav button.active{opacity:1;background:var(--bg)}
 
 <section id="jeu" class="section">
   <div class="jeu-haut">
-    <button class="btn-icone" onclick="aller('jeux')">⬅️</button>
+    <button class="btn-icone" onclick="retourJeu()">⬅️</button>
     <div id="points" class="points"></div>
     <div style="display:flex;gap:6px"><button class="btn-icone" id="btn-consigne" onclick="direConsigne()" title="Réécouter la consigne">❓</button><button class="btn-icone" onclick="rejouerSon()" title="Réécouter le mot">🔊</button></div>
   </div>
@@ -490,7 +494,7 @@ nav button.active{opacity:1;background:var(--bg)}
   <div id="imp-fiches"></div>
 </div>
 <nav>
-  <button data-s="jour" class="active" aria-label="Ma leçon du jour">☀️</button>
+  <button data-s="jour" class="active" aria-label="Accueil">🏠</button>
   <button data-s="mots">🔤</button>
   <button data-s="ecrire">✍️</button>
   <button data-s="poeme">📜</button>
@@ -1851,6 +1855,7 @@ function recompense() {
   if (nouveauBadge) phrases.push('Tu as gagné un nouveau badge !');
   setTimeout(() => parler('很棒！', 'zh', () => enchainer(phrases.map(t => n => parler(t, 'fr', () => setTimeout(n, 250))))), 700);
 }
+function retourJeu() { if (jeu.parcours) { jeu.parcours = null; jeu.revueCibles = null; aller('jour'); } else aller('jeux'); }
 function fermerRecompense() { document.getElementById('recompense').classList.remove('visible'); if (jeu.parcours) { jeu.parcours = null; jeu.revueCibles = null; aller('jour'); setTimeout(direJour, 400); } else aller('jeux'); }
 function rejouer() { document.getElementById('recompense').classList.remove('visible'); lancerJeu(jeu.type); }
 function ouvrirParents() {
@@ -1945,8 +1950,12 @@ function rendreJour() {
   document.getElementById('jour-lecon').textContent = l.nom ? `🔁 ${l.titre}` : `Leçon ${etat.lecon + 1} · ${l.titre}`;
   if (!aRevoir.length && !j.faits.includes('revue')) { marquerEtape('revue'); j.faits.push('revue'); }
   const prochaine = ETAPES.find(e => !j.faits.includes(e.id));
-  const sous = { revue: motsDus().length ? `${aRevoir.length} mot${aRevoir.length > 1 ? 's' : ''} des jours d'avant` : aRevoir.length ? 'des mots de la leçon d\'avant' : 'pas encore de mots à revoir', mots: `${l.mots.length} caractères`, comptine: l.poeme ? l.poeme.titre.replace(/^📜\s*/, '') : '', panda: 'niveau 1', defi: 'apprendre 3 mots à quelqu\'un' };
-  document.getElementById('jour-zone').innerHTML = `<div class="barre"><button class="gros-btn" onclick="direJour()">🔊<small>Écouter</small></button></div>
+  const sous = { revue: motsDus().length ? `${aRevoir.length} mot${aRevoir.length > 1 ? 's' : ''} des jours d'avant` : aRevoir.length ? 'des mots de la leçon d\'avant' : 'pas encore de mots à revoir', mots: `${l.mots.length} caractères`, comptine: l.poeme ? l.poeme.titre.replace(/^📜\s*/, '') : '', panda: 'choisis ton niveau', defi: 'apprendre 3 mots à quelqu\'un' };
+  const tuile = (ic, t, f) => `<button class="tuile" onclick="${f}"><span>${ic}</span><small>${t}</small></button>`;
+  document.getElementById('jour-zone').innerHTML = `<h2>🐼 Que veux-tu faire ?</h2>
+    <div class="libre">${tuile('🐼', 'Nourris le panda', "choisirNiveau('panda')")}${tuile('🃏', 'Memory', "choisirNiveau('memory')")}${tuile('🫧', 'Les bulles', "choisirNiveau('bulles')")}${tuile('🧩', 'Mot caché', "choisirNiveau('cache')")}${tuile('🔤', 'Les mots', "aller('mots')")}${tuile('📜', 'La comptine', "aller('poeme')")}${tuile('✍️', "J'écris", "aller('ecrire')")}${tuile('📒', 'Mon album', "aller('album')")}</div>
+    <h2>☀️ Ma leçon du jour <button class="btn-icone" style="vertical-align:middle" onclick="direJour()" aria-label="Écouter">🔊</button></h2>
+    <p class="note">Une idée de parcours pour aujourd'hui. Tu peux faire les étapes dans l'ordre que tu veux.</p>
     <div class="jour-etapes">${ETAPES.filter(e => e.id !== 'revue' || aRevoir.length).map((e, k) => `<button class="etape${j.faits.includes(e.id) ? ' faite' : ''}${prochaine === e ? ' suivante' : ''}" onclick="lancerEtape('${e.id}')"><span class="ic">${e.ic}</span><span><b>${k + 1}. ${e.titre}</b><small>${sous[e.id]}</small></span><span class="ok">${j.faits.includes(e.id) ? '✅' : ''}</span></button>`).join('')}</div>
     ${prochaine ? '' : `<div class="jour-carte jour-fini">🎉 <b>Leçon du jour terminée !</b><br>À demain pour la suite.</div>`}`;
 }
@@ -1969,28 +1978,28 @@ function lancerEtape(id) {
     aller('poeme'); choisirNiveauPoeme(1);
     return parler(e.voix, 'fr', () => parcourirMorceaux(true, () => { marquerEtape('comptine'); setTimeout(() => { aller('jour'); setTimeout(direJour, 300); }, 800); }));
   }
-  if (id === 'panda') { jeu.niveau = 1; jeu.revueCibles = null; jeu.parcours = 'panda'; return parler(e.voix, 'fr', () => lancerJeu('panda')); }
+  if (id === 'panda') { choisirNiveau('panda'); jeu.parcours = 'panda'; return parler(e.voix, 'fr'); }
   if (id === 'defi') {
     document.getElementById('jour-zone').innerHTML = `<div class="jour-carte jour-fini"><div class="emoji-geant">${dessin('🌳')}</div><b>Mon défi sans écran</b><br>Éteins l'écran, et va apprendre <b>3 mots en chinois</b> à quelqu'un de ta famille !<br><br><button class="gros-btn" onclick="rendreJour()">✅<small>Fini</small></button></div>`;
     marquerEtape('defi'); parler(DEFI, 'fr');
   }
 }
 // Étape 2 : chaque caractère, en grand : chinois, français, chinois, puis « À toi ! »
-function ecouteRepeteMots(mon) {
-  const mots = L().mots, z = document.getElementById('jour-zone'), at = document.getElementById('a-toi'); let i = 0;
+function ecouteRepeteMots(mon, depart) {
+  const mots = L().mots, z = document.getElementById('jour-zone'), at = document.getElementById('a-toi'); let i = depart || 0;
   const vivant = () => mon === jourJeton && document.getElementById('jour').classList.contains('visible');
   const suivant = () => {
     if (!vivant()) return;
     if (i >= mots.length) { at.classList.remove('visible'); marquerEtape('mots'); rendreJour(); return parler('Bravo !', 'fr', () => vivant() && direJour()); }
     const m = mots[i];
-    z.innerHTML = `<div class="jour-carte"><div class="emoji-geant">${dessin(m.emoji || '❔')}</div><div class="hanzi">${m.hanzi}</div><div class="pinyin">${m.pinyin || ''}</div><div class="fr">${m.fr || ''}</div><p class="note">${i + 1} / ${mots.length}</p><button class="gros-btn" onclick="stopTout();rendreJour()">⏹️<small>Stop</small></button></div>`;
+    z.innerHTML = `<div class="jour-carte"><div class="emoji-geant">${dessin(m.emoji || '❔')}</div><div class="hanzi">${m.hanzi}</div><div class="pinyin">${m.pinyin || ''}</div><div class="fr">${m.fr || ''}</div><p class="note">${i + 1} / ${mots.length}</p><div class="nav-mots"><button class="gros-btn" onclick="stopTout();rendreJour()">⬅️<small>Retour</small></button><button class="gros-btn" ${i ? '' : 'disabled'} onclick="stopTout();ecouteRepeteMots(++jourJeton, ${i - 1})">◀️<small>Avant</small></button><button class="gros-btn" onclick="stopTout();ecouteRepeteMots(++jourJeton, ${i + 1})">▶️<small>Après</small></button></div></div>`;
     jouerAvecFr(m, () => vivant() && setTimeout(() => vivant() && jouer(m, () => {
       if (!vivant()) return;
       at.classList.add('visible');
       setTimeout(() => { at.classList.remove('visible'); i++; setTimeout(suivant, 300); }, (etat.lent ? 2800 : 2200) * (etat.modeAide ? 1.5 : 1));
     }), 300));
   };
-  parler(ETAPES[1].voix, 'fr', () => setTimeout(suivant, 200));
+  if (depart) suivant(); else parler(ETAPES[1].voix, 'fr', () => setTimeout(suivant, 200));
 }
 
 // ---------- Démarrage ----------
@@ -2037,7 +2046,7 @@ document.getElementById('maj-appli').onclick = async () => {
 };
 // Nouvelle version en ligne ? On compare avec version.txt sur internet (sans internet : rien ne s'affiche).
 // ⚠️ À chaque envoi : mettre la même date ici, dans #version-appli et dans version.txt
-const VERSION_APPLI = '13/12, 7h00';
+const VERSION_APPLI = '13/12, 7h15';
 function verifierVersion() {
   if (!navigator.onLine) return;
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : null).then(t => {
