@@ -1,5 +1,8 @@
 // Traductions pour les parents (ar), clé = texte français exact
 TRADUCTIONS = {
+"Fiches de la leçon": "أوراق الدرس",
+"Autocollants et diplômes": "ملصقات وشهادات",
+"Imprimer mes autocollants": "اطبع ملصقاتي",
 "Autocollants et diplômes à imprimer": "ملصقات وشهادات للطباعة",
 "Les nouveaux autocollants gagnés depuis la dernière impression (ou tous, s'il n'y en a pas de nouveaux), et un diplôme pour chaque badge.": "الملصقات الجديدة منذ آخر طباعة (أو كلها إن لم يكن هناك جديد)، وشهادة لكل شارة.",
 "Mes autocollants": "ملصقاتي",

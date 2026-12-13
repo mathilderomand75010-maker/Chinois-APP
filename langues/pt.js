@@ -1,5 +1,8 @@
 // Traductions pour les parents (pt), clé = texte français exact
 TRADUCTIONS = {
+"Fiches de la leçon": "Fichas da lição",
+"Autocollants et diplômes": "Autocolantes e diplomas",
+"Imprimer mes autocollants": "Imprimir os meus autocolantes",
 "Autocollants et diplômes à imprimer": "Autocolantes e diplomas para imprimir",
 "Les nouveaux autocollants gagnés depuis la dernière impression (ou tous, s'il n'y en a pas de nouveaux), et un diplôme pour chaque badge.": "Os novos autocolantes ganhos desde a última impressão (ou todos, se não houver novos), e um diploma por cada medalha.",
 "Mes autocollants": "Os meus autocolantes",

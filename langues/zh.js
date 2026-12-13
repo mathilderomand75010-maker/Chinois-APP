@@ -1,5 +1,8 @@
 // Traductions pour les parents (zh), clé = texte français exact
 TRADUCTIONS = {
+"Fiches de la leçon": "本课练习纸",
+"Autocollants et diplômes": "贴纸和奖状",
+"Imprimer mes autocollants": "打印我的贴纸",
 "Autocollants et diplômes à imprimer": "打印贴纸和奖状",
 "Les nouveaux autocollants gagnés depuis la dernière impression (ou tous, s'il n'y en a pas de nouveaux), et un diplôme pour chaque badge.": "上次打印后新得到的贴纸（没有新的就打印全部），以及每个徽章的奖状。",
 "Mes autocollants": "我的贴纸",

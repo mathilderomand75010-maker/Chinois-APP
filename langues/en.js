@@ -1,5 +1,8 @@
 // Traductions pour les parents (en), clé = texte français exact
 TRADUCTIONS = {
+"Fiches de la leçon": "Lesson worksheets",
+"Autocollants et diplômes": "Stickers and certificates",
+"Imprimer mes autocollants": "Print my stickers",
 "Autocollants et diplômes à imprimer": "Stickers and certificates to print",
 "Les nouveaux autocollants gagnés depuis la dernière impression (ou tous, s'il n'y en a pas de nouveaux), et un diplôme pour chaque badge.": "The new stickers won since the last print (or all of them if there are none), and a certificate for each badge.",
 "Mes autocollants": "My stickers",

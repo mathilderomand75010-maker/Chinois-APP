@@ -1,5 +1,8 @@
 // Traductions pour les parents (ja), clé = texte français exact
 TRADUCTIONS = {
+"Fiches de la leçon": "レッスンのプリント",
+"Autocollants et diplômes": "シールと賞状",
+"Imprimer mes autocollants": "シールを印刷する",
 "Autocollants et diplômes à imprimer": "印刷用シールと賞状",
 "Les nouveaux autocollants gagnés depuis la dernière impression (ou tous, s'il n'y en a pas de nouveaux), et un diplôme pour chaque badge.": "前回の印刷のあとに集めた新しいシール（なければ全部）と、バッジごとの賞状。",
 "Mes autocollants": "わたしのシール",
