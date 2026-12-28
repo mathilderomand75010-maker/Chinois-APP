@@ -59,28 +59,6 @@ Combien y a-t-il de livres ?	¿Cuántos libros hay?	Quantos livros há?	كم ك�
 Il y a huit livres.	Hay ocho libros.	Há oito livros.	هناك ثمانية كتب.	ほんがはっさつあります。
 Compte tes doigts !	¡Cuenta tus dedos!	Conta os teus dedos!	عُدَّ أصابعك!	ゆびをかぞえよう！
 J'ai dix doigts.	Tengo diez dedos.	Tenho dez dedos.	عندي عشرة أصابع.	ゆびがじっぽんあります。
-Un petit, deux petits, trois petits doigts,	Un dedito, dos deditos, tres deditos,	Um dedinho, dois dedinhos, três dedinhos,	إصبع صغير، اثنان، ثلاثة أصابع صغيرة،	いっぽん、にほん、さんぼんのゆび、
-Quatre petits, cinq petits, six petits doigts,	Cuatro deditos, cinco deditos, seis deditos,	Quatro dedinhos, cinco dedinhos, seis dedinhos,	أربعة، خمسة، ستة أصابع صغيرة،	よんほん、ごほん、ろっぽんのゆび、
-Sept petits, huit petits, neuf petits doigts,	Siete deditos, ocho deditos, nueve deditos,	Sete dedinhos, oito dedinhos, nove dedinhos,	سبعة، ثمانية، تسعة أصابع صغيرة،	ななほん、はっぽん、きゅうほんのゆび、
-Dix doigts sur mes mains.	Diez dedos en mis manos.	Dez dedos nas minhas mãos.	عشرة أصابع في يديّ.	てにゆびがじっぽん。
-Dix petits, neuf petits, huit petits doigts,	Diez deditos, nueve deditos, ocho deditos,	Dez dedinhos, nove dedinhos, oito dedinhos,	عشرة، تسعة، ثمانية أصابع صغيرة،	じっぽん、きゅうほん、はっぽんのゆび、
-Sept petits, six petits, cinq petits doigts,	Siete deditos, seis deditos, cinco deditos,	Sete dedinhos, seis dedinhos, cinco dedinhos,	سبعة، ستة، خمسة أصابع صغيرة،	ななほん、ろっぽん、ごほんのゆび、
-Quatre petits, trois petits, deux petits doigts,	Cuatro deditos, tres deditos, dos deditos,	Quatro dedinhos, três dedinhos, dois dedinhos,	أربعة، ثلاثة، اثنان من الأصابع الصغيرة،	よんほん、さんぼん、にほんのゆび、
-Un doigt sur ma main.	Un dedo en mi mano.	Um dedo na minha mão.	إصبع واحد في يدي.	てにゆびがいっぽん。
-un petit	un dedito	um dedinho	إصبع صغير	いっぽん
-deux petits	dos deditos	dois dedinhos	اثنان صغيران	にほん
-trois petits doigts	tres deditos	três dedinhos	ثلاثة أصابع صغيرة	さんぼんのゆび
-quatre petits	cuatro deditos	quatro dedinhos	أربعة صغيرة	よんほん
-cinq petits	cinco deditos	cinco dedinhos	خمسة صغيرة	ごほん
-six petits doigts	seis deditos	seis dedinhos	ستة أصابع صغيرة	ろっぽんのゆび
-sept petits	siete deditos	sete dedinhos	سبعة صغيرة	ななほん
-huit petits	ocho deditos	oito dedinhos	ثمانية صغيرة	はっぽん
-neuf petits doigts	nueve deditos	nove dedinhos	تسعة أصابع صغيرة	きゅうほんのゆび
-dix doigts	diez dedos	dez dedos	عشرة أصابع	じっぽんのゆび
-sur mes mains	en mis manos	nas minhas mãos	في يديّ	わたしのてに
-dix petits	diez deditos	dez dedinhos	عشرة صغيرة	じっぽん
-un doigt	un dedo	um dedo	إصبع واحد	ゆびいっぽん
-sur ma main	en mi mano	na minha mão	في يدي	わたしのてに
 rouge	rojo	vermelho	أحمر	あか
 orange	naranja	laranja	برتقالي	オレンジ
 jaune	amarillo	amarelo	أصفر	きいろ
@@ -95,39 +73,7 @@ De quelle couleur est le ciel ?	¿De qué color es el cielo?	De que cor é o cé
 Il est bleu.	Es azul.	É azul.	إنها زرقاء.	あおです。
 Quelle est ta couleur préférée ?	¿Cuál es tu color favorito?	Qual é a tua cor preferida?	ما لونك المفضل؟	すきないろはなに？
 Ma couleur préférée est le rouge.	Mi color favorito es el rojo.	A minha cor preferida é o vermelho.	لوني المفضل هو الأحمر.	すきないろはあかです。
-Dis-moi, dis-moi, qu'est-ce que tu vois ?	Dime, dime, ¿qué ves?	Diz-me, diz-me, o que vês?	قل لي، قل لي، ماذا ترى؟	おしえて、おしえて、なにがみえる？
-Je vois une pomme, et c'est rouge !	¡Veo una manzana, y es roja!	Vejo uma maçã, e é vermelha!	أرى تفاحة، وهي حمراء!	りんごがみえる、あかだよ！
-Je vois une carotte, et c'est orange !	¡Veo una zanahoria, y es naranja!	Vejo uma cenoura, e é cor de laranja!	أرى جزرة، وهي برتقالية!	にんじんがみえる、オレンジだよ！
-Je vois un citron, et c'est jaune !	¡Veo un limón, y es amarillo!	Vejo um limão, e é amarelo!	أرى ليمونة، وهي صفراء!	レモンがみえる、きいろだよ！
-Je vois une grenouille, et c'est vert !	¡Veo una rana, y es verde!	Vejo uma rã, e é verde!	أرى ضفدعًا، وهو أخضر!	かえるがみえる、みどりだよ！
-Les couleurs de l'arc-en-ciel partout,	Los colores del arcoíris por todas partes,	As cores do arco-íris por todo o lado,	ألوان قوس قزح في كل مكان،	にじのいろがどこにでも、
-Rouge, orange, jaune, vert,	Rojo, naranja, amarillo, verde,	Vermelho, laranja, amarelo, verde,	أحمر، برتقالي، أصفر، أخضر،	あか、オレンジ、きいろ、みどり、
-Bleu, violet, rose !	¡Azul, morado, rosa!	Azul, roxo, cor-de-rosa!	أزرق، بنفسجي، وردي!	あお、むらさき、ピンク！
-Je vois un poisson, et c'est bleu !	¡Veo un pez, y es azul!	Vejo um peixe, e é azul!	أرى سمكة، وهي زرقاء!	さかながみえる、あおだよ！
-Je vois une fleur, et c'est violet !	¡Veo una flor, y es morada!	Vejo uma flor, e é roxa!	أرى زهرة، وهي بنفسجية!	はながみえる、むらさきだよ！
-Je vois un flamant rose, et c'est rose !	¡Veo un flamenco, y es rosa!	Vejo um flamingo, e é cor-de-rosa!	أرى طائر فلامنغو، وهو وردي!	フラミンゴがみえる、ピンクだよ！
-Rouge, orange, jaune, vert, bleu, violet, rose !	¡Rojo, naranja, amarillo, verde, azul, morado, rosa!	Vermelho, laranja, amarelo, verde, azul, roxo, cor-de-rosa!	أحمر، برتقالي، أصفر، أخضر، أزرق، بنفسجي، وردي!	あか、オレンジ、きいろ、みどり、あお、むらさき、ピンク！
-dis-moi	dime	diz-me	قل لي	おしえて
-qu'est-ce que tu vois	qué ves	o que vês	ماذا ترى	なにがみえる
-je vois une pomme	veo una manzana	vejo uma maçã	أرى تفاحة	りんごがみえる
-et c'est rouge	y es roja	e é vermelha	وهي حمراء	あかだよ
-je vois une carotte	veo una zanahoria	vejo uma cenoura	أرى جزرة	にんじんがみえる
-et c'est orange	y es naranja	e é cor de laranja	وهي برتقالية	オレンジだよ
-je vois un citron	veo un limón	vejo um limão	أرى ليمونة	レモンがみえる
-et c'est jaune	y es amarillo	e é amarelo	وهي صفراء	きいろだよ
-je vois une grenouille	veo una rana	vejo uma rã	أرى ضفدعًا	かえるがみえる
-et c'est vert	y es verde	e é verde	وهو أخضر	みどりだよ
-les couleurs de l'arc-en-ciel	los colores del arcoíris	as cores do arco-íris	ألوان قوس قزح	にじのいろ
 partout	por todas partes	por todo o lado	في كل مكان	どこにでも
-rouge, orange	rojo, naranja	vermelho, laranja	أحمر، برتقالي	あか、オレンジ
-jaune, vert	amarillo, verde	amarelo, verde	أصفر، أخضر	きいろ、みどり
-bleu, violet, rose	azul, morado, rosa	azul, roxo, cor-de-rosa	أزرق، بنفسجي، وردي	あお、むらさき、ピンク
-je vois un poisson	veo un pez	vejo um peixe	أرى سمكة	さかながみえる
-et c'est bleu	y es azul	e é azul	وهي زرقاء	あおだよ
-je vois une fleur	veo una flor	vejo uma flor	أرى زهرة	はながみえる
-et c'est violet	y es morada	e é roxa	وهي بنفسجية	むらさきだよ
-je vois un flamant rose	veo un flamenco	vejo um flamingo	أرى طائر فلامنغو	フラミンゴがみえる
-et c'est rose	y es rosa	e é cor-de-rosa	وهو وردي	ピンクだよ
 mère	madre	mãe	أم	おかあさん
 père	padre	pai	أب	おとうさん
 frère	hermano	irmão	أخ	きょうだい（おとこ）
@@ -140,15 +86,6 @@ cousin / cousine	primo / prima	primo / prima	ابن العم / ابنة العم
 famille	familia	família	عائلة	かぞく
 J'aime ma famille !	¡Quiero a mi familia!	Adoro a minha família!	أحب عائلتي!	かぞくがだいすき！
 Ma famille est petite.	Mi familia es pequeña.	A minha família é pequena.	عائلتي صغيرة.	わたしのかぞくはすくないです。
-Voici ma super famille. Maman, papa, moi.	Esta es mi gran familia. Mamá, papá, yo.	Esta é a minha grande família. Mãe, pai, eu.	هذه عائلتي الرائعة. أمي، أبي، وأنا.	これがすてきなかぞく。ママ、パパ、わたし。
-Voici ma sœur. Voici mon frère.	Esta es mi hermana. Este es mi hermano.	Esta é a minha irmã. Este é o meu irmão.	هذه أختي. هذا أخي.	これはおねえさん。これはおにいさん。
-Grand-mère, grand-père, tante, oncle, cousin.	Abuela, abuelo, tía, tío, primo.	Avó, avô, tia, tio, primo.	جدة، جد، عمة، عم، ابن العم.	おばあさん、おじいさん、おばさん、おじさん、いとこ。
-voici ma super famille	esta es mi gran familia	esta é a minha grande família	هذه عائلتي الرائعة	これがすてきなかぞく
-maman, papa, moi	mamá, papá, yo	mãe, pai, eu	أمي، أبي، وأنا	ママ、パパ、わたし
-voici ma sœur	esta es mi hermana	esta é a minha irmã	هذه أختي	これはおねえさん
-voici mon frère	este es mi hermano	este é o meu irmão	هذا أخي	これはおにいさん
-grand-mère, grand-père	abuela, abuelo	avó, avô	جدة، جد	おばあさん、おじいさん
-tante, oncle, cousin	tía, tío, primo	tia, tio, primo	عمة، عم، ابن العم	おばさん、おじさん、いとこ
 oiseau	pájaro	pássaro	طائر	とり
 vache	vaca	vaca	بقرة	うし
 cheval	caballo	cavalo	حصان	うま
@@ -186,46 +123,6 @@ De quelle couleur sont les fraises ?	¿De qué color son las fresas?	De que cor 
 Elles sont rouges.	Son rojas.	São vermelhos.	إنها حمراء.	あかです。
 Quel fruit est sucré ?	¿Qué fruta es dulce?	Que fruta é doce?	أي فاكهة حلوة؟	どのくだものがあまい？
 Quel fruit est acide ?	¿Qué fruta es ácida?	Que fruta é ácida?	أي فاكهة حامضة؟	どのくだものがすっぱい？
-Je mange des fruits (je mange des fruits), tous les jours !	¡Como fruta (como fruta), todos los días!	Como fruta (como fruta), todos os dias!	آكل الفاكهة (آكل الفاكهة)، كل يوم!	くだものをたべる（くだものをたべる）、まいにち！
-Le lundi, le mardi, le mercredi, le jeudi, le vendredi, le samedi, le dimanche !	¡Los lunes, los martes, los miércoles, los jueves, los viernes, los sábados, los domingos!	Às segundas, às terças, às quartas, às quintas, às sextas, aos sábados, aos domingos!	أيام الاثنين، والثلاثاء، والأربعاء، والخميس، والجمعة، والسبت، والأحد!	げつようび、かようび、すいようび、もくようび、きんようび、どようび、にちようび！
-Le lundi, je mange des pommes.	Los lunes como manzanas.	Às segundas como maçãs.	يوم الاثنين آكل التفاح.	げつようびはりんごをたべる。
-(Le lundi, je mange des pommes.)	(Los lunes como manzanas.)	(Às segundas como maçãs.)	(يوم الاثنين آكل التفاح.)	（げつようびはりんごをたべる。）
-Le mardi, je mange des poires.	Los martes como peras.	Às terças como peras.	يوم الثلاثاء آكل الكمثرى.	かようびはなしをたべる。
-(Le mardi, je mange des poires.)	(Los martes como peras.)	(Às terças como peras.)	(يوم الثلاثاء آكل الكمثرى.)	（かようびはなしをたべる。）
-Le mercredi, je mange des cerises.	Los miércoles como cerezas.	Às quartas como cerejas.	يوم الأربعاء آكل الكرز.	すいようびはさくらんぼをたべる。
-(Le mercredi, je mange des cerises.)	(Los miércoles como cerezas.)	(Às quartas como cerejas.)	(يوم الأربعاء آكل الكرز.)	（すいようびはさくらんぼをたべる。）
-Le jeudi, ça m'est égal !	¡Los jueves me da igual!	Às quintas tanto faz!	يوم الخميس لا يهمني!	もくようびはどうでもいい！
-(Le jeudi, ça m'est égal !)	(¡Los jueves me da igual!)	(Às quintas tanto faz!)	(يوم الخميس لا يهمني!)	（もくようびはどうでもいい！）
-Na, na, na-na-na-naa !	¡Na, na, na-na-na-naa!	Na, na, na-na-na-naa!	نا، نا، نا-نا-نا-نا!	ナー、ナー、ナナナナー！
-Le vendredi, je mange des mangues.	Los viernes como mangos.	Às sextas como mangas.	يوم الجمعة آكل المانجو.	きんようびはマンゴーをたべる。
-(Le vendredi, je mange des mangues.)	(Los viernes como mangos.)	(Às sextas como mangas.)	(يوم الجمعة آكل المانجو.)	（きんようびはマンゴーをたべる。）
-Le samedi, un peu de raisin.	Los sábados, unas uvas.	Aos sábados, umas uvas.	يوم السبت قليل من العنب.	どようびはぶどうをすこし。
-(Le samedi, un peu de raisin.)	(Los sábados, unas uvas.)	(Aos sábados, umas uvas.)	(يوم السبت قليل من العنب.)	（どようびはぶどうをすこし。）
-Le dimanche, je mange des baies.	Los domingos como bayas.	Aos domingos como frutos silvestres.	يوم الأحد آكل التوت.	にちようびはベリーをたべる。
-(Le dimanche, je mange des baies.)	(Los domingos como bayas.)	(Aos domingos como frutos silvestres.)	(يوم الأحد آكل التوت.)	（にちようびはベリーをたべる。）
-Je trouve que les fruits, c'est super !	¡Creo que las frutas son geniales!	Acho que a fruta é ótima!	أظن أن الفاكهة رائعة!	くだものってすてき！
-(Je trouve que les fruits, c'est super !)	(¡Creo que las frutas son geniales!)	(Acho que a fruta é ótima!)	(أظن أن الفاكهة رائعة!)	（くだものってすてき！）
-je mange des fruits	como fruta	como fruta	آكل الفاكهة	くだものをたべる
-tous les jours	todos los días	todos os dias	كل يوم	まいにち
-le lundi, le mardi	los lunes, los martes	às segundas, às terças	الاثنين، الثلاثاء	げつようび、かようび
-le mercredi, le jeudi	los miércoles, los jueves	às quartas, às quintas	الأربعاء، الخميس	すいようび、もくようび
-le vendredi, le samedi, le dimanche	los viernes, los sábados, los domingos	às sextas, aos sábados, aos domingos	الجمعة، السبت، الأحد	きんようび、どようび、にちようび
-le lundi	los lunes	às segundas	يوم الاثنين	げつようび
-je mange des pommes	como manzanas	como maçãs	آكل التفاح	りんごをたべる
-le mardi	los martes	às terças	يوم الثلاثاء	かようび
-je mange des poires	como peras	como peras	آكل الكمثرى	なしをたべる
-le mercredi	los miércoles	às quartas	يوم الأربعاء	すいようび
-je mange des cerises	como cerezas	como cerejas	آكل الكرز	さくらんぼをたべる
-le jeudi	los jueves	às quintas	يوم الخميس	もくようび
-ça m'est égal	me da igual	tanto faz	لا يهمني	どうでもいい
-le vendredi	los viernes	às sextas	يوم الجمعة	きんようび
-je mange des mangues	como mangos	como mangas	آكل المانجو	マンゴーをたべる
-le samedi	los sábados	aos sábados	يوم السبت	どようび
-un peu de raisin	unas uvas	umas uvas	قليل من العنب	ぶどうをすこし
-le dimanche	los domingos	aos domingos	يوم الأحد	にちようび
-je mange des baies	como bayas	como frutos silvestres	آكل التوت	ベリーをたべる
-je trouve	creo	acho	أظن	おもう
-les fruits, c'est super	las frutas son geniales	a fruta é ótima	الفاكهة رائعة	くだものってすてき
 tête	cabeza	cabeça	رأس	あたま
 yeux	ojos	olhos	عيون	め
 oreilles	orejas	orelhas	آذان	みみ
@@ -262,22 +159,6 @@ Il y a de l'orage.	Hay tormenta.	Há trovoada.	هناك عاصفة.	あらしで
 Il neige.	Nieva.	Está a nevar.	إنها تثلج.	ゆきがふっています。
 Il y a du brouillard.	Hay niebla.	Há nevoeiro.	هناك ضباب.	きりがでています。
 Quel temps fait-il ? Il y a du soleil aujourd'hui.	¿Qué tiempo hace? Hoy hace sol.	Como está o tempo? Hoje está sol.	كيف الطقس؟ الجو مشمس اليوم.	どんなてんき？きょうははれ。
-Quel temps fait-il ? Il fait soleil. Il fait soleil aujourd'hui.	¿Qué tiempo hace? Hace sol. Hoy hace sol.	Como está o tempo? Está sol. Hoje está sol.	كيف الطقس؟ مشمس. الجو مشمس اليوم.	どんなてんき？はれ。きょうははれ。
-Quel temps fait-il ? Il pleut. Il pleut aujourd'hui.	¿Qué tiempo hace? Llueve. Hoy llueve.	Como está o tempo? Está a chover. Hoje está a chover.	كيف الطقس؟ ممطر. إنها تمطر اليوم.	どんなてんき？あめ。きょうはあめ。
-Quel temps fait-il ? Il neige. Il neige aujourd'hui.	¿Qué tiempo hace? Nieva. Hoy nieva.	Como está o tempo? Está a nevar. Hoje está a nevar.	كيف الطقس؟ مثلج. إنها تثلج اليوم.	どんなてんき？ゆき。きょうはゆき。
-Quel temps fait-il ? Il y a des nuages. Il y a des nuages aujourd'hui.	¿Qué tiempo hace? Está nublado. Hoy está nublado.	Como está o tempo? Está nublado. Hoje está nublado.	كيف الطقس؟ غائم. الجو غائم اليوم.	どんなてんき？くもり。きょうはくもり。
-Quel temps fait-il ? Il y a du vent. Il y a du vent aujourd'hui.	¿Qué tiempo hace? Hace viento. Hoy hace viento.	Como está o tempo? Está vento. Hoje está vento.	كيف الطقس؟ عاصف. الجو عاصف اليوم.	どんなてんき？かぜ。きょうはかぜ。
-quel temps fait-il	qué tiempo hace	como está o tempo	كيف الطقس	どんなてんき
-il fait soleil	hace sol	está sol	الجو مشمس	はれ
-il fait soleil aujourd'hui	hoy hace sol	hoje está sol	الجو مشمس اليوم	きょうははれ
-il pleut	llueve	está a chover	إنها تمطر	あめ
-il pleut aujourd'hui	hoy llueve	hoje está a chover	إنها تمطر اليوم	きょうはあめ
-il neige	nieva	está a nevar	إنها تثلج	ゆき
-il neige aujourd'hui	hoy nieva	hoje está a nevar	إنها تثلج اليوم	きょうはゆき
-il y a des nuages	está nublado	está nublado	الجو غائم	くもり
-il y a des nuages aujourd'hui	hoy está nublado	hoje está nublado	الجو غائم اليوم	きょうはくもり
-il y a du vent	hace viento	está vento	الجو عاصف	かぜ
-il y a du vent aujourd'hui	hoy hace viento	hoje está vento	الجو عاصف اليوم	きょうはかぜ
 content	contento	contente	سعيد	うれしい
 triste	triste	triste	حزين	かなしい
 en colère	enfadado	zangado	غاضب	おこっている
@@ -291,45 +172,6 @@ Je vais bien, merci.	Estoy bien, gracias.	Estou bem, obrigado.	أنا بخير،
 Je suis fatigué, je veux aller dormir.	Estoy cansado, quiero ir a dormir.	Estou cansado, quero ir dormir.	أنا متعب، أريد أن أنام.	つかれた、ねたいです。
 Surpris, merci pour la fête surprise.	Sorprendido, gracias por la fiesta sorpresa.	Surpreendido, obrigado pela festa surpresa.	متفاجئ، شكرًا على الحفلة المفاجئة.	びっくり、サプライズパーティーをありがとう。
 J'ai faim, quand mange-t-on ?	Tengo hambre, ¿cuándo comemos?	Tenho fome, quando comemos?	أنا جائع، متى سنأكل؟	おなかがすいた、いつたべるの？
-Que fais-tu quand tu es content ?	¿Qué haces cuando estás contento?	O que fazes quando estás contente?	ماذا تفعل عندما تكون سعيدًا؟	うれしいときはなにをする？
-Quand je suis content, je ris.	Cuando estoy contento, me río.	Quando estou contente, rio-me.	عندما أكون سعيدًا، أضحك.	うれしいときは、わらう。
-Quand je suis content, content, content, je ris.	Cuando estoy contento, contento, contento, me río.	Quando estou contente, contente, contente, rio-me.	عندما أكون سعيدًا، سعيدًا، سعيدًا، أضحك.	うれしい、うれしい、うれしいときは、わらう。
-Ha ha ha ha ha !	¡Ja ja ja ja ja!	Ha ha ha ha ha!	ها ها ها ها ها!	ハハハハハ！
-Que fais-tu quand tu es triste ?	¿Qué haces cuando estás triste?	O que fazes quando estás triste?	ماذا تفعل عندما تكون حزينًا؟	かなしいときはなにをする？
-Quand je suis triste, je pleure.	Cuando estoy triste, lloro.	Quando estou triste, choro.	عندما أكون حزينًا، أبكي.	かなしいときは、なく。
-Quand je suis triste, triste, triste, je pleure.	Cuando estoy triste, triste, triste, lloro.	Quando estou triste, triste, triste, choro.	عندما أكون حزينًا، حزينًا، حزينًا، أبكي.	かなしい、かなしい、かなしいときは、なく。
-Bouh hou hou hou hou !	¡Buaa, buaa, buaa!	Buá buá buá buá buá!	واا واا واا واا واا!	エーンエーンエーン！
-Que fais-tu quand tu es en colère ?	¿Qué haces cuando estás enfadado?	O que fazes quando estás zangado?	ماذا تفعل عندما تكون غاضبًا؟	おこったときはなにをする？
-Quand je suis en colère, je tape des pieds.	Cuando estoy enfadado, pataleo.	Quando estou zangado, bato os pés.	عندما أكون غاضبًا، أدق بقدمي.	おこったときは、あしをドンドンする。
-Quand je suis en colère, en colère, en colère, je tape des pieds.	Cuando estoy enfadado, enfadado, enfadado, pataleo.	Quando estou zangado, zangado, zangado, bato os pés.	عندما أكون غاضبًا، غاضبًا، غاضبًا، أدق بقدمي.	おこって、おこって、おこったときは、あしをドンドンする。
-Boum boum boum boum boum !	¡Pum pum pum pum pum!	Pum pum pum pum pum!	دم دم دم دم دم!	ドンドンドンドンドン！
-Que fais-tu quand tu es affamé ?	¿Qué haces cuando tienes hambre?	O que fazes quando tens fome?	ماذا تفعل عندما تكون جائعًا؟	おなかがすいたときはなにをする？
-Quand je suis affamé, je mange un goûter.	Cuando tengo hambre, como una merienda.	Quando tenho fome, como um lanche.	عندما أكون جائعًا، آكل وجبة خفيفة.	おなかがすいたときは、おやつをたべる。
-Quand je suis affamé, affamé, affamé, je mange un goûter.	Cuando tengo hambre, hambre, hambre, como una merienda.	Quando tenho fome, fome, fome, como um lanche.	عندما أكون جائعًا، جائعًا، جائعًا، آكل وجبة خفيفة.	おなかがすいて、すいて、すいたときは、おやつをたべる。
-Miam miam miam miam miam !	¡Ñam ñam ñam ñam ñam!	Nham nham nham nham nham!	يم يم يم يم يم!	もぐもぐもぐもぐもぐ！
-Que fais-tu quand tu es fatigué ?	¿Qué haces cuando tienes sueño?	O que fazes quando tens sono?	ماذا تفعل عندما تكون نعسانًا؟	ねむいときはなにをする？
-Quand je suis fatigué, je vais dormir.	Cuando tengo sueño, me voy a dormir.	Quando tenho sono, vou dormir.	عندما أكون نعسانًا، أذهب للنوم.	ねむいときは、ねる。
-Quand je suis fatigué, fatigué, fatigué, je vais dormir.	Cuando tengo sueño, sueño, sueño, me voy a dormir.	Quando tenho sono, sono, sono, vou dormir.	عندما أكون نعسانًا، نعسانًا، نعسانًا، أذهب للنوم.	ねむい、ねむい、ねむいときは、ねる。
-que fais-tu	qué haces	o que fazes	ماذا تفعل	なにをする
-quand tu es content	cuando estás contento	quando estás contente	عندما تكون سعيدًا	うれしいとき
-quand je suis content	cuando estoy contento	quando estou contente	عندما أكون سعيدًا	うれしいとき
-je ris	me río	rio-me	أضحك	わらう
-Ha ha ha ha ha	Ja ja ja ja ja	Ha ha ha ha ha	ها ها ها ها ها	ハハハハハ
-quand tu es triste	cuando estás triste	quando estás triste	عندما تكون حزينًا	かなしいとき
-quand je suis triste	cuando estoy triste	quando estou triste	عندما أكون حزينًا	かなしいとき
-je pleure	lloro	choro	أبكي	なく
-Bouh hou hou hou hou	Buaa, buaa, buaa	Buá buá buá buá buá	واا واا واا واا واا	エーンエーンエーン
-quand tu es en colère	cuando estás enfadado	quando estás zangado	عندما تكون غاضبًا	おこったとき
-quand je suis en colère	cuando estoy enfadado	quando estou zangado	عندما أكون غاضبًا	おこったとき
-je tape des pieds	pataleo	bato os pés	أدق بقدمي	あしをドンドンする
-Boum boum boum boum boum	Pum pum pum pum pum	Pum pum pum pum pum	دم دم دم دم دم	ドンドンドンドンドン
-quand tu es affamé	cuando tienes hambre	quando tens fome	عندما تكون جائعًا	おなかがすいたとき
-quand je suis affamé	cuando tengo hambre	quando tenho fome	عندما أكون جائعًا	おなかがすいたとき
-je mange un goûter	como una merienda	como um lanche	آكل وجبة خفيفة	おやつをたべる
-Miam miam miam miam miam	Ñam ñam ñam ñam ñam	Nham nham nham nham nham	يم يم يم يم يم	もぐもぐもぐもぐもぐ
-quand tu es fatigué	cuando tienes sueño	quando tens sono	عندما تكون نعسانًا	ねむいとき
-quand je suis fatigué	cuando tengo sueño	quando tenho sono	عندما أكون نعسانًا	ねむいとき
-je vais dormir	me voy a dormir	vou dormir	أذهب للنوم	ねる
 lundi	lunes	segunda-feira	الاثنين	げつようび
 mardi	martes	terça-feira	الثلاثاء	かようび
 mercredi	miércoles	quarta-feira	الأربعاء	すいようび
@@ -343,17 +185,86 @@ Quel jour sommes-nous aujourd'hui ?	¿Qué día es hoy?	Que dia é hoje?	ما ه
 C'est vendredi.	Es viernes.	É sexta-feira.	إنه يوم الجمعة.	きんようびです。
 Le week-end, c'est samedi et dimanche.	El fin de semana es sábado y domingo.	O fim de semana é sábado e domingo.	عطلة نهاية الأسبوع هي السبت والأحد.	しゅうまつはどようびとにちようびです。
 Le jour après lundi, c'est mardi.	El día después del lunes es el martes.	O dia depois de segunda-feira é terça-feira.	اليوم الذي بعد الاثنين هو الثلاثاء.	げつようびのつぎはかようびです。
-Les jours de la semaine.	Los días de la semana.	Os dias da semana.	أيام الأسبوع.	いっしゅうかんのひ。
-Il y a dimanche et il y a lundi,	Está el domingo y está el lunes,	Há o domingo e há a segunda,	هناك الأحد وهناك الاثنين،	にちようびがあって、げつようびがあって、
-Il y a mardi et il y a mercredi,	Está el martes y está el miércoles,	Há a terça e há a quarta,	هناك الثلاثاء وهناك الأربعاء،	かようびがあって、すいようびがあって、
-Il y a jeudi et il y a vendredi,	Está el jueves y está el viernes,	Há a quinta e há a sexta,	هناك الخميس وهناك الجمعة،	もくようびがあって、きんようびがあって、
-Et puis il y a samedi.	Y luego está el sábado.	E depois há o sábado.	ثم هناك السبت.	それから、どようびがある。
-les jours de la semaine	los días de la semana	os dias da semana	أيام الأسبوع	いっしゅうかんのひ
-il y a dimanche	está el domingo	há o domingo	هناك الأحد	にちようびがある
-et il y a lundi	y está el lunes	e há a segunda	وهناك الاثنين	げつようびもある
-il y a mardi	está el martes	há a terça	هناك الثلاثاء	かようびがある
-et il y a mercredi	y está el miércoles	e há a quarta	وهناك الأربعاء	すいようびもある
-il y a jeudi	está el jueves	há a quinta	هناك الخميس	もくようびがある
-et il y a vendredi	y está el viernes	e há a sexta	وهناك الجمعة	きんようびもある
-et puis	y luego	e depois	ثم	それから
-il y a samedi	está el sábado	há o sábado	هناك السبت	どようびがある
+Un, deux, trois, quatre, cinq,	Uno, dos, tres, cuatro, cinco,	Um, dois, três, quatro, cinco,	واحد، اثنان، ثلاثة، أربعة، خمسة،	いち、に、さん、し、ご、
+un, deux, trois	uno, dos, tres	um, dois, três	واحد، اثنان، ثلاثة	いち、に、さん
+quatre, cinq	cuatro, cinco	quatro, cinco	أربعة، خمسة	し、ご
+Un jour, j'ai attrapé un poisson vivant.	Una vez pesqué un pez vivo.	Uma vez apanhei um peixe vivo.	ذات مرة أمسكت سمكة حيّة.	いきた さかなを つかまえたよ。
+j'ai attrapé un poisson	pesqué un pez	apanhei um peixe	أمسكت سمكة	さかなを つかまえた
+Six, sept, huit, neuf, dix,	Seis, siete, ocho, nueve, diez,	Seis, sete, oito, nove, dez,	ستة، سبعة، ثمانية، تسعة، عشرة،	ろく、しち、はち、きゅう、じゅう、
+six, sept, huit	seis, siete, ocho	seis, sete, oito	ستة، سبعة، ثمانية	ろく、しち、はち
+neuf, dix	nueve, diez	nove, dez	تسعة، عشرة	きゅう、じゅう
+Puis je l'ai laissé repartir.	Luego lo dejé marchar.	Depois deixei-o ir embora.	ثم تركتها تذهب.	それから にがして あげたよ。
+je l'ai laissé partir	lo dejé marchar	deixei-o ir	تركتها تذهب	にがして あげた
+Pourquoi l'as-tu laissé partir ?	¿Por qué lo dejaste marchar?	Porque é que o deixaste ir?	لماذا تركتها تذهب؟	どうして にがしたの？
+pourquoi as-tu	por qué	porque é que	لماذا	どうして
+Parce qu'il m'a mordu le doigt.	Porque me mordió el dedo.	Porque me mordeu o dedo.	لأنها عضّت إصبعي.	ゆびを かまれたから。
+il m'a mordu le doigt	me mordió el dedo	mordeu-me o dedo	عضّت إصبعي	ゆびを かまれた
+Quel doigt a-t-il mordu ?	¿Qué dedo te mordió?	Que dedo é que ele mordeu?	أيّ إصبع عضّت؟	どの ゆびを かまれたの？
+quel doigt	qué dedo	que dedo	أيّ إصبع	どの ゆび
+Ce petit doigt, à droite.	Este dedito de la derecha.	Este dedinho da direita.	هذا الإصبع الصغير على اليمين.	みぎの この こゆび。
+ce petit doigt	este dedito	este dedinho	هذا الإصبع الصغير	この こゆび
+La lavande est bleue, dilly dilly, la lavande est verte.	La lavanda es azul, dilly dilly, la lavanda es verde.	A lavanda é azul, dilly dilly, a lavanda é verde.	الخزامى زرقاء، ديلي ديلي، الخزامى خضراء.	ラベンダーは あお、ディリディリ、ラベンダーは みどり。
+la lavande est bleue	la lavanda es azul	a lavanda é azul	الخزامى زرقاء	ラベンダーは あお
+la lavande est verte	la lavanda es verde	a lavanda é verde	الخزامى خضراء	ラベンダーは みどり
+Quand je serai roi, dilly dilly, tu seras reine.	Cuando yo sea rey, dilly dilly, tú serás reina.	Quando eu for rei, dilly dilly, tu serás rainha.	عندما أصبح ملكًا، ديلي ديلي، ستكونين ملكة.	ぼくが おうさまに なったら、ディリディリ、きみは おうじょさま。
+quand je serai roi	cuando yo sea rey	quando eu for rei	عندما أصبح ملكًا	ぼくが おうさまに なったら
+tu seras reine	tú serás reina	tu serás rainha	ستكونين ملكة	きみは おうじょさま
+Qui te l'a dit, dilly dilly, qui te l'a dit ?	¿Quién te lo dijo, dilly dilly, quién te lo dijo?	Quem te disse isso, dilly dilly, quem te disse isso?	من قال لك ذلك، ديلي ديلي، من قال لك ذلك؟	だれが いったの、ディリディリ、だれが いったの？
+qui te l'a dit	quién te lo dijo	quem te disse isso	من قال لك ذلك	だれが いったの
+C'est mon cœur, dilly dilly, qui me l'a dit.	Fue mi corazón, dilly dilly, quien me lo dijo.	Foi o meu coração, dilly dilly, que mo disse.	قلبي، ديلي ديلي، هو الذي قال لي ذلك.	わたしの こころが、ディリディリ、そう いったの。
+mon cœur à moi	mi propio corazón	o meu próprio coração	قلبي أنا	わたしの こころ
+Dodo, bébé, ton berceau est vert ;	Duérmete, bebé, tu cuna es verde;	Dorme, bebé, o teu berço é verde;	نَم يا صغيري، مهدك أخضر؛	ねんね、あかちゃん、ゆりかごは みどり。
+dodo, bébé	duérmete, bebé	dorme, bebé	نَم يا صغيري	ねんね、あかちゃん
+Papa est un noble, maman est une reine ;	Papá es un noble, mamá es una reina;	O pai é um nobre, a mãe é uma rainha;	أبي نبيل، وأمي ملكة؛	おとうさんは きぞく、おかあさんは おうじょさま。
+papa est un noble	papá es un noble	o pai é um nobre	أبي نبيل	おとうさんは きぞく
+maman est une reine	mamá es una reina	a mãe é uma rainha	أمي ملكة	おかあさんは おうじょさま
+Et Betty est une dame, et porte un anneau d'or ;	Y Betty es una dama y lleva un anillo de oro;	E a Betty é uma senhora e usa um anel de ouro;	وبيتي سيدة، وتلبس خاتمًا من ذهب؛	ベティは レディで、きんの ゆびわを しているよ。
+porte un anneau d'or	lleva un anillo de oro	usa um anel de ouro	تلبس خاتمًا من ذهب	きんの ゆびわを している
+Et Johnny est tambour, et joue pour le roi.	Y Johnny es tamborilero y toca para el rey.	E o Johnny é tamborileiro e toca para o rei.	وجوني طبّال، ويقرع الطبل للملك.	ジョニーは たいこを おうさまのために たたくよ。
+joue du tambour pour le roi	toca el tambor para el rey	toca tambor para o rei	يقرع الطبل للملك	おうさまのために たいこを たたく
+Oranges et citrons, disent les cloches de St. Clement's.	Naranjas y limones, dicen las campanas de St. Clement's.	Laranjas e limões, dizem os sinos de St. Clement's.	برتقال وليمون، تقول أجراس سانت كليمنت.	オレンジと レモン、と セント・クレメントの かねが いうよ。
+oranges et citrons	naranjas y limones	laranjas e limões	برتقال وليمون	オレンジと レモン
+disent les cloches	dicen las campanas	dizem os sinos	تقول الأجراس	かねが いうよ
+Tu me dois cinq sous, disent les cloches de St. Martin's.	Me debes cinco monedas, dicen las campanas de St. Martin's.	Deves-me cinco moedas, dizem os sinos de St. Martin's.	أنت مدين لي بخمسة قروش، تقول أجراس سانت مارتن.	５まい おかねを かえして、と セント・マーティンの かねが いうよ。
+tu me dois	me debes	deves-me	أنت مدين لي	かえしてね
+cinq sous	cinco monedas	cinco moedas	خمسة قروش	５まいの おかね
+Quand me paieras-tu ? disent les cloches d'Old Bailey.	¿Cuándo me pagarás?, dicen las campanas de Old Bailey.	Quando me vais pagar?, dizem os sinos de Old Bailey.	متى ستدفع لي؟ تقول أجراس أولد بيلي.	いつ はらってくれるの？と オールド・ベイリーの かねが いうよ。
+quand me paieras-tu	cuándo me pagarás	quando me vais pagar	متى ستدفع لي	いつ はらってくれるの
+Quand je serai riche, disent les cloches de Shoreditch.	Cuando sea rico, dicen las campanas de Shoreditch.	Quando eu for rico, dizem os sinos de Shoreditch.	عندما أصبح غنيًا، تقول أجراس شورديتش.	おかねもちに なったらね、と ショーディッチの かねが いうよ。
+quand je serai riche	cuando sea rico	quando eu for rico	عندما أصبح غنيًا	おかねもちに なったら
+Pluie, pluie, va-t'en,	Lluvia, lluvia, vete ya,	Chuva, chuva, vai embora,	يا مطر، يا مطر، ابتعد،	あめ、あめ、あっちへ いけ、
+pluie, pluie	lluvia, lluvia	chuva, chuva	يا مطر، يا مطر	あめ、あめ
+va-t'en	vete	vai embora	ابتعد	あっちへ いけ
+Reviens un autre jour.	Vuelve otro día.	Volta noutro dia.	عُد في يوم آخر.	べつの ひに またおいで。
+reviens	vuelve	volta	عُد	またおいで
+un autre jour	otro día	outro dia	يوم آخر	べつの ひ
+Le petit Johnny veut jouer.	El pequeño Johnny quiere jugar.	O pequeno Johnny quer brincar.	جوني الصغير يريد أن يلعب.	ちいさな ジョニーは あそびたいの。
+le petit Johnny	el pequeño Johnny	o pequeno Johnny	جوني الصغير	ちいさな ジョニー
+veut jouer	quiere jugar	quer brincar	يريد أن يلعب	あそびたい
+Trois petits chatons ont perdu leurs moufles, et ils se sont mis à pleurer.	Tres gatitos perdieron sus manoplas y se pusieron a llorar.	Três gatinhos perderam as luvas e começaram a chorar.	ثلاث قطط صغيرة أضاعت قفازاتها، وبدأت تبكي.	３びきの こねこが てぶくろを なくして、なきだしたよ。
+trois petits chatons	tres gatitos	três gatinhos	ثلاث قطط صغيرة	３びきの こねこ
+ils se sont mis à pleurer	se pusieron a llorar	começaram a chorar	بدأت تبكي	なきだした
+Oh, chère maman, nous avons bien peur d'avoir perdu nos moufles.	Ay, querida mamá, mucho tememos haber perdido las manoplas.	Oh, querida mãe, temos muito medo de ter perdido as luvas.	يا أمّنا العزيزة، نخشى أننا أضعنا قفازاتنا.	ああ、おかあさん、てぶくろを なくしちゃったの。
+chère maman	querida mamá	querida mãe	أمّنا العزيزة	だいすきな おかあさん
+Trois petits chatons ont retrouvé leurs moufles, et ils se sont mis à sourire.	Tres gatitos encontraron sus manoplas y se pusieron a sonreír.	Três gatinhos encontraram as luvas e começaram a sorrir.	ثلاث قطط صغيرة وجدت قفازاتها، وبدأت تبتسم.	３びきの こねこが てぶくろを みつけて、にっこりしたよ。
+ils ont retrouvé leurs moufles	encontraron sus manoplas	encontraram as luvas	وجدت قفازاتها	てぶくろを みつけた
+ils se sont mis à sourire	se pusieron a sonreír	começaram a sorrir	بدأت تبتسم	にっこりした
+Oh, chère maman, regarde, regarde, nous avons retrouvé nos moufles.	Ay, querida mamá, mira, mira, hemos encontrado las manoplas.	Oh, querida mãe, olha, olha, encontrámos as luvas.	يا أمّنا العزيزة، انظري، انظري، لقد وجدنا قفازاتنا.	ああ、おかあさん、みて、みて、てぶくろが みつかったよ。
+regarde ici	mira aquí	olha aqui	انظري هنا	ここを みて
+L'enfant du lundi a un beau visage,	El niño del lunes tiene linda cara,	A criança de segunda tem um lindo rosto,	طفل الاثنين جميل الوجه،	げつようびの こは かおが きれい、
+l'enfant du lundi	el niño del lunes	a criança de segunda	طفل الاثنين	げつようびの こ
+L'enfant du mardi est plein de grâce,	El niño del martes está lleno de gracia,	A criança de terça é cheia de graça,	طفل الثلاثاء مليء بالرشاقة،	かようびの こは とても じょうひん、
+l'enfant du mardi	el niño del martes	a criança de terça	طفل الثلاثاء	かようびの こ
+L'enfant du mercredi est plein de chagrin,	El niño del miércoles está lleno de penas,	A criança de quarta é cheia de mágoa,	طفل الأربعاء كثير الحزن،	すいようびの こは かなしみ いっぱい、
+l'enfant du mercredi	el niño del miércoles	a criança de quarta	طفل الأربعاء	すいようびの こ
+L'enfant du jeudi a un long chemin à faire,	El niño del jueves tiene mucho camino por andar,	A criança de quinta tem muito para andar,	طفل الخميس أمامه طريق طويل،	もくようびの こは とおくまで いく、
+l'enfant du jeudi	el niño del jueves	a criança de quinta	طفل الخميس	もくようびの こ
+un long chemin à faire	mucho camino por andar	muito para andar	طريق طويل	とおくまで いく
+L'enfant du vendredi est aimant et généreux,	El niño del viernes es cariñoso y generoso,	A criança de sexta é carinhosa e generosa,	طفل الجمعة محبّ وكريم،	きんようびの こは やさしくて おおらか、
+l'enfant du vendredi	el niño del viernes	a criança de sexta	طفل الجمعة	きんようびの こ
+L'enfant du samedi travaille dur pour vivre,	El niño del sábado trabaja duro para vivir,	A criança de sábado trabalha muito para viver,	طفل السبت يعمل بجدّ ليعيش،	どようびの こは いっしょうけんめい はたらく、
+l'enfant du samedi	el niño del sábado	a criança de sábado	طفل السبت	どようびの こ
+Et l'enfant qui naît le dimanche	Y el niño que nace en domingo	E a criança que nasce ao domingo	والطفل الذي يولد يوم الأحد	そして にちようびに うまれた こは
+le jour du dimanche	en domingo	ao domingo	يوم الأحد	にちようびに
+Est joli et joyeux, gentil et gai.	Es lindo y alegre, bueno y feliz.	É bonita e alegre, boa e feliz.	جميل ومرح، طيّب وسعيد.	かわいくて あかるくて、やさしくて ほがらか。
+gentil et gai	bueno y feliz	boa e feliz	طيّب وسعيد	やさしくて ほがらか

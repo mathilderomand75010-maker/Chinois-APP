@@ -448,140 +448,122 @@
    }
   ],
   "poeme": {
-   "titre": "🎶 Ten Little Fingers Song",
-   "origine": "livre p.20",
+   "titre": "🎶 One, Two, Three, Four, Five",
+   "origine": "traditionnelle, vers 1765",
    "lignes": [
     {
-     "en": "One little, two little, three little fingers,",
-     "fr": "Un petit, deux petits, trois petits doigts,",
-     "emoji": "1️⃣2️⃣3️⃣",
+     "en": "One, two, three, four, five,",
+     "fr": "Un, deux, trois, quatre, cinq,",
+     "emoji": "🖐️",
      "morceaux": [
       [
-       "one little",
-       "un petit",
-       "一根"
+       "one, two, three",
+       "un, deux, trois",
+       "一，二，三"
       ],
       [
-       "two little",
-       "deux petits",
-       "两根"
-      ],
-      [
-       "three little fingers",
-       "trois petits doigts",
-       "三根小手指"
+       "four, five",
+       "quatre, cinq",
+       "四，五"
       ]
      ],
-     "zh": "一根，两根，三根小手指，"
+     "zh": "一，二，三，四，五，"
     },
     {
-     "en": "Four little, five little, six little fingers,",
-     "fr": "Quatre petits, cinq petits, six petits doigts,",
-     "emoji": "4️⃣5️⃣6️⃣",
+     "en": "Once I caught a fish alive.",
+     "fr": "Un jour, j'ai attrapé un poisson vivant.",
+     "emoji": "🐟",
      "morceaux": [
       [
-       "four little",
-       "quatre petits",
-       "四根"
-      ],
-      [
-       "five little",
-       "cinq petits",
-       "五根"
-      ],
-      [
-       "six little fingers",
-       "six petits doigts",
-       "六根小手指"
+       "I caught a fish",
+       "j'ai attrapé un poisson",
+       "我抓到一条鱼"
       ]
      ],
-     "zh": "四根，五根，六根小手指，"
+     "zh": "有一次我抓到一条活鱼。"
     },
     {
-     "en": "Seven little, eight little, nine little fingers,",
-     "fr": "Sept petits, huit petits, neuf petits doigts,",
-     "emoji": "7️⃣8️⃣9️⃣",
+     "en": "Six, seven, eight, nine, ten,",
+     "fr": "Six, sept, huit, neuf, dix,",
+     "emoji": "🔟",
      "morceaux": [
       [
-       "seven little",
-       "sept petits",
-       "七根"
+       "six, seven, eight",
+       "six, sept, huit",
+       "六，七，八"
       ],
       [
-       "eight little",
-       "huit petits",
-       "八根"
-      ],
-      [
-       "nine little fingers",
-       "neuf petits doigts",
-       "九根小手指"
+       "nine, ten",
+       "neuf, dix",
+       "九，十"
       ]
      ],
-     "zh": "七根，八根，九根小手指，"
+     "zh": "六，七，八，九，十，"
     },
     {
-     "en": "Ten fingers on my hands.",
-     "fr": "Dix doigts sur mes mains.",
-     "emoji": "🔟🖐️",
+     "en": "Then I let it go again.",
+     "fr": "Puis je l'ai laissé repartir.",
+     "emoji": "🐟💨",
      "morceaux": [
       [
-       "ten fingers",
-       "dix doigts",
-       "十根手指"
-      ],
-      [
-       "on my hands",
-       "sur mes mains",
-       "在我的手上"
+       "I let it go",
+       "je l'ai laissé partir",
+       "我把它放走了"
       ]
      ],
-     "zh": "我的手上有十根手指。"
+     "zh": "然后我又把它放走了。"
     },
     {
-     "en": "Ten little, nine little, eight little fingers,",
-     "fr": "Dix petits, neuf petits, huit petits doigts,",
-     "emoji": "🔟9️⃣8️⃣",
+     "en": "Why did you let it go?",
+     "fr": "Pourquoi l'as-tu laissé partir ?",
+     "emoji": "❓🐟",
      "morceaux": [
       [
-       "ten little",
-       "dix petits",
-       "十根"
+       "why did you",
+       "pourquoi as-tu",
+       "你为什么"
       ]
      ],
-     "zh": "十根，九根，八根小手指，"
+     "zh": "你为什么放走它？"
     },
     {
-     "en": "Seven little, six little, five little fingers,",
-     "fr": "Sept petits, six petits, cinq petits doigts,",
-     "emoji": "7️⃣6️⃣5️⃣",
-     "morceaux": [],
-     "zh": "七根，六根，五根小手指，"
-    },
-    {
-     "en": "Four little, three little, two little fingers,",
-     "fr": "Quatre petits, trois petits, deux petits doigts,",
-     "emoji": "4️⃣3️⃣2️⃣",
-     "morceaux": [],
-     "zh": "四根，三根，两根小手指，"
-    },
-    {
-     "en": "One finger on my hand.",
-     "fr": "Un doigt sur ma main.",
+     "en": "Because it bit my finger so.",
+     "fr": "Parce qu'il m'a mordu le doigt.",
      "emoji": "☝️",
      "morceaux": [
       [
-       "one finger",
-       "un doigt",
-       "一根手指"
-      ],
-      [
-       "on my hand",
-       "sur ma main",
-       "在我的手上"
+       "it bit my finger",
+       "il m'a mordu le doigt",
+       "它咬了我的手指"
       ]
      ],
-     "zh": "我的手上有一根手指。"
+     "zh": "因为它咬了我的手指。"
+    },
+    {
+     "en": "Which finger did it bite?",
+     "fr": "Quel doigt a-t-il mordu ?",
+     "emoji": "❓☝️",
+     "morceaux": [
+      [
+       "which finger",
+       "quel doigt",
+       "哪根手指"
+      ]
+     ],
+     "zh": "它咬了哪根手指？"
+    },
+    {
+     "en": "This little finger on the right.",
+     "fr": "Ce petit doigt, à droite.",
+     "emoji": "👉",
+     "morceaux": [
+      [
+       "this little finger",
+       "ce petit doigt",
+       "这根小手指"
+      ]
+     ],
+     "zh": "右边这根小手指。"
     }
    ]
   }
@@ -692,379 +674,70 @@
    }
   ],
   "poeme": {
-   "titre": "🎶 Rainbow Colours Song",
-   "origine": "livre p.21",
+   "titre": "🎶 Lavender's Blue",
+   "origine": "traditionnelle, 17e siècle",
    "lignes": [
     {
-     "en": "Tell me, tell me, what do you see?",
-     "fr": "Dis-moi, dis-moi, qu'est-ce que tu vois ?",
-     "emoji": "👀❓",
+     "en": "Lavender's blue, dilly dilly, lavender's green.",
+     "fr": "La lavande est bleue, dilly dilly, la lavande est verte.",
+     "emoji": "🔵🟢",
      "morceaux": [
       [
-       "tell me",
-       "dis-moi",
-       "告诉我"
+       "lavender's blue",
+       "la lavande est bleue",
+       "薰衣草是蓝色的"
       ],
       [
-       "what do you see",
-       "qu'est-ce que tu vois",
-       "你看到了什么"
+       "lavender's green",
+       "la lavande est verte",
+       "薰衣草是绿色的"
       ]
      ],
-     "zh": "告诉我，告诉我，你看到了什么？"
+     "zh": "薰衣草是蓝色的，迪利迪利，薰衣草是绿色的。"
     },
     {
-     "en": "I see an apple, and it's red!",
-     "fr": "Je vois une pomme, et c'est rouge !",
-     "emoji": "🍎🔴",
+     "en": "When I am king, dilly dilly, you shall be queen.",
+     "fr": "Quand je serai roi, dilly dilly, tu seras reine.",
+     "emoji": "👑👸",
      "morceaux": [
       [
-       "I see an apple",
-       "je vois une pomme",
-       "我看到一个苹果"
+       "when I am king",
+       "quand je serai roi",
+       "等我当国王"
       ],
       [
-       "and it's red",
-       "et c'est rouge",
-       "它是红色的"
+       "you shall be queen",
+       "tu seras reine",
+       "你就当王后"
       ]
      ],
-     "zh": "我看到一个苹果，它是红色的！"
+     "zh": "等我当国王，迪利迪利，你就当王后。"
     },
     {
-     "en": "Tell me, tell me, what do you see?",
-     "fr": "Dis-moi, dis-moi, qu'est-ce que tu vois ?",
-     "emoji": "👀❓",
+     "en": "Who told you so, dilly dilly, who told you so?",
+     "fr": "Qui te l'a dit, dilly dilly, qui te l'a dit ?",
+     "emoji": "💬❓",
      "morceaux": [
       [
-       "tell me",
-       "dis-moi",
-       "告诉我"
-      ],
-      [
-       "what do you see",
-       "qu'est-ce que tu vois",
-       "你看到了什么"
+       "who told you so",
+       "qui te l'a dit",
+       "谁告诉你的"
       ]
      ],
-     "zh": "告诉我，告诉我，你看到了什么？"
+     "zh": "谁告诉你的，迪利迪利，谁告诉你的？"
     },
     {
-     "en": "I see a carrot, and it's orange!",
-     "fr": "Je vois une carotte, et c'est orange !",
-     "emoji": "🥕🟠",
+     "en": "It was my own heart, dilly dilly, that told me so.",
+     "fr": "C'est mon cœur, dilly dilly, qui me l'a dit.",
+     "emoji": "❤️",
      "morceaux": [
       [
-       "I see a carrot",
-       "je vois une carotte",
-       "我看到一根胡萝卜"
-      ],
-      [
-       "and it's orange",
-       "et c'est orange",
-       "它是橙色的"
+       "my own heart",
+       "mon cœur à moi",
+       "我自己的心"
       ]
      ],
-     "zh": "我看到一根胡萝卜，它是橙色的！"
-    },
-    {
-     "en": "Tell me, tell me, what do you see?",
-     "fr": "Dis-moi, dis-moi, qu'est-ce que tu vois ?",
-     "emoji": "👀❓",
-     "morceaux": [
-      [
-       "tell me",
-       "dis-moi",
-       "告诉我"
-      ],
-      [
-       "what do you see",
-       "qu'est-ce que tu vois",
-       "你看到了什么"
-      ]
-     ],
-     "zh": "告诉我，告诉我，你看到了什么？"
-    },
-    {
-     "en": "I see a lemon, and it's yellow!",
-     "fr": "Je vois un citron, et c'est jaune !",
-     "emoji": "🍋🟡",
-     "morceaux": [
-      [
-       "I see a lemon",
-       "je vois un citron",
-       "我看到一个柠檬"
-      ],
-      [
-       "and it's yellow",
-       "et c'est jaune",
-       "它是黄色的"
-      ]
-     ],
-     "zh": "我看到一个柠檬，它是黄色的！"
-    },
-    {
-     "en": "Tell me, tell me, what do you see?",
-     "fr": "Dis-moi, dis-moi, qu'est-ce que tu vois ?",
-     "emoji": "👀❓",
-     "morceaux": [
-      [
-       "tell me",
-       "dis-moi",
-       "告诉我"
-      ],
-      [
-       "what do you see",
-       "qu'est-ce que tu vois",
-       "你看到了什么"
-      ]
-     ],
-     "zh": "告诉我，告诉我，你看到了什么？"
-    },
-    {
-     "en": "I see a frog, and it's green!",
-     "fr": "Je vois une grenouille, et c'est vert !",
-     "emoji": "🐸🟢",
-     "morceaux": [
-      [
-       "I see a frog",
-       "je vois une grenouille",
-       "我看到一只青蛙"
-      ],
-      [
-       "and it's green",
-       "et c'est vert",
-       "它是绿色的"
-      ]
-     ],
-     "zh": "我看到一只青蛙，它是绿色的！"
-    },
-    {
-     "en": "Rainbow colours everywhere,",
-     "fr": "Les couleurs de l'arc-en-ciel partout,",
-     "emoji": "🌈",
-     "morceaux": [
-      [
-       "rainbow colours",
-       "les couleurs de l'arc-en-ciel",
-       "彩虹的颜色"
-      ],
-      [
-       "everywhere",
-       "partout",
-       "到处都是"
-      ]
-     ],
-     "zh": "到处都是彩虹的颜色，"
-    },
-    {
-     "en": "Red, orange, yellow, green,",
-     "fr": "Rouge, orange, jaune, vert,",
-     "emoji": "🔴🟠🟡🟢",
-     "morceaux": [
-      [
-       "red, orange",
-       "rouge, orange",
-       "红，橙"
-      ],
-      [
-       "yellow, green",
-       "jaune, vert",
-       "黄，绿"
-      ]
-     ],
-     "zh": "红，橙，黄，绿，"
-    },
-    {
-     "en": "Rainbow colours everywhere,",
-     "fr": "Les couleurs de l'arc-en-ciel partout,",
-     "emoji": "🌈",
-     "morceaux": [],
-     "zh": "到处都是彩虹的颜色，"
-    },
-    {
-     "en": "Blue, purple, pink!",
-     "fr": "Bleu, violet, rose !",
-     "emoji": "🔵🟣🩷",
-     "morceaux": [
-      [
-       "blue, purple, pink",
-       "bleu, violet, rose",
-       "蓝，紫，粉"
-      ]
-     ],
-     "zh": "蓝，紫，粉！"
-    },
-    {
-     "en": "Tell me, tell me, what do you see?",
-     "fr": "Dis-moi, dis-moi, qu'est-ce que tu vois ?",
-     "emoji": "👀❓",
-     "morceaux": [
-      [
-       "tell me",
-       "dis-moi",
-       "告诉我"
-      ],
-      [
-       "what do you see",
-       "qu'est-ce que tu vois",
-       "你看到了什么"
-      ]
-     ],
-     "zh": "告诉我，告诉我，你看到了什么？"
-    },
-    {
-     "en": "I see a fish, and it's blue!",
-     "fr": "Je vois un poisson, et c'est bleu !",
-     "emoji": "🐟🔵",
-     "morceaux": [
-      [
-       "I see a fish",
-       "je vois un poisson",
-       "我看到一条鱼"
-      ],
-      [
-       "and it's blue",
-       "et c'est bleu",
-       "它是蓝色的"
-      ]
-     ],
-     "zh": "我看到一条鱼，它是蓝色的！"
-    },
-    {
-     "en": "Tell me, tell me, what do you see?",
-     "fr": "Dis-moi, dis-moi, qu'est-ce que tu vois ?",
-     "emoji": "👀❓",
-     "morceaux": [
-      [
-       "tell me",
-       "dis-moi",
-       "告诉我"
-      ],
-      [
-       "what do you see",
-       "qu'est-ce que tu vois",
-       "你看到了什么"
-      ]
-     ],
-     "zh": "告诉我，告诉我，你看到了什么？"
-    },
-    {
-     "en": "I see a flower, and it's purple!",
-     "fr": "Je vois une fleur, et c'est violet !",
-     "emoji": "🌸🟣",
-     "morceaux": [
-      [
-       "I see a flower",
-       "je vois une fleur",
-       "我看到一朵花"
-      ],
-      [
-       "and it's purple",
-       "et c'est violet",
-       "它是紫色的"
-      ]
-     ],
-     "zh": "我看到一朵花，它是紫色的！"
-    },
-    {
-     "en": "Tell me, tell me, what do you see?",
-     "fr": "Dis-moi, dis-moi, qu'est-ce que tu vois ?",
-     "emoji": "👀❓",
-     "morceaux": [
-      [
-       "tell me",
-       "dis-moi",
-       "告诉我"
-      ],
-      [
-       "what do you see",
-       "qu'est-ce que tu vois",
-       "你看到了什么"
-      ]
-     ],
-     "zh": "告诉我，告诉我，你看到了什么？"
-    },
-    {
-     "en": "I see a flamingo, and it's pink!",
-     "fr": "Je vois un flamant rose, et c'est rose !",
-     "emoji": "🦩🩷",
-     "morceaux": [
-      [
-       "I see a flamingo",
-       "je vois un flamant rose",
-       "我看到一只火烈鸟"
-      ],
-      [
-       "and it's pink",
-       "et c'est rose",
-       "它是粉色的"
-      ]
-     ],
-     "zh": "我看到一只火烈鸟，它是粉色的！"
-    },
-    {
-     "en": "Rainbow colours everywhere,",
-     "fr": "Les couleurs de l'arc-en-ciel partout,",
-     "emoji": "🌈",
-     "morceaux": [
-      [
-       "rainbow colours",
-       "les couleurs de l'arc-en-ciel",
-       "彩虹的颜色"
-      ],
-      [
-       "everywhere",
-       "partout",
-       "到处都是"
-      ]
-     ],
-     "zh": "到处都是彩虹的颜色，"
-    },
-    {
-     "en": "Red, orange, yellow, green,",
-     "fr": "Rouge, orange, jaune, vert,",
-     "emoji": "🔴🟠🟡🟢",
-     "morceaux": [
-      [
-       "red, orange",
-       "rouge, orange",
-       "红，橙"
-      ],
-      [
-       "yellow, green",
-       "jaune, vert",
-       "黄，绿"
-      ]
-     ],
-     "zh": "红，橙，黄，绿，"
-    },
-    {
-     "en": "Rainbow colours everywhere,",
-     "fr": "Les couleurs de l'arc-en-ciel partout,",
-     "emoji": "🌈",
-     "morceaux": [],
-     "zh": "到处都是彩虹的颜色，"
-    },
-    {
-     "en": "Blue, purple, pink!",
-     "fr": "Bleu, violet, rose !",
-     "emoji": "🔵🟣🩷",
-     "morceaux": [
-      [
-       "blue, purple, pink",
-       "bleu, violet, rose",
-       "蓝，紫，粉"
-      ]
-     ],
-     "zh": "蓝，紫，粉！"
-    },
-    {
-     "en": "Red, orange, yellow, green, blue, purple, pink!",
-     "fr": "Rouge, orange, jaune, vert, bleu, violet, rose !",
-     "emoji": "🌈",
-     "morceaux": [],
-     "zh": "红，橙，黄，绿，蓝，紫，粉！"
+     "zh": "是我自己的心，迪利迪利，告诉我的。"
     }
    ]
   }
@@ -1161,76 +834,65 @@
    }
   ],
   "poeme": {
-   "titre": "🎶 This Is My Great Family",
-   "origine": "livre p.22",
+   "titre": "🎶 Rock-a-bye, Baby",
+   "origine": "traditionnelle, début du 19e siècle",
    "lignes": [
     {
-     "en": "This is my great family. Mother, father, me.",
-     "fr": "Voici ma super famille. Maman, papa, moi.",
-     "emoji": "👩👨🧒",
+     "en": "Rock-a-bye, baby, thy cradle is green;",
+     "fr": "Dodo, bébé, ton berceau est vert ;",
+     "emoji": "👶🟢",
      "morceaux": [
       [
-       "this is my great family",
-       "voici ma super famille",
-       "这是我温暖的大家庭"
-      ],
-      [
-       "mother, father, me",
-       "maman, papa, moi",
-       "妈妈，爸爸，我"
+       "rock-a-bye, baby",
+       "dodo, bébé",
+       "睡吧，宝宝"
       ]
      ],
-     "zh": "这是我温暖的大家庭。妈妈，爸爸，我。"
+     "zh": "睡吧，宝宝，你的摇篮是绿色的；"
     },
     {
-     "en": "This is my great family. Mother, father, me.",
-     "fr": "Voici ma super famille. Maman, papa, moi.",
-     "emoji": "👩👨🧒",
-     "morceaux": [],
-     "zh": "这是我温暖的大家庭。妈妈，爸爸，我。"
-    },
-    {
-     "en": "This is my sister. This is my brother.",
-     "fr": "Voici ma sœur. Voici mon frère.",
-     "emoji": "👧👦",
+     "en": "Father's a nobleman, mother's a queen;",
+     "fr": "Papa est un noble, maman est une reine ;",
+     "emoji": "👨👸",
      "morceaux": [
       [
-       "this is my sister",
-       "voici ma sœur",
-       "这是我的姐姐"
+       "father's a nobleman",
+       "papa est un noble",
+       "爸爸是贵族"
       ],
       [
-       "this is my brother",
-       "voici mon frère",
-       "这是我的哥哥"
+       "mother's a queen",
+       "maman est une reine",
+       "妈妈是王后"
       ]
      ],
-     "zh": "这是我的姐姐。这是我的哥哥。"
+     "zh": "爸爸是贵族，妈妈是王后；"
     },
     {
-     "en": "Grandmother, grandfather, aunt, uncle, cousin.",
-     "fr": "Grand-mère, grand-père, tante, oncle, cousin.",
-     "emoji": "👵👴👩🧔🧒",
+     "en": "And Betty's a lady, and wears a gold ring;",
+     "fr": "Et Betty est une dame, et porte un anneau d'or ;",
+     "emoji": "👩💍",
      "morceaux": [
       [
-       "grandmother, grandfather",
-       "grand-mère, grand-père",
-       "奶奶，爷爷"
-      ],
-      [
-       "aunt, uncle, cousin",
-       "tante, oncle, cousin",
-       "阿姨，叔叔，表哥"
+       "wears a gold ring",
+       "porte un anneau d'or",
+       "戴着金戒指"
       ]
      ],
-     "zh": "奶奶，爷爷，阿姨，叔叔，表哥。"
+     "zh": "贝蒂是位小姐，戴着金戒指；"
     },
     {
-     "en": "This is my great family. Mother, father, me.",
-     "fr": "Voici ma super famille. Maman, papa, moi.",
-     "emoji": "👩👨🧒",
-     "morceaux": [],
-     "zh": "这是我温暖的大家庭。妈妈，爸爸，我。"
+     "en": "And Johnny's a drummer, and drums for the king.",
+     "fr": "Et Johnny est tambour, et joue pour le roi.",
+     "emoji": "👦🥁",
+     "morceaux": [
+      [
+       "drums for the king",
+       "joue du tambour pour le roi",
+       "为国王打鼓"
+      ]
+     ],
+     "zh": "约翰尼是鼓手，为国王打鼓。"
     }
    ]
   }
@@ -1571,270 +1233,70 @@
    }
   ],
   "poeme": {
-   "titre": "🎶 I Eat Fruit Song",
-   "origine": "livre p.24",
+   "titre": "🎶 Oranges and Lemons",
+   "origine": "traditionnelle, vers 1744",
    "lignes": [
     {
-     "en": "I eat fruit (I eat fruit), every single day!",
-     "fr": "Je mange des fruits (je mange des fruits), tous les jours !",
-     "emoji": "🍎🍐🍒",
+     "en": "Oranges and lemons, say the bells of St. Clement's.",
+     "fr": "Oranges et citrons, disent les cloches de St. Clement's.",
+     "emoji": "🍊🍋",
      "morceaux": [
       [
-       "I eat fruit",
-       "je mange des fruits",
-       "我吃水果"
+       "oranges and lemons",
+       "oranges et citrons",
+       "橙子和柠檬"
       ],
       [
-       "every single day",
-       "tous les jours",
-       "每一天"
+       "say the bells",
+       "disent les cloches",
+       "钟声说"
       ]
      ],
-     "zh": "我吃水果（我吃水果），每一天！"
+     "zh": "橙子和柠檬，圣克莱门特教堂的钟说。"
     },
     {
-     "en": "Mondays, Tuesdays, Wednesdays, Thursdays, Fridays, Saturdays, Sundays!",
-     "fr": "Le lundi, le mardi, le mercredi, le jeudi, le vendredi, le samedi, le dimanche !",
-     "emoji": "📅",
+     "en": "You owe me five farthings, say the bells of St. Martin's.",
+     "fr": "Tu me dois cinq sous, disent les cloches de St. Martin's.",
+     "emoji": "🔔",
      "morceaux": [
       [
-       "Mondays, Tuesdays",
-       "le lundi, le mardi",
-       "星期一，星期二"
+       "you owe me",
+       "tu me dois",
+       "你欠我"
       ],
       [
-       "Wednesdays, Thursdays",
-       "le mercredi, le jeudi",
-       "星期三，星期四"
-      ],
-      [
-       "Fridays, Saturdays, Sundays",
-       "le vendredi, le samedi, le dimanche",
-       "星期五，星期六，星期天"
+       "five farthings",
+       "cinq sous",
+       "五个小钱"
       ]
      ],
-     "zh": "星期一，星期二，星期三，星期四，星期五，星期六，星期天！"
+     "zh": "你欠我五个小钱，圣马丁教堂的钟说。"
     },
     {
-     "en": "Mondays I eat apples.",
-     "fr": "Le lundi, je mange des pommes.",
-     "emoji": "🍎",
+     "en": "When will you pay me? say the bells of Old Bailey.",
+     "fr": "Quand me paieras-tu ? disent les cloches d'Old Bailey.",
+     "emoji": "🔔❓",
      "morceaux": [
       [
-       "Mondays",
-       "le lundi",
-       "星期一"
-      ],
-      [
-       "I eat apples",
-       "je mange des pommes",
-       "我吃苹果"
+       "when will you pay me",
+       "quand me paieras-tu",
+       "你什么时候还我"
       ]
      ],
-     "zh": "星期一我吃苹果。"
+     "zh": "你什么时候还我？老贝利的钟说。"
     },
     {
-     "en": "(Mondays I eat apples.)",
-     "fr": "(Le lundi, je mange des pommes.)",
-     "emoji": "🍎",
-     "morceaux": [],
-     "zh": "（星期一我吃苹果）"
-    },
-    {
-     "en": "Tuesdays I eat pears.",
-     "fr": "Le mardi, je mange des poires.",
-     "emoji": "🍐",
+     "en": "When I grow rich, say the bells of Shoreditch.",
+     "fr": "Quand je serai riche, disent les cloches de Shoreditch.",
+     "emoji": "🔔😊",
      "morceaux": [
       [
-       "Tuesdays",
-       "le mardi",
-       "星期二"
-      ],
-      [
-       "I eat pears",
-       "je mange des poires",
-       "我吃梨"
+       "when I grow rich",
+       "quand je serai riche",
+       "等我有钱了"
       ]
      ],
-     "zh": "星期二我吃梨。"
-    },
-    {
-     "en": "(Tuesdays I eat pears.)",
-     "fr": "(Le mardi, je mange des poires.)",
-     "emoji": "🍐",
-     "morceaux": [],
-     "zh": "（星期二我吃梨）"
-    },
-    {
-     "en": "Wednesdays I eat cherries.",
-     "fr": "Le mercredi, je mange des cerises.",
-     "emoji": "🍒",
-     "morceaux": [
-      [
-       "Wednesdays",
-       "le mercredi",
-       "星期三"
-      ],
-      [
-       "I eat cherries",
-       "je mange des cerises",
-       "我吃樱桃"
-      ]
-     ],
-     "zh": "星期三我吃樱桃。"
-    },
-    {
-     "en": "(Wednesdays I eat cherries.)",
-     "fr": "(Le mercredi, je mange des cerises.)",
-     "emoji": "🍒",
-     "morceaux": [],
-     "zh": "（星期三我吃樱桃）"
-    },
-    {
-     "en": "Thursdays I don't care!",
-     "fr": "Le jeudi, ça m'est égal !",
-     "emoji": "🤷",
-     "morceaux": [
-      [
-       "Thursdays",
-       "le jeudi",
-       "星期四"
-      ],
-      [
-       "I don't care",
-       "ça m'est égal",
-       "我不在乎"
-      ]
-     ],
-     "zh": "星期四我不在乎！"
-    },
-    {
-     "en": "(Thursdays I don't care!)",
-     "fr": "(Le jeudi, ça m'est égal !)",
-     "emoji": "🤷",
-     "morceaux": [],
-     "zh": "（星期四我不在乎）"
-    },
-    {
-     "en": "Naa, naa, na-na-na-naaa!",
-     "fr": "Na, na, na-na-na-naa !",
-     "emoji": "🎶",
-     "morceaux": [],
-     "zh": "啦，啦，啦啦啦啦！"
-    },
-    {
-     "en": "I eat fruit (I eat fruit), every single day!",
-     "fr": "Je mange des fruits (je mange des fruits), tous les jours !",
-     "emoji": "🍎🍐🍒",
-     "morceaux": [],
-     "zh": "我吃水果（我吃水果），每一天！"
-    },
-    {
-     "en": "Mondays, Tuesdays, Wednesdays, Thursdays, Fridays, Saturdays, Sundays!",
-     "fr": "Le lundi, le mardi, le mercredi, le jeudi, le vendredi, le samedi, le dimanche !",
-     "emoji": "📅",
-     "morceaux": [],
-     "zh": "星期一，星期二，星期三，星期四，星期五，星期六，星期天！"
-    },
-    {
-     "en": "Fridays I eat mangoes.",
-     "fr": "Le vendredi, je mange des mangues.",
-     "emoji": "🥭",
-     "morceaux": [
-      [
-       "Fridays",
-       "le vendredi",
-       "星期五"
-      ],
-      [
-       "I eat mangoes",
-       "je mange des mangues",
-       "我吃芒果"
-      ]
-     ],
-     "zh": "星期五我吃芒果。"
-    },
-    {
-     "en": "(Fridays I eat mangoes.)",
-     "fr": "(Le vendredi, je mange des mangues.)",
-     "emoji": "🥭",
-     "morceaux": [],
-     "zh": "（星期五我吃芒果）"
-    },
-    {
-     "en": "Saturdays some grapes.",
-     "fr": "Le samedi, un peu de raisin.",
-     "emoji": "🍇",
-     "morceaux": [
-      [
-       "Saturdays",
-       "le samedi",
-       "星期六"
-      ],
-      [
-       "some grapes",
-       "un peu de raisin",
-       "一些葡萄"
-      ]
-     ],
-     "zh": "星期六吃些葡萄。"
-    },
-    {
-     "en": "(Saturdays some grapes.)",
-     "fr": "(Le samedi, un peu de raisin.)",
-     "emoji": "🍇",
-     "morceaux": [],
-     "zh": "（星期六吃些葡萄）"
-    },
-    {
-     "en": "Sundays I eat berries.",
-     "fr": "Le dimanche, je mange des baies.",
-     "emoji": "🫐",
-     "morceaux": [
-      [
-       "Sundays",
-       "le dimanche",
-       "星期天"
-      ],
-      [
-       "I eat berries",
-       "je mange des baies",
-       "我吃浆果"
-      ]
-     ],
-     "zh": "星期天我吃浆果。"
-    },
-    {
-     "en": "(Sundays I eat berries.)",
-     "fr": "(Le dimanche, je mange des baies.)",
-     "emoji": "🫐",
-     "morceaux": [],
-     "zh": "（星期天我吃浆果）"
-    },
-    {
-     "en": "I think that fruits are great!",
-     "fr": "Je trouve que les fruits, c'est super !",
-     "emoji": "😋",
-     "morceaux": [
-      [
-       "I think",
-       "je trouve",
-       "我觉得"
-      ],
-      [
-       "fruits are great",
-       "les fruits, c'est super",
-       "水果真棒"
-      ]
-     ],
-     "zh": "我觉得水果真棒！"
-    },
-    {
-     "en": "(I think that fruits are great!)",
-     "fr": "(Je trouve que les fruits, c'est super !)",
-     "emoji": "😋",
-     "morceaux": [],
-     "zh": "（我觉得水果真棒）"
+     "zh": "等我有钱了，肖尔迪奇的钟说。"
     }
    ]
   }
@@ -2127,103 +1589,62 @@
    }
   ],
   "poeme": {
-   "titre": "🎶 How's the Weather?",
-   "origine": "livre p.26",
+   "titre": "🎶 Rain, Rain, Go Away",
+   "origine": "traditionnelle, 17e siècle",
    "lignes": [
     {
-     "en": "How's the weather? It's sunny. It's sunny today.",
-     "fr": "Quel temps fait-il ? Il fait soleil. Il fait soleil aujourd'hui.",
-     "emoji": "☀️",
+     "en": "Rain, rain, go away,",
+     "fr": "Pluie, pluie, va-t'en,",
+     "emoji": "🌧️👋",
      "morceaux": [
       [
-       "how's the weather",
-       "quel temps fait-il",
-       "天气怎么样"
+       "rain, rain",
+       "pluie, pluie",
+       "雨，雨"
       ],
       [
-       "it's sunny",
-       "il fait soleil",
-       "是晴天"
-      ],
-      [
-       "it's sunny today",
-       "il fait soleil aujourd'hui",
-       "今天是晴天"
+       "go away",
+       "va-t'en",
+       "走开"
       ]
      ],
-     "zh": "天气怎么样？是晴天。今天是晴天。"
+     "zh": "雨，雨，快走开，"
     },
     {
-     "en": "How's the weather? It's rainy. It's rainy today.",
-     "fr": "Quel temps fait-il ? Il pleut. Il pleut aujourd'hui.",
-     "emoji": "🌧️",
+     "en": "Come again another day.",
+     "fr": "Reviens un autre jour.",
+     "emoji": "🌧️📅",
      "morceaux": [
       [
-       "it's rainy",
-       "il pleut",
-       "在下雨"
+       "come again",
+       "reviens",
+       "再来吧"
       ],
       [
-       "it's rainy today",
-       "il pleut aujourd'hui",
-       "今天在下雨"
+       "another day",
+       "un autre jour",
+       "改天"
       ]
      ],
-     "zh": "天气怎么样？在下雨。今天在下雨。"
+     "zh": "改天再来吧。"
     },
     {
-     "en": "How's the weather? It's snowy. It's snowy today.",
-     "fr": "Quel temps fait-il ? Il neige. Il neige aujourd'hui.",
-     "emoji": "❄️",
+     "en": "Little Johnny wants to play.",
+     "fr": "Le petit Johnny veut jouer.",
+     "emoji": "👦⚽",
      "morceaux": [
       [
-       "it's snowy",
-       "il neige",
-       "在下雪"
+       "little Johnny",
+       "le petit Johnny",
+       "小约翰尼"
       ],
       [
-       "it's snowy today",
-       "il neige aujourd'hui",
-       "今天在下雪"
+       "wants to play",
+       "veut jouer",
+       "想玩"
       ]
      ],
-     "zh": "天气怎么样？在下雪。今天在下雪。"
-    },
-    {
-     "en": "How's the weather? It's cloudy. It's cloudy today.",
-     "fr": "Quel temps fait-il ? Il y a des nuages. Il y a des nuages aujourd'hui.",
-     "emoji": "☁️",
-     "morceaux": [
-      [
-       "it's cloudy",
-       "il y a des nuages",
-       "是多云"
-      ],
-      [
-       "it's cloudy today",
-       "il y a des nuages aujourd'hui",
-       "今天是多云"
-      ]
-     ],
-     "zh": "天气怎么样？是多云。今天是多云。"
-    },
-    {
-     "en": "How's the weather? It's windy. It's windy today.",
-     "fr": "Quel temps fait-il ? Il y a du vent. Il y a du vent aujourd'hui.",
-     "emoji": "💨",
-     "morceaux": [
-      [
-       "it's windy",
-       "il y a du vent",
-       "在刮风"
-      ],
-      [
-       "it's windy today",
-       "il y a du vent aujourd'hui",
-       "今天在刮风"
-      ]
-     ],
-     "zh": "天气怎么样？在刮风。今天在刮风。"
+     "zh": "小约翰尼想玩。"
     }
    ]
   }
@@ -2341,275 +1762,70 @@
    }
   ],
   "poeme": {
-   "titre": "🎶 Feelings and Emotions",
-   "origine": "livre p.27",
+   "titre": "🎶 Three Little Kittens",
+   "origine": "traditionnelle, publiée en 1843",
    "lignes": [
     {
-     "en": "What do you do when you're happy?",
-     "fr": "Que fais-tu quand tu es content ?",
-     "emoji": "😄❓",
+     "en": "Three little kittens, they lost their mittens, and they began to cry.",
+     "fr": "Trois petits chatons ont perdu leurs moufles, et ils se sont mis à pleurer.",
+     "emoji": "🐱🧤😢",
      "morceaux": [
       [
-       "what do you do",
-       "que fais-tu",
-       "你做什么"
+       "three little kittens",
+       "trois petits chatons",
+       "三只小猫"
       ],
       [
-       "when you're happy",
-       "quand tu es content",
-       "你开心的时候"
+       "they began to cry",
+       "ils se sont mis à pleurer",
+       "它们哭了起来"
       ]
      ],
-     "zh": "你开心的时候做什么？"
+     "zh": "三只小猫丢了手套，哭了起来。"
     },
     {
-     "en": "When I'm happy, I laugh.",
-     "fr": "Quand je suis content, je ris.",
-     "emoji": "😄",
+     "en": "Oh, mother dear, we sadly fear our mittens we have lost.",
+     "fr": "Oh, chère maman, nous avons bien peur d'avoir perdu nos moufles.",
+     "emoji": "🐱😢",
      "morceaux": [
       [
-       "when I'm happy",
-       "quand je suis content",
-       "我开心的时候"
+       "mother dear",
+       "chère maman",
+       "亲爱的妈妈"
+      ]
+     ],
+     "zh": "哦，亲爱的妈妈，我们好伤心，手套丢了。"
+    },
+    {
+     "en": "Three little kittens, they found their mittens, and they began to smile.",
+     "fr": "Trois petits chatons ont retrouvé leurs moufles, et ils se sont mis à sourire.",
+     "emoji": "🐱🧤😊",
+     "morceaux": [
+      [
+       "they found their mittens",
+       "ils ont retrouvé leurs moufles",
+       "它们找到了手套"
       ],
       [
-       "I laugh",
-       "je ris",
-       "我笑"
+       "they began to smile",
+       "ils se sont mis à sourire",
+       "它们笑了起来"
       ]
      ],
-     "zh": "我开心的时候，我就笑。"
+     "zh": "三只小猫找到了手套，笑了起来。"
     },
     {
-     "en": "When I'm happy happy happy, I laugh laugh laugh.",
-     "fr": "Quand je suis content, content, content, je ris.",
-     "emoji": "😄",
-     "morceaux": [],
-     "zh": "我开心开心开心的时候，我就笑笑笑。"
-    },
-    {
-     "en": "Ha ha ha ha ha!",
-     "fr": "Ha ha ha ha ha !",
-     "emoji": "😄",
+     "en": "Oh, mother dear, see here, see here, our mittens we have found.",
+     "fr": "Oh, chère maman, regarde, regarde, nous avons retrouvé nos moufles.",
+     "emoji": "🐱😄",
      "morceaux": [
       [
-       "Ha ha ha ha ha",
-       "Ha ha ha ha ha",
-       "哈哈哈哈哈"
+       "see here",
+       "regarde ici",
+       "看这里"
       ]
      ],
-     "zh": "哈哈哈哈哈！"
-    },
-    {
-     "en": "What do you do when you're sad?",
-     "fr": "Que fais-tu quand tu es triste ?",
-     "emoji": "😢❓",
-     "morceaux": [
-      [
-       "what do you do",
-       "que fais-tu",
-       "你做什么"
-      ],
-      [
-       "when you're sad",
-       "quand tu es triste",
-       "你难过的时候"
-      ]
-     ],
-     "zh": "你难过的时候做什么？"
-    },
-    {
-     "en": "When I'm sad, I cry.",
-     "fr": "Quand je suis triste, je pleure.",
-     "emoji": "😢",
-     "morceaux": [
-      [
-       "when I'm sad",
-       "quand je suis triste",
-       "我难过的时候"
-      ],
-      [
-       "I cry",
-       "je pleure",
-       "我哭"
-      ]
-     ],
-     "zh": "我难过的时候，我就哭。"
-    },
-    {
-     "en": "When I'm sad sad sad, I cry cry cry.",
-     "fr": "Quand je suis triste, triste, triste, je pleure.",
-     "emoji": "😢",
-     "morceaux": [],
-     "zh": "我难过难过难过的时候，我就哭哭哭。"
-    },
-    {
-     "en": "Boo hoo hoo hoo hoo!",
-     "fr": "Bouh hou hou hou hou !",
-     "emoji": "😢",
-     "morceaux": [
-      [
-       "Boo hoo hoo hoo hoo",
-       "Bouh hou hou hou hou",
-       "呜呜呜呜呜"
-      ]
-     ],
-     "zh": "呜呜呜呜呜！"
-    },
-    {
-     "en": "What do you do when you're angry?",
-     "fr": "Que fais-tu quand tu es en colère ?",
-     "emoji": "😠❓",
-     "morceaux": [
-      [
-       "what do you do",
-       "que fais-tu",
-       "你做什么"
-      ],
-      [
-       "when you're angry",
-       "quand tu es en colère",
-       "你生气的时候"
-      ]
-     ],
-     "zh": "你生气的时候做什么？"
-    },
-    {
-     "en": "When I'm angry, I stomp my feet.",
-     "fr": "Quand je suis en colère, je tape des pieds.",
-     "emoji": "😠",
-     "morceaux": [
-      [
-       "when I'm angry",
-       "quand je suis en colère",
-       "我生气的时候"
-      ],
-      [
-       "I stomp my feet",
-       "je tape des pieds",
-       "我跺脚"
-      ]
-     ],
-     "zh": "我生气的时候，我就跺脚。"
-    },
-    {
-     "en": "When I'm angry angry angry, I stomp my feet.",
-     "fr": "Quand je suis en colère, en colère, en colère, je tape des pieds.",
-     "emoji": "😠",
-     "morceaux": [],
-     "zh": "我生气生气生气的时候，我就跺脚。"
-    },
-    {
-     "en": "Stomp stomp stomp stomp stomp!",
-     "fr": "Boum boum boum boum boum !",
-     "emoji": "😠",
-     "morceaux": [
-      [
-       "Stomp stomp stomp stomp stomp",
-       "Boum boum boum boum boum",
-       "咚咚咚咚咚"
-      ]
-     ],
-     "zh": "咚咚咚咚咚！"
-    },
-    {
-     "en": "What do you do when you're hungry?",
-     "fr": "Que fais-tu quand tu es affamé ?",
-     "emoji": "😋❓",
-     "morceaux": [
-      [
-       "what do you do",
-       "que fais-tu",
-       "你做什么"
-      ],
-      [
-       "when you're hungry",
-       "quand tu es affamé",
-       "你饿的时候"
-      ]
-     ],
-     "zh": "你饿的时候做什么？"
-    },
-    {
-     "en": "When I'm hungry, I eat a snack.",
-     "fr": "Quand je suis affamé, je mange un goûter.",
-     "emoji": "😋",
-     "morceaux": [
-      [
-       "when I'm hungry",
-       "quand je suis affamé",
-       "我饿的时候"
-      ],
-      [
-       "I eat a snack",
-       "je mange un goûter",
-       "我吃点心"
-      ]
-     ],
-     "zh": "我饿的时候，我就吃点心。"
-    },
-    {
-     "en": "When I'm hungry hungry hungry, I eat a snack.",
-     "fr": "Quand je suis affamé, affamé, affamé, je mange un goûter.",
-     "emoji": "😋",
-     "morceaux": [],
-     "zh": "我饿饿饿的时候，我就吃点心。"
-    },
-    {
-     "en": "Yum yum yum yum yum!",
-     "fr": "Miam miam miam miam miam !",
-     "emoji": "😋",
-     "morceaux": [
-      [
-       "Yum yum yum yum yum",
-       "Miam miam miam miam miam",
-       "好吃好吃真好吃"
-      ]
-     ],
-     "zh": "好吃好吃真好吃！"
-    },
-    {
-     "en": "What do you do when you're sleepy?",
-     "fr": "Que fais-tu quand tu es fatigué ?",
-     "emoji": "😴❓",
-     "morceaux": [
-      [
-       "what do you do",
-       "que fais-tu",
-       "你做什么"
-      ],
-      [
-       "when you're sleepy",
-       "quand tu es fatigué",
-       "你困的时候"
-      ]
-     ],
-     "zh": "你困的时候做什么？"
-    },
-    {
-     "en": "When I'm sleepy, I go to sleep.",
-     "fr": "Quand je suis fatigué, je vais dormir.",
-     "emoji": "😴",
-     "morceaux": [
-      [
-       "when I'm sleepy",
-       "quand je suis fatigué",
-       "我困的时候"
-      ],
-      [
-       "I go to sleep",
-       "je vais dormir",
-       "我去睡觉"
-      ]
-     ],
-     "zh": "我困的时候，我就去睡觉。"
-    },
-    {
-     "en": "When I'm sleepy sleepy sleepy, I go to sleep.",
-     "fr": "Quand je suis fatigué, fatigué, fatigué, je vais dormir.",
-     "emoji": "😴",
-     "morceaux": [],
-     "zh": "我困困困的时候，我就去睡觉。"
+     "zh": "哦，亲爱的妈妈，快看，快看，我们找到手套了。"
     }
    ]
   }
@@ -2713,114 +1929,117 @@
    }
   ],
   "poeme": {
-   "titre": "🎶 Days of the Week Song",
-   "origine": "livre p.28",
+   "titre": "🎶 Monday's Child",
+   "origine": "traditionnelle, publiée en 1838",
    "lignes": [
     {
-     "en": "Days of the week.",
-     "fr": "Les jours de la semaine.",
-     "emoji": "📅",
+     "en": "Monday's child is fair of face,",
+     "fr": "L'enfant du lundi a un beau visage,",
+     "emoji": "1️⃣😊",
      "morceaux": [
       [
-       "days of the week",
-       "les jours de la semaine",
-       "一个星期的每一天"
+       "Monday's child",
+       "l'enfant du lundi",
+       "星期一的孩子"
       ]
      ],
-     "zh": "一个星期的每一天。"
+     "zh": "星期一的孩子脸蛋美，"
     },
     {
-     "en": "Days of the week.",
-     "fr": "Les jours de la semaine.",
-     "emoji": "📅",
-     "morceaux": [],
-     "zh": "一个星期的每一天。"
-    },
-    {
-     "en": "There's Sunday and there's Monday,",
-     "fr": "Il y a dimanche et il y a lundi,",
-     "emoji": "7️⃣1️⃣",
+     "en": "Tuesday's child is full of grace,",
+     "fr": "L'enfant du mardi est plein de grâce,",
+     "emoji": "2️⃣💃",
      "morceaux": [
       [
-       "there's Sunday",
-       "il y a dimanche",
-       "有星期天"
+       "Tuesday's child",
+       "l'enfant du mardi",
+       "星期二的孩子"
+      ]
+     ],
+     "zh": "星期二的孩子真优雅，"
+    },
+    {
+     "en": "Wednesday's child is full of woe,",
+     "fr": "L'enfant du mercredi est plein de chagrin,",
+     "emoji": "3️⃣😢",
+     "morceaux": [
+      [
+       "Wednesday's child",
+       "l'enfant du mercredi",
+       "星期三的孩子"
+      ]
+     ],
+     "zh": "星期三的孩子多烦恼，"
+    },
+    {
+     "en": "Thursday's child has far to go,",
+     "fr": "L'enfant du jeudi a un long chemin à faire,",
+     "emoji": "4️⃣🚶",
+     "morceaux": [
+      [
+       "Thursday's child",
+       "l'enfant du jeudi",
+       "星期四的孩子"
       ],
       [
-       "and there's Monday",
-       "et il y a lundi",
-       "还有星期一"
+       "far to go",
+       "un long chemin à faire",
+       "路很长"
       ]
      ],
-     "zh": "有星期天，有星期一，"
+     "zh": "星期四的孩子路很长，"
     },
     {
-     "en": "There's Tuesday and there's Wednesday,",
-     "fr": "Il y a mardi et il y a mercredi,",
-     "emoji": "2️⃣3️⃣",
+     "en": "Friday's child is loving and giving,",
+     "fr": "L'enfant du vendredi est aimant et généreux,",
+     "emoji": "5️⃣❤️",
      "morceaux": [
       [
-       "there's Tuesday",
-       "il y a mardi",
-       "有星期二"
-      ],
-      [
-       "and there's Wednesday",
-       "et il y a mercredi",
-       "还有星期三"
+       "Friday's child",
+       "l'enfant du vendredi",
+       "星期五的孩子"
       ]
      ],
-     "zh": "有星期二，有星期三，"
+     "zh": "星期五的孩子有爱又大方，"
     },
     {
-     "en": "There's Thursday and there's Friday,",
-     "fr": "Il y a jeudi et il y a vendredi,",
-     "emoji": "4️⃣5️⃣",
+     "en": "Saturday's child works hard for a living,",
+     "fr": "L'enfant du samedi travaille dur pour vivre,",
+     "emoji": "6️⃣💪",
      "morceaux": [
       [
-       "there's Thursday",
-       "il y a jeudi",
-       "有星期四"
-      ],
-      [
-       "and there's Friday",
-       "et il y a vendredi",
-       "还有星期五"
+       "Saturday's child",
+       "l'enfant du samedi",
+       "星期六的孩子"
       ]
      ],
-     "zh": "有星期四，有星期五，"
+     "zh": "星期六的孩子勤劳过日子，"
     },
     {
-     "en": "And then there's Saturday.",
-     "fr": "Et puis il y a samedi.",
-     "emoji": "6️⃣",
+     "en": "And the child that is born on the Sabbath day",
+     "fr": "Et l'enfant qui naît le dimanche",
+     "emoji": "7️⃣👶",
      "morceaux": [
       [
-       "and then",
-       "et puis",
-       "然后"
-      ],
-      [
-       "there's Saturday",
-       "il y a samedi",
-       "是星期六"
+       "on the Sabbath day",
+       "le jour du dimanche",
+       "在星期天"
       ]
      ],
-     "zh": "然后是星期六。"
+     "zh": "而星期天出生的孩子"
     },
     {
-     "en": "Days of the week.",
-     "fr": "Les jours de la semaine.",
-     "emoji": "📅",
-     "morceaux": [],
-     "zh": "一个星期的每一天。"
-    },
-    {
-     "en": "Days of the week.",
-     "fr": "Les jours de la semaine.",
-     "emoji": "📅",
-     "morceaux": [],
-     "zh": "一个星期的每一天。"
+     "en": "Is bonny and blithe, and good and gay.",
+     "fr": "Est joli et joyeux, gentil et gai.",
+     "emoji": "😄",
+     "morceaux": [
+      [
+       "good and gay",
+       "gentil et gai",
+       "善良又开朗"
+      ]
+     ],
+     "zh": "漂亮又快乐，善良又开朗。"
     }
    ]
   }
