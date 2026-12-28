@@ -162,4 +162,6 @@ TEXTES = [
 ("Entoure", "Circle", "Rodea", "Rodeia", "ضع دائرة", "圈一圈", "まるで かこむ"),
 ("Colorie", "Colour", "Colorea", "Pinta", "لوّن", "涂颜色", "いろを ぬる"),
 ("Le mot qui manque", "The missing word", "La palabra que falta", "A palavra que falta", "الكلمة الناقصة", "缺少的单词", "ぬけている ことば"),
+("lettres bâtons", "capital letters", "letras mayúsculas", "letras maiúsculas", "أحرف كبيرة", "大写字母", "大文字"),
+("lettres script", "small letters", "letras minúsculas", "letras minúsculas", "أحرف صغيرة", "小写字母", "小文字"),
 ]
