@@ -154,4 +154,12 @@ TEXTES = [
 ("{x} Nouveau badge pour la leçon {n} !", "{x} New badge for lesson {n}!", "{x} ¡Nueva insignia para la lección {n}!", "{x} Novo crachá para a lição {n}!", "{x} شارة جديدة للدرس {n}!", "{x} 第{n}课获得新徽章！", "{x} レッスン{n}の あたらしい バッジ！"),
 ("🇬🇧 en anglais", "🇬🇧 in English", "🇬🇧 en inglés", "🇬🇧 em inglês", "🇬🇧 بالإنجليزية", "🇬🇧 用英语", "🇬🇧 えいごで"),
 ("🇨🇳 en chinois", "🇨🇳 in Chinese", "🇨🇳 en chino", "🇨🇳 em chinês", "🇨🇳 بالصينية", "🇨🇳 用中文", "🇨🇳 ちゅうごくごで"),
+# ---------- Corrigés des fiches ----------
+("✅ Corrigés pour l'adulte : la réponse en rouge, la prononciation et la traduction.", "✅ Answers for the adult: the answer in red, the pronunciation and the translation.", "✅ Soluciones para el adulto: la respuesta en rojo, la pronunciación y la traducción.", "✅ Soluções para o adulto: a resposta a vermelho, a pronúncia e a tradução.", "✅ الحلول للبالغ: الجواب بالأحمر، والنطق، والترجمة.", "✅ 给大人的答案：红色是答案，附发音和翻译。", "✅ 大人のための こたえ：赤が こたえ、発音と 訳つき。"),
+("Page {n}", "Page {n}", "Página {n}", "Página {n}", "الصفحة {n}", "第{n}页", "{n}ページ"),
+("Relie", "Match", "Une", "Liga", "صِل", "连线", "せんで むすぶ"),
+("Écris", "Write", "Escribe", "Escreve", "اكتب", "写一写", "かく"),
+("Entoure", "Circle", "Rodea", "Rodeia", "ضع دائرة", "圈一圈", "まるで かこむ"),
+("Colorie", "Colour", "Colorea", "Pinta", "لوّن", "涂颜色", "いろを ぬる"),
+("Le mot qui manque", "The missing word", "La palabra que falta", "A palavra que falta", "الكلمة الناقصة", "缺少的单词", "ぬけている ことば"),
 ]

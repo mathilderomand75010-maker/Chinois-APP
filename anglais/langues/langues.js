@@ -12,5 +12,5 @@ var LANGUES = {
 };
 // Réglage gardé sur le téléphone sous la clé « parents » (préfixe anglais_, à part de l'appli de chinois)
 var LANGUE_PARENTS = (function () { try { var l = JSON.parse(localStorage.getItem('anglais_parents')); return LANGUES[l] ? l : 'fr'; } catch (e) { return 'fr'; } })();
-var TRADUCTIONS = {}, SONS_LANGUE = [];
+var TRADUCTIONS = {}, SONS_LANGUE = [], GAINS_LANGUE = '';
 if (LANGUE_PARENTS !== 'fr') document.write('<script src="langues/' + LANGUE_PARENTS + '.js"><\/script>');

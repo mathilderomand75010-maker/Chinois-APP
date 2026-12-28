@@ -6,12 +6,14 @@
 #  4. écrit sw.js (liste des fichiers gardés sur le téléphone pour marcher sans internet)
 # Usage : python3 outils/construire.py   (depuis le dossier anglais/)
 import hashlib, json, os, re, shutil, subprocess, sys, unicodedata
+from concurrent.futures import ThreadPoolExecutor
 from xml.sax.saxutils import escape
 
 ICI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # dossier anglais/
 REGION = 'francecentral'
 VOIX = {'en': ('en-GB', 'en-GB-SoniaNeural', '-8%'), 'fr': ('fr-FR', 'fr-FR-VivienneMultilingualNeural', '0%'),
         'zh': ('zh-CN', 'zh-CN-XiaoxiaoNeural', '0%')}
+CIBLE_LUFS = -11  # le limiteur de l'appli enlève environ 1 dB
 MOT_RE = re.compile(r"[A-Za-z][A-Za-z']*(?:-[A-Za-z']+)*")
 
 def cle_son(texte, lang):
@@ -89,6 +91,16 @@ def fabriquer_sons(liste, garder_aussi=()):
         if f not in garder: os.remove(os.path.join(ICI, 'sons', f))
     return sorted(f[:-4] for f in garder)
 
+# ---------- volume : combien de dB ajouter à chaque voix pour arriver à environ -12 LUFS ----------
+def gains(sons):
+    def un(s):
+        r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', os.path.join(ICI, 'sons', s + '.mp3'),
+                            '-af', 'apad=pad_dur=1,ebur128', '-f', 'null', '-'], capture_output=True, text=True)
+        i = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', r.stderr)[-1])
+        return chr(65 + max(0, min(14, round(CIBLE_LUFS - i))))  # A = 0 dB, B = +1 dB…
+    with ThreadPoolExecutor() as ex:
+        return ''.join(ex.map(un, sons))
+
 # ---------- dessins ----------
 def graphemes(chaines):
     js = ("const s=new Intl.Segmenter();const r=new Set();for(const t of JSON.parse(process.argv[1]))for(const x of s.segment(t))r.add(x.segment);"
@@ -145,11 +157,16 @@ def main():
     p = os.path.join(ICI, 'index.html')
     html = open(p, encoding='utf-8').read()
     # sons de la langue des parents (langues/xx.js, fabriqués par outils/langues.py) : gardés à part, hors de sw.js
-    sons_langues = set()
+    sons_langues, langues_sons = set(), {}
     for f in sorted(os.listdir(os.path.join(ICI, 'langues'))):
         m = re.search(r'^SONS_LANGUE = (\[.*\]);$', open(os.path.join(ICI, 'langues', f), encoding='utf-8').read(), re.M)
         if m: sons_langues |= set(json.loads(m.group(1)))
+        if m: langues_sons[f] = json.loads(m.group(1))
     tous = fabriquer_sons(textes(lecons, html), garder_aussi=sons_langues)
+    for f, liste in langues_sons.items():
+        chemin = os.path.join(ICI, 'langues', f)
+        js = re.sub(r'^GAINS_LANGUE = .*\n', '', open(chemin, encoding='utf-8').read(), flags=re.M)
+        open(chemin, 'w', encoding='utf-8').write(js + 'GAINS_LANGUE = ' + json.dumps(gains(liste)) + ';\n')
     base = {cle_son(t, l) for l, t in textes(lecons, html)}
     sons = [x for x in tous if x in base]
     autocollants = json.loads(re.search(r'const AUTOCOLLANTS = (\[.*?\]);', html).group(1))
@@ -161,6 +178,7 @@ def main():
         return re.sub(motif, lambda m: nouveau, html, count=1, flags=re.M)
     html = remplace(r'^(/\*LECONS\*/|const LECONS = .*)$', 'const LECONS = ' + json.dumps(lecons, ensure_ascii=False) + ';')
     html = remplace(r'^(/\*SONS\*/|const SONS = .*)$', 'const SONS = new Set(' + json.dumps(sons) + ');')
+    html = remplace(r'^(/\*GAINS\*/|const GAINS = .*)$', 'const GAINS = {}; [...SONS].forEach((k, i) => { GAINS[k] = ' + json.dumps(gains(sons)) + '.charCodeAt(i) - 65; });')
     html = remplace(r'^(/\*IMAGES\*/|const IMAGES = .*)$', 'const IMAGES = new Set(' + json.dumps(images) + ');')
     open(p, 'w', encoding='utf-8').write(html)
     # sw.js

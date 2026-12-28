@@ -78,7 +78,7 @@ const Trace = (() => {
     g.appendChild(el('line', { x1: 2, y1: 115, x2: 98, y2: 115, 'stroke-dasharray': '2 2' }));
     svg.appendChild(g);
     const traits = (LETTRES[lettre] || []);
-    const fond = el('g', { fill: 'none', stroke: '#ECE3D3', 'stroke-width': 11, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+    const fond = el('g', { fill: 'none', stroke: '#CFC8BC', 'stroke-width': 11, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
     const plein = el('g', { fill: 'none', stroke: '#2C2A29', 'stroke-width': 9, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
     const aide = el('g', { fill: 'none', stroke: '#3F6FA8', 'stroke-width': 9, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: '.8' });
     const encre = el('g', { fill: 'none', stroke: '#C7821F', 'stroke-width': 8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
