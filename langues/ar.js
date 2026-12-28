@@ -718,7 +718,6 @@ TRADUCTIONS = {
 "Corrigé pour les parents": "الحلول للوالدين",
 "Corrigé {n} sur {n}": "الحلول {n} من {n}",
 "En rouge : la bonne réponse.": "بالأحمر: الإجابة الصحيحة.",
-"Les exercices changent à chaque impression : ce corrigé va avec les fiches imprimées en même temps que lui.": "تتغير التمارين في كل طباعة: هذه الحلول تخص الأوراق المطبوعة معها.",
 "Les mots de la leçon (pour les pages 3, 4 et 15)": "كلمات الدرس (للصفحات 3 و4 و15)",
 "Le corrigé est à la fin des fiches, avec le pinyin et la traduction.": "الحلول في آخر الأوراق، مع البينيين والترجمة.",
 "Colorie le bon dessin": "لوّن الرسم الصحيح",

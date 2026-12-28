@@ -342,7 +342,6 @@ nav button.active{opacity:1;background:var(--bg)}
 .corrige .hz{font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:22pt;line-height:1}
 .corrige .py{color:#6B8E78}
 .co-rouge{color:#D0342C;font-weight:700;font-size:11pt;margin:3mm 0 0}
-.co-note{font-size:10pt;color:#555;margin:1mm 0 0}
 .co-titre{display:flex;align-items:center;gap:2mm;font-size:11.5pt;font-weight:700;margin:5mm 0 2mm;line-height:1.2}
 .co-titre .num{background:var(--sauge);color:#fff;border-radius:50%;width:7mm;height:7mm;display:inline-flex;align-items:center;justify-content:center;font-size:10pt;flex:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .co-deux{display:grid;grid-template-columns:1fr 1fr;gap:8mm}
@@ -447,7 +446,7 @@ nav button.active{opacity:1;background:var(--bg)}
   <p class="note" id="jour-lecon"></p>
   <div id="jour-zone"></div>
   <div class="maj-accueil"><button class="petit-btn" onclick="document.getElementById('maj-appli').click()">🔄 Mettre à jour l'appli</button>
-  <p class="note" id="maj-info-accueil">Version du 28/12, 19h00</p></div>
+  <p class="note" id="maj-info-accueil">Version du 28/12, 19h15</p></div>
 </section>
 
 <section id="mots" class="section">
@@ -577,7 +576,7 @@ nav button.active{opacity:1;background:var(--bg)}
   <br><br><b>Aide pour les enfants avec TDAH ou troubles dys</b>
   <div><button class="petit-btn" id="btn-mode-aide">🧩 Mode aide</button></div>
   <p class="note">Texte plus grand et plus espacé, parties plus courtes (5 questions), bulles plus lentes, plus de temps pour répéter, tracé des caractères plus tolérant, moins d'animations.</p>
-  <p class="note" id="version-appli">Version du 28/12, 19h00</p>
+  <p class="note" id="version-appli">Version du 28/12, 19h15</p>
   <div hidden><button id="test-voix"></button><select id="choix-voix"></select><button id="test-voix-fr"></button><select id="choix-voix-fr"></select></div>
       <br><div class="choix-consignes"><button class="petit-btn" id="btn-aide">👁️ Pinyin et traduction</button></div>
       <br><br><button id="maj-appli" class="petit-btn">🔄 Mettre à jour l'appli</button>
@@ -2054,7 +2053,14 @@ function ficheTete(k, n, titre, consigne) {
 }
 const imgFiche = m => dessin(m.emoji || '❔').replace('class="dessin"', '');
 const piedFiche = '<div class="fiche-pied">🐼 加油！ Bravo, tu as bien travaillé !</div>';
+// Chaque leçon a ses propres exercices, toujours les mêmes d'une impression (et d'un téléphone) à l'autre :
+// le hasard part d'un numéro fixe, celui de la leçon.
 function fichesLecon() {
+  const vrai = Math.random; let g = (etat.lecon + 1) * 7919;
+  Math.random = () => { g = (g + 0x6D2B79F5) | 0; let t = Math.imul(g ^ (g >>> 15), 1 | g); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  try { return tirerFiches(); } finally { Math.random = vrai; }
+}
+function tirerFiches() {
   const tous = L().mots.filter(m => [...m.hanzi].length === 1);
   const mots = L().revision ? differents(melanger(tous), 10) : tous.slice(0, 10); // en révision : jamais deux fois le même dessin
   const groupes = [mots.slice(0, 5), mots.slice(5, 10)].filter(g => g.length);
@@ -2137,8 +2143,7 @@ function pagesCorrige(rep) {
   const hz = m => `<span class="hz">${m.hanzi}</span>`;
   const { colorie, pareils, magique, sousDessin } = rep;
   const pages = [
-    `<p class="co-note">Les exercices changent à chaque impression : ce corrigé va avec les fiches imprimées en même temps que lui.</p>
-      <div class="co-titre">Les mots de la leçon (pour les pages 3, 4 et 15)</div>
+    `<div class="co-titre">Les mots de la leçon (pour les pages 3, 4 et 15)</div>
       <div class="co-mots">${rep.mots.map(m => `<div class="co-mot">${imgFiche(m)}${hz(m)}${sens(m)}</div>`).join('')}</div>
       <div class="co-deux">${rep.relier.slice(0, -rep.relier.length / 2).map(relier).join('')}</div>`,
     `<div class="co-deux">${rep.entoure.map(x => bloc(x.num, 'Entoure le bon caractère', x.qs.map(({ m, opts }) => choix(m, opts, imgFiche(m), hz)).join(''))).join('')}</div>
@@ -2597,7 +2602,7 @@ document.getElementById('maj-appli').onclick = async () => {
 };
 // Nouvelle version en ligne ? On compare avec version.txt sur internet (sans internet : rien ne s'affiche).
 // ⚠️ À chaque envoi : mettre la même date ici, dans #version-appli, dans #maj-info-accueil et dans version.txt
-const VERSION_APPLI = '28/12, 19h00';
+const VERSION_APPLI = '28/12, 19h15';
 function verifierVersion() {
   if (!navigator.onLine) return;
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : null).then(t => {

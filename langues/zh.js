@@ -718,7 +718,6 @@ TRADUCTIONS = {
 "Corrigé pour les parents": "家长参考答案",
 "Corrigé {n} sur {n}": "答案第 {n} 页，共 {n} 页",
 "En rouge : la bonne réponse.": "红色为正确答案。",
-"Les exercices changent à chaque impression : ce corrigé va avec les fiches imprimées en même temps que lui.": "每次打印的练习都不同：这份答案只对应同时打印的练习纸。",
 "Les mots de la leçon (pour les pages 3, 4 et 15)": "本课生字（用于第 3、4、15 页）",
 "Le corrigé est à la fin des fiches, avec le pinyin et la traduction.": "答案在练习纸的最后，附有拼音和翻译。",
 "Colorie le bon dessin": "给对的图画涂色",

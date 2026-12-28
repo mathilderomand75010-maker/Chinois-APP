@@ -718,7 +718,6 @@ TRADUCTIONS = {
 "Corrigé pour les parents": "Answers for parents",
 "Corrigé {n} sur {n}": "Answers {n} of {n}",
 "En rouge : la bonne réponse.": "In red: the right answer.",
-"Les exercices changent à chaque impression : ce corrigé va avec les fiches imprimées en même temps que lui.": "The exercises change each time you print: these answers go with the worksheets printed at the same time.",
 "Les mots de la leçon (pour les pages 3, 4 et 15)": "The words of the lesson (for pages 3, 4 and 15)",
 "Le corrigé est à la fin des fiches, avec le pinyin et la traduction.": "The answers are at the end of the worksheets, with pinyin and translation.",
 "Colorie le bon dessin": "Colour the right picture",

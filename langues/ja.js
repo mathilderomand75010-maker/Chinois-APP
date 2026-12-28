@@ -718,7 +718,6 @@ TRADUCTIONS = {
 "Corrigé pour les parents": "保護者用の答え",
 "Corrigé {n} sur {n}": "答え {n} / {n}",
 "En rouge : la bonne réponse.": "赤い印が正しい答えです。",
-"Les exercices changent à chaque impression : ce corrigé va avec les fiches imprimées en même temps que lui.": "問題は印刷するたびに変わります。この答えは、一緒に印刷したプリント用です。",
 "Les mots de la leçon (pour les pages 3, 4 et 15)": "この課のことば（3・4・15ページ用）",
 "Le corrigé est à la fin des fiches, avec le pinyin et la traduction.": "答えはプリントの最後にあり、ピンインと訳が付いています。",
 "Colorie le bon dessin": "正しい絵に色をぬろう",

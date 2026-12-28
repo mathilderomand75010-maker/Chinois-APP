@@ -718,7 +718,6 @@ TRADUCTIONS = {
 "Corrigé pour les parents": "Soluções para os pais",
 "Corrigé {n} sur {n}": "Soluções {n} de {n}",
 "En rouge : la bonne réponse.": "A vermelho: a resposta certa.",
-"Les exercices changent à chaque impression : ce corrigé va avec les fiches imprimées en même temps que lui.": "Os exercícios mudam a cada impressão: estas soluções correspondem às fichas impressas ao mesmo tempo.",
 "Les mots de la leçon (pour les pages 3, 4 et 15)": "As palavras da lição (para as páginas 3, 4 e 15)",
 "Le corrigé est à la fin des fiches, avec le pinyin et la traduction.": "As soluções estão no fim das fichas, com o pinyin e a tradução.",
 "Colorie le bon dessin": "Pinta o desenho certo",
