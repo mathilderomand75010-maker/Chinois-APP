@@ -25,7 +25,7 @@ TRADUCTIONS = {
 "Cet espace est réservé aux adultes.": "هذه المساحة مخصّصة للكبار.",
 "Entrer": "دخول",
 "Leçon faite en classe cette semaine": "الدرس الذي تمّ في القسم هذا الأسبوع",
-"L'appli propose cette leçon à votre enfant. Les leçons d'avant restent à réviser. Les leçons suivantes sont cachées.": "يقترح التطبيق هذا الدرس على طفلك. تبقى الدروس السابقة متاحة للمراجعة. والدروس التالية مخفية.",
+"L'appli s'ouvre sur cette leçon. Toutes les autres leçons restent visibles dans le menu.": "يفتح التطبيق على هذا الدرس. وتبقى كل الدروس الأخرى ظاهرة في القائمة.",
 "Réglages": "الإعدادات",
 "Vitesse de la voix": "سرعة الصوت",
 "Lente": "بطيئة",

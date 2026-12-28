@@ -25,7 +25,7 @@ TRADUCTIONS = {
 "Cet espace est réservé aux adultes.": "ここは大人専用です。",
 "Entrer": "入る",
 "Leçon faite en classe cette semaine": "今週クラスで習ったレッスン",
-"L'appli propose cette leçon à votre enfant. Les leçons d'avant restent à réviser. Les leçons suivantes sont cachées.": "アプリはこのレッスンをお子さんにすすめます。前のレッスンは復習できます。次のレッスンはかくれています。",
+"L'appli s'ouvre sur cette leçon. Toutes les autres leçons restent visibles dans le menu.": "アプリはこのレッスンから始まります。ほかのレッスンもすべてメニューに表示されます。",
 "Réglages": "設定",
 "Vitesse de la voix": "声の速さ",
 "Lente": "ゆっくり",

@@ -268,6 +268,7 @@ nav button.active{opacity:1;background:var(--bg)}
 .bandeau-maj{display:none;position:fixed;left:0;right:0;top:0;z-index:9999;background:#3F6E99;color:#fff;text-align:center;padding:calc(14px + env(safe-area-inset-top)) 16px 14px;box-shadow:0 4px 16px rgba(0,0,0,.25);font-size:1.05rem;font-weight:600}
 .bandeau-maj.visible{display:block}
 .bandeau-maj button{display:block;margin:10px auto 6px;font-size:1.15rem;font-weight:700;padding:12px 22px;border-radius:30px;border:none;background:#fff;color:#3F6E99;cursor:pointer}
+.maj-accueil{text-align:center;margin:18px 0 6px}
 .bandeau-maj small{font-weight:400;opacity:.9}
 .impression{display:none;position:fixed;inset:0;z-index:60;background:#e9e6df;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 0 30px}
 .impression.visible{display:block}
@@ -406,6 +407,8 @@ nav button.active{opacity:1;background:var(--bg)}
 <section id="jour" class="section visible">
   <p class="note" id="jour-lecon"></p>
   <div id="jour-zone"></div>
+  <div class="maj-accueil"><button class="petit-btn" onclick="document.getElementById('maj-appli').click()">🔄 Mettre à jour l'appli</button>
+  <p class="note" id="maj-info-accueil">Version du 28/12, 17h45</p></div>
 </section>
 
 <section id="mots" class="section">
@@ -512,7 +515,7 @@ nav button.active{opacity:1;background:var(--bg)}
     <div class="suivi">
       <h4>📅 Leçon faite en classe cette semaine</h4>
       <select id="choix-semaine" class="choix-parents"></select>
-      <p class="note">L'appli propose cette leçon à votre enfant. Les leçons d'avant restent à réviser. Les leçons suivantes sont cachées.</p>
+      <p class="note">L'appli s'ouvre sur cette leçon. Toutes les autres leçons restent visibles dans le menu.</p>
     </div>
     <div id="suivi" class="suivi"></div>
     <div class="suivi">
@@ -535,7 +538,7 @@ nav button.active{opacity:1;background:var(--bg)}
   <br><br><b>Aide pour les enfants avec TDAH ou troubles dys</b>
   <div><button class="petit-btn" id="btn-mode-aide">🧩 Mode aide</button></div>
   <p class="note">Texte plus grand et plus espacé, parties plus courtes (5 questions), bulles plus lentes, plus de temps pour répéter, tracé des caractères plus tolérant, moins d'animations.</p>
-  <p class="note" id="version-appli">Version du 13/12, 15h45</p>
+  <p class="note" id="version-appli">Version du 28/12, 17h45</p>
   <div hidden><button id="test-voix"></button><select id="choix-voix"></select><button id="test-voix-fr"></button><select id="choix-voix-fr"></select></div>
       <br><div class="choix-consignes"><button class="petit-btn" id="btn-aide">👁️ Pinyin et traduction</button></div>
       <br><br><button id="maj-appli" class="petit-btn">🔄 Mettre à jour l'appli</button>
@@ -1083,9 +1086,8 @@ const NB_LECONS = LECONS.length;
   });
 })();
 if (etat.lecon >= LECONS.length) etat.lecon = 0;
-// Leçon faite en classe cette semaine (choisie par le parent) : l'appli s'ouvre dessus ; les leçons suivantes sont cachées
+// Leçon faite en classe cette semaine (choisie par le parent) : l'appli s'ouvre dessus, avec une ⭐ ; toutes les leçons restent visibles
 let semaine = store.get('semaine', null);
-const leconPermise = i => semaine === null || (LECONS[i].revision ? LECONS[i].revision.every(k => k <= semaine) : i <= semaine);
 if (semaine !== null) etat.lecon = semaine;
 const VOC = () => L().vocab || VOCAB[etat.lecon] || [];
 // En révision, les mots ratés reviennent plus souvent
@@ -2384,11 +2386,11 @@ function ecouteRepeteMots(mon, depart) {
 // ---------- Démarrage ----------
 function rendreLecons() {
   const s = document.getElementById('choix-lecon');
-  s.innerHTML = LECONS.map((l, i) => leconPermise(i) ? `<option value="${i}">${l.nom ? '🔁 ' + l.titre : `${i === semaine ? '⭐ ' : ''}Leçon ${i + 1} · ${l.titre}`}</option>` : '').join('');
+  s.innerHTML = LECONS.map((l, i) => `<option value="${i}">${l.nom ? '🔁 ' + l.titre : `${i === semaine ? '⭐ ' : ''}Leçon ${i + 1} · ${l.titre}`}</option>`).join('');
   s.value = etat.lecon;
   s.onchange = () => changerLecon(+s.value);
 }
-const pasLecon = d => { const ok = LECONS.map((_, i) => i).filter(leconPermise); changerLecon(ok[(ok.indexOf(etat.lecon) + d + ok.length) % ok.length]); };
+const pasLecon = d => changerLecon(etat.lecon + d);
 document.getElementById('lecon-prec').onclick = () => pasLecon(-1);
 document.getElementById('lecon-suiv').onclick = () => pasLecon(1);
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => aller(b.dataset.s));
@@ -2422,7 +2424,7 @@ document.getElementById('maj-appli').onclick = async () => {
   let enLigne = navigator.onLine;
   if (enLigne) try { const r = await fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }); enLigne = r.ok; } catch (e) { enLigne = false; }
   if (!enLigne) {
-    if (info) info.textContent = "Pas d'internet : l'appli reste comme elle est. Réessayez avec internet.";
+    for (const el of [info, document.getElementById('maj-info-accueil')]) if (el) el.textContent = "Pas d'internet : l'appli reste comme elle est. Réessayez avec internet.";
     document.getElementById('bandeau-maj').classList.remove('visible');
     return;
   }
@@ -2434,8 +2436,8 @@ document.getElementById('maj-appli').onclick = async () => {
   location.replace(location.pathname + '?maj=' + Date.now());
 };
 // Nouvelle version en ligne ? On compare avec version.txt sur internet (sans internet : rien ne s'affiche).
-// ⚠️ À chaque envoi : mettre la même date ici, dans #version-appli et dans version.txt
-const VERSION_APPLI = '13/12, 15h45';
+// ⚠️ À chaque envoi : mettre la même date ici, dans #version-appli, dans #maj-info-accueil et dans version.txt
+const VERSION_APPLI = '28/12, 17h45';
 function verifierVersion() {
   if (!navigator.onLine) return;
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : null).then(t => {

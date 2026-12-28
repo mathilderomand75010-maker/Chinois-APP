@@ -25,7 +25,7 @@ TRADUCTIONS = {
 "Cet espace est réservé aux adultes.": "This area is for adults only.",
 "Entrer": "Enter",
 "Leçon faite en classe cette semaine": "Lesson done in class this week",
-"L'appli propose cette leçon à votre enfant. Les leçons d'avant restent à réviser. Les leçons suivantes sont cachées.": "The app offers this lesson to your child. Earlier lessons stay available for review. Later lessons are hidden.",
+"L'appli s'ouvre sur cette leçon. Toutes les autres leçons restent visibles dans le menu.": "The app opens on this lesson. All the other lessons stay visible in the menu.",
 "Réglages": "Settings",
 "Vitesse de la voix": "Voice speed",
 "Lente": "Slow",
