@@ -348,6 +348,11 @@ nav button.active{opacity:1;background:var(--bg)}
 }
 /* Espace parents, accueil simple (13/12) */
 .vitesses{display:flex;gap:8px;justify-content:center}
+.btn-volume{width:auto;border-radius:22px;padding:0 12px;display:flex;align-items:center;gap:7px;margin-left:10px;direction:ltr}
+.barres{display:flex;align-items:flex-end;gap:3px}
+.barres i{width:5px;border-radius:2px;background:var(--bord)}
+.barres i:nth-child(1){height:7px}.barres i:nth-child(2){height:12px}.barres i:nth-child(3){height:17px}.barres i:nth-child(4){height:22px}
+.barres i.on{background:var(--terra)}
 .rec-titre{font-size:26pt;font-weight:700;text-align:center;margin:4mm 0 2mm}.rec-titre img{width:14mm;vertical-align:middle}
 .planche{display:grid;grid-template-columns:repeat(3,1fr);gap:8mm;margin-top:8mm;justify-items:center}
 .rond-auto{width:52mm;height:52mm;border:1.5px dashed #999;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30mm}
@@ -398,7 +403,7 @@ nav button.active{opacity:1;background:var(--bg)}
     <select id="choix-lecon" aria-label="Leçon"></select>
     <button class="btn-icone" id="lecon-suiv" title="Leçon suivante">▶️</button>
   </div>
-  <div class="vitesses"><button class="btn-icone" id="btn-lent" title="Voix lente" aria-label="Voix lente">🐢</button><button class="btn-icone" id="btn-normal" title="Voix normale" aria-label="Voix normale">🚶</button><button class="btn-icone" id="btn-rapide" title="Voix plus rapide" aria-label="Voix plus rapide">🐇</button></div>
+  <div class="vitesses"><button class="btn-icone" id="btn-lent" title="Voix lente" aria-label="Voix lente">🐢</button><button class="btn-icone" id="btn-normal" title="Voix normale" aria-label="Voix normale">🚶</button><button class="btn-icone" id="btn-rapide" title="Voix plus rapide" aria-label="Voix plus rapide">🐇</button><button class="btn-icone btn-volume" id="btn-volume" title="Volume du son" aria-label="Volume du son"><span class="hp">🔊</span><span class="barres"><i></i><i></i><i></i><i></i></span></button></div>
 </header>
 
 
@@ -408,7 +413,7 @@ nav button.active{opacity:1;background:var(--bg)}
   <p class="note" id="jour-lecon"></p>
   <div id="jour-zone"></div>
   <div class="maj-accueil"><button class="petit-btn" onclick="document.getElementById('maj-appli').click()">🔄 Mettre à jour l'appli</button>
-  <p class="note" id="maj-info-accueil">Version du 28/12, 17h45</p></div>
+  <p class="note" id="maj-info-accueil">Version du 28/12, 18h30</p></div>
 </section>
 
 <section id="mots" class="section">
@@ -538,7 +543,7 @@ nav button.active{opacity:1;background:var(--bg)}
   <br><br><b>Aide pour les enfants avec TDAH ou troubles dys</b>
   <div><button class="petit-btn" id="btn-mode-aide">🧩 Mode aide</button></div>
   <p class="note">Texte plus grand et plus espacé, parties plus courtes (5 questions), bulles plus lentes, plus de temps pour répéter, tracé des caractères plus tolérant, moins d'animations.</p>
-  <p class="note" id="version-appli">Version du 28/12, 17h45</p>
+  <p class="note" id="version-appli">Version du 28/12, 18h30</p>
   <div hidden><button id="test-voix"></button><select id="choix-voix"></select><button id="test-voix-fr"></button><select id="choix-voix-fr"></select></div>
       <br><div class="choix-consignes"><button class="petit-btn" id="btn-aide">👁️ Pinyin et traduction</button></div>
       <br><br><button id="maj-appli" class="petit-btn">🔄 Mettre à jour l'appli</button>
@@ -922,8 +927,55 @@ function cleSon(texte, lang) {
   for (let i = 0; i < texte.length; i++) { x ^= texte.charCodeAt(i); x = Math.imul(x, 0x01000193) >>> 0; }
   return lang + '_' + x.toString(16).padStart(8, '0');
 }
-const VERSION_SONS = 2; // à augmenter quand on refait des sons
+const VERSION_SONS = 3; // à augmenter quand on refait des sons
 const lecteur = new Audio();
+// ---------- Volume (bouton 🔊 en haut, 4 niveaux) ----------
+// Sur iPhone, Safari ignore « audio.volume ». Les sons sont donc enregistrés au volume maximum, et pour
+// les niveaux plus bas on baisse le « global_gain » de chaque trame du MP3 (1 cran = 1,5 dB) avant de le jouer.
+const CRANS_VOLUME = { 1: 12, 2: 8, 3: 4, 4: 0 };
+let volume = CRANS_VOLUME[store.get('volume', 4)] === undefined ? 4 : store.get('volume', 4);
+const gainVolume = () => Math.pow(2, -CRANS_VOLUME[volume] / 4);
+function baisserMp3(buf, crans) {
+  const o = new Uint8Array(buf);
+  const DEBITS1 = [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320], DEBITS2 = [0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160];
+  const lire8 = b => ((o[b >> 3] << 8 | o[(b >> 3) + 1]) >> (8 - (b & 7))) & 255;
+  const ecrire8 = (b, v) => { const k = b >> 3, d = 8 - (b & 7), m = ((o[k] << 8 | o[k + 1]) & ~(255 << d)) | (v << d); o[k] = m >> 8; o[k + 1] = m & 255; };
+  let i = 0;
+  if (o[0] === 0x49 && o[1] === 0x44 && o[2] === 0x33) i = 10 + (o[6] << 21 | o[7] << 14 | o[8] << 7 | o[9]);
+  while (i + 40 < o.length) {
+    const ver = o[i + 1] >> 3 & 3, deb = o[i + 2] >> 4, freq = o[i + 2] >> 2 & 3;
+    if (o[i] !== 255 || (o[i + 1] & 0xE0) !== 0xE0 || (o[i + 1] >> 1 & 3) !== 1 || ver === 1 || !deb || deb === 15 || freq === 3) { i++; continue; }
+    const v1 = ver === 3, mono = o[i + 3] >> 6 === 3, canaux = mono ? 1 : 2;
+    const hz = [44100, 48000, 32000][freq] / (v1 ? 1 : ver === 2 ? 2 : 4);
+    const taille = Math.floor((v1 ? 144 : 72) * (v1 ? DEBITS1 : DEBITS2)[deb] * 1000 / hz) + (o[i + 2] >> 1 & 1);
+    // position du premier « global_gain » dans les informations de la trame
+    let b = (i + 4 + (o[i + 1] & 1 ? 0 : 2)) * 8 + (v1 ? (mono ? 18 : 20) : (mono ? 9 : 10)) + 21;
+    for (let k = 0; k < (v1 ? 2 : 1) * canaux; k++, b += v1 ? 59 : 63) { const g = lire8(b); if (g) ecrire8(b, Math.max(0, g - crans)); }
+    i += taille;
+  }
+  return o;
+}
+let urlVolume = null;
+function chargerSon(src, pret) {
+  const crans = CRANS_VOLUME[volume];
+  if (!crans) { pret(src); return; }
+  fetch(src).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+    .then(b => URL.createObjectURL(new Blob([baisserMp3(b, crans)], { type: 'audio/mpeg' })))
+    .then(u => { if (pret(u)) { if (urlVolume) URL.revokeObjectURL(urlVolume); urlVolume = u; } else URL.revokeObjectURL(u); }, () => pret(src));
+}
+// Un son au format WAV (utilisé pour débloquer le lecteur et pour la voix de l'enfant)
+function faireWav(x, hz) {
+  const v = new DataView(new ArrayBuffer(44 + x.length * 2)), mot = (p, t) => [...t].forEach((c, k) => v.setUint8(p + k, c.charCodeAt(0)));
+  mot(0, 'RIFF'); v.setUint32(4, 36 + x.length * 2, true); mot(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, hz, true); v.setUint32(28, hz * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); mot(36, 'data'); v.setUint32(40, x.length * 2, true);
+  for (let k = 0; k < x.length; k++) v.setInt16(44 + k * 2, Math.max(-1, Math.min(1, x[k])) * 32767, true);
+  return new Blob([v], { type: 'audio/wav' });
+}
+// iPhone : un lecteur ne peut parler « tout seul » qu'après avoir joué une fois pendant un appui
+document.addEventListener('click', () => {
+  if (!lecteur.paused) return;
+  lecteur.src = URL.createObjectURL(faireWav(new Float32Array(400), 8000)); lecteur.play().catch(() => {});
+}, { capture: true, once: true });
 function jouerFichier(src, vitesse, fin, secours) {
   const mon = ++jeton; let fini = false, chien = null;
   const finir = () => { clearTimeout(chien); if (fini || mon !== jeton) return; fini = true; if (fin) fin(); };
@@ -932,12 +984,17 @@ function jouerFichier(src, vitesse, fin, secours) {
   lecteur.onloadedmetadata = () => { if (mon !== jeton || !isFinite(lecteur.duration)) return; clearTimeout(chien); chien = setTimeout(finir, lecteur.duration / vitesse * 1000 + 2500); };
   if (aSynthese) speechSynthesis.cancel();
   lecteur.pause();
-  lecteur.onended = finir;
-  lecteur.onerror = () => { if (mon === jeton && !fini) { fini = true; secours(); } };
-  lecteur.src = src;
-  lecteur.playbackRate = vitesse;
-  audioEnCours = lecteur;
-  lecteur.play().catch(() => { if (mon === jeton && !fini) { fini = true; secours(); } });
+  lecteur.onended = null; lecteur.onerror = null;
+  chargerSon(src, url => {
+    if (mon !== jeton || fini) return false; // un autre son a été demandé entre-temps
+    lecteur.onended = finir;
+    lecteur.onerror = () => { if (mon === jeton && !fini) { fini = true; secours(); } };
+    lecteur.src = url;
+    lecteur.playbackRate = vitesse;
+    audioEnCours = lecteur;
+    lecteur.play().catch(() => { if (mon === jeton && !fini) { fini = true; secours(); } });
+    return true;
+  });
 }
 function scoreVoix(v) {
   const n = v.name.toLowerCase(); let s = 0;
@@ -1006,9 +1063,12 @@ if (LP !== 'fr') {
   new MutationObserver(ms => ms.forEach(m => m.type === 'characterData' ? traduireNoeud(m.target) : m.addedNodes.forEach(traduireNoeud)))
     .observe(document.body, { childList: true, subtree: true, characterData: true });
   // Sons de la langue gardés sur le téléphone, pour marcher sans internet
-  if ('caches' in window && navigator.onLine) setTimeout(() => caches.open('langue-' + LP).then(async c => {
+  // (sons refaits : sw.js efface l'ancien cache « langue-xx » quand la nouvelle version est active, on attend donc ce moment)
+  if ('caches' in window && navigator.onLine) setTimeout(async () => {
+    if (await caches.has('langue-' + LP)) return;
+    const c = await caches.open('langue-' + LP + '-v' + VERSION_SONS);
     for (const k of SONS_LANGUE) { const f = 'sons/' + k + '.mp3'; if (!(await c.match(f))) try { await c.add(f); } catch (e) {} }
-  }), 3000);
+  }, 3000);
 }
 (function () {
   const s = document.getElementById('choix-parents'); if (!s) return;
@@ -1038,6 +1098,7 @@ function parlerSynthese(texte, lang, fin) {
   const v = lang === 'zh' ? voixZh : lang === 'fr' ? voixFr : null; if (v) u.voice = v;
   u.rate = (lang === 'zh' ? (etat.lent ? 0.55 : 0.85) : 0.95) * (etat.rapide ? 1.25 : 1);
   u.pitch = lang === 'zh' ? 1.1 : 1;
+  u.volume = gainVolume();
   u.onend = finir; u.onerror = finir;
   speechSynthesis.speak(u);
   setTimeout(finir, 1500 + texte.length * (lang === 'zh' ? 650 : 90) / u.rate);
@@ -1121,7 +1182,7 @@ function bip(notes) {
     notes.forEach(([f, t, d]) => {
       const o = ctxAudio.createOscillator(), g = ctxAudio.createGain(), t0 = ctxAudio.currentTime + t;
       o.type = 'sine'; o.frequency.value = f;
-      g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.15, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + d);
+      g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.4 * gainVolume(), t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + d);
       o.connect(g).connect(ctxAudio.destination); o.start(t0); o.stop(t0 + d + 0.05);
     });
   } catch (e) {}
@@ -1522,11 +1583,26 @@ async function dbFaire(mode, f) {
 const sauverVoix = v => dbFaire('readwrite', st => st.put(v));
 const toutesVoix = () => dbFaire('readonly', st => st.getAll());
 const effacerVoix = cle => dbFaire('readwrite', st => st.delete(cle));
-function jouerBlob(blob, fin) {
+// La voix enregistrée est remontée au même volume que les autres sons
+async function voixPlusForte(blob) {
+  const Hors = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+  const octets = await blob.arrayBuffer(), son = await new Promise((ok, ko) => { const p = new Hors(1, 1, 44100).decodeAudioData(octets, ok, ko); if (p) p.then(ok, ko); });
+  const x = son.getChannelData(0), pas = Math.round(son.sampleRate / 20), blocs = [];
+  for (let k = 0; k + pas <= x.length; k += pas) { let e = 0; for (let j = k; j < k + pas; j++) e += x[j] * x[j]; blocs.push(Math.sqrt(e / pas)); }
+  const fort = blocs.sort((a, b) => b - a)[Math.floor(blocs.length / 10)] || 0;
+  const gain = Math.min(12, Math.max(1, 0.3 / (fort || 1))) * gainVolume();
+  return faireWav(x.map(v => Math.tanh(v * gain)), son.sampleRate);
+}
+async function jouerBlob(blob, fin) {
   stopTout();
-  const u = URL.createObjectURL(blob), a = new Audio(u);
-  a.onended = () => { URL.revokeObjectURL(u); if (fin) fin(); };
-  audioEnCours = a; a.play().catch(() => { if (fin) fin(); });
+  const mon = jeton; let b = blob;
+  try { b = await voixPlusForte(blob); } catch (e) {}
+  if (mon !== jeton) return;
+  const u = URL.createObjectURL(b);
+  lecteur.onloadedmetadata = null; lecteur.onerror = null;
+  lecteur.onended = () => { URL.revokeObjectURL(u); if (mon === jeton && fin) fin(); };
+  lecteur.src = u; lecteur.playbackRate = 1;
+  audioEnCours = lecteur; lecteur.play().catch(() => { if (mon === jeton && fin) fin(); });
 }
 function infoMicro(btn, texte) {
   const d = document.createElement('div'); d.className = 'plus-bambou'; d.textContent = texte;
@@ -2401,6 +2477,10 @@ function majVitesse() { btnLent.classList.toggle('on', etat.lent); btnRapide.cla
 btnLent.onclick = () => { etat.lent = !etat.lent; if (etat.lent) etat.rapide = false; majVitesse(); };
 btnRapide.onclick = () => { etat.rapide = !etat.rapide; if (etat.rapide) etat.lent = false; majVitesse(); };
 majVitesse();
+const btnVolume = document.getElementById('btn-volume');
+function majVolume() { btnVolume.querySelectorAll('i').forEach((b, k) => b.classList.toggle('on', k < volume)); btnVolume.setAttribute('aria-label', tr('Volume du son') + ' ' + volume + '/4'); }
+btnVolume.onclick = () => { volume = volume === 1 ? 4 : volume - 1; store.set('volume', volume); majVolume(); sonBravo(); };
+majVolume();
 function majConsignes() { document.querySelectorAll('.choix-consignes .petit-btn').forEach(b => b.classList.toggle('on', b.dataset.c === etat.consignes)); store.set('consignes', etat.consignes); }
 document.querySelectorAll('.choix-consignes .petit-btn').forEach(b => b.onclick = () => { etat.consignes = b.dataset.c; majConsignes(); parler('Bravo !', 'fr'); });
 majConsignes();
@@ -2437,7 +2517,7 @@ document.getElementById('maj-appli').onclick = async () => {
 };
 // Nouvelle version en ligne ? On compare avec version.txt sur internet (sans internet : rien ne s'affiche).
 // ⚠️ À chaque envoi : mettre la même date ici, dans #version-appli, dans #maj-info-accueil et dans version.txt
-const VERSION_APPLI = '28/12, 17h45';
+const VERSION_APPLI = '28/12, 18h30';
 function verifierVersion() {
   if (!navigator.onLine) return;
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : null).then(t => {

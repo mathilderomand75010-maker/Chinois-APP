@@ -244,6 +244,7 @@ TRADUCTIONS = {
 "Un tigre et un chat.": "A tiger and a cat.",
 "Une petite maison à trois étages, divisée en haut, milieu et bas.": "A little three-storey house, divided into top, middle and bottom.",
 "Une volée d'oies sauvages et un oiseau.": "A flock of wild geese and a bird.",
+"Volume du son": "Sound volume",
 "Voix lente": "Slow voice",
 "Voix normale": "Normal voice",
 "Voix plus rapide": "Faster voice",

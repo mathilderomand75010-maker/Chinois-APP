@@ -244,6 +244,7 @@ TRADUCTIONS = {
 "Un tigre et un chat.": "نمر وقطة.",
 "Une petite maison à trois étages, divisée en haut, milieu et bas.": "بيت صغير من ثلاثة طوابق، مقسّم إلى أعلى ووسط وأسفل.",
 "Une volée d'oies sauvages et un oiseau.": "سرب من الإوز البري وعصفور.",
+"Volume du son": "مستوى الصوت",
 "Voix lente": "صوت بطيء",
 "Voix normale": "صوت عادي",
 "Voix plus rapide": "صوت أسرع",

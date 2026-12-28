@@ -244,6 +244,7 @@ TRADUCTIONS = {
 "Un tigre et un chat.": "一只老虎和一只猫。",
 "Une petite maison à trois étages, divisée en haut, milieu et bas.": "一座三层的小洋房，分上、中、下三层。",
 "Une volée d'oies sauvages et un oiseau.": "一群大雁和一只鸟。",
+"Volume du son": "音量",
 "Voix lente": "慢速",
 "Voix normale": "正常速度",
 "Voix plus rapide": "快一点",

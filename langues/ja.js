@@ -244,6 +244,7 @@ TRADUCTIONS = {
 "Un tigre et un chat.": "トラとネコ。",
 "Une petite maison à trois étages, divisée en haut, milieu et bas.": "3階建ての小さな家、上と真ん中と下に分かれている。",
 "Une volée d'oies sauvages et un oiseau.": "ガンの群れと1羽の鳥。",
+"Volume du son": "音量",
 "Voix lente": "ゆっくりの声",
 "Voix normale": "ふつうの声",
 "Voix plus rapide": "はやい声",

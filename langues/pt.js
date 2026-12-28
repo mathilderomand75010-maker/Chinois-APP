@@ -244,6 +244,7 @@ TRADUCTIONS = {
 "Un tigre et un chat.": "Um tigre e um gato.",
 "Une petite maison à trois étages, divisée en haut, milieu et bas.": "Uma casinha de três andares, dividida em cima, meio e baixo.",
 "Une volée d'oies sauvages et un oiseau.": "Um bando de gansos selvagens e um pássaro.",
+"Volume du son": "Volume do som",
 "Voix lente": "Voz lenta",
 "Voix normale": "Voz normal",
 "Voix plus rapide": "Voz mais rápida",
