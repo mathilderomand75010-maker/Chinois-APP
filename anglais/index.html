@@ -9,6 +9,7 @@
 <link rel="apple-touch-icon" href="icone-192.png">
 <meta name="theme-color" content="#FAF7F0">
 <title>Petit Ours Anglais</title>
+<script src="langues/langues.js"></script>
 <style>
 :root{--bg:#FBF6EC;--carte:#FFFDF8;--texte:#2C2A29;--doux:#8A857F;--terra:#C7821F;--sauge:#3F6FA8;--bord:#E9DFCC;--ok:#DDE7F3;--rouge:#C0392B;--rouge-fond:#F6D5CC}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -153,6 +154,14 @@ body.cache-aide .pinyin,body.cache-aide .fr{display:none}
 .cote-titre{text-align:center;font-size:1.3rem;color:var(--doux)}
 
 /* ---------- Fiches à imprimer (A4) ---------- */
+.page-a4 .rec-titre{font-size:11mm;font-weight:800;text-align:center;margin:4mm 0 2mm;color:#3F6FA8}.page-a4 .rec-titre img{width:14mm;height:14mm;vertical-align:middle}
+.page-a4 .planche{display:grid;grid-template-columns:repeat(3,1fr);gap:8mm;margin-top:8mm;justify-items:center}
+.page-a4 .rond-auto{width:52mm;height:52mm;border:.5mm dashed #999;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30mm}
+.page-a4 .rond-auto img{width:36mm;height:36mm}
+.page-a4 .rec-phrase{font-size:5.5mm;font-weight:700;text-align:center;color:#C7821F;margin:2mm 0}
+.page-a4 .diplome{flex:1;display:flex}.page-a4 .dip-cadre{flex:1;border:2mm double #C7821F;border-radius:10mm;text-align:center;padding:12mm 10mm;display:flex;flex-direction:column;align-items:center;justify-content:space-around}
+.page-a4 .dip-titre{font-size:16mm;font-weight:800;color:#C7821F;letter-spacing:.06em}.page-a4 .dip-ours img{width:45mm;height:45mm}.page-a4 .dip-med{font-size:22mm;line-height:1}.page-a4 .dip-med img{width:40mm;height:40mm}
+.page-a4 .dip-texte{font-size:7.5mm;font-weight:700;margin:0}.page-a4 .dip-lecon{font-size:6.5mm;margin:0}.page-a4 .dip-sens{font-size:5.5mm;color:#3F6FA8;margin:0}.page-a4 .dip-date{font-size:5mm;color:#777;margin:0}.page-a4 .dip-bravo{font-size:12mm;font-weight:800;color:#C7821F}
 .fiches{position:fixed;inset:0;z-index:55;background:#d9d4cb;overflow-y:auto;display:none;padding:64px 0 30px}
 .fiches.visible{display:block}
 .barre-fiches{position:fixed;top:0;left:0;right:0;z-index:56;display:flex;gap:8px;justify-content:center;padding:10px;background:var(--bg);box-shadow:0 2px 8px rgba(0,0,0,.15)}
@@ -188,7 +197,7 @@ body.cache-aide .pinyin,body.cache-aide .fr{display:none}
 .page-a4 .corps{flex:1;display:flex;flex-direction:column}
 .page-a4 .pied{text-align:center;font-size:5.5mm;font-weight:700;color:#3F6FA8;border-top:.5mm dashed #3F6FA8;padding-top:3mm}
 .page-a4 .dessin{height:1em}
-.ecrit{font-family:"Chalkboard SE","Comic Sans MS","Comic Neue",cursive}
+.ecrit,.ecrit-trad{font-family:"Chalkboard SE","Comic Sans MS","Comic Neue",cursive}
 /* relier */
 .relier{flex:1;display:flex;justify-content:space-between;align-items:stretch;padding:0 8mm}
 .relier .col{display:flex;flex-direction:column;justify-content:space-around}
@@ -212,6 +221,12 @@ body.cache-aide .pinyin,body.cache-aide .fr{display:none}
 .entourer .em{font-size:20mm;line-height:1;width:26mm;text-align:center}
 .entourer .choix{display:flex;gap:6mm;flex-wrap:wrap}
 .entourer .choix span{font-size:8mm;padding:2mm 4mm}
+/* corrigés */
+.corriges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4mm}
+.cor{border:.4mm solid #e2dccf;border-radius:3mm;padding:2mm 4mm;font-size:4.2mm;line-height:1.3;overflow-wrap:anywhere}
+.cor>div{margin-bottom:1.2mm}
+.cor h3{margin:0 0 1mm;font-size:4.6mm;color:#3F6FA8}.cor b{color:#D32F2F}.cor i{color:#666;font-style:normal}
+.cor.corv{font-size:5mm}.cor.corv>div{margin-bottom:4mm}
 /* comptine à trous */
 .trous{font-size:7mm;line-height:1.9}
 .trous .case{display:inline-block;width:34mm;height:9mm;border:.5mm solid #555;border-radius:2mm;vertical-align:middle}
@@ -311,6 +326,15 @@ nav button{flex:1;max-width:170px;background:none;border:none;font-size:1.9rem;p
 nav button.active{opacity:1;background:var(--bg)}
 /* ---------- Accueil simple, petit parcours, Espace parents (13/12) ---------- */
 .vitesses{display:flex;gap:8px;justify-content:center}
+.vitesses .btn-icone:not(.btn-volume){width:54px;height:54px;font-size:2rem;border:2.5px solid #9A8F7F;background:#fff}
+.vitesses{align-items:center;gap:6px}
+.vitesses .btn-icone.on:not(.btn-volume){background:#BFE8C8;border:4px solid #2E8B4A}
+.btn-volume{width:auto;border-radius:22px;padding:0 12px;display:flex;align-items:center;gap:7px;margin-left:10px;direction:ltr}
+.barres{display:flex;align-items:flex-end;gap:3px}
+.barres i{width:5px;border-radius:2px;background:var(--bord)}
+.barres i:nth-child(1){height:7px}.barres i:nth-child(2){height:12px}.barres i:nth-child(3){height:17px}.barres i:nth-child(4){height:22px}
+.barres i.on{background:var(--terra)}
+.maj-accueil{text-align:center;margin:18px 0 6px}
 .jour-etapes{display:flex;flex-direction:column;gap:12px;margin:0 0 18px}
 .etape{display:flex;align-items:center;gap:14px;background:var(--carte);border:2px solid var(--bord);border-radius:22px;padding:14px 16px;text-align:left;cursor:pointer;color:var(--texte);font:inherit}
 .etape .ic{font-size:2.4rem}
@@ -368,6 +392,12 @@ nav button.active{opacity:1;background:var(--bg)}
 .choix-parents{font-size:1.05rem;padding:8px 10px;border-radius:12px;border:1.5px solid var(--bord);background:var(--carte);color:var(--texte);margin:6px 0}
 .barre-fiches .petit-btn{font-size:.85rem !important;padding:8px 8px !important}
 .fermer-fiches-gros{font-size:1.05rem !important;font-weight:700;background:var(--carte) !important;color:var(--texte) !important;border:2px solid var(--sauge) !important}
+.langues-page{position:fixed;inset:0;background:var(--bg);z-index:60;overflow-y:auto;display:none;padding:22px 18px;text-align:center}
+.langues-page.visible{display:block}
+.langues-liste{display:grid;gap:10px;max-width:360px;margin:0 auto}
+.langues-liste button{display:flex;align-items:center;gap:14px;font-size:1.25rem;padding:12px 16px;border-radius:16px;border:2px solid var(--bord);background:var(--carte);color:var(--texte)}
+.langues-liste button.on{border-color:var(--sauge);background:var(--ok)}
+.langues-liste .drap{font-size:1.9rem}
 /* Mode aide (TDAH, dys) : texte plus grand et plus espacé, pas d'animations qui clignotent ou qui sautent */
 body.mode-aide .fr,body.mode-aide small,body.mode-aide .note,body.mode-aide p,body.mode-aide .etape b,body.mode-aide .jour-fini{letter-spacing:.04em;word-spacing:.12em;line-height:1.6}
 body.mode-aide .fr{font-size:1.12em}
@@ -382,12 +412,14 @@ body.mode-aide .btn-revise.brille,body.mode-aide .a-toi,body.mode-aide .indice,b
     <select id="choix-lecon" aria-label="Leçon"></select>
     <button class="btn-icone" id="lecon-suiv" title="Leçon suivante">▶️</button>
   </div>
-  <div class="vitesses"><button class="btn-icone" id="btn-lent" title="Voix lente" aria-label="Voix lente">🐢</button><button class="btn-icone" id="btn-normal" title="Voix normale" aria-label="Voix normale">🚶</button><button class="btn-icone" id="btn-rapide" title="Voix plus rapide" aria-label="Voix plus rapide">🐇</button></div>
+  <div class="vitesses"><button class="btn-icone" id="btn-lent" title="Voix lente" aria-label="Voix lente">🐢</button><button class="btn-icone" id="btn-normal" title="Voix normale" aria-label="Voix normale">🚶</button><button class="btn-icone" id="btn-rapide" title="Voix plus rapide" aria-label="Voix plus rapide">🐇</button><button class="btn-icone btn-volume" id="btn-volume" title="Volume du son" aria-label="Volume du son"><span>🔊</span><span class="barres"><i></i><i></i><i></i><i></i></span></button></div>
 </header>
 
 <!-- Accueil simple : « Je révise ma leçon » (4 étapes au choix), les 4 jeux, l'Espace parents -->
 <section id="jour" class="section visible">
   <div id="jour-zone"></div>
+  <div class="maj-accueil"><button class="petit-btn" onclick="document.getElementById('maj-appli').click()">🔄 Mettre à jour l'appli</button>
+  <p class="note" id="maj-info-accueil"></p></div>
 </section>
 
 <section id="mots" class="section">
@@ -403,21 +435,20 @@ body.mode-aide .btn-revise.brille,body.mode-aide .a-toi,body.mode-aide .indice,b
 <section id="ecrire" class="section">
   <h2 id="titre-ecrire">✍️ J'écris les lettres</h2>
   <div class="niveaux-ecrire" id="niveaux-ecrire">
-    <button class="niv-ch" data-n="1" onclick="choisirNiveauEcrire(1)"><span>🌱</span><b>Niveau 1</b><small>dans l'ordre que tu veux</small></button>
-    <button class="niv-ch" data-n="2" onclick="choisirNiveauEcrire(2)"><span>🌿</span><b>Niveau 2</b><small>dans le bon ordre</small></button>
+    <button class="niv-ch" data-n="1" onclick="choisirNiveauEcrire(1)"><span>🌱</span><b>Niveau 1</b><small>lettres bâtons</small><small>dans l'ordre que tu veux</small></button>
+    <button class="niv-ch" data-n="2" onclick="choisirNiveauEcrire(2)"><span>🌿</span><b>Niveau 2</b><small>lettres script</small><small>dans le bon ordre</small></button>
   </div>
   <div class="choix-car" id="choix-car"></div>
   <div class="info-car" id="info-car"></div>
   <div class="cadre-ecrire"><div id="tableau"></div></div>
   <div class="barre">
     <button class="gros-btn" onclick="regarderTraits()">👀<small>Regarder</small></button>
-    <button class="gros-btn" onclick="aToiEcrire()">✍️<small>À toi</small></button>
     <button class="gros-btn" onclick="carSuivant()">➡️<small>Suivant</small></button>
   </div>
 </section>
 
 <section id="poeme" class="section">
-  <h2 id="titre-poeme"></h2>
+  <h2 id="titre-poeme" translate="no"></h2>
   <!-- 3 niveaux, comme les jeux : on n'en voit qu'un à la fois, l'appli se souvient du dernier choisi -->
   <div class="niveaux-chanson">
     <button class="niv-ch" data-n="1"><span>🌱</span><b>Niveau 1</b><small>petits morceaux</small></button>
@@ -479,7 +510,7 @@ body.mode-aide .btn-revise.brille,body.mode-aide .a-toi,body.mode-aide .indice,b
     <div class="suivi">
       <h4>📅 Leçon faite en classe cette semaine</h4>
       <select id="choix-semaine" class="choix-parents"></select>
-      <p class="note">L'appli propose cette leçon à votre enfant. Les leçons d'avant restent à réviser. Les leçons suivantes sont cachées.</p>
+      <p class="note">L'appli s'ouvre sur cette leçon. Toutes les autres leçons restent visibles dans le menu.</p>
     </div>
     <div id="suivi" class="suivi"></div>
     <div class="suivi">
@@ -489,6 +520,9 @@ body.mode-aide .btn-revise.brille,body.mode-aide .a-toi,body.mode-aide .indice,b
     <div class="parents" id="parents"><div id="contenu-parents"></div></div>
     <div class="suivi" id="reglages">
       <h4>⚙️ Réglages</h4>
+      <b>🌍 Langue des parents</b>
+      <div><select id="choix-parents" class="choix-parents" translate="no"></select></div>
+      <p class="note">Les explications, les consignes, les traductions et la voix passent dans cette langue. L'enfant apprend toujours l'anglais.</p>
       <b>Consignes des jeux</b>
       <div class="choix-consignes"><button class="petit-btn" data-c="fr">🇫🇷 en français</button><button class="petit-btn" data-c="en">🇬🇧 en anglais</button><button class="petit-btn" data-c="zh">🇨🇳 en chinois</button></div>
       <br><b>Traduction des mots</b>
@@ -498,11 +532,13 @@ body.mode-aide .btn-revise.brille,body.mode-aide .a-toi,body.mode-aide .indice,b
       <p class="note">Texte plus grand et plus espacé, parties plus courtes (5 questions), bulles plus lentes, plus de temps pour répéter, tracé des lettres plus tolérant, moins d'animations.</p>
       <br><div class="choix-consignes"><button class="petit-btn" id="btn-aide">👁️ Afficher la traduction</button></div>
       <br><button class="petit-btn" onclick="ouvrirFiches()">🖨️ Fiches à imprimer</button>
-      <br><br><button id="maj-appli" class="petit-btn">🔄 Mettre à jour l'appli</button>
+      <br><br><button class="petit-btn" onclick="imprimerRecompenses()">🖨️ Autocollants et diplômes à imprimer</button>
+      <p class="note">Les nouveaux autocollants gagnés depuis la dernière impression (ou tous, s'il n'y en a pas de nouveaux), et un diplôme pour chaque badge.</p>
+      <br><button id="maj-appli" class="petit-btn">🔄 Mettre à jour l'appli</button>
       <p class="note" id="maj-info"></p>
       <div class="zone-raz"><button id="raz-recompenses" class="petit-btn" onclick="remettreAZero()">🧹 Remettre les récompenses à zéro</button>
       <p class="note" id="raz-info"></p></div>
-      <p class="note" id="version-appli">Version du 13/12, 12h</p>
+      <p class="note" id="version-appli">Version du 28/12, 20h</p>
     </div>
   </div>
 </section>
@@ -511,7 +547,7 @@ body.mode-aide .btn-revise.brille,body.mode-aide .a-toi,body.mode-aide .indice,b
 
 <div id="recompense" class="recompense">
   <div class="sticker" id="sticker"></div>
-  <div class="bravo">Well done!</div>
+  <div class="bravo" translate="no">Well done!</div>
   <div id="bilan" class="bilan"></div>
   <div class="barre">
     <button class="gros-btn" onclick="rejouer()">🔁</button>
@@ -534,6 +570,11 @@ body.mode-aide .btn-revise.brille,body.mode-aide .a-toi,body.mode-aide .indice,b
   <details class="sources"><summary>📚 Les sources</summary><a href="https://www.who.int/fr/news/item/24-04-2019-to-grow-up-healthy-children-need-to-sit-less-and-play-more" target="_blank" rel="noopener">OMS 2019</a> · <a href="https://solidarites.gouv.fr/enfants-et-ecrans-des-risques-sanitaires-reels-un-accompagnement-necessaire" target="_blank" rel="noopener">Ministère de la Santé</a> · <a href="https://www.vidal.fr/actualites/31867-enfants-des-experts-demandent-a-proscrire-les-ecrans-tres-nefastes-avant-six-ans.html" target="_blank" rel="noopener">Pédiatres, 2025</a></details>
 </div></div>
 
+<!-- Premier lancement : la langue des parents, chaque langue écrite dans sa propre langue -->
+<div id="langues-page" class="langues-page" role="dialog" aria-label="Langue des parents">
+  <div style="font-size:3rem;margin:10px 0 18px">🌍</div>
+  <div class="langues-liste" id="langues-liste" translate="no"></div>
+</div>
 <div id="maj-banniere" class="maj-banniere"><span>🎉 Une nouvelle version de l'appli est prête</span><button class="petit-btn" onclick="activerNouvelle()">🔄 Mettre à jour maintenant</button></div>
 <div id="pause" class="pause">
   <div class="ours" id="pause-ours"></div>
@@ -554,9 +595,9 @@ body.mode-aide .btn-revise.brille,body.mode-aide .a-toi,body.mode-aide .indice,b
   <button data-s="jeux">🎲</button>
   <button data-s="album">📒</button>
 </nav>
-<!-- Fiches à imprimer : 5 pages A4 pour la leçon choisie (tirées au hasard à chaque ouverture) -->
+<!-- Fiches à imprimer : 6 pages A4 et 2 pages de corrigés pour la leçon choisie (toujours les mêmes pour une leçon) -->
 <div id="fiches" class="fiches">
-  <div class="barre-fiches"><button class="petit-btn fermer fermer-fiches-gros" onclick="fermerFiches()">⬅️ Retour à l'appli</button><button class="petit-btn" onclick="imprimerFiches()">🖨️ Imprimer</button><button class="petit-btn" onclick="telechargerFiches()">📥 PDF</button><button class="petit-btn" onclick="ouvrirFiches()" aria-label="Autres fiches">🎲</button></div>
+  <div class="barre-fiches"><button class="petit-btn fermer fermer-fiches-gros" onclick="fermerFiches()">⬅️ Retour à l'appli</button><button class="petit-btn" onclick="imprimerFiches()">🖨️ Imprimer</button><button class="petit-btn" onclick="telechargerFiches()">📥 PDF</button></div>
   <div id="pdf-pret" class="pdf-pret"><button class="pdf-fermer" onclick="fermerPanneauPdf()" aria-label="Fermer">✕</button>
     <div id="pdf-msg"></div>
     <div class="pdf-actions">
@@ -586,8 +627,9 @@ const store = {
 };
 const etat = { modeAide: store.get('modeAide', false), lecon: store.get('lecon', 0), lent: false, consignes: store.get('consignes', 'fr'), rapide: store.get('rapide', false), aide: store.get('aide', true), album: store.get('album', []), miel: store.get('miel', 0), badges: store.get('badges', {}), source: store.get('source', 'mots'), trad: store.get('trad', 'fr') };
 const L = () => LECONS[etat.lecon];
-const hasard = a => a[Math.floor(Math.random() * a.length)];
-const melanger = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let alea = Math.random; // remplacé par un tirage à graine pendant la fabrication des fiches
+const hasard = a => a[Math.floor(alea() * a.length)];
+const melanger = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(alea() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const MOT_RE = /[A-Za-z][A-Za-z']*(?:-[A-Za-z']+)*/g;
 const estMot = c => /^[A-Za-z]/.test(c);
 const motsDe = t => t.match(MOT_RE) || [];
@@ -606,19 +648,78 @@ function cleSon(texte, lang) {
 }
 const VERSION_SONS = 1; // à augmenter quand on refait des sons
 const lecteur = new Audio();
-function jouerFichier(src, vitesse, fin) {
+// ---------- Volume (bouton 🔊 en haut, 4 crans) ----------
+// Sur iPhone, « audio.volume » ne marche pas : le son passe par Web Audio. Chaque voix est remontée à environ -12 LUFS
+// (GAINS : une lettre par son, A = 0 dB, B = +1 dB…, calculé par outils/construire.py), un limiteur évite la saturation, puis le volume choisi.
+const GAINS = {}; [...SONS].forEach((k, i) => { GAINS[k] = "HHJJHHKHGMIHJHMGGJGIIJFIKIIILHGJKHLHJNHJHIHHKJIHHLGIGKKKILJHIHIIHJJKHIHNKGHHHIHKINFHIHIHGIJIHIIKHJKLHJLIIKHIILGKKMJHKIHGIMHGIGKGIKKJJIIGHHILIKMGHMFGIJFLJHHGLIIIGHIFGJKIILLHKHJHMIKJIGHKMFGIFIIKJJHIHJIHIGKKIFLKKIHILKHLIJGJILKHNIHGGGIHJIIHGIJJHKHGLIIKFFHIIGHGMHHFGJHJMFHGIHJKHIFFFIJIHKJKIJKHJJKJIMJKLKJJGHHIIGHIHIGIJGNLHJIIFHGINIJKGIIIKGGILGKHILJHGIIJJHIHKJKHLOILKKMJIJHJKFLHGIKMIJIHJHLGKHIFLHMHHIKGGHKJJIJLKIKNKGHKNKLHFNJJLHHGKKGIJKJIHIGGHMJILIHJKHHIIIGHLKHLOLKIJMJHHKIMHJJKILJLIKGIJHHKJGHHIIMKFIFIIMHLIILGIIHKKIIIJHHJIHILHKHJLJHLJGEHIJMJIKLJJHJNIJLIIJIJKHKJHKILKKKHHJKKHKKKJIIMKIJIHJJJKJJIMHHLJGJIHKJKJHMIKLLKJIILMJIILJILIJHJIJGJILIKKMJJMKIJKHIHHIKIJIJJKFJHJLKKJLILILJKOGLJKLIJJKLIKGHLJNIKIIJOIKKJJLJKLKJJIJHKJKHJJKJIHHJKJKJMLIJHGIIIJJJJOIGIJIIKJHJKJIJKKIJIKJJLKGHKKIJJHMJIJLLKKJHHIJJJKHILKIJJLIKINJIKHKKKJJKIIHKJJJLJJKJGIKLJHJIKIJIKJIMJKJKKKJKMKIIMHJJKJJIKJKKIKIJIJKJGIIIIHHJLIJIKIJHJKLHJIIIKKGKHMILJHIKJKJJLJJIJIJKIJKIKOJKLIHILJHLHIIHLKJKLIKIJJKIJJKIILJKJIHILIKIHJIJIKIJIHIJIKIIHJHJIIJIIJJHIKIJIJJIKJIKIJHJJKIKJIJKJKIJIHIIHKIJKJJIIHIJJIJHGIKJIIIIIHJJIJIJIJIKJJJJJJKHIKIIIHIJKJIJJIIJIJKJHIKIIIIKHIIJJIJIIJJHKKJJHKLKIJIJJHKHIJHJJIHHJJKIJIIIIJHJJKJJJJJGJIIIJIIKIIKIGHHIIIKJIJKJHIKIIIJJKJJIGHKHKJJIKIJHIIJIKJIKIJJHIJIIJIIJJIIJIJHKHIIIJJJGIIJJKJIIHIIJJGKJIJIIIIIHJJJIIJJJIKLIFIJJIJIJJIJJHJIJIJJJJIIJJHJHIJKHIJIIJJHIJIHIKHJIHIHLJHIIIIHJJIJI".charCodeAt(i) - 65; });
+let ctxAudio = null, gainVoix = null, sortie = null;
+const NIVEAUX_VOLUME = [0, 0.13, 0.25, 0.5, 1]; // environ 6 dB entre deux crans
+let volume = NIVEAUX_VOLUME[store.get('volume', 4)] ? store.get('volume', 4) : 4;
+const sessionSon = type => { try { if (navigator.audioSession) navigator.audioSession.type = type; } catch (e) {} };
+function preparerSon() {
+  try {
+    if (!ctxAudio) {
+      ctxAudio = new (window.AudioContext || window.webkitAudioContext)();
+      sessionSon('playback'); // iPhone : on entend l'appli même avec le bouton silencieux
+      sortie = ctxAudio.createGain(); sortie.gain.value = NIVEAUX_VOLUME[volume]; sortie.connect(ctxAudio.destination);
+      const limiteur = ctxAudio.createDynamicsCompressor();
+      limiteur.threshold.value = -4; limiteur.knee.value = 0; limiteur.ratio.value = 20; limiteur.attack.value = 0.001; limiteur.release.value = 0.08;
+      gainVoix = ctxAudio.createGain(); gainVoix.connect(limiteur); limiteur.connect(sortie);
+      ctxAudio.createMediaElementSource(lecteur).connect(gainVoix);
+    }
+    if (ctxAudio.state !== 'running') ctxAudio.resume().catch(() => {});
+  } catch (e) {}
+}
+document.addEventListener('click', () => { if (!lecteur.src) lecteur.load(); }, { capture: true, once: true }); // iPhone : autorise le lecteur à parler ensuite tout seul
+document.addEventListener('click', preparerSon, true); // un appui réveille le son (iPhone : après un appel, une mise en veille…)
+function jouerFichier(src, vitesse, fin, gain = 0) {
   const mon = ++jeton; let fini = false;
   const finir = () => { if (fini || mon !== jeton) return; fini = true; if (fin) fin(); };
   lecteur.pause();
+  lecteur.onended = null; lecteur.onerror = null;
+  const lancer = url => {
+  if (mon !== jeton) return; // un autre son a été demandé entre-temps
   lecteur.onended = finir;
   lecteur.onerror = () => setTimeout(finir, 300);
-  lecteur.src = src;
+  lecteur.src = url;
   lecteur.playbackRate = vitesse;
+  preparerSon(); if (gainVoix) gainVoix.gain.value = Math.pow(10, gain / 20);
   audioEnCours = lecteur;
   lecteur.play().catch(() => setTimeout(finir, 300));
+  };
+  if (etat.rapide && src.startsWith('sons/')) sansBlancs(src).then(lancer, () => lancer(src)); else lancer(src);
 }
-// Vitesse des voix : 🐢 ralentit l'anglais, 🐇 accélère tout
-function vitesse(lang) { return etat.lent && lang === 'en' ? 0.75 : etat.rapide ? 1.25 : 1; }
+// 🐇 : la vitesse normale, mais avec des silences nettement plus courts (dans chaque voix, et entre deux voix)
+const blanc = ms => etat.rapide ? Math.round(ms * 0.3) : ms;
+function couperBlancs(x, hz) {
+  const pas = Math.round(hz / 100), n = Math.ceil(x.length / pas), garde = 6, parle = new Uint8Array(n); // tranches de 10 ms, 60 ms gardées autour de la voix
+  for (let k = 0; k < n; k++) {
+    let e = 0; const a = k * pas, b = Math.min(x.length, a + pas); for (let j = a; j < b; j++) e += x[j] * x[j];
+    if (Math.sqrt(e / (b - a)) > 0.004) parle.fill(1, Math.max(0, k - garde), k + garde + 1);
+  }
+  const res = new Float32Array(x.length); let t = 0;
+  for (let k = 0; k < n; k++) if (parle[k]) { const m = x.subarray(k * pas, (k + 1) * pas); res.set(m, t); t += m.length; }
+  return t ? res.subarray(0, t) : x;
+}
+function faireWav(x, hz) {
+  const v = new DataView(new ArrayBuffer(44 + x.length * 2)), mot = (p, t) => [...t].forEach((c, k) => v.setUint8(p + k, c.charCodeAt(0)));
+  mot(0, 'RIFF'); v.setUint32(4, 36 + x.length * 2, true); mot(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, hz, true); v.setUint32(28, hz * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); mot(36, 'data'); v.setUint32(40, x.length * 2, true);
+  for (let k = 0; k < x.length; k++) v.setInt16(44 + k * 2, Math.max(-1, Math.min(1, x[k])) * 32767, true);
+  return new Blob([v], { type: 'audio/wav' });
+}
+let urlCourt = null;
+async function sansBlancs(src) {
+  preparerSon();
+  const rep = await fetch(src); if (!rep.ok) throw new Error(rep.status);
+  const octets = await rep.arrayBuffer();
+  const son = await new Promise((ok, ko) => { const q = ctxAudio.decodeAudioData(octets, ok, ko); if (q) q.then(ok, ko); });
+  const url = URL.createObjectURL(faireWav(couperBlancs(son.getChannelData(0), son.sampleRate), son.sampleRate));
+  if (urlCourt) { const vieux = urlCourt; setTimeout(() => URL.revokeObjectURL(vieux), 5000); }
+  return urlCourt = url;
+}
+// Vitesse des voix : 🐢 ralentit l'anglais, 🚶 et 🐇 vitesse normale (🐇 raccourcit les silences)
+function vitesse(lang) { return etat.lent && lang === 'en' ? 0.75 : 1; }
 // Consignes du jeu en anglais si choisi dans les réglages (toutes les phrases dites en français sont ici)
 const CONSIGNES_EN = {
   "Écoute, puis répète après moi en anglais.": "Listen, then repeat after me.",
@@ -689,11 +790,62 @@ const CONSIGNES_ZH = {
   "Cette appli. Pas de publicité, pas de vidéo. L'enfant écoute, répète et écrit.": "这个应用：没有广告，没有视频。孩子听一听、说一说、写一写。",
   "Nos conseils. 10 à 15 minutes par jour, avec vous. Jamais pendant les repas, ni avant le coucher.": "我们的建议：每天10到15分钟，有您陪伴。吃饭时和睡觉前都不要看。"
 };
+// ---------- Langue des parents (voir langues/langues.js) ----------
+// Seul ce qui est en français change : consignes, traductions des mots et des chansons, pages parents, fiches, et la voix.
+const LP = LANGUE_PARENTS, INFO_LP = LANGUES[LP];
+// Phrases avec des nombres ou des textes : « Leçon {n} », « encore {n} pour devenir « {x} » »…
+const MOTIFS = Object.keys(TRADUCTIONS).filter(k => k.includes('{')).map(k => {
+  const ordre = []; const re = new RegExp('^' + k.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{([nx])\}/g, (m, t) => { ordre.push(t); return t === 'n' ? '(\\d+)' : '(.+?)'; }) + '$');
+  return { re, ordre, v: TRADUCTIONS[k] };
+});
+function trMorceau(t) {
+  if (TRADUCTIONS[t] != null) return TRADUCTIONS[t];
+  for (const m of MOTIFS) { const r = m.re.exec(t); if (r) { let i = 0; return m.v.replace(/\{[nx]\}/g, () => { i++; return m.ordre[i - 1] === 'x' ? tr(r[i]) : r[i]; }); } }
+  return null;
+}
+function tr(s) {
+  if (LP === 'fr' || !s) return s;
+  const k = s.trim(); if (!k) return s;
+  const d = trMorceau(k); if (d != null) return s.replace(k, d);
+  if (k.includes(' · ')) return s.replace(k, k.split(' · ').map(tr).join(' · '));
+  // Sinon on traduit morceau par morceau (nombres, ponctuation et emoji gardés)
+  return s.split(/(\d+|[()+:!?«»"“”\/=]|\p{Extended_Pictographic}️?)/u)
+    .map(p => { const t = p.trim(); const d = t && trMorceau(t); return d != null && d !== false ? p.replace(t, d) : p; }).join('');
+}
+// Ce qui est en anglais (le contenu appris) n'est jamais traduit
+const PAS_TRADUIRE = '[translate="no"], .hanzi, .lettre-geante, .mot-ecrit, .ecrit, .trou, #choix-car, script, style';
+function traduireNoeud(n) {
+  if (n.nodeType === 3) {
+    const v = n.nodeValue; if (!/[A-Za-zÀ-ÿ\u{1F1EB}]/u.test(v)) return;
+    if (n.parentElement && n.parentElement.closest(PAS_TRADUIRE)) return;
+    const t = tr(v).replaceAll('🇫🇷', INFO_LP.drapeau);
+    if (t !== v) { n.nodeValue = t; if (INFO_LP.rtl && n.parentElement) n.parentElement.dir = 'auto'; }
+  } else if (n.nodeType === 1) {
+    if (n.matches(PAS_TRADUIRE)) return;
+    ['aria-label', 'title', 'placeholder'].forEach(a => { const v = n.getAttribute(a); if (v) { const t = tr(v); if (t !== v) n.setAttribute(a, t); } });
+    n.childNodes.forEach(traduireNoeud);
+  }
+}
+if (LP !== 'fr') {
+  document.documentElement.lang = LP;
+  SONS_LANGUE.forEach((k, i) => { SONS.add(k); GAINS[k] = GAINS_LANGUE.charCodeAt(i) - 65; });
+  traduireNoeud(document.body);
+  new MutationObserver(ms => ms.forEach(m => m.type === 'characterData' ? traduireNoeud(m.target) : m.addedNodes.forEach(traduireNoeud)))
+    .observe(document.body, { childList: true, subtree: true, characterData: true });
+  // Sons de la langue gardés sur le téléphone (cache à part, jamais effacé par « Mettre à jour »), pour marcher sans internet
+  if ('caches' in window && navigator.onLine) setTimeout(() => caches.open('anglais-langue-' + LP).then(async c => {
+    for (const k of SONS_LANGUE) { const f = 'sons/' + k + '.mp3'; if (!(await c.match(f))) try { await c.add(f); } catch (e) {} }
+  }), 4000);
+}
+function ouvrirLangues() { document.getElementById('langues-page').classList.add('visible'); }
+// Changer de langue recharge l'appli
+function choisirLangue(k) { const avant = store.get('parents', null); store.set('parents', k); if (k !== LP || avant === null) location.reload(); }
 function parler(texte, lang = 'en', fin) {
   if (lang === 'fr' && etat.consignes === 'en' && CONSIGNES_EN[texte]) { texte = CONSIGNES_EN[texte]; lang = 'en'; }
   else if (lang === 'fr' && etat.consignes === 'zh' && CONSIGNES_ZH[texte]) { texte = CONSIGNES_ZH[texte]; lang = 'zh'; }
+  else if (lang === 'fr' && LP !== 'fr') { texte = tr(texte); lang = LP; }
   const cle = cleSon(texte, lang);
-  if (SONS.has(cle)) { jouerFichier('sons/' + cle + '.mp3?v=' + VERSION_SONS, vitesse(lang), fin); return; }
+  if (SONS.has(cle)) { jouerFichier('sons/' + cle + '.mp3?v=' + VERSION_SONS, vitesse(lang), fin, GAINS[cle]); return; }
   console.warn('Son manquant :', lang, texte);
   const mon = ++jeton; setTimeout(() => { if (mon === jeton && fin) fin(); }, 400);
 }
@@ -707,12 +859,12 @@ function traduire(item, fin) { if (enChinois() && item.zh) parler(item.zh, 'zh',
 const trad = item => (enChinois() && item.zh) ? item.zh : (item.fr || '');
 function jouerAvecFr(item, fin) {
   jouer(item, () => {
-    if (item.fr) setTimeout(() => traduire(item, fin), 250);
+    if (item.fr) setTimeout(() => traduire(item, fin), blanc(250));
     else if (fin) fin();
   });
 }
 function jouerLigne(l, fin) { parler(l.en, 'en', fin); }
-function jouerLigneAvecFr(l, fin) { jouerLigne(l, () => setTimeout(() => traduire(l, fin), 250)); }
+function jouerLigneAvecFr(l, fin) { jouerLigne(l, () => setTimeout(() => traduire(l, fin), blanc(250))); }
 // Révisions pour les vacances (zone C) : elles s'ajoutent à la fin du menu, après la dernière leçon
 const REVISIONS = [['Révision 1', [0, 1]], ['Révision 2', [2, 3, 4]], ['Révision 3', [5, 6]], ['Révision 4', [7, 8]], ['Révision générale', [...Array(LECONS.length).keys()]]];
 const NB_LECONS = LECONS.length;
@@ -727,9 +879,8 @@ const NB_LECONS = LECONS.length;
   });
 })();
 if (etat.lecon >= LECONS.length) etat.lecon = 0;
-// Leçon faite en classe cette semaine (choisie par le parent) : l'appli s'ouvre dessus ; les leçons suivantes sont cachées
+// Leçon faite en classe cette semaine (choisie par le parent) : l'appli s'ouvre dessus, avec une ⭐ ; toutes les leçons restent visibles
 let semaine = store.get('semaine', null);
-const leconPermise = i => semaine === null || (LECONS[i].revision ? LECONS[i].revision.every(k => k <= semaine) : i <= semaine);
 if (semaine !== null && semaine < NB_LECONS) etat.lecon = semaine;
 const VOC = () => L().phrases || [];
 // En révision, les mots ratés reviennent plus souvent
@@ -742,7 +893,7 @@ function noterRate(m, rate) {
   store.set('rates', rates);
 }
 // Dessins 3D (Fluent Emoji de Microsoft, licence MIT) : images/<code>.webp, sinon l'emoji du téléphone
-const IMAGES = new Set(["1f308", "1f30b", "1f31e", "1f324", "1f326", "1f327", "1f32b", "1f338", "1f33c", "1f347", "1f349", "1f34a", "1f34b", "1f34c", "1f34e", "1f350", "1f352", "1f353", "1f366", "1f36f", "1f37d", "1f382", "1f388", "1f389", "1f3a8", "1f3a9", "1f3b6", "1f411", "1f414", "1f419", "1f41d", "1f41e", "1f41f", "1f422", "1f426", "1f427", "1f428", "1f42e", "1f430", "1f431", "1f433", "1f434", "1f436", "1f437", "1f438", "1f43b", "1f43e", "1f440", "1f442", "1f443", "1f444", "1f448", "1f449", "1f44d", "1f466", "1f467", "1f468", "1f469", "1f469-200d-1f9b0", "1f474", "1f475", "1f478", "1f4a8", "1f4aa", "1f4ac", "1f4c5", "1f4c6", "1f4da", "1f51f", "1f524", "1f534", "1f535", "1f590", "1f604", "1f60a", "1f60b", "1f620", "1f622", "1f632", "1f634", "1f642", "1f648", "1f682", "1f69c", "1f6cf", "1f7e0", "1f7e1", "1f7e2", "1f7e3", "1f7e4", "1f937", "1f955", "1f95a", "1f96d", "1f971", "1f975", "1f976", "1f981", "1f984", "1f986", "1f989", "1f98a", "1f98b", "1f993", "1f9a9", "1f9b5", "1f9b6", "1f9c1", "1f9ce", "1f9d1", "1f9d2", "1f9d4", "1f9d8", "1f9f8", "1fa77", "1fa7b", "1fa81", "1fad0", "2600", "2601", "2602", "261d", "26aa", "26ab", "26c8", "270b", "2744", "2753", "2764", "27a1", "2b50", "31-20e3", "32-20e3", "33-20e3", "34-20e3", "35-20e3", "36-20e3", "37-20e3", "38-20e3", "39-20e3"]);
+const IMAGES = new Set(["1f308", "1f30b", "1f31e", "1f324", "1f326", "1f327", "1f32b", "1f338", "1f33c", "1f347", "1f349", "1f34a", "1f34b", "1f34c", "1f34e", "1f350", "1f352", "1f353", "1f366", "1f36f", "1f37d", "1f382", "1f388", "1f389", "1f3a8", "1f3a9", "1f3b6", "1f411", "1f414", "1f419", "1f41d", "1f41e", "1f41f", "1f422", "1f426", "1f427", "1f428", "1f42e", "1f430", "1f431", "1f433", "1f434", "1f436", "1f437", "1f438", "1f43b", "1f43e", "1f440", "1f442", "1f443", "1f444", "1f448", "1f449", "1f44d", "1f466", "1f467", "1f468", "1f469", "1f469-200d-1f9b0", "1f474", "1f475", "1f478", "1f4a8", "1f4aa", "1f4ac", "1f4c5", "1f4c6", "1f4da", "1f51f", "1f524", "1f534", "1f535", "1f590", "1f604", "1f60a", "1f60b", "1f620", "1f622", "1f632", "1f634", "1f642", "1f648", "1f682", "1f69c", "1f6cf", "1f7e0", "1f7e1", "1f7e2", "1f7e3", "1f7e4", "1f937", "1f947", "1f948", "1f949", "1f955", "1f95a", "1f96d", "1f971", "1f975", "1f976", "1f981", "1f984", "1f986", "1f989", "1f98a", "1f98b", "1f993", "1f9a9", "1f9b5", "1f9b6", "1f9c1", "1f9ce", "1f9d1", "1f9d2", "1f9d4", "1f9d8", "1f9f8", "1fa77", "1fa7b", "1fa81", "1fad0", "2600", "2601", "2602", "261d", "26aa", "26ab", "26c8", "270b", "2744", "2753", "2764", "27a1", "2b50", "31-20e3", "32-20e3", "33-20e3", "34-20e3", "35-20e3", "36-20e3", "37-20e3", "38-20e3", "39-20e3"]);
 const segEmoji = typeof Intl !== 'undefined' && Intl.Segmenter ? new Intl.Segmenter() : null;
 const codeEmoji = g => [...g].map(c => c.codePointAt(0)).filter(c => c !== 0xfe0f).map(c => c.toString(16)).join('-');
 function dessin(txt) {
@@ -758,15 +909,14 @@ function trouverMot(c) {
 function stopTout() { jeton++; if (typeof jourJeton !== 'undefined') jourJeton++; if (typeof enreg !== 'undefined' && enreg) arreterEnreg(); if (typeof morceauxActif !== 'undefined' && morceauxActif) { morceauxActif = false; document.querySelectorAll('.allume-m').forEach(c => c.classList.remove('allume-m')); document.getElementById('a-toi').classList.remove('visible'); } arreterKaraoke(); if (typeof trace !== 'undefined' && trace) trace.arreterAnimation(); if (audioEnCours) audioEnCours.pause(); }
 
 // ---------- Petits sons ----------
-let ctxAudio = null;
 function bip(notes) {
   try {
-    ctxAudio = ctxAudio || new (window.AudioContext || window.webkitAudioContext)();
+    preparerSon();
     notes.forEach(([f, t, d]) => {
       const o = ctxAudio.createOscillator(), g = ctxAudio.createGain(), t0 = ctxAudio.currentTime + t;
       o.type = 'sine'; o.frequency.value = f;
-      g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.15, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + d);
-      o.connect(g).connect(ctxAudio.destination); o.start(t0); o.stop(t0 + d + 0.05);
+      g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.4, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + d);
+      o.connect(g).connect(sortie); o.start(t0); o.stop(t0 + d + 0.05);
     });
   } catch (e) {}
 }
@@ -824,7 +974,7 @@ function lireGrille(sel, liste) {
   const suivant = () => {
     if (i >= cartes.length) return;
     const c = cartes[i]; c.classList.add('joue'); c.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    jouer(liste[i], () => { c.classList.remove('joue'); i++; setTimeout(suivant, 700); });
+    jouer(liste[i], () => { c.classList.remove('joue'); i++; setTimeout(suivant, blanc(700)); });
   };
   suivant();
 }
@@ -866,12 +1016,12 @@ function parcourirMorceaux(aToi, apres) {
     cartes.forEach(x => x.classList.remove('allume-m')); c.classList.add('allume-m'); c.scrollIntoView({ behavior: 'smooth', block: 'center' });
     parler(t, 'en', () => {
       if (!morceauxActif) return;
-      if (!aToi) { i++; setTimeout(suivant, 500); return; }
+      if (!aToi) { i++; setTimeout(suivant, blanc(500)); return; }
       at.classList.add('visible');
       setTimeout(() => { at.classList.remove('visible'); i++; if (morceauxActif) setTimeout(suivant, 300); }, (1400 + motsDe(t).length * (etat.lent ? 900 : 650)) * (etat.modeAide ? 1.5 : 1));
     });
   };
-  if (aToi) parler("Écoute, puis répète après moi en anglais.", 'fr', () => { if (morceauxActif) setTimeout(suivant, 200); });
+  if (aToi) parler("Écoute, puis répète après moi en anglais.", 'fr', () => { if (morceauxActif) setTimeout(suivant, blanc(200)); });
   else suivant();
 }
 const ecouterMorceaux = () => parcourirMorceaux(false);
@@ -906,7 +1056,7 @@ function rendrePoeme() {
   carte.querySelectorAll('.btn-langue[data-l]').forEach(b => b.onclick = e => {
     e.stopPropagation(); b.classList.add('joue'); setTimeout(() => b.classList.remove('joue'), 450);
     if (b.dataset.l === 'en') comptineEntiere(false);
-    else { stopTout(); enchainer(p.lignes.map(l => n => parler(b.dataset.l === 'zh' ? l.zh : l.fr, b.dataset.l, () => setTimeout(n, 200)))); }
+    else { stopTout(); enchainer(p.lignes.map(l => n => parler(b.dataset.l === 'zh' ? l.zh : l.fr, b.dataset.l, () => setTimeout(n, blanc(200))))); }
   });
 }
 // Le niveau de la page Chansons (1, 2 ou 3), gardé dans le téléphone
@@ -939,7 +1089,7 @@ function karaokeSur(el, ligne, fin, sansTrad) {
   const terminer = () => { el.classList.remove('actif'); spans.forEach(s => s.classList.remove('allume')); if (karaokeActif && fin) fin(); };
   jouerLigne(ligne, () => {
     clearInterval(karaokeTimer); spans.forEach(s => s.classList.add('allume'));
-    if (karaokeActif) { if (sansTrad) setTimeout(terminer, 150); else setTimeout(() => traduire(ligne, terminer), 300); }
+    if (karaokeActif) { if (sansTrad) setTimeout(terminer, blanc(150)); else setTimeout(() => traduire(ligne, terminer), blanc(300)); }
   });
   const demarrer = () => {
     if (!karaokeActif) return;
@@ -954,14 +1104,14 @@ function lignesComptine() { return [...document.querySelectorAll('#comptine-enti
 function anglaisComptine(fin) {
   const p = L().poeme, els = lignesComptine(); let i = 0;
   const carte = document.querySelector('#comptine-entiere .vers.entiere'); carte.classList.add('actif');
-  const suivant = () => { if (!karaokeActif) return; karaokeSur(els[i], p.lignes[i], () => { i++; if (i < els.length) setTimeout(suivant, 120); else { carte.classList.add('actif'); fin && fin(); } }, true); };
+  const suivant = () => { if (!karaokeActif) return; karaokeSur(els[i], p.lignes[i], () => { i++; if (i < els.length) setTimeout(suivant, blanc(120)); else { carte.classList.add('actif'); fin && fin(); } }, true); };
   suivant();
 }
 function comptineEntiere(avecTrad) {
   stopTout(); if (!L().poeme) return; karaokeActif = true;
   anglaisComptine(() => {
     if (!avecTrad) return arreterKaraoke();
-    setTimeout(() => enchainer(L().poeme.lignes.map(l => n => { if (karaokeActif) traduire(l, () => setTimeout(n, 200)); }), arreterKaraoke), 400);
+    setTimeout(() => enchainer(L().poeme.lignes.map(l => n => { if (karaokeActif) traduire(l, () => setTimeout(n, blanc(200))); }), arreterKaraoke), blanc(400));
   });
 }
 function repeteComptine() {
@@ -977,13 +1127,13 @@ function repeteComptine() {
 function chansonEntiere() {
   stopTout(); if (!L().poeme) return; karaokeActif = true;
   const n = L().poeme.lignes.length; let i = 0;
-  const suivant = () => { if (!karaokeActif) return; karaokeLigne(i, () => { i++; if (i < n) setTimeout(suivant, 150); else arreterKaraoke(); }, true); };
+  const suivant = () => { if (!karaokeActif) return; karaokeLigne(i, () => { i++; if (i < n) setTimeout(suivant, blanc(150)); else arreterKaraoke(); }, true); };
   suivant();
 }
 function toutEcouter() {
   stopTout(); if (!L().poeme) return; karaokeActif = true;
   const n = L().poeme.lignes.length; let i = 0;
-  const suivant = () => { if (!karaokeActif) return; karaokeLigne(i, () => { i++; if (i < n) setTimeout(suivant, 350); else arreterKaraoke(); }); };
+  const suivant = () => { if (!karaokeActif) return; karaokeLigne(i, () => { i++; if (i < n) setTimeout(suivant, blanc(350)); else arreterKaraoke(); }); };
   suivant();
 }
 function repeteApresMoi() {
@@ -997,12 +1147,20 @@ function repeteApresMoi() {
       setTimeout(() => { at.classList.remove('visible'); i++; if (i < lignes.length && karaokeActif) setTimeout(suivant, 300); else arreterKaraoke(); }, (1200 + nb * (etat.lent ? 700 : 520)) * (etat.modeAide ? 1.5 : 1));
     });
   };
-  parler("Écoute, puis répète après moi en anglais.", 'fr', () => { if (karaokeActif) setTimeout(suivant, 200); });
+  parler("Écoute, puis répète après moi en anglais.", 'fr', () => { if (karaokeActif) setTimeout(suivant, blanc(200)); });
 }
 
 
 // ---------- Fiches à imprimer ----------
-// 5 pages A4 pour la leçon choisie. Les exercices sont tirés au hasard à chaque ouverture.
+// 6 pages A4 pour la leçon choisie, puis 2 pages de corrigés. Exercices fixes : le tirage part du numéro de la leçon,
+// donc ils sont identiques à chaque impression et sur tous les appareils, et différents d'une leçon à l'autre.
+function tirageFixe(graine) { // mulberry32
+  let a = graine * 7919;
+  return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+}
+// Prononciation des mots des fiches (accent britannique) : [écrite pour un lecteur français, alphabet phonétique pour les autres langues]
+const PRONONCIATION = {"a": ["eu", "ə"], "abcs": ["éï-bi-siz", "ˌeɪ biː ˈsiːz"], "an": ["an'", "ən"], "and": ["and", "ænd"], "angry": ["an-gri", "ˈæŋɡri"], "apple": ["a-peul", "ˈæpəl"], "apples": ["a-peulz", "ˈæpəlz"], "arm": ["aam", "ɑːm"], "aunt": ["aant", "ɑːnt"], "banana": ["be-naa-na", "bəˈnɑːnə"], "berries": ["bè-riz", "ˈberiz"], "bird": ["beurd", "bɜːd"], "black": ["blak", "blæk"], "blue": ["blou", "bluː"], "boy": ["boï", "bɔɪ"], "brother": ["breu-zeur", "ˈbrʌðə"], "brown": ["braoun", "braʊn"], "carrot": ["ka-reut", "ˈkærət"], "cat": ["kat", "kæt"], "cherry": ["tchè-ri", "ˈtʃeri"], "chicken": ["tchi-keun", "ˈtʃɪkɪn"], "cloudy": ["klaou-di", "ˈklaʊdi"], "cold": ["kôold", "kəʊld"], "cousin": ["keu-zeun", "ˈkʌzən"], "cow": ["kao", "kaʊ"], "cream": ["krim", "kriːm"], "cry": ["kraï", "kraɪ"], "day": ["déï", "deɪ"], "days": ["déïz", "deɪz"], "do": ["dou", "duː"], "dog": ["dog", "dɒɡ"], "duck": ["deuk", "dʌk"], "ears": ["i-euz", "ɪəz"], "eat": ["iit", "iːt"], "egg": ["èg", "eɡ"], "eight": ["éït", "eɪt"], "every": ["èv-ri", "ˈevri"], "everywhere": ["èv-ri-ouèr", "ˈevriweə"], "eyes": ["aïz", "aɪz"], "family": ["fa-mi-li", "ˈfæməli"], "farm": ["faam", "fɑːm"], "father": ["faa-zeur", "ˈfɑːðə"], "fine": ["faïn", "faɪn"], "finger": ["fin-gueur", "ˈfɪŋɡə"], "fingers": ["fin-gueuz", "ˈfɪŋɡəz"], "five": ["faïv", "faɪv"], "flower": ["flaou-eur", "ˈflaʊə"], "foggy": ["fo-gui", "ˈfɒɡi"], "four": ["fôr", "fɔː"], "friday": ["fraï-déï", "ˈfraɪdeɪ"], "fridays": ["fraï-déïz", "ˈfraɪdeɪz"], "fruit": ["frout", "fruːt"], "girl": ["gueurl", "ɡɜːl"], "grandfather": ["grand-faa-zeur", "ˈɡrænfɑːðə"], "grandmother": ["grand-meu-zeur", "ˈɡrænmʌðə"], "grapes": ["gréïps", "ɡreɪps"], "great": ["gréït", "ɡreɪt"], "green": ["griin", "ɡriːn"], "ha": ["ha", "hɑː"], "had": ["had", "hæd"], "hand": ["hand", "hænd"], "hands": ["handz", "hændz"], "happy": ["ha-pi", "ˈhæpi"], "hat": ["hat", "hæt"], "he": ["hi", "hiː"], "head": ["hèd", "hed"], "here": ["hi-eur", "hɪə"], "horse": ["hôrs", "hɔːs"], "hot": ["hot", "hɒt"], "how's": ["haouz", "haʊz"], "hungry": ["heun-gri", "ˈhʌŋɡri"], "i": ["aï", "aɪ"], "i'm": ["aïm", "aɪm"], "ice": ["aïs", "aɪs"], "is": ["iz", "ɪz"], "it's": ["its", "ɪts"], "joy": ["djoï", "dʒɔɪ"], "kite": ["kaït", "kaɪt"], "knee": ["nii", "niː"], "knees": ["niiz", "niːz"], "know": ["nôo", "nəʊ"], "laugh": ["laaf", "lɑːf"], "leg": ["lèg", "leɡ"], "lemon": ["lè-meun", "ˈlemən"], "lion": ["laï-eun", "ˈlaɪən"], "little": ["li-teul", "ˈlɪtəl"], "macdonald": ["mak-do-neuld", "məkˈdɒnəld"], "mango": ["man-go", "ˈmæŋɡəʊ"], "me": ["mi", "miː"], "monday": ["meun-déï", "ˈmʌndeɪ"], "mondays": ["meun-déïz", "ˈmʌndeɪz"], "mother": ["meu-zeur", "ˈmʌðə"], "mouth": ["maous", "maʊθ"], "my": ["maï", "maɪ"], "next": ["nèkst", "nekst"], "nine": ["naïn", "naɪn"], "nose": ["nôoz", "nəʊz"], "now": ["nao", "naʊ"], "octopus": ["ok-teu-peus", "ˈɒktəpəs"], "of": ["ov", "ɒv"], "oink": ["oïnk", "ɔɪŋk"], "old": ["ôold", "əʊld"], "on": ["on'", "ɒn"], "one": ["ou-eun", "wʌn"], "orange": ["o-rindj", "ˈɒrɪndʒ"], "pear": ["pèr", "peə"], "pears": ["pèrz", "peəz"], "pig": ["pig", "pɪɡ"], "pink": ["pink", "pɪŋk"], "purple": ["peur-peul", "ˈpɜːpəl"], "queen": ["kouiin", "kwiːn"], "rabbit": ["ra-bit", "ˈræbɪt"], "rainbow": ["réïn-bôo", "ˈreɪnbəʊ"], "rainy": ["réï-ni", "ˈreɪni"], "ray": ["réï", "reɪ"], "red": ["rèd", "red"], "sad": ["sad", "sæd"], "saturday": ["sa-teu-déï", "ˈsætədeɪ"], "saturdays": ["sa-teu-déïz", "ˈsætədeɪz"], "see": ["sii", "siː"], "seven": ["sè-veun", "ˈsevən"], "sheep": ["chiip", "ʃiːp"], "shoulder": ["chôol-deur", "ˈʃəʊldə"], "shoulders": ["chôol-deuz", "ˈʃəʊldəz"], "sing": ["sing", "sɪŋ"], "single": ["sin-gueul", "ˈsɪŋɡəl"], "sister": ["sis-teur", "ˈsɪstə"], "six": ["siks", "sɪks"], "sleepy": ["slii-pi", "ˈsliːpi"], "snowy": ["snôo-i", "ˈsnəʊi"], "stormy": ["stôr-mi", "ˈstɔːmi"], "strawberry": ["strô-be-ri", "ˈstrɔːbəri"], "sun": ["seun", "sʌn"], "sunday": ["seun-déï", "ˈsʌndeɪ"], "sundays": ["seun-déïz", "ˈsʌndeɪz"], "sunny": ["seu-ni", "ˈsʌni"], "surprised": ["seu-praïzd", "səˈpraɪzd"], "tell": ["tèl", "tel"], "ten": ["tèn", "ten"], "that": ["zat", "ðæt"], "the": ["ze", "ðə"], "then": ["zèn", "ðen"], "there": ["zèr", "ðeə"], "there's": ["zèrz", "ðeəz"], "this": ["zis", "ðɪs"], "three": ["srii", "θriː"], "thursday": ["seurz-déï", "ˈθɜːzdeɪ"], "thursdays": ["seurz-déïz", "ˈθɜːzdeɪz"], "time": ["taïm", "taɪm"], "tired": ["taï-eud", "ˈtaɪəd"], "today": ["teu-déï", "təˈdeɪ"], "toe": ["tôo", "təʊ"], "toes": ["tôoz", "təʊz"], "tuesday": ["tiouz-déï", "ˈtjuːzdeɪ"], "tuesdays": ["tiouz-déïz", "ˈtjuːzdeɪz"], "turtle": ["teur-teul", "ˈtɜːtəl"], "two": ["tou", "tuː"], "umbrella": ["eum-brè-la", "ʌmˈbrelə"], "uncle": ["eun-keul", "ˈʌŋkəl"], "volcano": ["vol-kéï-no", "vɒlˈkeɪnəʊ"], "watermelon": ["ouo-teu-mè-leun", "ˈwɔːtəmelən"], "weather": ["ouè-zeur", "ˈweðə"], "wednesday": ["ouènz-déï", "ˈwenzdeɪ"], "wednesdays": ["ouènz-déïz", "ˈwenzdeɪz"], "week": ["ouiik", "wiːk"], "what": ["ouot", "wɒt"], "when": ["ouèn", "wen"], "white": ["ouaït", "waɪt"], "windy": ["ouin-di", "ˈwɪndi"], "with": ["ouiz", "wɪð"], "won't": ["ouôont", "wəʊnt"], "yellow": ["iè-lôo", "ˈjeləʊ"], "yoga": ["iô-ga", "ˈjəʊɡə"], "you": ["iou", "juː"], "you're": ["iôr", "jɔː"], "zebra": ["zè-bra", "ˈzebrə"], "A": ["éï", "eɪ"], "B": ["bi", "biː"], "C": ["si", "siː"], "D": ["di", "diː"], "E": ["i", "iː"], "F": ["èf", "ef"], "G": ["dji", "dʒiː"], "H": ["éïtch", "eɪtʃ"], "I": ["aï", "aɪ"], "J": ["djéï", "dʒeɪ"], "K": ["kéï", "keɪ"], "L": ["èl", "el"], "M": ["èm", "em"], "N": ["èn", "en"], "O": ["ôo", "əʊ"], "P": ["pi", "piː"], "Q": ["kiou", "kjuː"], "R": ["aar", "ɑː"], "S": ["ès", "es"], "T": ["ti", "tiː"], "U": ["iou", "juː"], "V": ["vi", "viː"], "W": ["deu-beul-iou", "ˈdʌbəljuː"], "X": ["èks", "eks"], "Y": ["ouaï", "waɪ"], "Z": ["zèd", "zed"]};
+const prononcer = t => (t.match(/[A-Za-z][A-Za-z']*/g) || []).map(w => PRONONCIATION[/^[A-Z]$/.test(w) ? w : w.toLowerCase()]).filter(Boolean).map(x => x[LP === 'fr' && !enChinois() ? 0 : 1]).join(' ');
 function motsFiches(n) {
   const res = [];
   melanger(L().mots.filter(m => m.emoji && m.en)).forEach(m => { if (res.length < n && !res.some(x => x.emoji === m.emoji || x.en === m.en)) res.push(m); });
@@ -1017,12 +1175,17 @@ function pageA4(consigne, corps) {
     <div class="corps">${corps}</div>
     <div class="pied">⭐ Bravo, tu as bien travaillé ! ⭐</div></div></div>`;
 }
-function ficheRelier(gauche, droite) {
+function ficheRelier(gauche, droite, droiteTraduite) {
   return `<div class="relier"><div class="col gauche">${gauche.map(x => `<div class="item">${x}<span class="point"></span></div>`).join('')}</div>
-    <div class="col droite">${droite.map(x => `<div class="item motr"><span class="point"></span><span class="ecrit">${x}</span></div>`).join('')}</div></div>`;
+    <div class="col droite">${droite.map(x => `<div class="item motr"><span class="point"></span><span class="${droiteTraduite ? 'ecrit-trad' : 'ecrit'}">${x}</span></div>`).join('')}</div></div>`;
 }
 function ouvrirFiches() {
   stopTout();
+  alea = tirageFixe(etat.lecon + 1);
+  let html; try { html = pagesFiches(); } finally { alea = Math.random; }
+  montrerPages(html, 'fiches-petit-ours-anglais.pdf');
+}
+function pagesFiches() {
   const nomTrad = enChinois() ? 'chinois' : 'français';
   // Page 1 : relie le dessin à son mot
   const m1 = motsFiches(5);
@@ -1043,16 +1206,17 @@ function ouvrirFiches() {
   }).join('')}</div>`);
   // Page 4 : relie le mot anglais à sa traduction (langue choisie dans ⚙️)
   const m4 = motsFiches(5);
-  const p4 = pageA4(`🔗 Relie le mot anglais à sa traduction en ${nomTrad}.`, ficheRelier(m4.map(m => `<span class="ecrit">${m.en}</span>`), melanger(m4).map(m => trad(m))));
+  const p4 = pageA4(`🔗 Relie le mot anglais à sa traduction en ${nomTrad}.`, ficheRelier(m4.map(m => `<span class="ecrit">${m.en}</span>`), melanger(m4).map(m => trad(m)), true));
   // Page 5 : la comptine à trous, puis « Dessine la comptine »
   const lignes = L().poeme ? L().poeme.lignes.slice(0, 6) : [];
-  const trou = t => {
+  const solutions = []; // chaque ligne avec le mot caché en rouge (pour les corrigés)
+  const trou = (t, i) => {
     const morceaux = t.split(/([A-Za-z][A-Za-z']*(?:-[A-Za-z']+)*)/);
     const idx = morceaux.map((x, j) => estMot(x) && x.length > 1 ? j : -1).filter(j => j >= 0);
-    if (!idx.length) return t;
-    const k = hasard(idx); return morceaux.map((x, j) => j === k ? '<span class="case"></span>' : x).join('');
+    solutions[i] = t; if (!idx.length) return t;
+    const k = hasard(idx); solutions[i] = morceaux.map((x, j) => j === k ? `<b>${x}</b>` : x).join(''); return morceaux.map((x, j) => j === k ? '<span class="case"></span>' : x).join('');
   };
-  const p5 = pageA4('🎶 La comptine : écris le mot qui manque.', `<div class="trous ecrit">${lignes.map(l => `<div>${trou(l.en)}</div>`).join('')}</div>
+  const p5 = pageA4('🎶 La comptine : écris le mot qui manque.', `<div class="trous ecrit">${lignes.map((l, i) => `<div>${trou(l.en, i)}</div>`).join('')}</div>
     <div class="cadre-dessin"><span>🖍️ Dessine la comptine</span></div>`);
   // Page 6 : colorie le bon dessin (les dessins en contours noirs, pour colorier)
   const m6 = motsFiches(5);
@@ -1060,7 +1224,20 @@ function ouvrirFiches() {
     const autres = melanger(tous.filter(x => x.en !== m.en && x.emoji && x.emoji !== m.emoji)).slice(0, 2);
     return `<div class="ligne"><span class="ecrit" style="font-size:9mm;min-width:48mm">${m.en}</span><div class="choix">${melanger([m, ...autres]).map(x => `<span class="em" style="font-size:22mm;padding:0">${dessin(x.emoji).replace(/<img /g, '<img data-contour="1" ')}</span>`).join('')}</div></div>`;
   }).join('')}</div>`);
-  document.getElementById('pages-fiches').innerHTML = p1 + p2 + p3 + p4 + p5 + p6;
+  // Corrigés pour l'adulte, faits avec les mêmes tirages : réponse en rouge, prononciation, traduction dans sa langue
+  const dire = t => `<i translate="no">[${prononcer(t)}]</i>`;
+  const paires = (n, titre, ms) => `<div class="cor"><h3><span>Page ${n}</span> · <span>${titre}</span></h3>${ms.map(m => `<div>${dessin(m.emoji)} <b class="ecrit">${m.en}</b> ${dire(m.en)}<br><span>${trad(m)}</span></div>`).join('')}</div>`;
+  const p7 = pageA4("✅ Corrigés pour l'adulte : la réponse en rouge, la prononciation et la traduction.", `<div class="corriges">
+    ${paires(1, 'Relie', m1)}${paires(2, 'Écris', m2)}${paires(3, 'Entoure', m3)}${paires(4, 'Relie', m4)}${paires(6, 'Colorie', m6)}</div>`);
+  const p8 = pageA4("✅ Corrigés pour l'adulte : la réponse en rouge, la prononciation et la traduction.", `<div class="cor corv"><h3><span>Page 5</span> · <span>Le mot qui manque</span></h3>${lignes.map((l, i) => `<div><span class="ecrit">${solutions[i]}</span><br>${dire(l.en)}<br><span>${trad(l)}</span></div>`).join('')}</div>`);
+  return p1 + p2 + p3 + p4 + p5 + p6 + p7 + p8;
+}
+// Ouvre l'écran d'impression (fiches, ou autocollants et diplômes) avec ses pages A4
+let nomPdf = 'fiches-petit-ours-anglais.pdf';
+function montrerPages(html, nom) {
+  nomPdf = nom;
+  document.getElementById('pdf-telecharger').setAttribute('download', nom);
+  document.getElementById('pages-fiches').innerHTML = html;
   document.getElementById('fiches').classList.add('visible');
   document.getElementById('fiches').scrollTop = 0;
   // le geste « retour » du téléphone ferme les fiches (au lieu de quitter l'appli)
@@ -1072,6 +1249,30 @@ function ouvrirFiches() {
   const moi = ++fichesJeton;
   mettreContours().then(() => { if (moi === fichesJeton && surIOS()) setTimeout(preparerPdf, 300); });
 }
+// ---------- Autocollants et diplômes à imprimer (planche à découper ou papier autocollant A4) ----------
+// « albumImprime » = nombre d'autocollants déjà imprimés : on imprime les nouveaux, sinon tous.
+const pageSimple = corps => `<div class="page-cadre"><div class="page-a4">${corps}</div></div>`;
+function pagesRecompenses() {
+  const pages = [], nouveaux = etat.album.slice(store.get('albumImprime', 0)), liste = nouveaux.length ? nouveaux : etat.album;
+  for (let k = 0; k < Math.max(1, liste.length); k += 12) {
+    const lot = liste.slice(k, k + 12);
+    pages.push(pageSimple(`<div class="rec-titre">${dessin('🧸')} Mes autocollants</div><p class="rec-phrase">Découpe les ronds en suivant les pointillés, ou imprime sur du papier autocollant.</p>
+      <div class="planche">${lot.length ? lot.map(x => `<div class="rond-auto">${dessin(x)}</div>`).join('') : ''}</div>${lot.length ? '' : `<p class="rec-phrase">Pas encore d'autocollant : joue pour en gagner !</p>`}`));
+  }
+  LECONS.forEach((l, i) => {
+    const n = etat.badges[String(i)] || 0; if (!n) return;
+    const sens = ['', 'Je reconnais les mots', 'Je reconnais les mots écrits seuls', 'Je sais aussi la comptine et écrire'][n];
+    pages.push(pageSimple(`<div class="diplome"><div class="dip-cadre">
+      <div class="dip-titre">Diplôme</div><div class="dip-ours">${dessin('🧸')}</div>
+      <div class="dip-med">${dessin(MEDAILLES[n])}</div>
+      <p class="dip-texte">Bravo <span>____________________</span> !</p>
+      <p class="dip-texte">${['', 'Badge de bronze', "Badge d'argent", "Badge d'or"][n]} · ${i < NB_LECONS ? 'Leçon ' + (i + 1) : l.nom}</p>
+      <p class="dip-lecon">${l.titre}</p><p class="dip-sens">${sens}</p>
+      <p class="dip-date">Date : <span>____________</span></p><div class="dip-bravo" translate="no">Well done!</div></div></div>`));
+  });
+  return pages.join('');
+}
+function imprimerRecompenses() { stopTout(); const html = pagesRecompenses(); store.set('albumImprime', etat.album.length); montrerPages(html, 'petit-ours-anglais-autocollants.pdf'); }
 // Pour colorier : le dessin en couleur devient des contours noirs sur fond blanc (filtre de Sobel sur la luminosité, seuil 110)
 let fichesJeton = 0;
 const contours = {};
@@ -1137,7 +1338,7 @@ function preparerPdf() { pdfFiches = null; const moi = pdfEnCours = fabriquerPdf
 // Le panneau bleu « PDF » : 3 gros boutons que l'on touche soi-même (le téléphone accepte mieux qu'un menu ouvert tout seul)
 let urlPdf = null, blobUrlPdf = null;
 function lienPdf(blob) { if (blobUrlPdf !== blob) { if (urlPdf) URL.revokeObjectURL(urlPdf); urlPdf = URL.createObjectURL(blob); blobUrlPdf = blob; } return urlPdf; }
-function fichierPdf(blob) { return new File([blob], 'fiches-petit-ours-anglais.pdf', { type: 'application/pdf' }); }
+function fichierPdf(blob) { return new File([blob], nomPdf, { type: 'application/pdf' }); }
 const peutPartager = blob => { try { return !!(navigator.share && navigator.canShare && navigator.canShare({ files: [fichierPdf(blob)] })); } catch (e) { return false; } };
 function panneauPdf(msg, blob, erreur) {
   const p = document.getElementById('pdf-pret');
@@ -1187,10 +1388,12 @@ const ecrits = new Set(store.get('ecrits', []));
 function itemsEcrire() {
   const vus = new Set(), res = [];
   L().mots.forEach(m => {
-    const lettres = m.lettre ? [m.lettre, m.lettre.toLowerCase()] : [...m.en].filter(c => /[A-Za-z]/.test(c));
+    // niveau 1 : lettres bâtons (majuscules) ; niveau 2 : lettres script
+    const baton = niveauEcrire === 1, texte = m.lettre ? (baton ? m.lettre : m.lettre.toLowerCase()) : baton ? m.en.toUpperCase() : m.en;
+    const lettres = [...texte].filter(c => /[A-Za-z]/.test(c));
     const cle = m.lettre ? m.lettre + m.lettre.toLowerCase() : m.en;
     if (!lettres.length || vus.has(cle) || !lettres.every(c => typeof LETTRES !== 'undefined' && LETTRES[c])) return;
-    vus.add(cle); res.push({ cle, lettres, mot: m });
+    vus.add(cle); res.push({ cle, lettres, texte, mot: m });
   });
   return res;
 }
@@ -1200,13 +1403,13 @@ function rendreEcrire() {
   else itemEcrire = items.find(x => x.cle === itemEcrire.cle);
   document.getElementById('titre-ecrire').textContent = items.some(x => x.mot.lettre) && !L().revision ? "✍️ J'écris les lettres" : "✍️ J'écris les mots";
   const z = document.getElementById('choix-car');
-  z.innerHTML = items.map(x => `<button class="${x === itemEcrire ? 'active' : ''}${ecrits.has(x.cle) ? ' fait' : ''}" data-c="${x.cle}">${x.cle}</button>`).join('');
+  z.innerHTML = items.map(x => `<button class="${x === itemEcrire ? 'active' : ''}${ecrits.has(x.cle) ? ' fait' : ''}" data-c="${x.cle}">${x.texte}</button>`).join('');
   z.querySelectorAll('button').forEach(b => b.onclick = () => choisirCar(b.dataset.c));
   if (itemEcrire) choisirCar(itemEcrire.cle, true);
 }
 function afficherLettre() {
   const it = itemEcrire, c = it.lettres[posLettre];
-  document.getElementById('info-car').innerHTML = `<div class="mot-ecrit">${it.lettres.map((x, k) => `<span class="${k === posLettre ? 'cur' : k < posLettre ? 'ok' : ''}">${x}</span>`).join(it.mot.lettre ? ' ' : '')}</div><span class="fr">${it.mot.lettre ? it.mot.en + ' · ' : ''}${trad(it.mot)}</span>`;
+  document.getElementById('info-car').innerHTML = `<div class="mot-ecrit">${it.lettres.map((x, k) => `<span class="${k === posLettre ? 'cur' : k < posLettre ? 'ok' : ''}">${x}</span>`).join(it.mot.lettre ? ' ' : '')}</div>${it.mot.lettre ? `<span class="fr" translate="no">${it.mot.en} · </span>` : ''}<span class="fr">${trad(it.mot)}</span>`;
   const t = document.getElementById('tableau'), taille = Math.min(240, window.innerWidth - 90);
   t.style.width = taille + 'px'; t.style.height = Math.round(taille * 1.25) + 'px';
   if (trace) trace.arreterAnimation();
@@ -1220,17 +1423,17 @@ function choisirCar(cle, sansVoix) {
   afficherLettre();
   // À chaque mot (ou lettre) : l'anglais, puis la traduction, puis l'appli montre comment tracer, et c'est à l'enfant
   const moi = demoEcrire;
-  jouerAvecFr(itemEcrire.mot, () => setTimeout(() => moi === demoEcrire && montrerPuisAToi(moi, true), 300));
+  jouerAvecFr(itemEcrire.mot, () => setTimeout(() => moi === demoEcrire && montrerPuisAToi(moi, true), blanc(300)));
 }
-// Niveau 1 : les traits dans l'ordre que l'enfant veut (et dans n'importe quel sens) ; niveau 2 : l'ordre de l'école
+// Niveau 1 : lettres bâtons, les traits dans l'ordre que l'enfant veut (et dans n'importe quel sens) ; niveau 2 : lettres script, l'ordre de l'école
 let niveauEcrire = store.get('niveauEcrire', 1), demoEcrire = 0;
 const ecritureVisible = () => document.getElementById('ecrire').classList.contains('visible');
 function majNiveauEcrire() { document.querySelectorAll('#niveaux-ecrire button').forEach(b => b.classList.toggle('on', +b.dataset.n === niveauEcrire)); }
 function choisirNiveauEcrire(n) {
   niveauEcrire = n; store.set('niveauEcrire', n); majNiveauEcrire();
-  if (trace) { stopTout(); posLettre = 0; afficherLettre(); montrerPuisAToi(++demoEcrire, true); }
+  if (trace) rendreEcrire(); // les lettres changent : bâtons ou script
 }
-// La démonstration (trait par trait), puis la case se vide (la lettre reste en gris très clair) et c'est à l'enfant
+// La démonstration (trait par trait), puis la lettre passe toute seule en gris et l'enfant repasse dessus
 function montrerPuisAToi(moi, avecVoix) {
   if (!trace || !ecritureVisible() || moi !== demoEcrire) return;
   if (avecVoix) parler("Regarde bien comment on trace la lettre.", 'fr');
@@ -1314,9 +1517,9 @@ const toutesVoix = () => dbFaire('readonly', st => st.getAll());
 const effacerVoix = cle => dbFaire('readwrite', st => st.delete(cle));
 function jouerBlob(blob, fin) {
   stopTout();
-  const u = URL.createObjectURL(blob), a = new Audio(u);
-  a.onended = () => { URL.revokeObjectURL(u); if (fin) fin(); };
-  audioEnCours = a; a.play().catch(() => { if (fin) fin(); });
+  // la voix de l'enfant passe par le même lecteur : remontée elle aussi (+10 dB, avec le limiteur)
+  const u = URL.createObjectURL(blob);
+  jouerFichier(u, 1, () => { URL.revokeObjectURL(u); if (fin) fin(); }, 10);
 }
 function infoMicro(btn, texte) {
   const d = document.createElement('div'); d.className = 'plus-bambou'; d.textContent = texte;
@@ -1328,13 +1531,14 @@ async function basculerMicro(btn) {
   stopTout();
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) { infoMicro(btn, 'Micro indisponible'); return; }
   let flux;
+  sessionSon('play-and-record');
   try { flux = await navigator.mediaDevices.getUserMedia({ audio: true }); }
-  catch (e) { infoMicro(btn, 'Micro refusé'); return; }
+  catch (e) { sessionSon('playback'); infoMicro(btn, 'Micro refusé'); return; }
   const type = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'].find(t => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) || '';
   const rec = new MediaRecorder(flux, type ? { mimeType: type } : undefined), bouts = [], texte = btn.dataset.micro, lecon = etat.lecon;
   rec.ondataavailable = e => { if (e.data && e.data.size) bouts.push(e.data); };
   rec.onstop = async () => {
-    flux.getTracks().forEach(t => t.stop());
+    flux.getTracks().forEach(t => t.stop()); sessionSon('playback');
     btn.classList.remove('rec'); btn.innerHTML = MICRO; enreg = null;
     const blob = new Blob(bouts, { type: rec.mimeType || type || 'audio/mp4' });
     if (!blob.size) return;
@@ -1390,10 +1594,10 @@ setInterval(() => {
   silence = joue ? 0 : silence + 1;
   if (silence >= 4) { silence = 0; reprise(); }
 }, 500);
-// « Écoute et touche » : 3 niveaux, du plus facile au plus difficile (1 = dessin seul, 2 = dessin et mot, 3 = mot écrit seul)
+// « Écoute et touche » : 3 niveaux, du plus facile au plus difficile (1 = dessin et mot, 2 = dessin seul, 3 = mot écrit seul)
 const NIVEAUX = {
-  panda: { titre: '🧸 Nourris l\'ourson', desc: ['le dessin seul', 'le dessin et le mot', 'le mot écrit seul'] },
-  bulles: { titre: '🫧 Les bulles', desc: ['le dessin seul', 'le dessin et le mot', 'le mot écrit seul'] },
+  panda: { titre: '🧸 Nourris l\'ourson', desc: ['le dessin et le mot', 'le dessin seul', 'le mot écrit seul'] },
+  bulles: { titre: '🫧 Les bulles', desc: ['le dessin et le mot', 'le dessin seul', 'le mot écrit seul'] },
   cache: { titre: '🧩 Mot caché de la chanson', desc: ['un petit morceau', 'un vers', 'deux vers à la suite'] },
   memory: { titre: '🃏 Memory', desc: ['3 paires (6 cartes)', '4 paires (8 cartes)', '6 paires (12 cartes)'] }
 };
@@ -1466,13 +1670,13 @@ function question(premiere) {
   const { cible, choix } = tirage(t === 'bulles' ? 4 : 3);
   jeu.cible = cible; jeu.bloque = false; jeu.choix = choix; jeu.erreursQ = 0;
   if (t === 'ecoute' || t === 'panda') {
-    const n = jeu.niveau || 2;
-    const carte = m => n === 2 ? `<span class="emoji-moyen">${dessin(m.emoji || '❔')}</span><span class="hanzi long">${m.en}</span>` : n === 3 ? `<span class="hanzi${long(m.en)}">${m.en}</span>` : `<span class="emoji-geant">${dessin(m.emoji || '❔')}</span>`;
+    const n = jeu.niveau || 1;
+    const carte = m => n === 1 ? `<span class="emoji-moyen">${dessin(m.emoji || '❔')}</span><span class="hanzi long">${m.en}</span>` : n === 3 ? `<span class="hanzi${long(m.en)}">${m.en}</span>` : `<span class="emoji-geant">${dessin(m.emoji || '❔')}</span>`;
     zone.innerHTML = `<div class="panda" id="panda">${dessin('🧸')}</div><div class="choix trois">${choix.map((m, i) => `<button class="carte-choix" data-i="${i}">${carte(m)}</button>`).join('')}</div>`;
   } else {
-    const nb = jeu.niveau || 2, contenu = m => nb === 2 ? `<span class="emoji-bulle">${dessin(m.emoji || '❔')}</span><span class="hanzi">${m.en}</span>` : nb === 3 ? `<span class="hanzi">${m.en}</span>` : `<span class="emoji-bulle">${dessin(m.emoji || '❔')}</span>`;
-    const grande = choix.some(m => m.en.length > 11) && nb !== 1;
-    zone.innerHTML = `<div class="ciel">${choix.map((m, i) => `<button class="bulle${nb === 2 ? ' double' : ''}${grande ? ' grande' : ''}" data-i="${i}" style="left:${2 + i * 24}%;animation-duration:${(7 + Math.random() * 3) * (etat.modeAide ? 1.6 : 1)}s;animation-delay:-${(Math.random() * 6).toFixed(1)}s">${contenu(m)}</button>`).join('')}</div>`;
+    const nb = jeu.niveau || 1, contenu = m => nb === 1 ? `<span class="emoji-bulle">${dessin(m.emoji || '❔')}</span><span class="hanzi">${m.en}</span>` : nb === 3 ? `<span class="hanzi">${m.en}</span>` : `<span class="emoji-bulle">${dessin(m.emoji || '❔')}</span>`;
+    const grande = choix.some(m => m.en.length > 11) && nb !== 2;
+    zone.innerHTML = `<div class="ciel">${choix.map((m, i) => `<button class="bulle${nb === 1 ? ' double' : ''}${grande ? ' grande' : ''}" data-i="${i}" style="left:${2 + i * 24}%;animation-duration:${(7 + Math.random() * 3) * (etat.modeAide ? 1.6 : 1)}s;animation-delay:-${(Math.random() * 6).toFixed(1)}s">${contenu(m)}</button>`).join('')}</div>`;
   }
   zone.querySelectorAll('[data-i]').forEach(b => b.onclick = () => repondre(choix[+b.dataset.i], b));
   const dire = () => jouer(cible);
@@ -1560,7 +1764,7 @@ function memory() {
     enchainer(haut.map(c => n => montrer(c.m, n)), () => setTimeout(commencer, 500)), 300));
 }
 // Mélange sous les yeux, vite et fort : 5 tours d'échanges rapides (0,35 s chacun, 2 s en tout).
-// À la fin, aucune carte n'est à sa place de départ. Dessins toujours en haut, mots toujours en bas.
+// À la fin, l'ordre est vraiment changé (voir ordreFinal). Dessins toujours en haut, mots toujours en bas.
 const TOURS_MELANGE = 5, DUREE_TOUR = 350;
 function melangerSousLesYeux(zone) {
   zone.querySelectorAll('.mem-zone .memory').forEach(g => {
@@ -1572,8 +1776,17 @@ function melangerSousLesYeux(zone) {
       g.getBoundingClientRect();
       ordre.forEach(c => { c.style.transition = `transform ${DUREE_TOUR - 20}ms ease-in-out`; c.style.transform = ''; });
     };
-    // chaque tour : toutes les cartes bougent ; le dernier tour : aucune carte à sa place de départ
-    const nouvelOrdre = (actuel, dernier) => { let o; do { o = melanger(actuel); } while (o.some((c, i) => c === actuel[i] || (dernier && c === depart[i]))); return o; };
+    // tours intermédiaires : toutes les cartes bougent, au hasard
+    // dernier tour : on tire 300 ordres, note = cartes restées à leur place de départ + cartes qui gardent leur voisine de droite ;
+    // on garde un des ordres qui ont la note la plus basse (avec 4 ou 6 cartes : aucune à sa place, aucune voisine gardée)
+    const voisine = new Map(depart.map((c, i) => [c, depart[i + 1]]));
+    const note = o => o.reduce((n, c, i) => n + (c === depart[i]) + (i + 1 < o.length && voisine.get(c) === o[i + 1]), 0);
+    const ordreFinal = () => {
+      let mieux = [], min = Infinity;
+      for (let k = 0; k < 300; k++) { const o = melanger(depart), n = note(o); if (n < min) { min = n; mieux = [o]; } else if (n === min) mieux.push(o); }
+      return hasard(mieux);
+    };
+    const nouvelOrdre = (actuel, dernier) => { if (dernier) return ordreFinal(); let o; do { o = melanger(actuel); } while (o.some((c, i) => c === actuel[i])); return o; };
     let actuel = depart;
     for (let t = 0; t < TOURS_MELANGE; t++) setTimeout(() => { actuel = nouvelOrdre([...g.children], t === TOURS_MELANGE - 1); glisser(actuel); }, t * DUREE_TOUR);
     setTimeout(() => [...g.children].forEach(c => { c.style.transition = ''; c.style.transform = ''; }), TOURS_MELANGE * DUREE_TOUR + 50);
@@ -1600,10 +1813,10 @@ function questionCache(premiere) {
     const d = hasard(debuts), extrait = lignes.slice(d, d + 2), kTrou = Math.floor(Math.random() * extrait.length);
     unite = { blocs: extrait.map(x => x.en), ligneTrou: kTrou, emoji: extrait.map(x => x.emoji || '').join(' '), entier: true,
       frs: extrait.map(trad),
-      en: f => enchainer(extrait.map(x => n => jouerLigne(x, () => setTimeout(n, 250))), f),
-      frv: f => enchainer(extrait.map(x => n => parler(x.fr, 'fr', () => setTimeout(n, 200))), f),
-      zhv: f => enchainer(extrait.map(x => n => parler(x.zh, 'zh', () => setTimeout(n, 200))), f),
-      dire: f => enchainer(extrait.map(x => n => jouerLigneAvecFr(x, () => setTimeout(n, 300))), f) };
+      en: f => enchainer(extrait.map(x => n => jouerLigne(x, () => setTimeout(n, blanc(250)))), f),
+      frv: f => enchainer(extrait.map(x => n => parler(x.fr, 'fr', () => setTimeout(n, blanc(200)))), f),
+      zhv: f => enchainer(extrait.map(x => n => parler(x.zh, 'zh', () => setTimeout(n, blanc(200)))), f),
+      dire: f => enchainer(extrait.map(x => n => jouerLigneAvecFr(x, () => setTimeout(n, blanc(300)))), f) };
   }
   const kb = unite.entier ? unite.ligneTrou : 0;
   const morceaux = unite.blocs[kb].split(/([A-Za-z][A-Za-z']*(?:-[A-Za-z']+)*)/);
@@ -1717,7 +1930,7 @@ function recompense() {
   const phrases = ['Bravo ! Un nouvel autocollant pour ton album.'];
   if (grandi) phrases.push('Ton ourson a grandi !');
   if (nouveauBadge) phrases.push('Tu as gagné un nouveau badge !');
-  setTimeout(() => parler('Well done!', 'en', () => enchainer(phrases.map(t => n => parler(t, 'fr', () => setTimeout(n, 250))))), 700);
+  setTimeout(() => parler('Well done!', 'en', () => enchainer(phrases.map(t => n => parler(t, 'fr', () => setTimeout(n, blanc(250)))))), 700);
 }
 // Depuis le petit parcours, ⬅️ et 🏠 ramènent à l'accueil (avec les étapes ouvertes)
 function retourJeu() { if (jeu.parcours) { jeu.parcours = null; aller('jour'); setTimeout(direJour, 300); } else aller('jeux'); }
@@ -1852,7 +2065,7 @@ function unMot(btn) {
   jouerAvecFr(motTire);
 }
 function reecouterMot() { if (motTire) { stopTout(); jouerAvecFr(motTire); } }
-function lireJeuParents(k) { stopTout(); const g = JEUX_PARENTS[k]; enchainer([g.titre, ...g.etapes].map(t => n => parler(t, 'fr', () => setTimeout(n, 300)))); }
+function lireJeuParents(k) { stopTout(); const g = JEUX_PARENTS[k]; enchainer([g.titre, ...g.etapes].map(t => n => parler(t, 'fr', () => setTimeout(n, blanc(300))))); }
 // L'accueil : « Je révise ma leçon » (le grand bouton ouvre les 4 étapes), les 4 jeux, l'Espace parents
 var parcoursOuvert = false;
 function rendreJour() {
@@ -1910,19 +2123,17 @@ function ecouteRepeteMots(mon, depart) {
       setTimeout(() => { at.classList.remove('visible'); i++; setTimeout(suivant, 300); }, (etat.lent ? 2800 : 2200) * (etat.modeAide ? 1.5 : 1));
     }), 300));
   };
-  if (depart !== undefined) suivant(); else parler(ETAPES[0].voix, 'fr', () => setTimeout(suivant, 200));
+  if (depart !== undefined) suivant(); else parler(ETAPES[0].voix, 'fr', () => setTimeout(suivant, blanc(200)));
 }
 
 // ---------- Démarrage ----------
 function rendreLecons() {
   const s = document.getElementById('choix-lecon');
-  // la leçon de la semaine a une ⭐ ; les leçons suivantes sont cachées
-  s.innerHTML = LECONS.map((l, i) => leconPermise(i) ? `<option value="${i}">${l.nom ? '🔁 ' + l.titre : `${i === semaine ? '⭐ ' : ''}Leçon ${i + 1} · ${l.titre}`}</option>` : '').join('');
+  s.innerHTML = LECONS.map((l, i) => `<option value="${i}">${l.nom ? '🔁 ' + l.titre : `${i === semaine ? '⭐ ' : ''}Leçon ${i + 1} · ${l.titre}`}</option>`).join('');
   s.value = etat.lecon;
   s.onchange = () => changerLecon(+s.value);
 }
-// ◀️ et ▶️ passent seulement d'une leçon permise à l'autre
-const pasLecon = d => { const ok = LECONS.map((_, i) => i).filter(leconPermise); changerLecon(ok[(ok.indexOf(etat.lecon) + d + ok.length) % ok.length]); };
+const pasLecon = d => changerLecon(etat.lecon + d);
 document.getElementById('lecon-prec').onclick = () => pasLecon(-1);
 document.getElementById('lecon-suiv').onclick = () => pasLecon(1);
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => aller(b.dataset.s));
@@ -1931,6 +2142,10 @@ const btnLent = document.getElementById('btn-lent'), btnRapide = document.getEle
 function majVitesse() { btnLent.classList.toggle('on', etat.lent); btnRapide.classList.toggle('on', etat.rapide); btnNormal.classList.toggle('on', !etat.lent && !etat.rapide); store.set('rapide', etat.rapide); }
 btnNormal.onclick = () => { etat.lent = false; etat.rapide = false; majVitesse(); };
 majVitesse();
+const btnVolume = document.getElementById('btn-volume');
+function majVolume() { btnVolume.querySelectorAll('i').forEach((b, k) => b.classList.toggle('on', k < volume)); btnVolume.setAttribute('aria-label', tr('Volume du son') + ' ' + volume + '/4'); }
+btnVolume.onclick = () => { volume = volume === 1 ? 4 : volume - 1; store.set('volume', volume); if (sortie) sortie.gain.value = NIVEAUX_VOLUME[volume]; majVolume(); sonBravo(); };
+majVolume();
 btnLent.onclick = () => { etat.lent = !etat.lent; if (etat.lent) etat.rapide = false; majVitesse(); };
 btnRapide.onclick = () => { etat.rapide = !etat.rapide; if (etat.rapide) etat.lent = false; majVitesse(); };
 majVitesse();
@@ -1961,7 +2176,7 @@ let tempsUtilise = 0, dernierTic = Date.now();
 function ouvrirEcrans() { stopTout(); rendreLimites(); document.getElementById('page-ecrans').classList.add('visible'); document.getElementById('page-ecrans').scrollTop = 0; }
 // Lecture à voix haute (dans la langue des consignes choisie dans ⚙️)
 const TEXTE_ECRANS = ["Les écrans et votre enfant.", "Ce que disent les médecins. Avant 3 ans : pas d'écran. De 3 à 6 ans : rarement, et toujours avec un adulte. Les pédiatres conseillent même d'attendre 6 ans.", "Cette appli. Pas de publicité, pas de vidéo. L'enfant écoute, répète et écrit.", "Nos conseils. 10 à 15 minutes par jour, avec vous. Jamais pendant les repas, ni avant le coucher."];
-function lireEcrans() { stopTout(); enchainer(TEXTE_ECRANS.map(t => n => parler(t, 'fr', () => setTimeout(n, 350)))); }
+function lireEcrans() { stopTout(); enchainer(TEXTE_ECRANS.map(t => n => parler(t, 'fr', () => setTimeout(n, blanc(350))))); }
 function fermerEcrans() { stopTout(); document.getElementById('page-ecrans').classList.remove('visible'); store.set('ecransVus', true); tempsUtilise = 0; dernierTic = Date.now(); }
 setInterval(() => {
   const maintenant = Date.now(), p = document.getElementById('pause'), e = document.getElementById('page-ecrans');
@@ -1994,7 +2209,15 @@ function debloquer() {
   ouvrirEcrans(); // l'adulte choisit un nouveau temps
 }
 // La page sur les écrans s'ouvre une seule fois, au premier lancement ; ensuite, depuis l'Espace parents
-if (!store.get('ecransVus', false)) ouvrirEcrans();
+(function () {
+  const s = document.getElementById('choix-parents');
+  s.innerHTML = Object.entries(LANGUES).map(([k, l]) => `<option value="${k}" ${k === LP ? 'selected' : ''}>${l.drapeau} ${l.nom}</option>`).join('');
+  s.onchange = () => { store.set('parents', s.value); location.reload(); };
+  document.getElementById('langues-liste').innerHTML = Object.entries(LANGUES).map(([k, l]) => `<button class="${k === LP ? 'on' : ''}" onclick="choisirLangue('${k}')"><span class="drap">${l.drapeau}</span><span>${l.nom}</span></button>`).join('');
+})();
+// Premier lancement : d'abord la langue des parents, puis la page sur les écrans (une seule fois) ; ensuite, depuis l'Espace parents
+if (store.get('parents', null) === null) ouvrirLangues();
+else if (!store.get('ecransVus', false)) ouvrirEcrans();
 // « Mettre à jour » : ne touche qu'à l'appli d'anglais (jamais à celle de chinois)
 // Les sons déjà gardés ne sont pas effacés : seule la nouveauté est téléchargée (sinon GitHub bloque : « Rate limit exceeded »).
 let enregistrement = null, rechargeDemandee = false;
@@ -2007,11 +2230,12 @@ function activerNouvelle() {
 // version.txt (en ligne) contient la même date que « Version du … » dans ⚙️ : si elle est différente, une nouvelle version est prête.
 function verifierVersion() {
   if (!navigator.onLine) return;
-  const ici = document.getElementById('version-appli').textContent.replace('Version du', '').trim();
+  const m = document.getElementById('version-appli').textContent.match(/\d+\/\d+(, \d+h\d*)?/), ici = m ? m[0] : ''; // (le texte peut être traduit)
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => {
     t = (t || '').trim(); if (t && t !== ici) montrerBanniere();
   }).catch(() => {});
 }
+document.getElementById('maj-info-accueil').textContent = document.getElementById('version-appli').textContent;
 verifierVersion();
 function montrerBanniere() { document.getElementById('maj-banniere').classList.add('visible'); document.body.classList.add('avec-banniere'); }
 document.getElementById('maj-appli').onclick = async () => {
@@ -2020,7 +2244,7 @@ document.getElementById('maj-appli').onclick = async () => {
   let enLigne = navigator.onLine;
   if (enLigne) try { const r = await fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }); enLigne = r.ok; } catch (e) { enLigne = false; }
   if (!enLigne) {
-    if (info) info.textContent = "Pas d'internet : l'appli reste comme elle est. Réessayez avec internet.";
+    for (const el of [info, document.getElementById('maj-info-accueil')]) if (el) el.textContent = "Pas d'internet : l'appli reste comme elle est. Réessayez avec internet.";
     document.getElementById('maj-banniere').classList.remove('visible'); document.body.classList.remove('avec-banniere');
     return;
   }

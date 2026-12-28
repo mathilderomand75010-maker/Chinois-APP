@@ -6,6 +6,8 @@ const FICHIERS = __FICHIERS__;
 const ESSENTIELS = ['./', 'index.html', 'lettres.js', 'manifest.json'];
 // GitHub refuse s'il reçoit trop de demandes d'un coup (« Rate limit exceeded ») :
 // les sons et dessins déjà gardés sont recopiés, les nouveaux sont pris 3 par 3, et on s'arrête au premier refus.
+// Les sons de la langue des parents sont dans un cache à part (« anglais-langue-xx ») : il n'est jamais effacé.
+const LANGUE = k => k.startsWith('anglais-langue-');
 async function anciensCaches() { return Promise.all((await caches.keys()).filter(k => k.startsWith('anglais-') && k !== VERSION).map(k => caches.open(k))); }
 async function remplir(c, liste) {
   const vieux = await anciensCaches(); let refus = false, i = 0;
@@ -38,7 +40,7 @@ self.addEventListener('install', e => {
   })());
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(cles => Promise.all(cles.filter(k => k.startsWith('anglais-') && k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(cles => Promise.all(cles.filter(k => k.startsWith('anglais-') && !LANGUE(k) && k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 // Si nos fichiers ont été effacés (par exemple par l'appli de chinois), on les remet, doucement.
 let dernierReparer = 0;
@@ -63,7 +65,9 @@ self.addEventListener('fetch', e => {
   // version.txt : toujours sur internet (pour savoir si une nouvelle version est en ligne)
   if (new URL(e.request.url).pathname.endsWith('/version.txt')) return;
   const plage = e.request.headers.get('range');
-  e.respondWith(caches.open(VERSION).then(c => c.match(e.request, { ignoreSearch: true })).then(async r => {
+  e.respondWith(caches.open(VERSION).then(c => c.match(e.request, { ignoreSearch: true }))
+    .then(r => r || caches.keys().then(ks => ks.filter(LANGUE)).then(async ks => { for (const k of ks) { const x = await (await caches.open(k)).match(e.request, { ignoreSearch: true }); if (x) return x; } return null; }))
+    .then(async r => {
     if (!r) return fetch(e.request).then(rep => {
       // un son ou un dessin qui manquait : on le garde pour la prochaine fois
       if (rep.ok && rep.status === 200 && !plage) { const copie = rep.clone(); caches.open(VERSION).then(c => c.put(e.request.url.split('?')[0], copie)).catch(() => {}); }
