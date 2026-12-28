@@ -332,7 +332,7 @@ nav button.active{opacity:1;background:var(--bg)}
 .sousdessin .sd{display:flex;flex-direction:column;align-items:center;gap:2mm}
 .sousdessin img{width:22mm;height:22mm}.sousdessin .py{font-size:11pt;color:#6B8E78}
 .dico{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:4mm}
-.dico .dc{border:1.5px solid #E2A08B;border-radius:4mm;height:38mm;display:flex;flex-direction:column}
+.dico .dc{border:1.5px solid #E2A08B;border-radius:4mm;height:36mm;display:flex;flex-direction:column}
 .dico .tete{padding:1mm 3mm;border-bottom:1px dashed #E2A08B}
 .dico .hz{font-size:20pt;font-family:"Kaiti SC","STKaiti","KaiTi",serif;color:var(--terra)}.dico .py{color:#6B8E78}
 .dico .zone{flex:1}
@@ -381,7 +381,9 @@ nav button.active{opacity:1;background:var(--bg)}
 }
 /* Espace parents, accueil simple (13/12) */
 .vitesses{display:flex;gap:8px;justify-content:center}
-.btn-volume{width:auto;border-radius:22px;padding:0 12px;display:flex;align-items:center;gap:7px;margin-left:10px;direction:ltr}
+.vitesses .btn-icone{height:56px;border-width:3px;font-size:1.9rem;line-height:1;padding:0}.vitesses .btn-icone:not(.btn-volume){width:56px}
+.vitesses .btn-icone.on{background:#FFE0A8;border-color:var(--terra);box-shadow:0 0 0 3px var(--terra)}
+.vitesses .btn-volume{width:auto;border-radius:28px;padding:0 10px;font-size:1.4rem;display:flex;align-items:center;gap:7px;margin-left:10px;direction:ltr}
 .barres{display:flex;align-items:flex-end;gap:3px}
 .barres i{width:5px;border-radius:2px;background:var(--bord)}
 .barres i:nth-child(1){height:7px}.barres i:nth-child(2){height:12px}.barres i:nth-child(3){height:17px}.barres i:nth-child(4){height:22px}
@@ -436,7 +438,7 @@ nav button.active{opacity:1;background:var(--bg)}
     <select id="choix-lecon" aria-label="Leçon"></select>
     <button class="btn-icone" id="lecon-suiv" title="Leçon suivante">▶️</button>
   </div>
-  <div class="vitesses"><button class="btn-icone" id="btn-lent" title="Voix lente" aria-label="Voix lente">🐢</button><button class="btn-icone" id="btn-normal" title="Voix normale" aria-label="Voix normale">🚶</button><button class="btn-icone" id="btn-rapide" title="Voix plus rapide" aria-label="Voix plus rapide">🐇</button><button class="btn-icone btn-volume" id="btn-volume" title="Volume du son" aria-label="Volume du son"><span class="hp">🔊</span><span class="barres"><i></i><i></i><i></i><i></i></span></button></div>
+  <div class="vitesses"><button class="btn-icone" id="btn-lent" title="Voix lente" aria-label="Voix lente">🐢</button><button class="btn-icone" id="btn-normal" title="Voix normale" aria-label="Voix normale">🚶</button><button class="btn-icone" id="btn-rapide" title="Voix normale, silences courts" aria-label="Voix normale, silences courts">🐇</button><button class="btn-icone btn-volume" id="btn-volume" title="Volume du son" aria-label="Volume du son"><span class="hp">🔊</span><span class="barres"><i></i><i></i><i></i><i></i></span></button></div>
 </header>
 
 
@@ -446,7 +448,7 @@ nav button.active{opacity:1;background:var(--bg)}
   <p class="note" id="jour-lecon"></p>
   <div id="jour-zone"></div>
   <div class="maj-accueil"><button class="petit-btn" onclick="document.getElementById('maj-appli').click()">🔄 Mettre à jour l'appli</button>
-  <p class="note" id="maj-info-accueil">Version du 28/12, 19h15</p></div>
+  <p class="note" id="maj-info-accueil">Version du 28/12, 19h45</p></div>
 </section>
 
 <section id="mots" class="section">
@@ -576,7 +578,7 @@ nav button.active{opacity:1;background:var(--bg)}
   <br><br><b>Aide pour les enfants avec TDAH ou troubles dys</b>
   <div><button class="petit-btn" id="btn-mode-aide">🧩 Mode aide</button></div>
   <p class="note">Texte plus grand et plus espacé, parties plus courtes (5 questions), bulles plus lentes, plus de temps pour répéter, tracé des caractères plus tolérant, moins d'animations.</p>
-  <p class="note" id="version-appli">Version du 28/12, 19h15</p>
+  <p class="note" id="version-appli">Version du 28/12, 19h45</p>
   <div hidden><button id="test-voix"></button><select id="choix-voix"></select><button id="test-voix-fr"></button><select id="choix-voix-fr"></select></div>
       <br><div class="choix-consignes"><button class="petit-btn" id="btn-aide">👁️ Pinyin et traduction</button></div>
       <br><br><button id="maj-appli" class="petit-btn">🔄 Mettre à jour l'appli</button>
@@ -988,12 +990,28 @@ function baisserMp3(buf, crans) {
   }
   return o;
 }
+// 🐇 : même vitesse que 🚶, mais presque sans silences. On enlève le blanc au début et à la fin du son
+// (environ 1 seconde) et on raccourcit les pauses à l'intérieur, sans toucher à la voix elle-même.
+async function sansSilence(octets) {
+  const Hors = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+  const son = await new Promise((ok, ko) => { const p = new Hors(1, 1, 44100).decodeAudioData(octets, ok, ko); if (p) p.then(ok, ko); });
+  const x = son.getChannelData(0), pas = Math.round(son.sampleRate / 100), forces = [];
+  for (let k = 0; k < x.length; k += pas) { let m = 0; for (let j = k; j < Math.min(k + pas, x.length); j++) m = Math.max(m, Math.abs(x[j])); forces.push(m); }
+  const seuil = forces.reduce((a, b) => Math.max(a, b), 0) * 0.01, parle = forces.map((f, k) => f > seuil ? k : -1).filter(k => k >= 0);
+  if (!parle.length) throw new Error('son vide');
+  const garder = new Uint8Array(forces.length); // chaque bloc de 10 ms : la voix, 30 ms avant et 100 ms après
+  parle.forEach(k => garder.fill(1, Math.max(0, k - 3), k + 11));
+  const res = new Float32Array(x.length); let n = 0;
+  garder.forEach((g, k) => { if (g) { const b = x.subarray(k * pas, (k + 1) * pas); res.set(b, n); n += b.length; } });
+  return faireWav(res.subarray(0, n), son.sampleRate);
+}
 let urlVolume = null;
 function chargerSon(src, pret) {
   const crans = CRANS_VOLUME[volume];
-  if (!crans) { pret(src); return; }
+  if (!crans && !etat.rapide) { pret(src); return; }
   fetch(src).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
-    .then(b => URL.createObjectURL(new Blob([baisserMp3(b, crans)], { type: 'audio/mpeg' })))
+    .then(b => crans ? baisserMp3(b, crans).buffer : b)
+    .then(b => etat.rapide ? sansSilence(b) : new Blob([b], { type: 'audio/mpeg' })).then(b => URL.createObjectURL(b))
     .then(u => { if (pret(u)) { if (urlVolume) URL.revokeObjectURL(urlVolume); urlVolume = u; } else URL.revokeObjectURL(u); }, () => pret(src));
 }
 // Un son au format WAV (utilisé pour débloquer le lecteur et pour la voix de l'enfant)
@@ -1053,8 +1071,9 @@ function chargerVoix() {
   sel.innerHTML = zh.length ? zh.map(v => `<option ${v === voixZh ? 'selected' : ''}>${v.name}</option>`).join('') : '<option>Aucune voix chinoise</option>';
   document.getElementById('alerte-voix').style.display = 'none';
 }
-// Vitesse des voix : 🐢 ralentit le chinois, 🐇 accélère tout
-function vitesse(lang) { return etat.lent && lang === 'zh' ? 0.75 : etat.rapide ? 1.25 : 1; }
+// Vitesse des voix : 🐢 ralentit le chinois ; 🐇 garde la vitesse normale mais raccourcit les silences (voir sansSilence)
+const pause = ms => etat.rapide ? ms / 2 : ms; // attente entre deux voix
+function vitesse(lang) { return etat.lent && lang === 'zh' ? 0.75 : 1; }
 // Consignes du jeu en chinois si choisi dans les réglages
 const CONSIGNES_ZH = {"Écoute, puis répète après moi en chinois.": "听一听，然后跟我说。", "Bravo !": "真棒！", "Écoute encore.": "再听一遍。", "Bravo, une paire !": "真棒，找到一对！", "Oups, ce n'est pas la même.": "哎呀，不一样。", "Retrouve les paires : le dessin et son caractère.": "找一找，把图画和汉字配成对。", "Écoute le poème. Quel caractère manque ?": "听一听。少了哪个字？", "Bravo ! Un nouvel autocollant pour ton album.": "真棒！你得到一张新贴纸。", "Oups ! Ça, c'est :": "哎呀，不对。这是：", "Écoute, et touche le bon dessin.": "听一听，点一点对的图画。", "Donne au panda le bon caractère.": "把对的字给熊猫。", "Éclate la bonne bulle !": "戳破对的泡泡！", "Écoute, et donne au panda le bon dessin.": "听一听，把对的图画给熊猫。", "Écoute, et touche le bon caractère.": "听一听，点一点对的字。", "Ton panda a grandi !": "你的熊猫长大了！", "Tu as gagné un nouveau badge !": "你得到一个新奖章！", "Regarde bien l'ordre des traits.": "仔细看笔顺。", "À toi ! Trace les traits dans l'ordre.": "该你了！按笔顺写一写。"};
 // ---------- Langue des parents (voir langues/langues.js) ----------
@@ -1129,7 +1148,7 @@ function parlerSynthese(texte, lang, fin) {
   const u = new SpeechSynthesisUtterance(texte);
   u.lang = lang === 'zh' ? 'zh-CN' : lang === 'fr' ? 'fr-FR' : INFO_LP.code;
   const v = lang === 'zh' ? voixZh : lang === 'fr' ? voixFr : null; if (v) u.voice = v;
-  u.rate = (lang === 'zh' ? (etat.lent ? 0.55 : 0.85) : 0.95) * (etat.rapide ? 1.25 : 1);
+  u.rate = (lang === 'zh' ? (etat.lent ? 0.55 : 0.85) : 0.95);
   u.pitch = lang === 'zh' ? 1.1 : 1;
   u.volume = gainVolume();
   u.onend = finir; u.onerror = finir;
@@ -1143,12 +1162,12 @@ function jouer(item, fin) {
 // Toujours : chinois, puis français
 function jouerAvecFr(item, fin) {
   jouer(item, () => {
-    if (item.fr) setTimeout(() => parler(item.fr, 'fr', fin), 250);
+    if (item.fr) setTimeout(() => parler(item.fr, 'fr', fin), pause(250));
     else if (fin) fin();
   });
 }
 function jouerLigne(l, fin) { jouer({ hanzi: l.hanzi.replace(/[，。！？、：；“”「」《》,.!?:;"]/g, ' '), audio: l.audio }, fin); }
-function jouerLigneAvecFr(l, fin) { jouerLigne(l, () => setTimeout(() => parler(l.fr, 'fr', fin), 250)); }
+function jouerLigneAvecFr(l, fin) { jouerLigne(l, () => setTimeout(() => parler(l.fr, 'fr', fin), pause(250))); }
 // Vocabulaire « à retenir » des fiches PDF (même ordre que les leçons)
 const VOCAB = [
   [{"hanzi": "片", "pinyin": "piàn", "fr": "le flocon", "emoji": "❄️"}, {"hanzi": "又", "pinyin": "yòu", "fr": "encore", "emoji": "🔁"}, {"hanzi": "两", "pinyin": "liǎng", "fr": "deux", "emoji": "✌️"}, {"hanzi": "落", "pinyin": "luò", "fr": "tomber", "emoji": "🍂"}, {"hanzi": "入", "pinyin": "rù", "fr": "entrer", "emoji": "🚪"}, {"hanzi": "水", "pinyin": "shuǐ", "fr": "l'eau", "emoji": "💧"}, {"hanzi": "中", "pinyin": "zhōng", "fr": "dans", "emoji": "📥"}, {"hanzi": "看不见", "pinyin": "kàn bù jiàn", "fr": "on ne voit pas", "emoji": "🙈"}],
@@ -1272,7 +1291,7 @@ function toutLeVocab() {
   const suivant = () => {
     if (i >= cartes.length) return;
     const c = cartes[i]; c.classList.add('joue'); c.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    jouerAvecFr(liste[i], () => { c.classList.remove('joue'); i++; setTimeout(suivant, 500); });
+    jouerAvecFr(liste[i], () => { c.classList.remove('joue'); i++; setTimeout(suivant, pause(500)); });
   };
   suivant();
 }
@@ -1290,7 +1309,7 @@ function tousLesMots() {
   const suivant = () => {
     if (i >= cartes.length) return;
     const c = cartes[i]; c.classList.add('joue'); c.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    jouerAvecFr(L().mots[i], () => { c.classList.remove('joue'); i++; setTimeout(suivant, 500); });
+    jouerAvecFr(L().mots[i], () => { c.classList.remove('joue'); i++; setTimeout(suivant, pause(500)); });
   };
   suivant();
 }
@@ -1332,12 +1351,12 @@ function parcourirMorceaux(aToi, apres) {
     cartes.forEach(x => x.classList.remove('allume-m')); c.classList.add('allume-m'); c.scrollIntoView({ behavior: 'smooth', block: 'center' });
     parler(h, 'zh', () => {
       if (!morceauxActif) return;
-      if (!aToi) { i++; setTimeout(suivant, 500); return; }
+      if (!aToi) { i++; setTimeout(suivant, pause(500)); return; }
       at.classList.add('visible');
-      setTimeout(() => { at.classList.remove('visible'); i++; if (morceauxActif) setTimeout(suivant, 300); }, (1400 + h.length * (etat.lent ? 900 : 700)) * (etat.modeAide ? 1.5 : 1));
+      setTimeout(() => { at.classList.remove('visible'); i++; if (morceauxActif) setTimeout(suivant, pause(300)); }, (1400 + h.length * (etat.lent ? 900 : 700)) * (etat.modeAide ? 1.5 : 1));
     });
   };
-  if (aToi) parler("Écoute, puis répète après moi en chinois.", 'fr', () => { if (morceauxActif) setTimeout(suivant, 200); });
+  if (aToi) parler("Écoute, puis répète après moi en chinois.", 'fr', () => { if (morceauxActif) setTimeout(suivant, pause(200)); });
   else suivant();
 }
 const ecouterMorceaux = () => parcourirMorceaux(false);
@@ -1359,14 +1378,14 @@ function rendreComptine() {
     <div class="langues"><button class="btn-langue" data-l="zh" aria-label="Écouter la comptine en chinois">🇨🇳<small>中文</small></button><button class="btn-langue" data-l="fr" aria-label="Écouter en français">🇫🇷<small>français</small></button></div></div>`;
   z.querySelectorAll('.btn-langue').forEach(b => b.onclick = e => {
     e.stopPropagation(); b.classList.add('joue'); setTimeout(() => b.classList.remove('joue'), 450);
-    if (b.dataset.l === 'zh') comptineChinois(); else { stopTout(); karaokeActif = true; enchainer(p.lignes.map(l => n => parler(l.fr, 'fr', () => karaokeActif && setTimeout(n, 250))), arreterKaraoke); }
+    if (b.dataset.l === 'zh') comptineChinois(); else { stopTout(); karaokeActif = true; enchainer(p.lignes.map(l => n => parler(l.fr, 'fr', () => karaokeActif && setTimeout(n, pause(250)))), arreterKaraoke); }
   });
 }
 // La comptine en chinois, d'un seul trait, avec les caractères qui s'allument
 function comptineChinois(fin) {
   stopTout(); const p = L().poeme; if (!p) return; karaokeActif = true;
   const lignes = [...document.querySelectorAll('#comptine-entiere .ligne-c')];
-  const pas = etat.lent ? 650 : etat.rapide ? 340 : 420;
+  const pas = etat.lent ? 650 : 420;
   enchainer(p.lignes.map((l, i) => n => {
     if (!karaokeActif) return;
     const el = lignes[i], spans = [...el.querySelectorAll('span.c')]; let k = 0;
@@ -1374,7 +1393,7 @@ function comptineChinois(fin) {
     clearInterval(karaokeTimer);
     const allumer = () => { if (k < spans.length) spans[k++].classList.add('allume'); else clearInterval(karaokeTimer); };
     allumer(); karaokeTimer = setInterval(allumer, pas);
-    jouerLigne(l, () => { clearInterval(karaokeTimer); spans.forEach(s => s.classList.add('allume')); if (karaokeActif) setTimeout(n, 150); });
+    jouerLigne(l, () => { clearInterval(karaokeTimer); spans.forEach(s => s.classList.add('allume')); if (karaokeActif) setTimeout(n, pause(150)); });
   }), () => {
     if (!karaokeActif) return;
     setTimeout(() => { document.querySelectorAll('#comptine-entiere span.allume').forEach(s => s.classList.remove('allume')); lignes.forEach(x => x.classList.remove('actif')); if (fin) fin(); else arreterKaraoke(); }, 400);
@@ -1382,7 +1401,7 @@ function comptineChinois(fin) {
 }
 function comptineEntiere(aToi) {
   const p = L().poeme; if (!p) return;
-  if (!aToi) return comptineChinois(() => enchainer(p.lignes.map(l => n => parler(l.fr, 'fr', () => karaokeActif && setTimeout(n, 250))), arreterKaraoke));
+  if (!aToi) return comptineChinois(() => enchainer(p.lignes.map(l => n => parler(l.fr, 'fr', () => karaokeActif && setTimeout(n, pause(250)))), arreterKaraoke));
   stopTout();
   parler("Écoute, puis répète après moi en chinois.", 'fr', () => setTimeout(() => comptineChinois(() => {
     const at = document.getElementById('a-toi'); at.classList.add('visible');
@@ -1418,19 +1437,19 @@ function karaokeLigne(i, fin) {
   const el = document.querySelectorAll('#liste-vers .vers')[i], spans = [...el.querySelectorAll('span.c')], ligne = L().poeme.lignes[i];
   el.classList.add('actif'); el.scrollIntoView({ behavior: 'smooth', block: 'center' });
   let k = 0; clearInterval(karaokeTimer);
-  const pas = etat.lent ? 650 : etat.rapide ? 340 : 420;
+  const pas = etat.lent ? 650 : 420;
   const allumer = () => { if (k < spans.length) spans[k++].classList.add('allume'); else clearInterval(karaokeTimer); };
   setTimeout(() => { if (!karaokeActif) return; allumer(); karaokeTimer = setInterval(allumer, pas); }, 250);
   const terminer = () => { el.classList.remove('actif'); spans.forEach(s => s.classList.remove('allume')); if (karaokeActif && fin) fin(); };
   jouerLigne(ligne, () => {
     clearInterval(karaokeTimer); spans.forEach(s => s.classList.add('allume'));
-    if (karaokeActif) setTimeout(() => parler(ligne.fr, 'fr', terminer), 300);
+    if (karaokeActif) setTimeout(() => parler(ligne.fr, 'fr', terminer), pause(300));
   });
 }
 function toutEcouter() {
   stopTout(); if (!L().poeme) return; karaokeActif = true;
   const n = L().poeme.lignes.length; let i = 0;
-  const suivant = () => { if (!karaokeActif) return; karaokeLigne(i, () => { i++; if (i < n) setTimeout(suivant, 350); else arreterKaraoke(); }); };
+  const suivant = () => { if (!karaokeActif) return; karaokeLigne(i, () => { i++; if (i < n) setTimeout(suivant, pause(350)); else arreterKaraoke(); }); };
   suivant();
 }
 function repeteApresMoi() {
@@ -1441,10 +1460,10 @@ function repeteApresMoi() {
     karaokeLigne(i, () => {
       const at = document.getElementById('a-toi'); at.classList.add('visible');
       const nb = [...lignes[i].hanzi].filter(estHanzi).length;
-      setTimeout(() => { at.classList.remove('visible'); i++; if (i < lignes.length && karaokeActif) setTimeout(suivant, 300); else arreterKaraoke(); }, 1200 + nb * (etat.lent ? 800 : 600));
+      setTimeout(() => { at.classList.remove('visible'); i++; if (i < lignes.length && karaokeActif) setTimeout(suivant, pause(300)); else arreterKaraoke(); }, 1200 + nb * (etat.lent ? 800 : 600));
     });
   };
-  parler("Écoute, puis répète après moi en chinois.", 'fr', () => { if (karaokeActif) setTimeout(suivant, 200); });
+  parler("Écoute, puis répète après moi en chinois.", 'fr', () => { if (karaokeActif) setTimeout(suivant, pause(200)); });
 }
 
 // ---------- Écrire : ordre des traits (Hanzi Writer, tracés Make Me a Hanzi) ----------
@@ -1712,7 +1731,7 @@ function rendreLimites(id) {
 }
 function lireEcrans() {
   stopTout();
-  enchainer([0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => n => parlerFr(ECRANS_LUS[i], () => setTimeout(n, 350))));
+  enchainer([0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => n => parlerFr(ECRANS_LUS[i], () => setTimeout(n, pause(350)))));
 }
 // toujours en français, même si les consignes sont en chinois
 const parlerFr = (t, fin) => { const c = etat.consignes; etat.consignes = 'fr'; parler(t, 'fr', fin); etat.consignes = c; };
@@ -1862,7 +1881,7 @@ function question(premiere) {
   const dire = () => jouer(cible);
   const consigne = t === 'panda' ? (jeu.niveau === 3 ? "Donne au panda le bon caractère." : "Écoute, et donne au panda le bon dessin.") : CONSIGNES[t];
   jeu.consigne = consigne;
-  if (premiere) parler(consigne, 'fr', () => setTimeout(dire, 250)); else setTimeout(dire, 500);
+  if (premiere) parler(consigne, 'fr', () => setTimeout(dire, pause(250))); else setTimeout(dire, pause(500));
 }
 function repondre(m, btn) {
   if (jeu.bloque) return;
@@ -1998,9 +2017,9 @@ function questionCache(premiere) {
     const d = hasard(debuts), extrait = lignes.slice(d, d + 2), kTrou = Math.floor(Math.random() * extrait.length);
     unite = { blocs: extrait.map(x => x.hanzi), ligneTrou: kTrou, emoji: extrait.map(x => x.emoji || '').join(' '), entier: true,
       frs: extrait.map(x => x.fr),
-      zh: f => enchainer(extrait.map(x => n => jouerLigne(x, () => setTimeout(n, 250))), f),
-      frv: f => enchainer(extrait.map(x => n => parler(x.fr, 'fr', () => setTimeout(n, 200))), f),
-      dire: f => enchainer(extrait.map(x => n => jouerLigneAvecFr(x, () => setTimeout(n, 300))), f) };
+      zh: f => enchainer(extrait.map(x => n => jouerLigne(x, () => setTimeout(n, pause(250)))), f),
+      frv: f => enchainer(extrait.map(x => n => parler(x.fr, 'fr', () => setTimeout(n, pause(200)))), f),
+      dire: f => enchainer(extrait.map(x => n => jouerLigneAvecFr(x, () => setTimeout(n, pause(300)))), f) };
   }
   const kb = unite.entier ? unite.ligneTrou : 0, chars = [...unite.blocs[kb]];
   const k = hasard(chars.map((c, j) => estHanzi(c) ? j : -1).filter(j => j >= 0)), bon = chars[k];
@@ -2034,7 +2053,7 @@ function questionCache(premiere) {
     }
   });
   jeu.consigne = "Écoute le poème. Quel caractère manque ?";
-  if (premiere) parler(jeu.consigne, 'fr', () => setTimeout(() => unite.dire(), 250)); else setTimeout(() => unite.dire(), 500);
+  if (premiere) parler(jeu.consigne, 'fr', () => setTimeout(() => unite.dire(), pause(250))); else setTimeout(() => unite.dire(), pause(500));
 }
 function direConsigne() { if (jeu.consigne && !jeu.bloque) { stopTout(); parler(jeu.consigne, 'fr'); } }
 function rejouerSon() {
@@ -2333,7 +2352,7 @@ function recompense() {
   const phrases = ['Bravo ! Un nouvel autocollant pour ton album.'];
   if (grandi) phrases.push('Ton panda a grandi !');
   if (nouveauBadge) phrases.push('Tu as gagné un nouveau badge !');
-  setTimeout(() => parler('很棒！', 'zh', () => enchainer(phrases.map(t => n => parler(t, 'fr', () => setTimeout(n, 250))))), 700);
+  setTimeout(() => parler('很棒！', 'zh', () => enchainer(phrases.map(t => n => parler(t, 'fr', () => setTimeout(n, pause(250)))))), 700);
 }
 function retourJeu() { if (jeu.parcours) { jeu.parcours = null; jeu.revueCibles = null; aller('jour'); } else aller('jeux'); }
 function fermerRecompense() { document.getElementById('recompense').classList.remove('visible'); if (jeu.parcours) { jeu.parcours = null; jeu.revueCibles = null; aller('jour'); setTimeout(direJour, 400); } else aller('jeux'); }
@@ -2473,7 +2492,7 @@ function unMot(btn) {
   jouerAvecFr(motTire);
 }
 function reecouterMot() { if (motTire) { stopTout(); jouerAvecFr(motTire); } }
-function lireJeuParents(k) { stopTout(); const g = JEUX_PARENTS[k]; enchainer([g.titre, ...g.etapes].map(t => n => parler(t, 'fr', () => setTimeout(n, 300)))); }
+function lireJeuParents(k) { stopTout(); const g = JEUX_PARENTS[k]; enchainer([g.titre, ...g.etapes].map(t => n => parler(t, 'fr', () => setTimeout(n, pause(300))))); }
 const RIEN_A_REVOIR = "Rien à réviser aujourd'hui. On passe à la suite !";
 function rendreJour() {
   const l = L(), j = journee(), aRevoir = motsARevoir();
@@ -2538,10 +2557,10 @@ function ecouteRepeteMots(mon, depart) {
     jouerAvecFr(m, () => vivant() && setTimeout(() => vivant() && jouer(m, () => {
       if (!vivant()) return;
       at.classList.add('visible');
-      setTimeout(() => { at.classList.remove('visible'); i++; setTimeout(suivant, 300); }, (etat.lent ? 2800 : 2200) * (etat.modeAide ? 1.5 : 1));
+      setTimeout(() => { at.classList.remove('visible'); i++; setTimeout(suivant, pause(300)); }, (etat.lent ? 2800 : 2200) * (etat.modeAide ? 1.5 : 1));
     }), 300));
   };
-  if (depart) suivant(); else parler(ETAPES.find(x => x.id === 'mots').voix, 'fr', () => setTimeout(suivant, 200));
+  if (depart) suivant(); else parler(ETAPES.find(x => x.id === 'mots').voix, 'fr', () => setTimeout(suivant, pause(200)));
 }
 
 // ---------- Démarrage ----------
@@ -2602,7 +2621,7 @@ document.getElementById('maj-appli').onclick = async () => {
 };
 // Nouvelle version en ligne ? On compare avec version.txt sur internet (sans internet : rien ne s'affiche).
 // ⚠️ À chaque envoi : mettre la même date ici, dans #version-appli, dans #maj-info-accueil et dans version.txt
-const VERSION_APPLI = '28/12, 19h15';
+const VERSION_APPLI = '28/12, 19h45';
 function verifierVersion() {
   if (!navigator.onLine) return;
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : null).then(t => {

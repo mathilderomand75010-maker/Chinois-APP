@@ -247,7 +247,7 @@ TRADUCTIONS = {
 "Volume du son": "Volumen del sonido",
 "Voix lente": "Voz lenta",
 "Voix normale": "Voz normal",
-"Voix plus rapide": "Voz más rápida",
+"Voix normale, silences courts": "Voz normal, pausas cortas",
 "Voyons qui se les lave le plus proprement.": "A ver quién se las lava más limpias.",
 "aiment être propres": "les gusta estar limpios",
 "aller": "ir",

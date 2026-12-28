@@ -247,7 +247,7 @@ TRADUCTIONS = {
 "Volume du son": "مستوى الصوت",
 "Voix lente": "صوت بطيء",
 "Voix normale": "صوت عادي",
-"Voix plus rapide": "صوت أسرع",
+"Voix normale, silences courts": "صوت عادي، وقفات قصيرة",
 "Voyons qui se les lave le plus proprement.": "لنرَ من يغسلها بأنظف طريقة.",
 "aiment être propres": "يحبون النظافة",
 "aller": "يذهب",
