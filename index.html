@@ -413,7 +413,7 @@ nav button.active{opacity:1;background:var(--bg)}
   <p class="note" id="jour-lecon"></p>
   <div id="jour-zone"></div>
   <div class="maj-accueil"><button class="petit-btn" onclick="document.getElementById('maj-appli').click()">🔄 Mettre à jour l'appli</button>
-  <p class="note" id="maj-info-accueil">Version du 28/12, 18h30</p></div>
+  <p class="note" id="maj-info-accueil">Version du 28/12, 18h50</p></div>
 </section>
 
 <section id="mots" class="section">
@@ -435,7 +435,6 @@ nav button.active{opacity:1;background:var(--bg)}
   <div class="cadre-ecrire"><div id="tableau"></div></div>
   <div class="barre">
     <button class="gros-btn" onclick="regarderTraits()">👀<small>Regarder</small></button>
-    <button class="gros-btn" onclick="aToiEcrire()">✍️<small>À toi</small></button>
     <button class="gros-btn" onclick="carSuivant()">➡️<small>Suivant</small></button>
   </div>
 </section>
@@ -543,7 +542,7 @@ nav button.active{opacity:1;background:var(--bg)}
   <br><br><b>Aide pour les enfants avec TDAH ou troubles dys</b>
   <div><button class="petit-btn" id="btn-mode-aide">🧩 Mode aide</button></div>
   <p class="note">Texte plus grand et plus espacé, parties plus courtes (5 questions), bulles plus lentes, plus de temps pour répéter, tracé des caractères plus tolérant, moins d'animations.</p>
-  <p class="note" id="version-appli">Version du 28/12, 18h30</p>
+  <p class="note" id="version-appli">Version du 28/12, 18h50</p>
   <div hidden><button id="test-voix"></button><select id="choix-voix"></select><button id="test-voix-fr"></button><select id="choix-voix-fr"></select></div>
       <br><div class="choix-consignes"><button class="petit-btn" id="btn-aide">👁️ Pinyin et traduction</button></div>
       <br><br><button id="maj-appli" class="petit-btn">🔄 Mettre à jour l'appli</button>
@@ -1447,11 +1446,11 @@ function choisirCar(c, sansVoix) {
   if (typeof HanziWriter === 'undefined') { t.textContent = c; return; }
   ecriture = HanziWriter.create(t, c, {
     width: taille, height: taille, padding: 14, showOutline: true, showCharacter: true,
-    strokeColor: '#2C2A29', outlineColor: '#E6DFD3', drawingColor: '#C86D51', highlightColor: '#6B8E78',
+    strokeColor: '#2C2A29', outlineColor: '#CFC8BC', drawingColor: '#C86D51', highlightColor: '#6B8E78',
     drawingWidth: etat.modeAide ? 30 : 22, strokeAnimationSpeed: etat.lent ? 0.6 : 1, delayBetweenStrokes: 350,
     charDataLoader: (ch, ok, err) => TRAITS[ch] ? ok(TRAITS[ch]) : err()
   });
-  // À chaque caractère : on montre d'abord comment le tracer, puis la case se vide et c'est à l'enfant
+  // À chaque caractère : on montre d'abord comment le tracer, puis il passe en gris et c'est à l'enfant
   const moi = ++demoEcrire;
   const demo = () => { if (moi !== demoEcrire || carCourant !== c) return; montrerPuisAToi(moi); };
   // le caractère en chinois, puis sa traduction dans la langue des parents, puis la démonstration
@@ -1463,8 +1462,8 @@ function montrerPuisAToi(moi) {
   parler("Regarde bien l'ordre des traits.", 'fr');
   ecriture.animateCharacter({ onComplete: () => setTimeout(() => {
     if (moi !== demoEcrire || !document.getElementById('ecrire').classList.contains('visible')) return;
-    ecriture.hideCharacter(); setTimeout(() => moi === demoEcrire && aToiEcrire(), 500);
-  }, 700) });
+    aToiEcrire(); // tout de suite le modèle en gris, sans bouton à toucher
+  }, 500) });
 }
 function regarderTraits() {
   if (!ecriture) return;
@@ -1742,10 +1741,10 @@ function garde(fn, ms) {
   return g;
 }
 let derniereCible = null;
-// « Écoute et touche » : 3 niveaux, du plus facile au plus difficile (1 = dessin seul, 2 = dessin et caractère, 3 = caractère seul)
+// « Écoute et touche » : 3 niveaux, du plus facile au plus difficile (1 = dessin et caractère, 2 = dessin seul, 3 = caractère seul)
 const NIVEAUX = {
-  panda: { titre: '🐼 Nourris le panda', desc: ['le dessin seul', 'le dessin et le caractère', 'le caractère seul'] },
-  bulles: { titre: '🫧 Les bulles', desc: ['le dessin seul', 'le dessin et le caractère', 'le caractère seul'] },
+  panda: { titre: '🐼 Nourris le panda', desc: ['le dessin et le caractère', 'le dessin seul', 'le caractère seul'] },
+  bulles: { titre: '🫧 Les bulles', desc: ['le dessin et le caractère', 'le dessin seul', 'le caractère seul'] },
   cache: { titre: '🧩 Mot caché du poème', desc: ['un petit morceau', 'un vers', 'deux vers à la suite'] },
   memory: { titre: '🃏 Memory', desc: ['3 paires (6 cartes)', '4 paires (8 cartes)', '6 paires (12 cartes)'] }
 };
@@ -1817,12 +1816,12 @@ function question(premiere) {
   const { cible, choix } = tirage(t === 'bulles' ? 4 : 3);
   jeu.cible = cible; jeu.bloque = false; jeu.choix = choix; jeu.erreursQ = 0;
   if (t === 'ecoute' || t === 'panda') {
-    const n = jeu.niveau || 2;
-    const carte = m => n === 2 ? `<span class="emoji-moyen">${dessin(m.emoji || '❔')}</span><span class="hanzi">${m.hanzi}</span>` : n === 3 ? `<span class="hanzi">${m.hanzi}</span>` : `<span class="emoji-geant">${dessin(m.emoji || '❔')}</span>`;
+    const n = jeu.niveau || 1;
+    const carte = m => n === 1 ? `<span class="emoji-moyen">${dessin(m.emoji || '❔')}</span><span class="hanzi">${m.hanzi}</span>` : n === 3 ? `<span class="hanzi">${m.hanzi}</span>` : `<span class="emoji-geant">${dessin(m.emoji || '❔')}</span>`;
     zone.innerHTML = `<div class="panda" id="panda">${dessin('🐼')}</div><div class="choix trois">${choix.map((m, i) => `<button class="carte-choix" data-i="${i}">${carte(m)}</button>`).join('')}</div>`;
   } else {
-    const nb = jeu.niveau || 2, contenu = m => nb === 2 ? `<span class="emoji-bulle">${dessin(m.emoji || '❔')}</span><span class="hanzi">${m.hanzi}</span>` : nb === 3 ? `<span class="hanzi">${m.hanzi}</span>` : `<span class="emoji-bulle">${dessin(m.emoji || '❔')}</span>`;
-    zone.innerHTML = `<div class="ciel">${choix.map((m, i) => `<button class="bulle${nb === 2 ? ' double' : ''}" data-i="${i}" style="left:${4 + i * 24}%;animation-duration:${(7 + Math.random() * 3) * (etat.modeAide ? 1.6 : 1)}s;animation-delay:-${(Math.random() * 6).toFixed(1)}s">${contenu(m)}</button>`).join('')}</div>`;
+    const nb = jeu.niveau || 1, contenu = m => nb === 1 ? `<span class="emoji-bulle">${dessin(m.emoji || '❔')}</span><span class="hanzi">${m.hanzi}</span>` : nb === 3 ? `<span class="hanzi">${m.hanzi}</span>` : `<span class="emoji-bulle">${dessin(m.emoji || '❔')}</span>`;
+    zone.innerHTML = `<div class="ciel">${choix.map((m, i) => `<button class="bulle${nb === 1 ? ' double' : ''}" data-i="${i}" style="left:${4 + i * 24}%;animation-duration:${(7 + Math.random() * 3) * (etat.modeAide ? 1.6 : 1)}s;animation-delay:-${(Math.random() * 6).toFixed(1)}s">${contenu(m)}</button>`).join('')}</div>`;
   }
   zone.querySelectorAll('[data-i]').forEach(b => b.onclick = () => repondre(choix[+b.dataset.i], b));
   ajusterHanzi(zone);
@@ -2426,7 +2425,7 @@ function lancerEtape(id) {
   if (id === 'revue') {
     const aRevoir = motsARevoir();
     if (!aRevoir.length) { marquerEtape('revue'); rendreJour(); return direJour(); }
-    jeu.niveau = 2; jeu.revueCibles = melanger(aRevoir); jeu.parcours = 'revue';
+    jeu.niveau = 1; jeu.revueCibles = melanger(aRevoir); jeu.parcours = 'revue';
     return parler(e.voix, 'fr', () => lancerJeu('panda'));
   }
   if (id === 'mots') return ecouteRepeteMots(mon);
@@ -2517,7 +2516,7 @@ document.getElementById('maj-appli').onclick = async () => {
 };
 // Nouvelle version en ligne ? On compare avec version.txt sur internet (sans internet : rien ne s'affiche).
 // ⚠️ À chaque envoi : mettre la même date ici, dans #version-appli, dans #maj-info-accueil et dans version.txt
-const VERSION_APPLI = '28/12, 18h30';
+const VERSION_APPLI = '28/12, 18h50';
 function verifierVersion() {
   if (!navigator.onLine) return;
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : null).then(t => {
