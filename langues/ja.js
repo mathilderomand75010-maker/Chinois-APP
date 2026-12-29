@@ -247,7 +247,7 @@ TRADUCTIONS = {
 "Volume du son": "音量",
 "Voix lente": "ゆっくりの声",
 "Voix normale": "ふつうの声",
-"Voix plus rapide": "はやい声",
+"Voix normale, silences courts": "ふつうの声、短い間",
 "Voyons qui se les lave le plus proprement.": "だれがいちばんきれいに洗えるかな。",
 "aiment être propres": "きれいにするのが好き",
 "aller": "行く",

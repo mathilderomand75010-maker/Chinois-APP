@@ -247,7 +247,7 @@ TRADUCTIONS = {
 "Volume du son": "Sound volume",
 "Voix lente": "Slow voice",
 "Voix normale": "Normal voice",
-"Voix plus rapide": "Faster voice",
+"Voix normale, silences courts": "Normal voice, short pauses",
 "Voyons qui se les lave le plus proprement.": "Let's see who washes them the cleanest.",
 "aiment être propres": "love being clean",
 "aller": "to go",

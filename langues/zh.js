@@ -247,7 +247,7 @@ TRADUCTIONS = {
 "Volume du son": "音量",
 "Voix lente": "慢速",
 "Voix normale": "正常速度",
-"Voix plus rapide": "快一点",
+"Voix normale, silences courts": "正常语速，停顿更短",
 "Voyons qui se les lave le plus proprement.": "看看谁洗得最干净。",
 "aiment être propres": "爱干净",
 "aller": "去",
