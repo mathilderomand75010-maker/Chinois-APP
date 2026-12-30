@@ -165,6 +165,8 @@ body.mode-aide .etape.suivante,body.mode-aide .a-toi,body.mode-aide .indice{anim
 .fin-adulte input{width:80px;font-size:1.1rem;padding:6px;margin:8px 6px 4px 0;border:1.5px solid var(--bord);border-radius:10px;text-align:center}
 .niveaux{display:grid;gap:14px;margin-top:20px}
 .dessin{height:1em;width:auto;vertical-align:-.12em;pointer-events:none;-webkit-user-drag:none}
+.aquarelle{height:1.35em;border-radius:14%;mix-blend-mode:multiply}
+.mot .aquarelle{height:2.3em}.jour-carte .aquarelle{height:2em}
 .choix-car{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}
 .choix-car button{font-size:1.5rem;width:48px;height:48px;border-radius:12px;border:2px solid var(--bord);background:var(--carte);color:var(--texte);cursor:pointer;position:relative}
 .choix-car button.active{border-color:var(--terra);background:#fff}
@@ -448,7 +450,7 @@ nav button.active{opacity:1;background:var(--bg)}
   <p class="note" id="jour-lecon"></p>
   <div id="jour-zone"></div>
   <div class="maj-accueil"><button class="petit-btn" onclick="document.getElementById('maj-appli').click()">🔄 Mettre à jour l'appli</button>
-  <p class="note" id="maj-info-accueil">Version du 30/12, 16h45</p></div>
+  <p class="note" id="maj-info-accueil">Version du 30/12, 16h50</p></div>
 </section>
 
 <section id="mots" class="section">
@@ -578,7 +580,7 @@ nav button.active{opacity:1;background:var(--bg)}
   <br><br><b>Aide pour les enfants avec TDAH ou troubles dys</b>
   <div><button class="petit-btn" id="btn-mode-aide">🧩 Mode aide</button></div>
   <p class="note">Texte plus grand et plus espacé, parties plus courtes (5 questions), bulles plus lentes, plus de temps pour répéter, tracé des caractères plus tolérant, moins d'animations.</p>
-  <p class="note" id="version-appli">Version du 30/12, 16h45</p>
+  <p class="note" id="version-appli">Version du 30/12, 16h50</p>
   <div hidden><button id="test-voix"></button><select id="choix-voix"></select><button id="test-voix-fr"></button><select id="choix-voix-fr"></select></div>
       <br><div class="choix-consignes"><button class="petit-btn" id="btn-aide">👁️ Pinyin et traduction</button></div>
       <br><br><button id="maj-appli" class="petit-btn">🔄 Mettre à jour l'appli</button>
@@ -1220,6 +1222,9 @@ function dessin(txt) {
   const gs = segEmoji ? [...segEmoji.segment(txt)].map(x => x.segment) : [...txt];
   return gs.map(g => { const h = codeEmoji(g); return IMAGES.has(h) ? `<img class="dessin" src="images/${h}.webp" alt="${g}" draggable="false">` : g; }).join('');
 }
+// Dessins aquarelle des mots (communs avec Dragon Chinois) : images/mots/<nom>.webp ; sinon le dessin 3D
+const AQUARELLES = {"两": "4e24", "水": "6c34", "头": "5934", "手": "624b", "月": "6708", "星": "661f", "天": "5929", "跑": "8dd1", "鱼": "9c7c", "白": "767d", "走": "8d70", "云": "4e91", "花": "82b1", "家": "5bb6", "去": "53bb", "入": "8fdb", "学校": "6821", "月亮": "6708", "说": "8bdd", "洋房": "5bb6", "花朵": "82b1"};
+const dessinMot = m => AQUARELLES[m.hanzi] ? `<img class="dessin aquarelle" src="images/mots/${AQUARELLES[m.hanzi]}.webp" alt="${m.emoji || ''}" draggable="false">` : dessin(m.emoji || '❔');
 function trouverMot(c) {
   for (const l of LECONS) { const m = l.mots.find(x => x.hanzi === c); if (m) return m; }
   return { hanzi: c };
@@ -1273,7 +1278,7 @@ function remplirGrille(id, liste) {
   const g = document.getElementById(id); g.innerHTML = '';
   liste.forEach(m => {
     const d = document.createElement('div'); d.className = 'mot';
-    d.innerHTML = `<div class="emoji">${dessin(m.emoji || '❔')}</div><div class="hanzi">${m.hanzi}</div><div class="pinyin">${m.pinyin}</div><div class="fr">${m.fr}</div>
+    d.innerHTML = `<div class="emoji">${dessinMot(m)}</div><div class="hanzi">${m.hanzi}</div><div class="pinyin">${m.pinyin}</div><div class="fr">${m.fr}</div>
       <div class="langues"><button class="btn-langue" data-l="zh" aria-label="Écouter en chinois">🇨🇳<small>中文</small></button><button class="btn-langue" data-l="fr" aria-label="Écouter en français">🇫🇷<small>français</small></button><button class="btn-langue micro" data-micro="${m.hanzi}" aria-label="M'enregistrer">🎤<small>moi</small></button></div>`;
     const allume = el => { el.classList.add('joue'); setTimeout(() => el.classList.remove('joue'), 450); };
     d.onclick = () => { jouerAvecFr(m); allume(d); };
@@ -1870,10 +1875,10 @@ function question(premiere) {
   jeu.cible = cible; jeu.bloque = false; jeu.choix = choix; jeu.erreursQ = 0;
   if (t === 'ecoute' || t === 'panda') {
     const n = jeu.niveau || 1;
-    const carte = m => n === 1 ? `<span class="emoji-moyen">${dessin(m.emoji || '❔')}</span><span class="hanzi">${m.hanzi}</span>` : n === 3 ? `<span class="hanzi">${m.hanzi}</span>` : `<span class="emoji-geant">${dessin(m.emoji || '❔')}</span>`;
+    const carte = m => n === 1 ? `<span class="emoji-moyen">${dessinMot(m)}</span><span class="hanzi">${m.hanzi}</span>` : n === 3 ? `<span class="hanzi">${m.hanzi}</span>` : `<span class="emoji-geant">${dessinMot(m)}</span>`;
     zone.innerHTML = `<div class="panda" id="panda">${dessin('🐼')}</div><div class="choix trois">${choix.map((m, i) => `<button class="carte-choix" data-i="${i}">${carte(m)}</button>`).join('')}</div>`;
   } else {
-    const nb = jeu.niveau || 1, contenu = m => nb === 1 ? `<span class="emoji-bulle">${dessin(m.emoji || '❔')}</span><span class="hanzi">${m.hanzi}</span>` : nb === 3 ? `<span class="hanzi">${m.hanzi}</span>` : `<span class="emoji-bulle">${dessin(m.emoji || '❔')}</span>`;
+    const nb = jeu.niveau || 1, contenu = m => nb === 1 ? `<span class="emoji-bulle">${dessinMot(m)}</span><span class="hanzi">${m.hanzi}</span>` : nb === 3 ? `<span class="hanzi">${m.hanzi}</span>` : `<span class="emoji-bulle">${dessinMot(m)}</span>`;
     zone.innerHTML = `<div class="ciel">${choix.map((m, i) => `<button class="bulle${nb === 1 ? ' double' : ''}" data-i="${i}" style="left:${4 + i * 24}%;animation-duration:${(7 + Math.random() * 3) * (etat.modeAide ? 1.6 : 1)}s;animation-delay:-${(Math.random() * 6).toFixed(1)}s">${contenu(m)}</button>`).join('')}</div>`;
   }
   zone.querySelectorAll('[data-i]').forEach(b => b.onclick = () => repondre(choix[+b.dataset.i], b));
@@ -1913,7 +1918,7 @@ function memory() {
   const mots = differents(melanger(motsJeu()), nbPaires);
   jeu.total = mots.length; jeu.score = 0; points();
   // Toujours : les dessins en haut (cartes bleues), les caractères en bas (cartes rouges)
-  const bouton = (c, i) => `<button class="carte-mem" data-i="${i}"><span class="dos">${c.face === 'hanzi' ? '字' : dessin('🎨')}</span><span class="face ${c.face === 'hanzi' ? 'hanzi' : 'emoji-geant'}">${c.face === 'hanzi' ? c.m.hanzi : dessin(c.m.emoji || '❔')}</span></button>`;
+  const bouton = (c, i) => `<button class="carte-mem" data-i="${i}"><span class="dos">${c.face === 'hanzi' ? '字' : dessin('🎨')}</span><span class="face ${c.face === 'hanzi' ? 'hanzi' : 'emoji-geant'}">${c.face === 'hanzi' ? c.m.hanzi : dessinMot(c.m)}</span></button>`;
   const zone = document.getElementById('zone-jeu');
   const haut = melanger(mots).map(m => ({ m, face: 'emoji' })), bas = melanger(mots).map(m => ({ m, face: 'hanzi' }));
   const cartes = haut.concat(bas), col = mots.length === 4 ? 4 : 3;
@@ -2070,7 +2075,7 @@ function ficheTete(k, n, titre, consigne) {
     <div class="nom">${dessin('🐼').replace('class="dessin"', 'class="panda"')}<br>Prénom : ____________<br>Date : ____________</div></div>
     <div class="ex-titre"><span class="num">${k}</span>${titre}</div><p class="ex-consigne">${consigne}</p>`;
 }
-const imgFiche = m => dessin(m.emoji || '❔').replace('class="dessin"', '');
+const imgFiche = m => dessinMot(m).replace(/class="dessin[^"]*"/, '');
 const piedFiche = '<div class="fiche-pied">🐼 加油！ Bravo, tu as bien travaillé !</div>';
 // Chaque leçon a ses propres exercices, toujours les mêmes d'une impression (et d'un téléphone) à l'autre :
 // le hasard part d'un numéro fixe, celui de la leçon.
@@ -2184,6 +2189,7 @@ function contour(src) {
   return contours[src] = new Promise(ok => {
     const im = new Image();
     im.onload = () => {
+      const seuil = src.includes('/mots/') ? 75 : 110; // aquarelles : traits plus doux
       const n = 200, c = document.createElement('canvas'); c.width = c.height = n;
       const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, n, n); x.drawImage(im, 0, 0, n, n);
       const d = x.getImageData(0, 0, n, n), p = d.data, lum = new Float32Array(n * n);
@@ -2193,7 +2199,7 @@ function contour(src) {
         const L = (a, b) => lum[Math.min(n - 1, Math.max(0, y + b)) * n + Math.min(n - 1, Math.max(0, z + a))];
         const gx = -L(-1, -1) - 2 * L(-1, 0) - L(-1, 1) + L(1, -1) + 2 * L(1, 0) + L(1, 1);
         const gy = -L(-1, -1) - 2 * L(0, -1) - L(1, -1) + L(-1, 1) + 2 * L(0, 1) + L(1, 1);
-        const v = Math.hypot(gx, gy) > 110 ? 0 : 255, k = (y * n + z) * 4;
+        const v = Math.hypot(gx, gy) > seuil ? 0 : 255, k = (y * n + z) * 4;
         o[k] = o[k + 1] = o[k + 2] = v; o[k + 3] = 255;
       }
       x.putImageData(out, 0, 0); ok(c.toDataURL('image/png'));
@@ -2488,7 +2494,7 @@ let motTire = null;
 function unMot(btn) {
   stopTout(); const mots = L().mots.concat(VOC()); motTire = hasard(mots);
   const z = btn.closest('.jeu-parent').querySelector('.mot-tire');
-  z.innerHTML = `<div class="emoji-geant">${dessin(motTire.emoji || '❔')}</div><div class="hanzi">${motTire.hanzi}</div><div class="pinyin">${motTire.pinyin || ''}</div><div class="fr">${motTire.fr || ''}</div>`;
+  z.innerHTML = `<div class="emoji-geant">${dessinMot(motTire)}</div><div class="hanzi">${motTire.hanzi}</div><div class="pinyin">${motTire.pinyin || ''}</div><div class="fr">${motTire.fr || ''}</div>`;
   jouerAvecFr(motTire);
 }
 function reecouterMot() { if (motTire) { stopTout(); jouerAvecFr(motTire); } }
@@ -2553,7 +2559,7 @@ function ecouteRepeteMots(mon, depart) {
     if (!vivant()) return;
     if (i >= mots.length) { at.classList.remove('visible'); marquerEtape('mots'); rendreJour(); return parler('Bravo !', 'fr', () => vivant() && direJour()); }
     const m = mots[i];
-    z.innerHTML = `<div class="jour-carte"><div class="emoji-geant">${dessin(m.emoji || '❔')}</div><div class="hanzi">${m.hanzi}</div><div class="pinyin">${m.pinyin || ''}</div><div class="fr">${m.fr || ''}</div><p class="note">${i + 1} / ${mots.length}</p><div class="nav-mots"><button class="gros-btn" onclick="stopTout();rendreJour()">⬅️<small>Retour</small></button><button class="gros-btn" ${i ? '' : 'disabled'} onclick="stopTout();ecouteRepeteMots(++jourJeton, ${i - 1})">◀️<small>Avant</small></button><button class="gros-btn" onclick="stopTout();ecouteRepeteMots(++jourJeton, ${i + 1})">▶️<small>Après</small></button></div></div>`;
+    z.innerHTML = `<div class="jour-carte"><div class="emoji-geant">${dessinMot(m)}</div><div class="hanzi">${m.hanzi}</div><div class="pinyin">${m.pinyin || ''}</div><div class="fr">${m.fr || ''}</div><p class="note">${i + 1} / ${mots.length}</p><div class="nav-mots"><button class="gros-btn" onclick="stopTout();rendreJour()">⬅️<small>Retour</small></button><button class="gros-btn" ${i ? '' : 'disabled'} onclick="stopTout();ecouteRepeteMots(++jourJeton, ${i - 1})">◀️<small>Avant</small></button><button class="gros-btn" onclick="stopTout();ecouteRepeteMots(++jourJeton, ${i + 1})">▶️<small>Après</small></button></div></div>`;
     jouerAvecFr(m, () => vivant() && setTimeout(() => vivant() && jouer(m, () => {
       if (!vivant()) return;
       at.classList.add('visible');
@@ -2621,7 +2627,7 @@ document.getElementById('maj-appli').onclick = async () => {
 };
 // Nouvelle version en ligne ? On compare avec version.txt sur internet (sans internet : rien ne s'affiche).
 // ⚠️ À chaque envoi : mettre la même date ici, dans #version-appli, dans #maj-info-accueil et dans version.txt
-const VERSION_APPLI = '30/12, 16h45';
+const VERSION_APPLI = '30/12, 16h50';
 function verifierVersion() {
   if (!navigator.onLine) return;
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : null).then(t => {
