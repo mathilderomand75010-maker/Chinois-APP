@@ -109,6 +109,8 @@ body.cache-aide .pinyin,body.cache-aide .fr{display:none}
 .carte-choix:has(.emoji-moyen){flex-direction:column;gap:4px}
 .niveaux{display:grid;gap:14px;margin-top:20px}
 .dessin{height:1em;width:auto;vertical-align:-.12em;pointer-events:none;-webkit-user-drag:none}
+.aquarelle{height:1.35em;border-radius:14%;mix-blend-mode:multiply}
+.mot .aquarelle{height:2.3em}.jour-carte .aquarelle{height:2em}
 .choix-car{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}
 .choix-car button{font-size:1.25rem;min-width:48px;padding:0 10px;height:48px;border-radius:12px;border:2px solid var(--bord);background:var(--carte);color:var(--texte);cursor:pointer;position:relative}
 .choix-car button.active{border-color:var(--terra);background:#fff}
@@ -538,7 +540,7 @@ body.mode-aide .btn-revise.brille,body.mode-aide .a-toi,body.mode-aide .indice,b
       <p class="note" id="maj-info"></p>
       <div class="zone-raz"><button id="raz-recompenses" class="petit-btn" onclick="remettreAZero()">🧹 Remettre les récompenses à zéro</button>
       <p class="note" id="raz-info"></p></div>
-      <p class="note" id="version-appli">Version du 28/12, 20h</p>
+      <p class="note" id="version-appli">Version du 30/12, 16h36</p>
     </div>
   </div>
 </section>
@@ -901,6 +903,9 @@ function dessin(txt) {
   const gs = segEmoji ? [...segEmoji.segment(txt)].map(x => x.segment) : [...txt];
   return gs.map(g => { const h = codeEmoji(g); return IMAGES.has(h) ? `<img class="dessin" src="images/${h}.webp" alt="${g}" draggable="false">` : g; }).join('');
 }
+// Dessins aquarelle des mots (communs avec Dragon Chinois) : images/mots/<nom>.webp ; sinon le dessin 3D
+const AQUARELLES = {"boy": "boy", "girl": "girl", "cat": "cat", "flower": "flower", "rabbit": "rabbit", "head": "head", "hand": "hand", "cloudy": "cloudy", "snowy": "snowy", "chicken": "chicken", "strawberry": "strawberry", "grandfather": "grandfather"};
+const dessinMot = m => AQUARELLES[m.en] ? `<img class="dessin aquarelle" src="images/mots/${AQUARELLES[m.en]}.webp" alt="${m.emoji || ''}" draggable="false">` : dessin(m.emoji || '❔');
 function tousLesItems() { return LECONS.flatMap(l => l.mots.concat(l.phrases || [])); }
 function trouverMot(c) {
   const b = c.toLowerCase();
@@ -956,7 +961,7 @@ function remplirGrille(id, liste) {
   const g = document.getElementById(id); g.innerHTML = '';
   liste.forEach(m => {
     const d = document.createElement('div'); d.className = 'mot';
-    d.innerHTML = `<div class="emoji">${dessin(m.emoji || '❔')}</div>${m.lettre ? `<div class="lettre-geante">${m.lettre} ${m.lettre.toLowerCase()}</div>` : ''}<div class="hanzi${long(m.en)}">${m.en}</div><div class="fr">${trad(m)}</div>
+    d.innerHTML = `<div class="emoji">${dessinMot(m)}</div>${m.lettre ? `<div class="lettre-geante">${m.lettre} ${m.lettre.toLowerCase()}</div>` : ''}<div class="hanzi${long(m.en)}">${m.en}</div><div class="fr">${trad(m)}</div>
       ${BOUTONS_LANGUES(dit(m))}`;
     const allume = el => { el.classList.add('joue'); setTimeout(() => el.classList.remove('joue'), 450); };
     // toucher la carte : seulement l'anglais ; la traduction se choisit avec 🇫🇷 ou 🇨🇳
@@ -1189,12 +1194,12 @@ function pagesFiches() {
   const nomTrad = enChinois() ? 'chinois' : 'français';
   // Page 1 : relie le dessin à son mot
   const m1 = motsFiches(5);
-  const p1 = pageA4('✏️ Relie chaque dessin à son mot.', ficheRelier(m1.map(m => `<span class="dessin-g">${dessin(m.emoji)}</span>`), melanger(m1).map(m => m.en)));
+  const p1 = pageA4('✏️ Relie chaque dessin à son mot.', ficheRelier(m1.map(m => `<span class="dessin-g">${dessinMot(m)}</span>`), melanger(m1).map(m => m.en)));
   // Page 2 : j'écris les mots (modèle + traduction, 2 fois en gris, puis 4 fois seul)
   const m2 = motsFiches(4);
   const p2 = pageA4('✍️ J\'écris les mots : je repasse sur le gris, puis j\'écris tout seul.', m2.map(m => {
     const lg = m.en.length > 8 ? ' longs' : '';
-    return `<div class="ecrire-mot"><div class="modele"><span class="em">${dessin(m.emoji)}</span><b class="ecrit">${m.en}</b><small>${trad(m)}</small></div>
+    return `<div class="ecrire-mot"><div class="modele"><span class="em">${dessinMot(m)}</span><b class="ecrit">${m.en}</b><small>${trad(m)}</small></div>
       <div class="lignes${lg}"><div class="l ecrit">${m.en}</div><div class="l ecrit">${m.en}</div></div>
       <div class="lignes${lg}"><div class="l"></div><div class="l"></div><div class="l"></div><div class="l"></div></div></div>`;
   }).join(''));
@@ -1202,7 +1207,7 @@ function pagesFiches() {
   const m3 = motsFiches(5), tous = L().mots;
   const p3 = pageA4('⭕ Entoure le bon mot.', `<div class="entourer">${m3.map(m => {
     const autres = melanger(tous.filter(x => x.en !== m.en && x.emoji !== m.emoji)).slice(0, 2).map(x => x.en);
-    return `<div class="ligne"><span class="em">${dessin(m.emoji)}</span><div class="choix">${melanger([m.en, ...autres]).map(w => `<span class="ecrit">${w}</span>`).join('')}</div></div>`;
+    return `<div class="ligne"><span class="em">${dessinMot(m)}</span><div class="choix">${melanger([m.en, ...autres]).map(w => `<span class="ecrit">${w}</span>`).join('')}</div></div>`;
   }).join('')}</div>`);
   // Page 4 : relie le mot anglais à sa traduction (langue choisie dans ⚙️)
   const m4 = motsFiches(5);
@@ -1222,11 +1227,11 @@ function pagesFiches() {
   const m6 = motsFiches(5);
   const p6 = pageA4('🖍️ Lis le mot, puis colorie le bon dessin.', `<div class="entourer">${m6.map(m => {
     const autres = melanger(tous.filter(x => x.en !== m.en && x.emoji && x.emoji !== m.emoji)).slice(0, 2);
-    return `<div class="ligne"><span class="ecrit" style="font-size:9mm;min-width:48mm">${m.en}</span><div class="choix">${melanger([m, ...autres]).map(x => `<span class="em" style="font-size:22mm;padding:0">${dessin(x.emoji).replace(/<img /g, '<img data-contour="1" ')}</span>`).join('')}</div></div>`;
+    return `<div class="ligne"><span class="ecrit" style="font-size:9mm;min-width:48mm">${m.en}</span><div class="choix">${melanger([m, ...autres]).map(x => `<span class="em" style="font-size:22mm;padding:0">${dessinMot(x).replace(/<img /g, '<img data-contour="1" ')}</span>`).join('')}</div></div>`;
   }).join('')}</div>`);
   // Corrigés pour l'adulte, faits avec les mêmes tirages : réponse en rouge, prononciation, traduction dans sa langue
   const dire = t => `<i translate="no">[${prononcer(t)}]</i>`;
-  const paires = (n, titre, ms) => `<div class="cor"><h3><span>Page ${n}</span> · <span>${titre}</span></h3>${ms.map(m => `<div>${dessin(m.emoji)} <b class="ecrit">${m.en}</b> ${dire(m.en)}<br><span>${trad(m)}</span></div>`).join('')}</div>`;
+  const paires = (n, titre, ms) => `<div class="cor"><h3><span>Page ${n}</span> · <span>${titre}</span></h3>${ms.map(m => `<div>${dessinMot(m)} <b class="ecrit">${m.en}</b> ${dire(m.en)}<br><span>${trad(m)}</span></div>`).join('')}</div>`;
   const p7 = pageA4("✅ Corrigés pour l'adulte : la réponse en rouge, la prononciation et la traduction.", `<div class="corriges">
     ${paires(1, 'Relie', m1)}${paires(2, 'Écris', m2)}${paires(3, 'Entoure', m3)}${paires(4, 'Relie', m4)}${paires(6, 'Colorie', m6)}</div>`);
   const p8 = pageA4("✅ Corrigés pour l'adulte : la réponse en rouge, la prononciation et la traduction.", `<div class="cor corv"><h3><span>Page 5</span> · <span>Le mot qui manque</span></h3>${lignes.map((l, i) => `<div><span class="ecrit">${solutions[i]}</span><br>${dire(l.en)}<br><span>${trad(l)}</span></div>`).join('')}</div>`);
@@ -1281,6 +1286,7 @@ function contour(src) {
   return contours[src] = new Promise(ok => {
     const im = new Image();
     im.onload = () => {
+      const seuil = src.includes('/mots/') ? 75 : 110; // aquarelles : traits plus doux
       const n = 200, c = document.createElement('canvas'); c.width = c.height = n;
       const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, n, n); x.drawImage(im, 0, 0, n, n);
       const d = x.getImageData(0, 0, n, n), p = d.data, lum = new Float32Array(n * n);
@@ -1290,7 +1296,7 @@ function contour(src) {
         const L = (a, b) => lum[Math.min(n - 1, Math.max(0, y + b)) * n + Math.min(n - 1, Math.max(0, z + a))];
         const gx = -L(-1, -1) - 2 * L(-1, 0) - L(-1, 1) + L(1, -1) + 2 * L(1, 0) + L(1, 1);
         const gy = -L(-1, -1) - 2 * L(0, -1) - L(1, -1) + L(-1, 1) + 2 * L(0, 1) + L(1, 1);
-        const v = Math.hypot(gx, gy) > 110 ? 0 : 255, k = (y * n + z) * 4;
+        const v = Math.hypot(gx, gy) > seuil ? 0 : 255, k = (y * n + z) * 4;
         o[k] = o[k + 1] = o[k + 2] = v; o[k + 3] = 255;
       }
       x.putImageData(out, 0, 0); ok(c.toDataURL('image/png'));
@@ -1671,10 +1677,10 @@ function question(premiere) {
   jeu.cible = cible; jeu.bloque = false; jeu.choix = choix; jeu.erreursQ = 0;
   if (t === 'ecoute' || t === 'panda') {
     const n = jeu.niveau || 1;
-    const carte = m => n === 1 ? `<span class="emoji-moyen">${dessin(m.emoji || '❔')}</span><span class="hanzi long">${m.en}</span>` : n === 3 ? `<span class="hanzi${long(m.en)}">${m.en}</span>` : `<span class="emoji-geant">${dessin(m.emoji || '❔')}</span>`;
+    const carte = m => n === 1 ? `<span class="emoji-moyen">${dessinMot(m)}</span><span class="hanzi long">${m.en}</span>` : n === 3 ? `<span class="hanzi${long(m.en)}">${m.en}</span>` : `<span class="emoji-geant">${dessinMot(m)}</span>`;
     zone.innerHTML = `<div class="panda" id="panda">${dessin('🧸')}</div><div class="choix trois">${choix.map((m, i) => `<button class="carte-choix" data-i="${i}">${carte(m)}</button>`).join('')}</div>`;
   } else {
-    const nb = jeu.niveau || 1, contenu = m => nb === 1 ? `<span class="emoji-bulle">${dessin(m.emoji || '❔')}</span><span class="hanzi">${m.en}</span>` : nb === 3 ? `<span class="hanzi">${m.en}</span>` : `<span class="emoji-bulle">${dessin(m.emoji || '❔')}</span>`;
+    const nb = jeu.niveau || 1, contenu = m => nb === 1 ? `<span class="emoji-bulle">${dessinMot(m)}</span><span class="hanzi">${m.en}</span>` : nb === 3 ? `<span class="hanzi">${m.en}</span>` : `<span class="emoji-bulle">${dessinMot(m)}</span>`;
     const grande = choix.some(m => m.en.length > 11) && nb !== 2;
     zone.innerHTML = `<div class="ciel">${choix.map((m, i) => `<button class="bulle${nb === 1 ? ' double' : ''}${grande ? ' grande' : ''}" data-i="${i}" style="left:${2 + i * 24}%;animation-duration:${(7 + Math.random() * 3) * (etat.modeAide ? 1.6 : 1)}s;animation-delay:-${(Math.random() * 6).toFixed(1)}s">${contenu(m)}</button>`).join('')}</div>`;
   }
@@ -1713,7 +1719,7 @@ function memory() {
   const niv = jeu.niveau || 2, nbPaires = niv === 1 ? 3 : niv === 2 ? 4 : 6;
   const mots = []; melanger(motsJeu()).forEach(m => { if (mots.length < nbPaires && !mots.some(x => x.emoji === m.emoji)) mots.push(m); });
   jeu.total = mots.length; jeu.score = 0; points();
-  const bouton = (c, i) => `<button class="carte-mem ${c.face === 'mot' ? 'c-mot' : 'c-dessin'}" data-i="${i}">${c.face === 'mot' ? '<span class="dos dos-mot">abc</span>' : `<span class="dos">${dessin('🍯')}</span>`}<span class="face ${c.face === 'mot' ? 'hanzi' : 'emoji-geant'}">${c.face === 'mot' ? c.m.en : dessin(c.m.emoji || '❔')}</span></button>`;
+  const bouton = (c, i) => `<button class="carte-mem ${c.face === 'mot' ? 'c-mot' : 'c-dessin'}" data-i="${i}">${c.face === 'mot' ? '<span class="dos dos-mot">abc</span>' : `<span class="dos">${dessin('🍯')}</span>`}<span class="face ${c.face === 'mot' ? 'hanzi' : 'emoji-geant'}">${c.face === 'mot' ? c.m.en : dessinMot(c.m)}</span></button>`;
   const zone = document.getElementById('zone-jeu');
   // toujours : les dessins en haut, les mots en bas, chacun mélangé de son côté
   const haut = melanger(mots).map(m => ({ m, face: 'emoji' })), bas = melanger(mots).map(m => ({ m, face: 'mot' }));
@@ -2061,7 +2067,7 @@ let motTire = null;
 function unMot(btn) {
   stopTout(); motTire = hasard(L().mots.concat(VOC()));
   const z = btn.closest('.jeu-parent').querySelector('.mot-tire');
-  z.innerHTML = `<div class="emoji-geant">${dessin(motTire.emoji || '❔')}</div><div class="hanzi${long(motTire.en)}">${motTire.lettre ? motTire.lettre + ' ' + motTire.lettre.toLowerCase() + ' · ' : ''}${motTire.en}</div><div class="fr">${trad(motTire)}</div>`;
+  z.innerHTML = `<div class="emoji-geant">${dessinMot(motTire)}</div><div class="hanzi${long(motTire.en)}">${motTire.lettre ? motTire.lettre + ' ' + motTire.lettre.toLowerCase() + ' · ' : ''}${motTire.en}</div><div class="fr">${trad(motTire)}</div>`;
   jouerAvecFr(motTire);
 }
 function reecouterMot() { if (motTire) { stopTout(); jouerAvecFr(motTire); } }
@@ -2116,7 +2122,7 @@ function ecouteRepeteMots(mon, depart) {
     if (!vivant()) return;
     if (i >= mots.length) { at.classList.remove('visible'); marquerEtape('mots'); rendreJour(); return parler('Bravo !', 'fr', () => vivant() && direJour()); }
     const m = mots[i];
-    z.innerHTML = `<div class="jour-carte"><div class="emoji-geant">${dessin(m.emoji || '❔')}</div>${m.lettre ? `<div class="lettre-geante">${m.lettre} ${m.lettre.toLowerCase()}</div>` : ''}<div class="hanzi${long(m.en)}">${m.en}</div><div class="fr">${trad(m)}</div><p class="note">${i + 1} / ${mots.length}</p><div class="nav-mots"><button class="gros-btn" onclick="stopTout();direJour()">⬅️<small>Retour</small></button><button class="gros-btn" ${i ? '' : 'disabled'} onclick="stopTout();ecouteRepeteMots(++jourJeton, ${i - 1})">◀️<small>Avant</small></button><button class="gros-btn" onclick="stopTout();ecouteRepeteMots(++jourJeton, ${i + 1})">▶️<small>Après</small></button></div></div>`;
+    z.innerHTML = `<div class="jour-carte"><div class="emoji-geant">${dessinMot(m)}</div>${m.lettre ? `<div class="lettre-geante">${m.lettre} ${m.lettre.toLowerCase()}</div>` : ''}<div class="hanzi${long(m.en)}">${m.en}</div><div class="fr">${trad(m)}</div><p class="note">${i + 1} / ${mots.length}</p><div class="nav-mots"><button class="gros-btn" onclick="stopTout();direJour()">⬅️<small>Retour</small></button><button class="gros-btn" ${i ? '' : 'disabled'} onclick="stopTout();ecouteRepeteMots(++jourJeton, ${i - 1})">◀️<small>Avant</small></button><button class="gros-btn" onclick="stopTout();ecouteRepeteMots(++jourJeton, ${i + 1})">▶️<small>Après</small></button></div></div>`;
     jouerAvecFr(m, () => vivant() && setTimeout(() => vivant() && jouer(m, () => {
       if (!vivant()) return;
       at.classList.add('visible');
