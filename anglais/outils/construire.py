@@ -5,7 +5,7 @@
 #  3. récupère les dessins 3D Fluent Emoji (licence MIT) manquants
 #  4. écrit sw.js (liste des fichiers gardés sur le téléphone pour marcher sans internet)
 # Usage : python3 outils/construire.py   (depuis le dossier anglais/)
-import hashlib, json, os, re, shutil, subprocess, sys, unicodedata
+import hashlib, json, os, re, shutil, subprocess, sys, tempfile, unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from xml.sax.saxutils import escape
 
@@ -25,7 +25,13 @@ def cle_son(texte, lang):
     return f'{lang}_{x:08x}'
 
 def dit(m):
-    return f"{m['lettre']}, {m['en']}" if m.get('lettre') else m['en']
+    # alphabet : le nom de la lettre, son bruit, puis le mot (même texte que dans parler() de index.html)
+    return f"{m['lettre']}, {m['lettre'].lower()}, {m['en']}" if m.get('lettre') else m['en']
+
+# Le bruit de chaque lettre (méthode « phonics », alphabet phonétique)
+BRUITS = dict(A='æ', B='bə', C='kə', D='də', E='ɛ', F='f', G='ɡə', H='hə', I='ɪ', J='dʒə', K='kə', L='l', M='m', N='n', O='ɒ', P='pə',
+              Q='kwə', R='ɹə', S='s', T='tə', U='ʌ', V='v', W='wə', X='ks', Y='jə', Z='z')
+LETTRE_RE = re.compile(r'([A-Z]), ([a-z]), (.+)')
 
 def textes(lecons, html):
     t = set()
@@ -56,15 +62,39 @@ def textes(lecons, html):
                 if zh and zh[0]: t.add(('zh', zh[0]))
     return t
 
-def ssml(texte, lang):
+def ssml(texte, lang, brut=None):
     loc, voix, vitesse = VOIX[lang]
-    m = re.fullmatch(r'([A-Z]), (.+)', texte) if lang == 'en' else None
-    if m:
-        corps = f'<say-as interpret-as="characters">{m.group(1)}</say-as><break time="450ms"/>{escape(m.group(2))}'
-    else:
-        corps = escape(texte)
+    corps = brut or escape(texte)
     return (f'<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="{loc}">'
             f'<voice name="{voix}"><prosody rate="{vitesse}">{corps}</prosody></voice></speak>')
+
+def azure(xml, sortie, cle):
+    r = subprocess.run(['curl', '-s', '-f', '--retry', '4', '--retry-all-errors', '-X', 'POST',
+                        f'https://{REGION}.tts.speech.microsoft.com/cognitiveservices/v1',
+                        '-H', f'Ocp-Apim-Subscription-Key: {cle}',
+                        '-H', 'Content-Type: application/ssml+xml',
+                        '-H', 'X-Microsoft-OutputFormat: audio-24khz-48kbitrate-mono-mp3',
+                        '-H', 'User-Agent: petit-ours-anglais',
+                        '--data-binary', '@-', '-o', sortie], input=xml.encode('utf-8'))
+    return not r.returncode and os.path.getsize(sortie) >= 500
+
+def fabriquer_lettre(m, sortie, cle):
+    """Nom de la lettre, son bruit deux fois, le mot : 3 voix à part, mises au même volume, avec de vrais silences entre elles."""
+    L, _, mot = m.groups()
+    bruit = f'<prosody rate="-30%"><phoneme alphabet="ipa" ph="{BRUITS[L]}">{L.lower()}</phoneme></prosody>'
+    with tempfile.TemporaryDirectory() as d:
+        for i, brut in enumerate([f'<prosody rate="-15%"><say-as interpret-as="characters">{L}</say-as></prosody>', bruit, escape(mot)]):
+            if not azure(ssml('', 'en', brut), f'{d}/{i}.mp3', cle): return False
+        coupe = 'silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse'
+        prets = []
+        for i in range(3):
+            # même niveau de voix pour les 3 (les « s », « f », « v » sont faibles)
+            e = subprocess.run(['ffmpeg', '-hide_banner', '-i', f'{d}/{i}.mp3', '-af', coupe + ',volumedetect', '-f', 'null', '-'], capture_output=True, text=True).stderr
+            moyen, crete = (float(re.search(k + r'_volume: (-?[\d.]+)', e).group(1)) for k in ('mean', 'max'))
+            prets.append(f'[{i}]{coupe},volume={min(-16 - moyen, -2 - crete):.1f}dB,apad=pad_dur={[0.45, 0.35, 0.3][i]}[v{i}]')
+        filtre = ';'.join(prets) + ';[v1]asplit[b1][b2];[v0][b1][b2][v2]concat=n=4:v=0:a=1,adelay=100'
+        return subprocess.run(['ffmpeg', '-v', 'error', '-y'] + sum([['-i', f'{d}/{i}.mp3'] for i in range(3)], []) +
+                              ['-filter_complex', filtre, '-ar', '24000', '-ac', '1', '-b:a', '48k', sortie]).returncode == 0
 
 def fabriquer_sons(liste, garder_aussi=()):
     cle = os.environ.get('AZURE_SPEECH_KEY')
@@ -74,14 +104,8 @@ def fabriquer_sons(liste, garder_aussi=()):
         sys.exit(f'{len(manquants)} sons manquants et pas de clé AZURE_SPEECH_KEY.')
     for k, (lang, t) in enumerate(manquants):
         sortie = os.path.join(ICI, 'sons', cle_son(t, lang) + '.mp3')
-        r = subprocess.run(['curl', '-s', '-f', '--retry', '4', '--retry-all-errors', '-X', 'POST',
-                            f'https://{REGION}.tts.speech.microsoft.com/cognitiveservices/v1',
-                            '-H', f'Ocp-Apim-Subscription-Key: {cle}',
-                            '-H', 'Content-Type: application/ssml+xml',
-                            '-H', 'X-Microsoft-OutputFormat: audio-24khz-48kbitrate-mono-mp3',
-                            '-H', 'User-Agent: petit-ours-anglais',
-                            '--data-binary', '@-', '-o', sortie], input=ssml(t, lang).encode('utf-8'))
-        if r.returncode or os.path.getsize(sortie) < 500:
+        m = LETTRE_RE.fullmatch(t) if lang == 'en' else None
+        if not (fabriquer_lettre(m, sortie, cle) if m else azure(ssml(t, lang), sortie, cle)):
             if os.path.exists(sortie): os.remove(sortie)
             sys.exit(f'Échec Azure pour {lang}: {t!r}')
         print(f'  son {k + 1}/{len(manquants)} {lang}: {t}')

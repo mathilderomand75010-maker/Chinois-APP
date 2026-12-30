@@ -164,4 +164,10 @@ TEXTES = [
 ("Le mot qui manque", "The missing word", "La palabra que falta", "A palavra que falta", "الكلمة الناقصة", "缺少的单词", "ぬけている ことば"),
 ("lettres bâtons", "capital letters", "letras mayúsculas", "letras maiúsculas", "أحرف كبيرة", "大写字母", "大文字"),
 ("lettres script", "small letters", "letras minúsculas", "letras minúsculas", "أحرف صغيرة", "小写字母", "小文字"),
+("Traits droits", "Straight lines", "Trazos rectos", "Traços retos", "خطوط مستقيمة", "直线", "まっすぐな せん"),
+("Traits penchés", "Slanted lines", "Trazos inclinados", "Traços inclinados", "خطوط مائلة", "斜线", "ななめの せん"),
+("Ronds et courbes", "Circles and curves", "Círculos y curvas", "Círculos e curvas", "دوائر ومنحنيات", "圆形和曲线", "まると カーブ"),
+("Trait et rond", "Line and curve", "Trazo y círculo", "Traço e círculo", "خط ودائرة", "直线加圆", "せんと まる"),
+("Traits et crochets", "Lines and hooks", "Trazos y ganchos", "Traços e ganchos", "خطوط وخطافات", "直线和弯钩", "せんと かぎ"),
+("Ponts", "Bridges", "Puentes", "Pontes", "أقواس", "拱形", "アーチ"),
 ]

@@ -1,59 +1,78 @@
 // Tracer les lettres : chaque lettre est faite de traits, dans l'ordre appris à l'école.
-// Repère : boîte de 100 x 120 ; haut des majuscules y=15, haut des minuscules y=50, ligne y=90, queue y=115.
+// Lignes d'un cahier français (Seyès agrandi) : une ligne foncée où les lettres se posent, des interlignes égaux.
+// Majuscules : 3 interlignes. Minuscules script : corps 1 interligne, hampes 2, queues 1 sous la ligne.
+// Traits de 8 de large : le BORD de la lettre touche la ligne (milieu du trait à 4 de la ligne).
+const LIGNES = { grandes: { base: 90, pas: 26 }, petites: { base: 84, pas: 38 } };
 const LETTRES = {
-  A: ['M50 15 L22 90', 'M50 15 L78 90', 'M34 62 L66 62'],
-  B: ['M28 15 L28 90', 'M28 15 L54 15 C78 15 78 51 54 51 L28 51', 'M28 51 L57 51 C83 51 83 90 57 90 L28 90'],
-  C: ['M76 30 C66 10 30 10 24 40 C19 64 30 90 52 90 C64 90 72 84 77 74'],
-  D: ['M28 15 L28 90', 'M28 15 L44 15 C86 15 86 90 44 90 L28 90'],
-  E: ['M28 15 L28 90', 'M28 15 L72 15', 'M28 52 L64 52', 'M28 90 L72 90'],
-  F: ['M28 15 L28 90', 'M28 15 L72 15', 'M28 52 L64 52'],
-  G: ['M76 30 C66 10 30 10 24 40 C19 64 30 90 52 90 C66 90 78 82 78 64 L78 56', 'M56 56 L78 56'],
-  H: ['M25 15 L25 90', 'M75 15 L75 90', 'M25 52 L75 52'],
-  I: ['M50 15 L50 90'],
-  J: ['M62 15 L62 70 C62 94 30 94 26 74'],
-  K: ['M28 15 L28 90', 'M72 15 L28 58', 'M42 45 L74 90'],
-  L: ['M30 15 L30 90 L72 90'],
-  M: ['M22 90 L22 15', 'M22 15 L50 62 L78 15 L78 90'],
-  N: ['M25 90 L25 15', 'M25 15 L75 90 L75 15'],
-  O: ['M50 15 C20 15 20 90 50 90 C80 90 80 15 50 15'],
-  P: ['M28 15 L28 90', 'M28 15 L52 15 C80 15 80 56 52 56 L28 56'],
-  Q: ['M50 15 C20 15 20 90 50 90 C80 90 80 15 50 15', 'M58 70 L80 94'],
-  R: ['M28 15 L28 90', 'M28 15 L52 15 C80 15 80 56 52 56 L28 56', 'M48 56 L76 90'],
-  S: ['M74 26 C66 10 30 10 28 32 C26 52 74 48 74 70 C74 94 32 94 24 78'],
-  T: ['M22 15 L78 15', 'M50 15 L50 90'],
-  U: ['M25 15 L25 64 C25 96 75 96 75 64 L75 15'],
-  V: ['M22 15 L50 90 L78 15'],
-  W: ['M14 15 L32 90 L50 36 L68 90 L86 15'],
-  X: ['M25 15 L75 90', 'M75 15 L25 90'],
-  Y: ['M25 15 L50 52', 'M75 15 L50 52 L50 90'],
-  Z: ['M25 15 L75 15 L25 90 L75 90'],
-  a: ['M70 58 C62 46 32 46 31 70 C30 94 62 94 70 80', 'M70 50 L70 90'],
-  b: ['M30 15 L30 90', 'M30 62 C40 46 70 46 70 70 C70 94 40 94 30 80'],
-  c: ['M70 57 C60 44 32 48 31 70 C30 92 60 96 70 83'],
-  d: ['M70 58 C62 46 32 46 31 70 C30 94 62 94 70 80', 'M70 15 L70 90'],
-  e: ['M32 70 L70 70 C70 46 34 44 31 66 C28 88 54 98 70 84'],
-  f: ['M66 20 C60 12 44 14 44 30 L44 90', 'M30 50 L62 50'],
-  g: ['M70 58 C62 46 32 46 31 70 C30 94 62 94 70 80', 'M70 50 L70 104 C70 120 40 120 34 106'],
-  h: ['M30 15 L30 90', 'M30 64 C40 46 70 46 70 66 L70 90'],
-  i: ['M50 50 L50 90', 'M50 31 L50 33'],
-  j: ['M56 50 L56 104 C56 120 34 120 30 106', 'M56 31 L56 33'],
-  k: ['M30 15 L30 90', 'M66 48 L30 72', 'M44 63 L70 90'],
-  l: ['M50 15 L50 90'],
-  m: ['M22 50 L22 90', 'M22 64 C26 46 50 46 50 64 L50 90', 'M50 64 C54 46 78 46 78 64 L78 90'],
-  n: ['M30 50 L30 90', 'M30 64 C40 46 70 46 70 66 L70 90'],
-  o: ['M50 50 C24 50 24 90 50 90 C76 90 76 50 50 50'],
-  p: ['M30 50 L30 115', 'M30 62 C40 46 70 46 70 70 C70 94 40 94 30 80'],
-  q: ['M70 58 C62 46 32 46 31 70 C30 94 62 94 70 80', 'M70 50 L70 115'],
-  r: ['M34 50 L34 90', 'M34 66 C40 50 56 46 68 52'],
-  s: ['M66 56 C60 44 34 46 35 60 C36 72 66 68 66 80 C66 95 38 95 32 84'],
-  t: ['M48 22 L48 80 C48 92 60 92 66 86', 'M32 48 L64 48'],
-  u: ['M30 50 L30 72 C30 95 70 95 70 72', 'M70 50 L70 90'],
-  v: ['M28 50 L50 90 L72 50'],
-  w: ['M18 50 L33 90 L50 58 L67 90 L82 50'],
-  x: ['M30 50 L70 90', 'M70 50 L30 90'],
-  y: ['M30 50 L52 90', 'M72 50 L40 115'],
-  z: ['M30 50 L70 50 L30 90 L70 90']
+  A: ['M50 16 L22 86', 'M50 16 L78 86', 'M31.6 62 L68.4 62'],
+  B: ['M28 16 L28 86', 'M28 16 L52 16 C63 16 70 22 70 33 C70 43 63 49 52 49 L28 49', 'M28 49 L54 49 C67 49 74 56 74 67.5 C74 79 67 86 54 86 L28 86'],
+  C: ['M76 30 C71 21 62 16 52 16 C35 16 24 30 24 51 C24 72 35 86 52 86 C62 86 71 81 76 72'],
+  D: ['M28 16 L28 86', 'M28 16 L44 16 C64 16 76 29 76 51 C76 73 64 86 44 86 L28 86'],
+  E: ['M28 16 L28 86', 'M28 16 L72 16', 'M28 50 L64 50', 'M28 86 L72 86'],
+  F: ['M28 16 L28 86', 'M28 16 L72 16', 'M28 50 L64 50'],
+  G: ['M76 30 C71 21 62 16 52 16 C35 16 24 30 24 51 C24 72 35 86 52 86 C67 86 78 76 78 58 L78 55', 'M56 55 L78 55'],
+  H: ['M25 16 L25 86', 'M75 16 L75 86', 'M25 50 L75 50'],
+  I: ['M50 16 L50 86'],
+  J: ['M62 16 L62 64 C62 78 55 86 44 86 C35 86 28 81 25 72'],
+  K: ['M28 16 L28 86', 'M72 16 L28 56', 'M42 43.5 L74 86'],
+  L: ['M30 16 L30 86 L72 86'],
+  M: ['M22 86 L22 16', 'M22 16 L50 60 L78 16 L78 86'],
+  N: ['M25 86 L25 16', 'M25 16 L75 86 L75 16'],
+  O: ['M50 16 C33 16 22 30 22 51 C22 72 33 86 50 86 C67 86 78 72 78 51 C78 30 67 16 50 16'],
+  P: ['M28 16 L28 86', 'M28 16 L52 16 C66 16 74 23 74 35 C74 47 66 54 52 54 L28 54'],
+  Q: ['M50 16 C33 16 22 30 22 51 C22 72 33 86 50 86 C67 86 78 72 78 51 C78 30 67 16 50 16', 'M58 66 L78 86'],
+  R: ['M28 16 L28 86', 'M28 16 L52 16 C66 16 74 23 74 35 C74 47 66 54 52 54 L28 54', 'M48 54 L76 86'],
+  S: ['M73 28 C68 20 60 16 50 16 C36 16 27 22.5 27 33 C27 45 39 48 50 51 C62 54 74 57 74 69 C74 80 64 86 50 86 C39 86 30 82 25 73'],
+  T: ['M22 16 L78 16', 'M50 16 L50 86'],
+  U: ['M25 16 L25 60 C25 76 35 86 50 86 C65 86 75 76 75 60 L75 16'],
+  V: ['M22 16 L50 86 L78 16'],
+  W: ['M14 16 L32 86 L50 36 L68 86 L86 16'],
+  X: ['M25 16 L75 86', 'M75 16 L25 86'],
+  Y: ['M25 16 L50 50', 'M75 16 L50 50 L50 86'],
+  Z: ['M25 16 L75 16 L25 86 L75 86'],
+  a: ['M67 60 C64.5 54 58 50 50 50 C40.6 50 33 56.7 33 65 C33 73.3 40.6 80 50 80 C57 80 64 75 67 68', 'M67 50 L67 80'],
+  b: ['M33 12 L33 80', 'M33 62 C36 54.5 42.5 50 50 50 C59.4 50 67 56.7 67 65 C67 73.3 59.4 80 50 80 C42.5 80 36 75.5 33 68'],
+  c: ['M64 56 C61 52 56 50 50 50 C40.6 50 33 56.7 33 65 C33 73.3 40.6 80 50 80 C56 80 61 78 64 74'],
+  d: ['M67 60 C64.5 54 58 50 50 50 C40.6 50 33 56.7 33 65 C33 73.3 40.6 80 50 80 C57 80 64 75 67 68', 'M67 12 L67 80'],
+  e: ['M34 64 L66 64 C66 56 59 50 50 50 C40.6 50 33 56.7 33 65 C33 73.3 40.6 80 50 80 C56 80 61 78 64 74'],
+  f: ['M64 16 C62 13.5 59 12 56 12 C50 12 46 16.5 46 24 L46 80', 'M34 50 L60 50'],
+  g: ['M67 60 C64.5 54 58 50 50 50 C40.6 50 33 56.7 33 65 C33 73.3 40.6 80 50 80 C57 80 64 75 67 68', 'M67 50 L67 104 C67 113 60 118 50 118 C43 118 37 115.5 34 110'],
+  h: ['M33 12 L33 80', 'M33 64 C35 55 42 50 50 50 C60 50 67 56 67 66 L67 80'],
+  i: ['M50 50 L50 80', 'M50 29 L50 31'],
+  j: ['M56 50 L56 104 C56 113 51 118 44 118 C39 118 35 116 33 112', 'M56 29 L56 31'],
+  k: ['M33 12 L33 80', 'M64 50 L33 69', 'M44 62.5 L67 80'],
+  l: ['M50 12 L50 80'],
+  m: ['M20 50 L20 80', 'M20 62 C21.5 54.5 27 50 34 50 C43 50 50 56 50 65 L50 80', 'M50 62 C51.5 54.5 57 50 64 50 C73 50 80 56 80 65 L80 80'],
+  n: ['M33 50 L33 80', 'M33 64 C35 55 42 50 50 50 C60 50 67 56 67 66 L67 80'],
+  o: ['M50 50 C40.6 50 33 56.7 33 65 C33 73.3 40.6 80 50 80 C59.4 80 67 73.3 67 65 C67 56.7 59.4 50 50 50'],
+  p: ['M33 50 L33 118', 'M33 62 C36 54.5 42.5 50 50 50 C59.4 50 67 56.7 67 65 C67 73.3 59.4 80 50 80 C42.5 80 36 75.5 33 68'],
+  q: ['M67 60 C64.5 54 58 50 50 50 C40.6 50 33 56.7 33 65 C33 73.3 40.6 80 50 80 C57 80 64 75 67 68', 'M67 50 L67 118'],
+  r: ['M38 50 L38 80', 'M38 64 C40 55 47 50 55 50 C58 50 60 50.5 62 51.5'],
+  s: ['M63 55 C60 51.5 55.5 50 50 50 C42 50 36 52.5 36 58 C36 63.5 43 64.5 50 65 C57.5 65.5 64.5 67 64.5 72.5 C64.5 78 58 80 50 80 C44 80 38.5 78.5 35.5 74.5'],
+  t: ['M47 24 L47 68 C47 76 51 80 57 80 C60 80 63 79 65 77.5', 'M34 50 L62 50'],
+  u: ['M33 50 L33 65 C33 74 40 80 50 80 C58 80 65 75 67 67', 'M67 50 L67 80'],
+  v: ['M33 50 L50 80 L67 50'],
+  w: ['M20 50 L35 80 L50 54 L65 80 L80 50'],
+  x: ['M35 50 L65 80', 'M65 50 L35 80'],
+  y: ['M33 50 L51 80', 'M67 50 L31 118'],
+  z: ['M35 50 L65 50 L35 80 L65 80']
 };
+const lignesDe = c => /[A-Z]/.test(c) ? LIGNES.grandes : LIGNES.petites;
+// Les lignes du cahier, en SVG : n interlignes au-dessus de la ligne foncée et 1 en dessous
+const lignesSvg = (l, x1, x2, n, gras = 1) => { let h = ''; for (let k = -1; k <= n; k++) { const y = l.base - k * l.pas; h += `<line x1="${x1}" x2="${x2}" y1="${k ? y : y + .5}" y2="${k ? y : y + .5}" stroke="${k ? '#A9C4E8' : '#5B4B9A'}" stroke-width="${(k ? .6 : 1) * gras}"/>`; } return h; };
+// Un mot écrit avec ces mêmes lettres, posé sur les lignes (fiches à imprimer) ; mot vide : les lignes seules
+function motSurLignes(mot) {
+  let x = 0, h = '';
+  [...mot].forEach(c => {
+    const t = LETTRES[c]; if (!t) { x += 24; return; }
+    const xs = t.join(' ').match(/[A-Z][\d. ]+/g).flatMap(s => s.slice(1).trim().split(/\s+/).filter((_, i) => i % 2 === 0).map(Number));
+    const g = Math.min(...xs), d = Math.max(...xs), grand = /[A-Z]/.test(c), e = grand ? 68 / 70 : 1;
+    h += `<path transform="translate(${x + 4 - g * e} ${grand ? 12 - 16 * e : 0}) scale(${e})" d="${t.join(' ')}"/>`;
+    x += (d - g) * e + 18;
+  });
+  x = Math.max(x - 10, 60);
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -31 ${x} 154" preserveAspectRatio="xMidYMid meet" width="100%" height="100%">${lignesSvg(LIGNES.petites, -3000, 3000, 3, 3)}<g fill="none" stroke="#bdbdbd" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">${h}</g></svg>`;
+}
 
 const Trace = (() => {
   const NS = 'http://www.w3.org/2000/svg';
@@ -71,16 +90,13 @@ const Trace = (() => {
     conteneur.innerHTML = '';
     const svg = el('svg', { viewBox: '0 0 100 125', preserveAspectRatio: 'xMidYMid meet' });
     // lignes d'écriture
-    const g = el('g', { stroke: '#E9C79A', 'stroke-width': '.6' });
-    g.appendChild(el('line', { x1: 2, y1: 15, x2: 98, y2: 15, 'stroke-dasharray': '2 2' }));
-    g.appendChild(el('line', { x1: 2, y1: 50, x2: 98, y2: 50, 'stroke-dasharray': '2 2' }));
-    g.appendChild(el('line', { x1: 2, y1: 90, x2: 98, y2: 90, stroke: '#C7821F', 'stroke-width': '.9' }));
-    g.appendChild(el('line', { x1: 2, y1: 115, x2: 98, y2: 115, 'stroke-dasharray': '2 2' }));
+    const g = el('g', {}), l = lignesDe(lettre);
+    g.innerHTML = lignesSvg(l, 0, 100, l === LIGNES.grandes ? 3 : 2) + '<line x1="6" x2="6" y1="0" y2="125" stroke="#E58A8A" stroke-width=".7"/>';
     svg.appendChild(g);
     const traits = (LETTRES[lettre] || []);
-    const fond = el('g', { fill: 'none', stroke: '#CFC8BC', 'stroke-width': 11, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
-    const plein = el('g', { fill: 'none', stroke: '#2C2A29', 'stroke-width': 9, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
-    const aide = el('g', { fill: 'none', stroke: '#3F6FA8', 'stroke-width': 9, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: '.8' });
+    const fond = el('g', { fill: 'none', stroke: '#CFC8BC', 'stroke-width': 8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+    const plein = el('g', { fill: 'none', stroke: '#2C2A29', 'stroke-width': 8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+    const aide = el('g', { fill: 'none', stroke: '#3F6FA8', 'stroke-width': 8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: '.8' });
     const encre = el('g', { fill: 'none', stroke: '#C7821F', 'stroke-width': 8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
     svg.append(fond, plein, aide, encre);
     conteneur.appendChild(svg);
