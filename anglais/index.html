@@ -223,8 +223,8 @@ body.cache-aide .pinyin,body.cache-aide .fr{display:none}
 .ecrire-mot .modele b{font-size:10mm}
 .ecrire-mot .modele small{font-size:5mm;color:#777}
 .lignes{display:flex;gap:3mm;margin-top:2mm;flex-wrap:wrap}
-.lignes .l{flex:1 1 0;min-width:28mm;height:14mm;box-sizing:border-box;border-bottom:.5mm solid #555;border-top:.3mm dashed #cfd8e6;display:flex;align-items:flex-end;justify-content:center;padding-bottom:.6mm;font-size:9mm;line-height:1;color:#bdbdbd;white-space:nowrap;overflow:hidden}
-.lignes.longs .l{font-size:6.5mm}
+.lignes .l{flex:1 1 0;min-width:28mm;height:15mm;overflow:hidden}
+.lignes .l svg{display:block}
 /* entourer */
 .entourer{flex:1;display:flex;flex-direction:column;justify-content:space-around}
 .entourer .ligne{display:flex;align-items:center;gap:8mm}
@@ -548,7 +548,7 @@ body.mode-aide .btn-revise.brille,body.mode-aide .a-toi,body.mode-aide .indice,b
       <p class="note" id="maj-info"></p>
       <div class="zone-raz"><button id="raz-recompenses" class="petit-btn" onclick="remettreAZero()">🧹 Remettre les récompenses à zéro</button>
       <p class="note" id="raz-info"></p></div>
-      <p class="note" id="version-appli">Version du 30/12, 17h15</p>
+      <p class="note" id="version-appli">Version du 30/12, 17h30</p>
     </div>
   </div>
 </section>
@@ -1210,10 +1210,9 @@ function pagesFiches() {
   // Page 2 : j'écris les mots (modèle + traduction, 2 fois en gris, puis 4 fois seul)
   const m2 = motsFiches(4);
   const p2 = pageA4('✍️ J\'écris les mots : je repasse sur le gris, puis j\'écris tout seul.', m2.map(m => {
-    const lg = m.en.length > 8 ? ' longs' : '';
     return `<div class="ecrire-mot"><div class="modele"><span class="em">${dessinMot(m)}</span><b class="ecrit">${m.en}</b><small>${trad(m)}</small></div>
-      <div class="lignes${lg}"><div class="l ecrit">${m.en}</div><div class="l ecrit">${m.en}</div></div>
-      <div class="lignes${lg}"><div class="l"></div><div class="l"></div><div class="l"></div><div class="l"></div></div></div>`;
+      <div class="lignes"><div class="l">${motSurLignes(m.en)}</div><div class="l">${motSurLignes(m.en)}</div></div>
+      <div class="lignes">${`<div class="l">${motSurLignes('')}</div>`.repeat(4)}</div></div>`;
   }).join(''));
   // Page 3 : entoure le bon mot (3 mots proposés)
   const m3 = motsFiches(5), tous = L().mots;
@@ -1436,7 +1435,7 @@ function rendreEcrire() {
 function afficherLettre() {
   const it = itemEcrire, c = it.lettres[posLettre];
   document.getElementById('info-car').innerHTML = `<div class="mot-ecrit">${it.lettres.map((x, k) => `<span class="${k === posLettre ? 'cur' : k < posLettre ? 'ok' : ''}">${x}</span>`).join(it.mot.lettre ? ' ' : '')}</div>${it.mot.lettre ? `<span class="fr" translate="no">${it.mot.en} · </span>` : ''}<span class="fr">${trad(it.mot)}</span>`;
-  const t = document.getElementById('tableau'), taille = Math.min(240, window.innerWidth - 90);
+  const t = document.getElementById('tableau'), taille = Math.min(280, window.innerWidth - 90);
   t.style.width = taille + 'px'; t.style.height = Math.round(taille * 1.25) + 'px';
   if (trace) trace.arreterAnimation();
   trace = Trace.creer(t, c);
