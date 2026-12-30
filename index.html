@@ -15,6 +15,8 @@
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{background:var(--bg);color:var(--texte);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Noto Sans SC",sans-serif;max-width:720px;margin:0 auto;padding:12px 14px 100px;user-select:none;-webkit-user-select:none}
 header{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+header{position:sticky;top:calc(env(safe-area-inset-top) - 48px);z-index:20;background:var(--bg);padding-bottom:6px;margin-bottom:8px}
+.carte-choix .aquarelle{height:1.15em}.emoji-geant .aquarelle{height:1.25em}
 .nav-lecon{display:flex;align-items:center;gap:8px}
 .nav-lecon select{flex:1;min-width:0;font-weight:600;text-align:center}
 .outils{display:flex;gap:6px;justify-content:flex-end}
@@ -450,7 +452,7 @@ nav button.active{opacity:1;background:var(--bg)}
   <p class="note" id="jour-lecon"></p>
   <div id="jour-zone"></div>
   <div class="maj-accueil"><button class="petit-btn" onclick="document.getElementById('maj-appli').click()">🔄 Mettre à jour l'appli</button>
-  <p class="note" id="maj-info-accueil">Version du 30/12, 16h50</p></div>
+  <p class="note" id="maj-info-accueil">Version du 30/12, 21h50</p></div>
 </section>
 
 <section id="mots" class="section">
@@ -577,16 +579,18 @@ nav button.active{opacity:1;background:var(--bg)}
   <p class="note">Les explications, les consignes, les traductions et la voix passent dans cette langue. L'enfant apprend toujours le chinois.</p>
   <b>Consignes des jeux</b>
   <div class="choix-consignes"><button class="petit-btn" data-c="fr">🇫🇷 en français</button><button class="petit-btn" data-c="zh">🇨🇳 en chinois</button></div>
-  <br><br><b>Aide pour les enfants avec TDAH ou troubles dys</b>
+  <br><br><b>Affichage simplifié</b>
   <div><button class="petit-btn" id="btn-mode-aide">🧩 Mode aide</button></div>
   <p class="note">Texte plus grand et plus espacé, parties plus courtes (5 questions), bulles plus lentes, plus de temps pour répéter, tracé des caractères plus tolérant, moins d'animations.</p>
-  <p class="note" id="version-appli">Version du 30/12, 16h50</p>
+  <p class="note" id="version-appli">Version du 30/12, 21h50</p>
   <div hidden><button id="test-voix"></button><select id="choix-voix"></select><button id="test-voix-fr"></button><select id="choix-voix-fr"></select></div>
       <br><div class="choix-consignes"><button class="petit-btn" id="btn-aide">👁️ Pinyin et traduction</button></div>
       <br><br><button id="maj-appli" class="petit-btn">🔄 Mettre à jour l'appli</button>
       <p class="note" id="maj-info"></p>
       <div class="zone-raz"><button id="raz-recompenses" class="petit-btn" onclick="remettreAZero()">🧹 Remettre les récompenses à zéro</button>
-      <p class="note" id="raz-info"></p></div>
+      <p class="note" id="raz-info"></p>
+      <br><button id="tout-effacer" class="petit-btn" onclick="toutEffacer()">🗑️ Tout effacer</button>
+      <p class="note">Efface de cet appareil les progrès, les réglages et les voix enregistrées dans cette appli.</p></div>
     </div>
   </div>
 </section>
@@ -594,6 +598,13 @@ nav button.active{opacity:1;background:var(--bg)}
 <div id="a-toi" class="a-toi">🎤 À toi !</div>
 
 <div id="bandeau-maj" class="bandeau-maj" role="alert"><div>🆕 Une nouvelle version de l'appli est prête.</div><button onclick="document.getElementById('maj-appli').click()">🔄 Mettre à jour maintenant</button><small>Les bambous, badges et autocollants sont gardés.</small></div>
+<div id="micro-page" class="langues-page" role="dialog" aria-modal="true" aria-label="Micro">
+  <div style="font-size:3rem;margin:10px 0 18px">🎤</div>
+  <h2>Pour s'enregistrer, demande à un adulte.</h2>
+  <p>La voix reste sur cet appareil, elle n'est jamais envoyée, et elle s'efface après 30 jours.</p>
+  <br><button class="petit-btn" id="micro-oui">✅ J'autorise le micro</button>
+  <br><br><button class="petit-btn" id="micro-non">Pas maintenant</button>
+</div>
 <div id="langues-page" class="langues-page" role="dialog" aria-label="Langue des parents">
   <div style="font-size:3rem;margin:10px 0 18px">🌍</div>
   <div class="langues-liste" id="langues-liste"></div>
@@ -1001,8 +1012,8 @@ async function sansSilence(octets) {
   for (let k = 0; k < x.length; k += pas) { let m = 0; for (let j = k; j < Math.min(k + pas, x.length); j++) m = Math.max(m, Math.abs(x[j])); forces.push(m); }
   const seuil = forces.reduce((a, b) => Math.max(a, b), 0) * 0.01, parle = forces.map((f, k) => f > seuil ? k : -1).filter(k => k >= 0);
   if (!parle.length) throw new Error('son vide');
-  const garder = new Uint8Array(forces.length); // chaque bloc de 10 ms : la voix, 30 ms avant et 100 ms après
-  parle.forEach(k => garder.fill(1, Math.max(0, k - 3), k + 11));
+  const garder = new Uint8Array(forces.length); // chaque bloc de 10 ms : la voix, 30 ms avant et 60 ms après
+  parle.forEach(k => garder.fill(1, Math.max(0, k - 3), k + 7));
   const res = new Float32Array(x.length); let n = 0;
   garder.forEach((g, k) => { if (g) { const b = x.subarray(k * pas, (k + 1) * pas); res.set(b, n); n += b.length; } });
   return faireWav(res.subarray(0, n), son.sampleRate);
@@ -1057,9 +1068,11 @@ function scoreVoix(v) {
   if (/zh[-_]cn|fr[-_]fr/i.test(v.lang)) s += 1;
   return s;
 }
+const voixLocales = () => speechSynthesis.getVoices().filter(v => v.localService);
 function chargerVoix() {
   if (!aSynthese) return;
-  const toutes = speechSynthesis.getVoices();
+  // seulement les voix installées sur l'appareil : le texte ne part jamais sur internet
+  const toutes = voixLocales();
   let zh = toutes.filter(v => /^zh[-_]cn|^cmn/i.test(v.lang));
   if (!zh.length) zh = toutes.filter(v => /^zh/i.test(v.lang) && !/hk|yue/i.test(v.lang));
   zh.sort((a, b) => scoreVoix(b) - scoreVoix(a));
@@ -1074,7 +1087,7 @@ function chargerVoix() {
   document.getElementById('alerte-voix').style.display = 'none';
 }
 // Vitesse des voix : 🐢 ralentit le chinois ; 🐇 garde la vitesse normale mais raccourcit les silences (voir sansSilence)
-const pause = ms => etat.rapide ? ms / 2 : ms; // attente entre deux voix
+const pause = ms => etat.rapide ? ms * 0.1 : ms; // attente entre deux voix
 function vitesse(lang) { return etat.lent && lang === 'zh' ? 0.75 : 1; }
 // Consignes du jeu en chinois si choisi dans les réglages
 const CONSIGNES_ZH = {"Écoute, puis répète après moi en chinois.": "听一听，然后跟我说。", "Bravo !": "真棒！", "Écoute encore.": "再听一遍。", "Bravo, une paire !": "真棒，找到一对！", "Oups, ce n'est pas la même.": "哎呀，不一样。", "Retrouve les paires : le dessin et son caractère.": "找一找，把图画和汉字配成对。", "Écoute le poème. Quel caractère manque ?": "听一听。少了哪个字？", "Bravo ! Un nouvel autocollant pour ton album.": "真棒！你得到一张新贴纸。", "Oups ! Ça, c'est :": "哎呀，不对。这是：", "Écoute, et touche le bon dessin.": "听一听，点一点对的图画。", "Donne au panda le bon caractère.": "把对的字给熊猫。", "Éclate la bonne bulle !": "戳破对的泡泡！", "Écoute, et donne au panda le bon dessin.": "听一听，把对的图画给熊猫。", "Écoute, et touche le bon caractère.": "听一听，点一点对的字。", "Ton panda a grandi !": "你的熊猫长大了！", "Tu as gagné un nouveau badge !": "你得到一个新奖章！", "Regarde bien l'ordre des traits.": "仔细看笔顺。", "À toi ! Trace les traits dans l'ordre.": "该你了！按笔顺写一写。"};
@@ -1145,11 +1158,12 @@ function parlerSynthese(texte, lang, fin) {
   const mon = ++jeton; let fini = false;
   const finir = () => { if (fini || mon !== jeton) return; fini = true; if (fin) fin(); };
   if (audioEnCours) { audioEnCours.pause(); audioEnCours = null; }
-  if (!aSynthese) { setTimeout(finir, 800); return; }
+  const v = !aSynthese ? null : lang === 'zh' ? voixZh : lang === 'fr' ? voixFr : voixLocales().find(x => x.lang.slice(0, 2).toLowerCase() === INFO_LP.code.slice(0, 2).toLowerCase());
+  if (!v) { setTimeout(finir, 800); return; }
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(texte);
   u.lang = lang === 'zh' ? 'zh-CN' : lang === 'fr' ? 'fr-FR' : INFO_LP.code;
-  const v = lang === 'zh' ? voixZh : lang === 'fr' ? voixFr : null; if (v) u.voice = v;
+  u.voice = v;
   u.rate = (lang === 'zh' ? (etat.lent ? 0.55 : 0.85) : 0.95);
   u.pitch = lang === 'zh' ? 1.1 : 1;
   u.volume = gainVolume();
@@ -1223,8 +1237,9 @@ function dessin(txt) {
   return gs.map(g => { const h = codeEmoji(g); return IMAGES.has(h) ? `<img class="dessin" src="images/${h}.webp" alt="${g}" draggable="false">` : g; }).join('');
 }
 // Dessins aquarelle des mots (communs avec Dragon Chinois) : images/mots/<nom>.webp ; sinon le dessin 3D
-const AQUARELLES = {"两": "4e24", "水": "6c34", "头": "5934", "手": "624b", "月": "6708", "星": "661f", "天": "5929", "跑": "8dd1", "鱼": "9c7c", "白": "767d", "走": "8d70", "云": "4e91", "花": "82b1", "家": "5bb6", "去": "53bb", "入": "8fdb", "学校": "6821", "月亮": "6708", "说": "8bdd", "洋房": "5bb6", "花朵": "82b1"};
-const dessinMot = m => AQUARELLES[m.hanzi] ? `<img class="dessin aquarelle" src="images/mots/${AQUARELLES[m.hanzi]}.webp" alt="${m.emoji || ''}" draggable="false">` : dessin(m.emoji || '❔');
+const AQUARELLES = {"两": "4e24", "水": "6c34", "头": "5934", "手": "624b", "月": "6708", "星": "661f", "天": "5929", "跑": "8dd1", "鱼": "9c7c", "白": "767d", "走": "8d70", "云": "4e91", "花": "82b1", "家": "5bb6", "去": "53bb", "入": "5165", "学校": "5b66-6821", "月亮": "6708", "说": "8bf4", "花朵": "82b1", "人": "4eba", "口": "53e3", "心": "5fc3", "多": "591a", "少": "5c11", "山": "5c71", "石": "77f3", "火": "706b", "禾": "79be", "苗": "82d7", "米": "7c73", "日": "65e5", "太": "592a", "阳": "9633", "明": "660e", "光": "5149", "亮": "4eae", "女": "5973", "子": "5b50", "好": "597d", "男": "7537", "力": "529b", "孩": "5b69", "朋": "670b", "友": "53cb", "马": "9a6c", "牛": "725b", "虫": "866b", "鸟": "9e1f", "黑": "9ed1", "儿": "513f", "只": "53ea", "风": "98ce", "雨": "96e8", "雪": "96ea", "闪": "95ea", "朵": "6735", "草": "8349", "春": "6625", "树": "6811", "叶": "53f6", "色": "8272", "爸": "7238", "妈": "5988", "的": "7684", "面": "9762", "房": "623f", "爷": "7237", "奶": "5976", "我": "6211", "开": "5f00", "哥": "54e5", "弟": "5f1f", "姐": "59d0", "妹": "59b9", "果": "679c", "来": "6765", "和": "548c", "宝": "5b9d", "书": "4e66", "笑": "7b11", "早": "65e9", "学": "5b66", "生": "751f", "什": "4ec0", "么": "4e48", "哭": "54ed", "看": "770b", "画": "753b", "笔": "7b14", "本": "672c", "尺": "5c3a", "剪": "526a", "在": "5728", "远": "8fdc", "近": "8fd1", "见": "89c1", "会": "4f1a", "读": "8bfb", "自": "81ea", "洗": "6d17", "干": "5e72", "卫": "536b", "病": "75c5", "目": "76ee", "片": "96ea", "又": "53c8", "落": "843d", "看不见": "770b-4e0d-89c1", "水中": "6c34-4e2d", "火苗": "706b-82d7", "大米": "7c73", "太阳": "65e5", "绕": "7ed5", "着": "7740", "男孩": "7537", "女孩": "5973", "伸": "4f38", "拉": "62c9", "大家": "5927-5bb6", "朋友": "670b", "桥": "6865", "小草": "8349", "绿叶": "7eff-53f6", "黄花": "9ec4-82b1", "…色的": "2026-8272-7684", "爸爸说": "7238-7238-8bf4", "洋房": "623f", "层": "5c42", "小学生": "5c0f-5b66-751f", "背": "80cc", "书本": "4e66-672c", "上学": "53bb", "迟到": "8fdf-5230", "饭": "7c73", "前": "524d", "自来水": "81ea-6765-6c34", "干净": "5e72-51c0", "卫生": "536b-751f", "大": "5927", "田": "7530", "土": "571f", "个": "4e2a", "古": "53e4", "哥哥": "54e5", "弟弟": "5f1f", "果果": "679c", "姐姐": "59d0", "妹妹": "59b9", "妈妈": "5988", "小鸟": "9e1f", "剪刀": "526a", "一": "4e00", "二": "4e8c", "三": "4e09", "四": "56db", "五": "4e94", "六": "516d", "七": "4e03", "八": "516b", "九": "4e5d", "十": "5341", "绿": "7eff", "红": "7ea2", "黄": "9ec4", "左": "5de6", "左边": "5de6", "右": "53f3", "右边": "53f3", "左手": "5de6-624b", "右手": "53f3-624b", "上": "4e0a", "下": "4e0b", "中📥": "4e2d-1f4e5", "里": "4e2d-1f4e5", "中": "4e2d", "小": "5c0f", "木": "6728", "地": "5730", "地球": "5730", "羊": "7f8a", "电": "7535", "坐": "5750", "包": "5305", "书包": "5305", "你": "4f60", "是": "662f", "有": "6709", "刀": "5200", "不": "4e0d", "听": "542c", "诗": "8bd7", "发": "53d1", "舌": "820c", "脸": "8138", "耳": "8033", "红花": "7ea2-82b1", "妈妈说": "5988-5988-8bf4"};
+const nomAquarelle = m => AQUARELLES[m.hanzi + m.emoji] || AQUARELLES[m.hanzi]; // « mot + emoji » quand un mot a deux sens
+const dessinMot = m => nomAquarelle(m) ? `<img class="dessin aquarelle" src="images/mots/${nomAquarelle(m)}.webp" alt="${m.emoji || ''}" draggable="false">` : dessin(m.emoji || '❔');
 function trouverMot(c) {
   for (const l of LECONS) { const m = l.mots.find(x => x.hanzi === c); if (m) return m; }
   return { hanzi: c };
@@ -1512,7 +1527,7 @@ function choisirCar(c, sansVoix) {
   const moi = ++demoEcrire;
   const demo = () => { if (moi !== demoEcrire || carCourant !== c) return; montrerPuisAToi(moi); };
   // le caractère en chinois, puis sa traduction dans la langue des parents, puis la démonstration
-  jouerAvecFr(motDe(c), () => setTimeout(demo, 300));
+  jouerAvecFr(motDe(c), () => setTimeout(demo, pause(300)));
 }
 let demoEcrire = 0;
 function montrerPuisAToi(moi) {
@@ -1541,7 +1556,7 @@ function finEcriture(c, erreurs) {
   ecrits.add(c); store.set('ecrits', [...ecrits]);
   const nb = majBadge(String(etat.lecon)); if (nb) setTimeout(() => parler('Tu as gagné un nouveau badge !', 'fr'), 2600);
   const b = document.querySelector(`#choix-car button[data-c="${c}"]`); if (b) b.classList.add('fait');
-  setTimeout(() => jouerAvecFr(motDe(c)), 400);
+  setTimeout(() => jouerAvecFr(motDe(c)), pause(400));
 }
 function arreterLibre() { if (libre) { libre.fin(); libre = null; } }
 function aToiLibre() {
@@ -1623,6 +1638,32 @@ function remettreAZero() {
 // ---------- Je m'enregistre (micro du téléphone, gardé sur le téléphone, sans internet) ----------
 var enreg = null;
 const MICRO = '🎤<small>moi</small>';
+const JOURS_VOIX = 30;
+async function effacerVieillesVoix() {
+  const limite = Date.now() - JOURS_VOIX * 86400000;
+  try { for (const v of (await toutesVoix()) || []) if (!(v.date >= limite)) await effacerVoix(v.cle); } catch (e) {}
+}
+setTimeout(effacerVieillesVoix, 2000);
+// Premier appui sur 🎤 : on dit où va la voix, et un adulte donne son accord une fois
+function demanderMicro(btn) {
+  const p = document.getElementById('micro-page'); p.classList.add('visible');
+  document.getElementById('micro-oui').onclick = () => { store.set('accordMicro', new Date().toISOString()); p.classList.remove('visible'); basculerMicro(btn); };
+  document.getElementById('micro-non').onclick = () => p.classList.remove('visible');
+}
+// Efface tout ce que cette appli garde sur l'appareil, et rien des autres applis (2 appuis pour confirmer)
+let effacerArme = null;
+async function toutEffacer() {
+  const b = document.getElementById('tout-effacer');
+  if (!effacerArme) {
+    b.textContent = '⚠️ Appuie encore pour tout effacer';
+    effacerArme = setTimeout(() => { effacerArme = null; b.textContent = '🗑️ Tout effacer'; }, 5000);
+    return;
+  }
+  clearTimeout(effacerArme); effacerArme = null; stopTout();
+  await new Promise(ok => { const r = indexedDB.deleteDatabase('petitpanda-voix'); r.onsuccess = r.onerror = r.onblocked = ok; });
+  Object.keys(localStorage).filter(k => k.startsWith('lpt_')).forEach(k => localStorage.removeItem(k));
+  location.reload();
+}
 function ouvrirDB() {
   return new Promise((ok, ko) => {
     const r = indexedDB.open('petitpanda-voix', 1);
@@ -1631,10 +1672,10 @@ function ouvrirDB() {
   });
 }
 async function dbFaire(mode, f) {
-  const db = await ouvrirDB();
+  const db = await ouvrirDB(); db.onversionchange = () => db.close();
   return new Promise((ok, ko) => {
     const tx = db.transaction('voix', mode), req = f(tx.objectStore('voix'));
-    tx.oncomplete = () => ok(req && req.result); tx.onerror = () => ko(tx.error);
+    tx.oncomplete = () => { db.close(); ok(req && req.result); }; tx.onerror = () => ko(tx.error);
   });
 }
 const sauverVoix = v => dbFaire('readwrite', st => st.put(v));
@@ -1669,6 +1710,7 @@ function infoMicro(btn, texte) {
 async function basculerMicro(btn) {
   if (enreg) { arreterEnreg(); return; }
   stopTout();
+  if (!store.get('accordMicro', null)) { demanderMicro(btn); return; }
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) { infoMicro(btn, 'Micro indisponible'); return; }
   let flux;
   try { flux = await navigator.mediaDevices.getUserMedia({ audio: true }); }
@@ -1683,7 +1725,7 @@ async function basculerMicro(btn) {
     if (!blob.size) return;
     try { await sauverVoix({ cle: texte, texte, lecon, date: Date.now(), blob }); } catch (e) {}
     // d'abord sa voix, puis le modèle pour comparer
-    jouerBlob(blob, () => setTimeout(() => jouerLigne({ hanzi: texte }), 400));
+    jouerBlob(blob, () => setTimeout(() => jouerLigne({ hanzi: texte }), pause(400)));
   };
   enreg = { rec, btn, minuteur: setTimeout(arreterEnreg, 10000) };
   btn.classList.add('rec'); btn.innerHTML = '⏹️<small>stop</small>';
@@ -1701,6 +1743,7 @@ document.addEventListener('click', e => {
 async function rendreVoixParents() {
   const z = document.getElementById('voix-parents'); if (!z) return;
   let liste = [];
+  await effacerVieillesVoix();
   try { liste = (await toutesVoix()) || []; } catch (e) {}
   liste.sort((a, b) => b.date - a.date);
   if (!liste.length) { z.innerHTML = '<p class="note">Aucun enregistrement pour l\'instant. L\'enfant peut s\'enregistrer avec 🎤 sur les mots et dans le poème.</p>'; return; }
@@ -1837,8 +1880,8 @@ function motsJeu() {
 }
 // Choisit n mots dont les dessins et les caractères sont tous différents (sinon deux cartes se ressemblent et l'enfant ne peut pas savoir)
 function differents(liste, n, deja = []) {
-  const res = [], vus = new Set(deja.map(m => m.emoji || m.hanzi)), hz = new Set(deja.map(m => m.hanzi));
-  for (const m of liste) { if (res.length >= n) break; const e = m.emoji || m.hanzi; if (vus.has(e) || hz.has(m.hanzi)) continue; vus.add(e); hz.add(m.hanzi); res.push(m); }
+  const res = [], vus = new Set(deja.flatMap(m => [m.emoji || m.hanzi, nomAquarelle(m) || m.hanzi])), hz = new Set(deja.map(m => m.hanzi));
+  for (const m of liste) { if (res.length >= n) break; const e = m.emoji || m.hanzi, a = nomAquarelle(m) || m.hanzi; if (vus.has(e) || vus.has(a) || hz.has(m.hanzi)) continue; vus.add(e).add(a); hz.add(m.hanzi); res.push(m); }
   return res;
 }
 function choisirSource(type, src) { etat.source = src; store.set('source', src); choisirNiveau(type); }
@@ -1898,7 +1941,7 @@ function repondre(m, btn) {
     if (panda) { panda.innerHTML = dessin('😋'); btn.classList.add('mange'); }
     if (jeu.type === 'bulles') btn.classList.add('pop');
     const apres = garde(suite, 15000);
-    setTimeout(garde(() => jouerAvecFr(m, apres)), 300);
+    setTimeout(garde(() => jouerAvecFr(m, apres)), pause(300));
   } else {
     sonOups(); btn.classList.add('faux'); if (jeu.premierEssai) { noterRate(jeu.cible, true); noterRevue(jeu.cible, false); } jeu.premierEssai = false;
     jeu.erreursQ = (jeu.erreursQ || 0) + 1;
@@ -1910,7 +1953,7 @@ function repondre(m, btn) {
       if (jeu.erreursQ >= 2) { const k = jeu.choix.indexOf(jeu.cible), b = document.querySelector(`#zone-jeu [data-i="${k}"]`); if (b) b.classList.add('indice'); parler(INDICE, 'fr', () => jouer(jeu.cible)); }
       else jouer(jeu.cible);
     }, 20000);
-    setTimeout(garde(() => parler(ERREUR, 'fr', () => jouerAvecFr(m, () => parler('Écoute encore.', 'fr', reprendre)))), 300);
+    setTimeout(garde(() => parler(ERREUR, 'fr', () => jouerAvecFr(m, () => parler('Écoute encore.', 'fr', reprendre)))), pause(300));
   }
 }
 function memory() {
@@ -1949,7 +1992,7 @@ function memory() {
       } else {
         x.b.classList.add('faux'); y.b.classList.add('faux'); sonOups();
         const retourner = garde(() => { [x.b, y.b].forEach(e => e.classList.remove('ouverte', 'faux')); jeu.bloque = false; }, 6000);
-        parler("Oups, ce n'est pas la même.", 'fr', () => setTimeout(retourner, 400));
+        parler("Oups, ce n'est pas la même.", 'fr', () => setTimeout(retourner, pause(400)));
       }
     }, 10000);
     jouerAvecFr(y.c.m, continuer);
@@ -1961,8 +2004,8 @@ function memory() {
   const montrer = m => n => {
     const duo = boutons.filter((el, k) => cartes[k].m === m);
     duo.forEach(el => el.classList.add('ouverte', 'montre'));
-    const fermer = garde(() => { duo.forEach(el => el.classList.remove('ouverte', 'montre')); setTimeout(garde(n), 300); }, 9000);
-    jouerAvecFr(m, () => setTimeout(fermer, 500));
+    const fermer = garde(() => { duo.forEach(el => el.classList.remove('ouverte', 'montre')); setTimeout(garde(n), pause(300)); }, 9000);
+    jouerAvecFr(m, () => setTimeout(fermer, pause(500)));
   };
   // Puis on mélange les cartes sous les yeux de l'enfant (les dessins restent en haut, les caractères en bas)
   // Mélange fort et rapide : 5 tours de 0,35 s, et à la fin aucune carte n'est à sa place de départ
@@ -2046,7 +2089,7 @@ function questionCache(premiere) {
       if (jeu.premierEssai) { jeu.bonsPremier++; gagnerBambou(b); }
       const t = zone.querySelector('.trou'); t.textContent = bon; t.classList.add('rempli');
       const apres = garde(suite, 40000);
-      setTimeout(garde(() => unite.dire(apres)), 300);
+      setTimeout(garde(() => unite.dire(apres)), pause(300));
     } else {
       sonOups(); b.classList.add('faux'); jeu.premierEssai = false; jeu.erreursQ++;
       const reprendre = garde(() => {
@@ -2054,7 +2097,7 @@ function questionCache(premiere) {
         if (jeu.erreursQ >= 2) { const bb = zone.querySelector(`[data-j="${choix.indexOf(bon)}"]`); if (bb) bb.classList.add('indice'); parler(INDICE, 'fr', () => unite.dire()); }
         else unite.dire();
       }, 20000);
-      setTimeout(garde(() => parler(ERREUR, 'fr', () => jouerAvecFr(trouverMot(c), () => parler('Écoute encore.', 'fr', reprendre)))), 300);
+      setTimeout(garde(() => parler(ERREUR, 'fr', () => jouerAvecFr(trouverMot(c), () => parler('Écoute encore.', 'fr', reprendre)))), pause(300));
     }
   });
   jeu.consigne = "Écoute le poème. Quel caractère manque ?";
@@ -2416,6 +2459,7 @@ function rendreParents() {
     <p class="note">Des jeux sans écran, de 5 à 10 minutes. Vous n'avez pas besoin de parler chinois : l'appli dit les mots pour vous.</p>
     <div class="jeux-parents">${JEUX_PARENTS.map((g, k) => `<details><summary>${g.ic} ${g.titre}</summary>${carteJeuParents(k)}</details>`).join('')}</div>
     <h4>🎤 Ses enregistrements</h4>
+    <p class="note">La voix reste sur cet appareil, elle n'est jamais envoyée, et elle s'efface après 30 jours.</p>
     <div id="voix-parents"></div>
     <h4>Par leçon : badge, bambous gagnés, caractères écrits</h4>
     <table>${lignes}</table>
@@ -2564,7 +2608,7 @@ function ecouteRepeteMots(mon, depart) {
       if (!vivant()) return;
       at.classList.add('visible');
       setTimeout(() => { at.classList.remove('visible'); i++; setTimeout(suivant, pause(300)); }, (etat.lent ? 2800 : 2200) * (etat.modeAide ? 1.5 : 1));
-    }), 300));
+    }), pause(300)));
   };
   if (depart) suivant(); else parler(ETAPES.find(x => x.id === 'mots').voix, 'fr', () => setTimeout(suivant, pause(200)));
 }
@@ -2627,7 +2671,7 @@ document.getElementById('maj-appli').onclick = async () => {
 };
 // Nouvelle version en ligne ? On compare avec version.txt sur internet (sans internet : rien ne s'affiche).
 // ⚠️ À chaque envoi : mettre la même date ici, dans #version-appli, dans #maj-info-accueil et dans version.txt
-const VERSION_APPLI = '30/12, 16h50';
+const VERSION_APPLI = '30/12, 21h50';
 function verifierVersion() {
   if (!navigator.onLine) return;
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : null).then(t => {

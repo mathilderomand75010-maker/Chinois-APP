@@ -15,6 +15,8 @@
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{background:var(--bg);color:var(--texte);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Andika","Comic Neue",sans-serif;max-width:720px;margin:0 auto;padding:12px 14px 100px;user-select:none;-webkit-user-select:none}
 header{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+header{position:sticky;top:calc(env(safe-area-inset-top) - 48px);z-index:20;background:var(--bg);padding-bottom:6px;margin-bottom:8px}
+.carte-choix .aquarelle{height:1.15em}.emoji-geant .aquarelle{height:1.25em}
 .nav-lecon{display:flex;align-items:center;gap:8px}
 .nav-lecon select{flex:1;min-width:0;font-weight:600;text-align:center}
 .outils{display:flex;gap:6px;justify-content:flex-end}
@@ -118,7 +120,7 @@ body.cache-aide .pinyin,body.cache-aide .fr{display:none}
 .choix-car .famille~button{min-width:36px;padding:0 4px;height:44px}
 .choix-car button.active{border-color:var(--terra);background:#fff}
 .choix-car button.fait::after{content:'✓';position:absolute;top:-6px;right:-4px;font-size:.75rem;background:var(--sauge);color:#fff;border-radius:50%;width:16px;height:16px;line-height:16px}
-.info-car{text-align:center;margin:6px 0}
+.info-car{scroll-margin-top:66px;text-align:center;margin:6px 0}
 .info-car .fr{color:var(--doux)}
 .cadre-ecrire{display:flex;justify-content:center;margin:8px 0}
 #tableau{border:2px solid var(--terra);border-radius:12px;background:#fff;touch-action:none;position:relative}
@@ -413,7 +415,7 @@ nav button.active{opacity:1;background:var(--bg)}
 .langues-liste button{display:flex;align-items:center;gap:14px;font-size:1.25rem;padding:12px 16px;border-radius:16px;border:2px solid var(--bord);background:var(--carte);color:var(--texte)}
 .langues-liste button.on{border-color:var(--sauge);background:var(--ok)}
 .langues-liste .drap{font-size:1.9rem}
-/* Mode aide (TDAH, dys) : texte plus grand et plus espacé, pas d'animations qui clignotent ou qui sautent */
+/* Affichage simplifié : texte plus grand et plus espacé, pas d'animations qui clignotent ou qui sautent */
 body.mode-aide .fr,body.mode-aide small,body.mode-aide .note,body.mode-aide p,body.mode-aide .etape b,body.mode-aide .jour-fini{letter-spacing:.04em;word-spacing:.12em;line-height:1.6}
 body.mode-aide .fr{font-size:1.12em}
 body.mode-aide .btn-revise.brille,body.mode-aide .a-toi,body.mode-aide .indice,body.mode-aide .btn-langue.rec,body.mode-aide .bon,body.mode-aide .rempli,body.mode-aide .carte-mem.trouvee,body.mode-aide .carte-choix.faux,body.mode-aide .sticker,body.mode-aide .pause .ours{animation:none !important}
@@ -543,7 +545,7 @@ body.mode-aide .btn-revise.brille,body.mode-aide .a-toi,body.mode-aide .indice,b
       <div class="choix-consignes"><button class="petit-btn" data-c="fr">🇫🇷 en français</button><button class="petit-btn" data-c="en">🇬🇧 en anglais</button><button class="petit-btn" data-c="zh">🇨🇳 en chinois</button></div>
       <br><b>Traduction des mots</b>
       <div class="choix-consignes choix-trad"><button class="petit-btn" data-t="fr">🇫🇷 en français</button><button class="petit-btn" data-t="zh">🇨🇳 en chinois</button></div>
-      <br><b>Aide pour les enfants avec TDAH ou troubles dys</b>
+      <br><b>Affichage simplifié</b>
       <div><button class="petit-btn" id="btn-mode-aide">🧩 Mode aide</button></div>
       <p class="note">Texte plus grand et plus espacé, parties plus courtes (5 questions), bulles plus lentes, plus de temps pour répéter, tracé des lettres plus tolérant, moins d'animations.</p>
       <br><div class="choix-consignes"><button class="petit-btn" id="btn-aide">👁️ Afficher la traduction</button></div>
@@ -553,8 +555,10 @@ body.mode-aide .btn-revise.brille,body.mode-aide .a-toi,body.mode-aide .indice,b
       <br><button id="maj-appli" class="petit-btn">🔄 Mettre à jour l'appli</button>
       <p class="note" id="maj-info"></p>
       <div class="zone-raz"><button id="raz-recompenses" class="petit-btn" onclick="remettreAZero()">🧹 Remettre les récompenses à zéro</button>
-      <p class="note" id="raz-info"></p></div>
-      <p class="note" id="version-appli">Version du 30/12, 18h</p>
+      <p class="note" id="raz-info"></p>
+      <br><button id="tout-effacer" class="petit-btn" onclick="toutEffacer()">🗑️ Tout effacer</button>
+      <p class="note">Efface de cet appareil les progrès, les réglages et les voix enregistrées dans cette appli.</p></div>
+      <p class="note" id="version-appli">Version du 30/12, 22h</p>
     </div>
   </div>
 </section>
@@ -587,6 +591,13 @@ body.mode-aide .btn-revise.brille,body.mode-aide .a-toi,body.mode-aide .indice,b
 </div></div>
 
 <!-- Premier lancement : la langue des parents, chaque langue écrite dans sa propre langue -->
+<div id="micro-page" class="langues-page" role="dialog" aria-modal="true" aria-label="Micro">
+  <div style="font-size:3rem;margin:10px 0 18px">🎤</div>
+  <h2>Pour s'enregistrer, demande à un adulte.</h2>
+  <p>La voix reste sur cet appareil, elle n'est jamais envoyée, et elle s'efface après 30 jours.</p>
+  <br><button class="petit-btn" id="micro-oui">✅ J'autorise le micro</button>
+  <br><br><button class="petit-btn" id="micro-non">Pas maintenant</button>
+</div>
 <div id="langues-page" class="langues-page" role="dialog" aria-label="Langue des parents">
   <div style="font-size:3rem;margin:10px 0 18px">🌍</div>
   <div class="langues-liste" id="langues-liste" translate="no"></div>
@@ -706,9 +717,9 @@ function jouerFichier(src, vitesse, fin, gain = 0, garderBlancs = false) {
   if (etat.rapide && !garderBlancs && src.startsWith('sons/')) sansBlancs(src).then(lancer, () => lancer(src)); else lancer(src);
 }
 // 🐇 : la vitesse normale, mais avec des silences nettement plus courts (dans chaque voix, et entre deux voix)
-const blanc = ms => etat.rapide ? Math.round(ms * 0.3) : ms;
+const blanc = ms => etat.rapide ? Math.round(ms * 0.1) : ms;
 function couperBlancs(x, hz) {
-  const pas = Math.round(hz / 100), n = Math.ceil(x.length / pas), garde = 6, parle = new Uint8Array(n); // tranches de 10 ms, 60 ms gardées autour de la voix
+  const pas = Math.round(hz / 100), n = Math.ceil(x.length / pas), garde = 4, parle = new Uint8Array(n); // tranches de 10 ms, 40 ms gardées autour de la voix
   for (let k = 0; k < n; k++) {
     let e = 0; const a = k * pas, b = Math.min(x.length, a + pas); for (let j = a; j < b; j++) e += x[j] * x[j];
     if (Math.sqrt(e / (b - a)) > 0.004) parle.fill(1, Math.max(0, k - garde), k + garde + 1);
@@ -922,8 +933,10 @@ function dessin(txt) {
   return gs.map(g => { const h = codeEmoji(g); return IMAGES.has(h) ? `<img class="dessin" src="images/${h}.webp" alt="${g}" draggable="false">` : g; }).join('');
 }
 // Dessins aquarelle des mots (communs avec Dragon Chinois) : images/mots/<nom>.webp ; sinon le dessin 3D
-const AQUARELLES = {"boy": "boy", "girl": "girl", "cat": "cat", "flower": "flower", "rabbit": "rabbit", "head": "head", "hand": "hand", "cloudy": "cloudy", "snowy": "snowy", "chicken": "chicken", "strawberry": "strawberry", "grandfather": "grandfather"};
-const dessinMot = m => AQUARELLES[m.en] ? `<img class="dessin aquarelle" src="images/mots/${AQUARELLES[m.en]}.webp" alt="${m.emoji || ''}" draggable="false">` : dessin(m.emoji || '❔');
+const AQUARELLES = {"boy": "boy", "girl": "girl", "cat": "cat", "flower": "flower", "rabbit": "rabbit", "head": "head", "hand": "hand", "cloudy": "cloudy", "snowy": "snowy", "chicken": "chicken", "strawberry": "strawberry", "grandfather": "grandfather", "apple": "apple", "dog": "dog", "egg": "egg", "hat": "hat", "ice cream": "ice-cream", "joy": "joy", "kite": "kite", "lion": "lion", "nose": "nose", "pig": "pig", "sun": "sun", "turtle": "turtle", "umbrella": "umbrella", "watermelon": "watermelon", "yoga": "yoga", "mother": "mother", "father": "father", "brother": "brother", "sister": "sister", "grandmother": "grandmother", "aunt": "aunt", "family": "family", "bird": "bird", "cow": "cow", "horse": "horse", "duck": "duck", "pear": "pear", "grapes": "grapes", "banana": "banana", "eyes": "eyes", "mouth": "mouth", "finger": "finger", "arm": "arm", "leg": "leg", "toe": "toe", "sunny": "sunny", "rainy": "rainy", "windy": "windy", "stormy": "stormy", "foggy": "foggy", "hot": "hot", "cold": "cold", "rainbow": "rainbow", "happy": "happy", "sad": "sad", "angry": "angry", "hungry": "hungry", "sleepy": "sleepy", "tired": "tired", "surprised": "surprised", "fine": "fine", "day": "day", "week": "week", "uncle": "uncle", "one": "one", "two": "two", "three": "three", "four": "four", "five": "five", "six": "six", "seven": "seven", "eight": "eight", "nine": "nine", "ten": "ten", "Monday": "monday", "Tuesday": "tuesday", "Wednesday": "wednesday", "Thursday": "thursday", "Friday": "friday", "Saturday": "saturday", "Sunday": "sunday", "red": "c-red", "orange🟠": "c-orange", "yellow": "c-yellow", "green": "c-green", "blue": "c-blue", "purple": "c-purple", "pink": "c-pink", "brown": "c-brown", "white": "c-white", "black": "c-black", "sheep": "sheep", "ears": "ears", "mango": "mango", "octopus": "octopus", "queen": "queen", "volcano": "volcano", "X-ray": "x-ray", "zebra": "zebra", "cousin": "cousin", "cherry": "cherry", "berries": "berries", "orange🍊": "orange", "shoulder": "shoulder", "knee": "knee"};
+const nomAquarelle = m => AQUARELLES[m.en + m.emoji] || AQUARELLES[m.en]; // « mot + emoji » quand un mot a deux sens
+const memeDessin = (a, b) => a.emoji === b.emoji || (!!nomAquarelle(a) && nomAquarelle(a) === nomAquarelle(b)); // jamais deux fois le même dessin dans une question
+const dessinMot = m => nomAquarelle(m) ? `<img class="dessin aquarelle" src="images/mots/${nomAquarelle(m)}.webp" alt="${m.emoji || ''}" draggable="false">` : dessin(m.emoji || '❔');
 function tousLesItems() { return LECONS.flatMap(l => l.mots.concat(l.phrases || [])); }
 function trouverMot(c) {
   const b = c.toLowerCase();
@@ -1041,7 +1054,7 @@ function parcourirMorceaux(aToi, apres) {
       if (!morceauxActif) return;
       if (!aToi) { i++; setTimeout(suivant, blanc(500)); return; }
       at.classList.add('visible');
-      setTimeout(() => { at.classList.remove('visible'); i++; if (morceauxActif) setTimeout(suivant, 300); }, (1400 + motsDe(t).length * (etat.lent ? 900 : 650)) * (etat.modeAide ? 1.5 : 1));
+      setTimeout(() => { at.classList.remove('visible'); i++; if (morceauxActif) setTimeout(suivant, blanc(300)); }, (1400 + motsDe(t).length * (etat.lent ? 900 : 650)) * (etat.modeAide ? 1.5 : 1));
     });
   };
   if (aToi) parler("Écoute, puis répète après moi en anglais.", 'fr', () => { if (morceauxActif) setTimeout(suivant, blanc(200)); });
@@ -1167,7 +1180,7 @@ function repeteApresMoi() {
     karaokeLigne(i, () => {
       const at = document.getElementById('a-toi'); at.classList.add('visible');
       const nb = motsDe(lignes[i].en).length;
-      setTimeout(() => { at.classList.remove('visible'); i++; if (i < lignes.length && karaokeActif) setTimeout(suivant, 300); else arreterKaraoke(); }, (1200 + nb * (etat.lent ? 700 : 520)) * (etat.modeAide ? 1.5 : 1));
+      setTimeout(() => { at.classList.remove('visible'); i++; if (i < lignes.length && karaokeActif) setTimeout(suivant, blanc(300)); else arreterKaraoke(); }, (1200 + nb * (etat.lent ? 700 : 520)) * (etat.modeAide ? 1.5 : 1));
     });
   };
   parler("Écoute, puis répète après moi en anglais.", 'fr', () => { if (karaokeActif) setTimeout(suivant, blanc(200)); });
@@ -1186,7 +1199,7 @@ const PRONONCIATION = {"a": ["eu", "ə"], "abcs": ["éï-bi-siz", "ˌeɪ biː ˈ
 const prononcer = t => (t.match(/[A-Za-z][A-Za-z']*/g) || []).map(w => PRONONCIATION[/^[A-Z]$/.test(w) ? w : w.toLowerCase()]).filter(Boolean).map(x => x[LP === 'fr' && !enChinois() ? 0 : 1]).join(' ');
 function motsFiches(n) {
   const res = [];
-  melanger(L().mots.filter(m => m.emoji && m.en)).forEach(m => { if (res.length < n && !res.some(x => x.emoji === m.emoji || x.en === m.en)) res.push(m); });
+  melanger(L().mots.filter(m => m.emoji && m.en)).forEach(m => { if (res.length < n && !res.some(x => memeDessin(x, m) || x.en === m.en)) res.push(m); });
   return res;
 }
 function pageA4(consigne, corps) {
@@ -1223,7 +1236,7 @@ function pagesFiches() {
   // Page 3 : entoure le bon mot (3 mots proposés)
   const m3 = motsFiches(5), tous = L().mots;
   const p3 = pageA4('⭕ Entoure le bon mot.', `<div class="entourer">${m3.map(m => {
-    const autres = melanger(tous.filter(x => x.en !== m.en && x.emoji !== m.emoji)).slice(0, 2).map(x => x.en);
+    const autres = melanger(tous.filter(x => x.en !== m.en && !memeDessin(x, m))).slice(0, 2).map(x => x.en);
     return `<div class="ligne"><span class="em">${dessinMot(m)}</span><div class="choix">${melanger([m.en, ...autres]).map(w => `<span class="ecrit">${w}</span>`).join('')}</div></div>`;
   }).join('')}</div>`);
   // Page 4 : relie le mot anglais à sa traduction (langue choisie dans ⚙️)
@@ -1243,7 +1256,7 @@ function pagesFiches() {
   // Page 6 : colorie le bon dessin (les dessins en contours noirs, pour colorier)
   const m6 = motsFiches(5);
   const p6 = pageA4('🖍️ Lis le mot, puis colorie le bon dessin.', `<div class="entourer">${m6.map(m => {
-    const autres = melanger(tous.filter(x => x.en !== m.en && x.emoji && x.emoji !== m.emoji)).slice(0, 2);
+    const autres = melanger(tous.filter(x => x.en !== m.en && x.emoji && !memeDessin(x, m))).slice(0, 2);
     return `<div class="ligne"><span class="ecrit" style="font-size:9mm;min-width:48mm">${m.en}</span><div class="choix">${melanger([m, ...autres]).map(x => `<span class="em" style="font-size:22mm;padding:0">${dessinMot(x).replace(/<img /g, '<img data-contour="1" ')}</span>`).join('')}</div></div>`;
   }).join('')}</div>`);
   // Corrigés pour l'adulte, faits avec les mêmes tirages : réponse en rouge, prononciation, traduction dans sa langue
@@ -1502,7 +1515,7 @@ function aToiEcrire(avecVoix = true) {
       const nb = majBadge(String(etat.lecon)); if (nb) setTimeout(() => parler('Tu as gagné un nouveau badge !', 'fr'), 2600);
       const b = document.querySelector(`#choix-car button[data-c="${it.cle}"]`); if (b) b.classList.add('fait');
       document.querySelectorAll('.mot-ecrit span').forEach(s => { s.className = 'ok'; });
-      setTimeout(() => jouerAvecFr(it.mot), 400);
+      setTimeout(() => jouerAvecFr(it.mot), blanc(400));
     }
   });
 }
@@ -1535,6 +1548,32 @@ function remettreAZero() {
 // ---------- Je m'enregistre (micro du téléphone, gardé sur le téléphone, sans internet) ----------
 var enreg = null;
 const MICRO = '🎤<small>moi</small>';
+const JOURS_VOIX = 30;
+async function effacerVieillesVoix() {
+  const limite = Date.now() - JOURS_VOIX * 86400000;
+  try { for (const v of (await toutesVoix()) || []) if (!(v.date >= limite)) await effacerVoix(v.cle); } catch (e) {}
+}
+setTimeout(effacerVieillesVoix, 2000);
+// Premier appui sur 🎤 : on dit où va la voix, et un adulte donne son accord une fois
+function demanderMicro(btn) {
+  const p = document.getElementById('micro-page'); p.classList.add('visible');
+  document.getElementById('micro-oui').onclick = () => { store.set('accordMicro', new Date().toISOString()); p.classList.remove('visible'); basculerMicro(btn); };
+  document.getElementById('micro-non').onclick = () => p.classList.remove('visible');
+}
+// Efface tout ce que cette appli garde sur l'appareil, et rien des autres applis (2 appuis pour confirmer)
+let effacerArme = null;
+async function toutEffacer() {
+  const b = document.getElementById('tout-effacer');
+  if (!effacerArme) {
+    b.textContent = '⚠️ Appuie encore pour tout effacer';
+    effacerArme = setTimeout(() => { effacerArme = null; b.textContent = '🗑️ Tout effacer'; }, 5000);
+    return;
+  }
+  clearTimeout(effacerArme); effacerArme = null; stopTout();
+  await new Promise(ok => { const r = indexedDB.deleteDatabase('petitours-anglais-voix'); r.onsuccess = r.onerror = r.onblocked = ok; });
+  Object.keys(localStorage).filter(k => k.startsWith('anglais_')).forEach(k => localStorage.removeItem(k));
+  location.reload();
+}
 function ouvrirDB() {
   return new Promise((ok, ko) => {
     const r = indexedDB.open('petitours-anglais-voix', 1);
@@ -1543,10 +1582,10 @@ function ouvrirDB() {
   });
 }
 async function dbFaire(mode, f) {
-  const db = await ouvrirDB();
+  const db = await ouvrirDB(); db.onversionchange = () => db.close();
   return new Promise((ok, ko) => {
     const tx = db.transaction('voix', mode), req = f(tx.objectStore('voix'));
-    tx.oncomplete = () => ok(req && req.result); tx.onerror = () => ko(tx.error);
+    tx.oncomplete = () => { db.close(); ok(req && req.result); }; tx.onerror = () => ko(tx.error);
   });
 }
 const sauverVoix = v => dbFaire('readwrite', st => st.put(v));
@@ -1566,6 +1605,7 @@ function infoMicro(btn, texte) {
 async function basculerMicro(btn) {
   if (enreg) { arreterEnreg(); return; }
   stopTout();
+  if (!store.get('accordMicro', null)) { demanderMicro(btn); return; }
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) { infoMicro(btn, 'Micro indisponible'); return; }
   let flux;
   sessionSon('play-and-record');
@@ -1581,7 +1621,7 @@ async function basculerMicro(btn) {
     if (!blob.size) return;
     try { await sauverVoix({ cle: texte, texte, lecon, date: Date.now(), blob }); } catch (e) {}
     // d'abord sa voix, puis le modèle pour comparer
-    jouerBlob(blob, () => setTimeout(() => parler(texte, 'en'), 400));
+    jouerBlob(blob, () => setTimeout(() => parler(texte, 'en'), blanc(400)));
   };
   enreg = { rec, btn, minuteur: setTimeout(arreterEnreg, 10000) };
   btn.classList.add('rec'); btn.innerHTML = '⏹️<small>stop</small>';
@@ -1599,6 +1639,7 @@ document.addEventListener('click', e => {
 async function rendreVoixParents() {
   const z = document.getElementById('voix-parents'); if (!z) return;
   let liste = [];
+  await effacerVieillesVoix();
   try { liste = (await toutesVoix()) || []; } catch (e) {}
   liste.sort((a, b) => b.date - a.date);
   if (!liste.length) { z.innerHTML = '<p class="note">Aucun enregistrement pour l\'instant. L\'enfant peut s\'enregistrer avec 🎤 sur les mots et dans la chanson.</p>'; return; }
@@ -1680,7 +1721,7 @@ function motsJeu() {
 function choisirSource(type, src) { etat.source = src; store.set('source', src); choisirNiveau(type); }
 function tirage(n) {
   const mots = motsJeu(); let cible;
-  const choixAutour = cible => { const autres = []; melanger(mots.filter(m => m !== cible)).forEach(m => { if (autres.length < n - 1 && m.emoji !== cible.emoji && !autres.some(a => a.emoji === m.emoji)) autres.push(m); }); return { cible, choix: melanger([cible, ...autres]) }; };
+  const choixAutour = cible => { const autres = []; melanger(mots.filter(m => m !== cible)).forEach(m => { if (autres.length < n - 1 && !memeDessin(m, cible) && !autres.some(a => memeDessin(a, m))) autres.push(m); }); return { cible, choix: melanger([cible, ...autres]) }; };
   // jusqu'à 3 anciens mots à revoir se glissent dans la partie (révisions espacées, sans rien afficher)
   if (!L().revision && (jeu.type === 'panda' || jeu.type === 'bulles') && (jeu.anciens || 0) < 3 && Math.random() < 0.35) {
     const dus = motsDus().filter(m => !mots.some(x => dit(x) === dit(m)) && m !== derniereCible);
@@ -1696,7 +1737,7 @@ function tirage(n) {
   do { cible = tirer(); } while (mots.length > 1 && cible === derniereCible);
   derniereCible = cible;
   // pas deux cartes avec le même dessin
-  const autres = []; melanger(mots.filter(m => m !== cible)).forEach(m => { if (autres.length < n - 1 && m.emoji !== cible.emoji && !autres.some(a => a.emoji === m.emoji)) autres.push(m); });
+  const autres = []; melanger(mots.filter(m => m !== cible)).forEach(m => { if (autres.length < n - 1 && !memeDessin(m, cible) && !autres.some(a => memeDessin(a, m))) autres.push(m); });
   return { cible, choix: melanger([cible, ...autres]) };
 }
 const CONSIGNES = { ecoute: "Écoute, et touche le bon dessin.", panda: "Donne à l'ourson le bon mot.", bulles: "Éclate la bonne bulle !" };
@@ -1731,7 +1772,7 @@ function repondre(m, btn) {
     if (panda) { panda.innerHTML = dessin('😋'); btn.classList.add('mange'); }
     if (jeu.type === 'bulles') btn.classList.add('pop');
     const ok = attendre(suite);
-    setTimeout(() => jouerAvecFr(m, ok), 300);
+    setTimeout(() => jouerAvecFr(m, ok), blanc(300));
   } else {
     sonOups(); btn.classList.add('faux'); if (jeu.premierEssai) { noterRate(jeu.cible, true); noterRevue(jeu.cible, false); } jeu.premierEssai = false;
     jeu.erreursQ = (jeu.erreursQ || 0) + 1;
@@ -1743,12 +1784,12 @@ function repondre(m, btn) {
       if (jeu.erreursQ >= 2) { const k = jeu.choix.indexOf(jeu.cible), b = document.querySelector(`#zone-jeu [data-i="${k}"]`); if (b) b.classList.add('indice'); parler(INDICE, 'fr', () => jouer(jeu.cible)); }
       else jouer(jeu.cible);
     });
-    setTimeout(() => parler(ERREUR, 'fr', () => jouerAvecFr(m, () => parler('Écoute encore.', 'fr', reessayer))), 300);
+    setTimeout(() => parler(ERREUR, 'fr', () => jouerAvecFr(m, () => parler('Écoute encore.', 'fr', reessayer))), blanc(300));
   }
 }
 function memory() {
   const niv = jeu.niveau || 2, nbPaires = niv === 1 ? 3 : niv === 2 ? 4 : 6;
-  const mots = []; melanger(motsJeu()).forEach(m => { if (mots.length < nbPaires && !mots.some(x => x.emoji === m.emoji)) mots.push(m); });
+  const mots = []; melanger(motsJeu()).forEach(m => { if (mots.length < nbPaires && !mots.some(x => memeDessin(x, m))) mots.push(m); });
   jeu.total = mots.length; jeu.score = 0; points();
   const bouton = (c, i) => `<button class="carte-mem ${c.face === 'mot' ? 'c-mot' : 'c-dessin'}" data-i="${i}">${c.face === 'mot' ? '<span class="dos dos-mot">abc</span>' : `<span class="dos">${dessin('🍯')}</span>`}<span class="face ${c.face === 'mot' ? 'hanzi' : 'emoji-geant'}">${c.face === 'mot' ? c.m.en : dessinMot(c.m)}</span></button>`;
   const zone = document.getElementById('zone-jeu');
@@ -1795,7 +1836,7 @@ function memory() {
   const montrer = (m, n) => {
     const deux = paireDe(m);
     deux.forEach(b => b.classList.add('ouverte', 'montre'));
-    jouer(m, () => setTimeout(() => { deux.forEach(b => b.classList.remove('ouverte', 'montre')); setTimeout(n, 250); }, 600));
+    jouer(m, () => setTimeout(() => { deux.forEach(b => b.classList.remove('ouverte', 'montre')); setTimeout(n, blanc(250)); }, blanc(600)));
   };
   parler('Regarde bien les cartes, et écoute.', 'fr', () => setTimeout(() =>
     enchainer(haut.map(c => n => montrer(c.m, n)), () => setTimeout(commencer, 500)), 300));
@@ -1886,7 +1927,7 @@ function questionCache(premiere) {
         if (jeu.erreursQ >= 2) { const bb = zone.querySelector(`[data-j="${choix.indexOf(bon)}"]`); if (bb) bb.classList.add('indice'); parler(INDICE, 'fr', () => unite.dire()); }
         else unite.dire();
       });
-      setTimeout(() => parler(ERREUR, 'fr', () => parler(c, 'en', () => parler('Écoute encore.', 'fr', reessayer))), 300);
+      setTimeout(() => parler(ERREUR, 'fr', () => parler(c, 'en', () => parler('Écoute encore.', 'fr', reessayer))), blanc(300));
     }
   });
   jeu.consigne = "Écoute la chanson. Quel mot manque ?";
@@ -2026,6 +2067,7 @@ function rendreParents() {
     <div class="jeux-parents">${JEUX_PARENTS.map((g, k) => `<details><summary>${g.ic} ${g.titre}</summary>${carteJeuParents(k)}</details>`).join('')}</div>
 
     <h4>🎤 Ses enregistrements</h4>
+    <p class="note">La voix reste sur cet appareil, elle n'est jamais envoyée, et elle s'efface après 30 jours.</p>
     <div id="voix-parents"></div>
     <h4>Par leçon : badge, miel gagné, mots écrits</h4>
     <table>${lignes}</table>
@@ -2157,8 +2199,8 @@ function ecouteRepeteMots(mon, depart) {
     jouerAvecFr(m, () => vivant() && setTimeout(() => vivant() && jouer(m, () => {
       if (!vivant()) return;
       at.classList.add('visible');
-      setTimeout(() => { at.classList.remove('visible'); i++; setTimeout(suivant, 300); }, (etat.lent ? 2800 : 2200) * (etat.modeAide ? 1.5 : 1));
-    }), 300));
+      setTimeout(() => { at.classList.remove('visible'); i++; setTimeout(suivant, blanc(300)); }, (etat.lent ? 2800 : 2200) * (etat.modeAide ? 1.5 : 1));
+    }), blanc(300)));
   };
   if (depart !== undefined) suivant(); else parler(ETAPES[0].voix, 'fr', () => setTimeout(suivant, blanc(200)));
 }
@@ -2195,7 +2237,7 @@ majConsignes();
 const btnAide = document.getElementById('btn-aide');
 function majAide() { document.body.classList.toggle('cache-aide', !etat.aide); btnAide.classList.toggle('on', etat.aide); }
 btnAide.onclick = () => { etat.aide = !etat.aide; store.set('aide', etat.aide); majAide(); };
-// 🧩 Mode aide (TDAH, dys) : désactivé au départ, gardé sur le téléphone
+// 🧩 Affichage simplifié : désactivé au départ, gardé sur le téléphone
 const btnModeAide = document.getElementById('btn-mode-aide');
 function majModeAide() { document.body.classList.toggle('mode-aide', etat.modeAide); btnModeAide.classList.toggle('on', etat.modeAide); btnModeAide.textContent = etat.modeAide ? '🧩 Mode aide : activé' : '🧩 Mode aide : désactivé'; }
 btnModeAide.onclick = () => { etat.modeAide = !etat.modeAide; store.set('modeAide', etat.modeAide); majModeAide(); };
