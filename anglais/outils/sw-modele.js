@@ -3,7 +3,7 @@
 const VERSION = '__VERSION__';
 const FICHIERS = __FICHIERS__;
 // Fichiers indispensables : toujours pris sur internet à chaque nouvelle version.
-const ESSENTIELS = ['./', 'index.html', 'lettres.js', 'manifest.json'];
+const ESSENTIELS = ['./', 'index.html', 'lettres.js', 'manifest.json', 'icone-192.png', 'icone-512.png'];
 // GitHub refuse s'il reçoit trop de demandes d'un coup (« Rate limit exceeded ») :
 // les sons et dessins déjà gardés sont recopiés, les nouveaux sont pris 3 par 3, et on s'arrête au premier refus.
 // Les sons de la langue des parents sont dans un cache à part (« anglais-langue-xx ») : il n'est jamais effacé.
