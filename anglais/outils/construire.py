@@ -206,7 +206,7 @@ def main():
     html = remplace(r'^(/\*IMAGES\*/|const IMAGES = .*)$', 'const IMAGES = new Set(' + json.dumps(images) + ');')
     open(p, 'w', encoding='utf-8').write(html)
     # sw.js
-    fichiers = ['./', 'index.html', 'lettres.js', 'manifest.json', 'icone-192.png', 'icone-512.png', 'pdf/jspdf.umd.min.js', 'pdf/html2canvas.min.js'] + \
+    fichiers = ['./', 'index.html', 'lettres.js', 'manifest.json', 'icone-192.png', 'icone-512.png', 'pdf/jspdf.umd.min.js', 'pdf/html2canvas.min.js', 'polices/ecole.woff2'] + \
                ['langues/' + f for f in sorted(os.listdir(os.path.join(ICI, 'langues')))] + \
                [f'sons/{s}.mp3' for s in sons] + [f'images/{i}.webp' for i in images] + \
                sorted('images/mots/' + f for f in os.listdir(os.path.join(ICI, 'images', 'mots')))

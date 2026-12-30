@@ -170,4 +170,6 @@ TEXTES = [
 ("Trait et rond", "Line and curve", "Trazo y círculo", "Traço e círculo", "خط ودائرة", "直线加圆", "せんと まる"),
 ("Traits et crochets", "Lines and hooks", "Trazos y ganchos", "Traços e ganchos", "خطوط وخطافات", "直线和弯钩", "せんと かぎ"),
 ("Ponts", "Bridges", "Puentes", "Pontes", "أقواس", "拱形", "アーチ"),
+("Boucles", "Loops", "Bucles", "Laços", "حلقات", "圈形", "ループ"),
+("écriture attachée", "joined-up writing", "letra cursiva", "letra cursiva", "كتابة متصلة", "连笔字", "つづけ字"),
 ]
