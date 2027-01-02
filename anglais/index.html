@@ -120,7 +120,7 @@ body.cache-aide .pinyin,body.cache-aide .fr{display:none}
 .choix-car .famille~button{min-width:36px;padding:0 4px;height:44px}
 .choix-car button.active{border-color:var(--terra);background:#fff}
 .choix-car button.fait::after{content:'✓';position:absolute;top:-6px;right:-4px;font-size:.75rem;background:var(--sauge);color:#fff;border-radius:50%;width:16px;height:16px;line-height:16px}
-.info-car{text-align:center;margin:6px 0}
+.info-car{scroll-margin-top:66px;text-align:center;margin:6px 0}
 .info-car .fr{color:var(--doux)}
 .cadre-ecrire{display:flex;justify-content:center;margin:8px 0}
 #tableau{border:2px solid var(--terra);border-radius:12px;background:#fff;touch-action:none;position:relative}
@@ -128,6 +128,11 @@ body.cache-aide .pinyin,body.cache-aide .fr{display:none}
 /* lettres script : une police d'écolier, bien différente des lettres bâtons */
 .script,#ecrire.niv-script .mot-ecrit,#ecrire.niv-script .choix-car button{font-family:"Chalkboard SE","Comic Sans MS","Comic Neue",sans-serif}
 #ecrire.niv-script .choix-car button{font-size:1.5rem}
+@font-face{font-family:Ecole;src:url(polices/ecole.woff2) format('woff2')}
+.attache,#ecrire.niv-attache .mot-ecrit,#ecrire.niv-attache .choix-car button{font-family:Ecole,cursive;font-weight:400;letter-spacing:0}
+#ecrire.niv-attache .mot-ecrit{line-height:2.5;color:var(--terra)}
+#ecrire.niv-attache .choix-car button{line-height:1;height:56px;padding-bottom:8px}
+.niveaux-ecrire .attache.modele-abc{font-weight:400;letter-spacing:0;line-height:36px;height:36px;font-size:1.3rem}
 .niveaux-ecrire .modele-abc{display:block;font-size:1.5rem;letter-spacing:.12em}
 #info-car{cursor:pointer}
 .mot-ecrit{text-align:center;font-size:2rem;font-weight:600;letter-spacing:.08em;margin:4px 0}
@@ -405,7 +410,7 @@ nav button.active{opacity:1;background:var(--bg)}
 .verrou p{font-size:1.1rem;color:var(--texte);margin-bottom:14px}
 .verrou input{width:80px;font-size:1.1rem;padding:6px;margin:8px 6px 4px 0;border:1.5px solid var(--bord);border-radius:10px;text-align:center}
 .legende-badges{text-align:center;margin:2px 0 10px}
-.niveaux-ecrire{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:6px 0 4px}
+.niveaux-ecrire{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 4px}
 .indice{box-shadow:0 0 0 6px #f5c542 !important;animation:saute .9s infinite}
 .choix-parents{font-size:1.05rem;padding:8px 10px;border-radius:12px;border:1.5px solid var(--bord);background:var(--carte);color:var(--texte);margin:6px 0}
 .barre-fiches .petit-btn{font-size:.85rem !important;padding:8px 8px !important}
@@ -455,6 +460,7 @@ body.mode-aide .btn-revise.brille,body.mode-aide .a-toi,body.mode-aide .indice,b
   <div class="niveaux-ecrire" id="niveaux-ecrire">
     <button class="niv-ch" data-n="1" onclick="choisirNiveauEcrire(1)"><span>🌱</span><b>Niveau 1</b><b class="modele-abc" translate="no">ABC</b><small>lettres bâtons</small><small>dans l'ordre que tu veux</small></button>
     <button class="niv-ch" data-n="2" onclick="choisirNiveauEcrire(2)"><span>🌿</span><b>Niveau 2</b><b class="modele-abc script" translate="no">abc</b><small>lettres script</small><small>dans le bon ordre</small></button>
+    <button class="niv-ch" data-n="3" onclick="choisirNiveauEcrire(3)"><span>🌳</span><b>Niveau 3</b><b class="modele-abc attache" translate="no">abc</b><small>écriture attachée</small><small>dans le bon ordre</small></button>
   </div>
   <div class="choix-car" id="choix-car"></div>
   <div class="info-car" id="info-car"></div>
@@ -558,7 +564,7 @@ body.mode-aide .btn-revise.brille,body.mode-aide .a-toi,body.mode-aide .indice,b
       <p class="note" id="raz-info"></p>
       <br><button id="tout-effacer" class="petit-btn" onclick="toutEffacer()">🗑️ Tout effacer</button>
       <p class="note">Efface de cet appareil les progrès, les réglages et les voix enregistrées dans cette appli.</p></div>
-      <p class="note" id="version-appli">Version du 02/01, 9h04</p>
+      <p class="note" id="version-appli">Version du 02/01, 9h05</p>
     </div>
   </div>
 </section>
@@ -1425,7 +1431,8 @@ const ecrits = new Set(store.get('ecrits', []));
 // L'ordre de la maternelle : les lettres rangées par famille de gestes, des plus simples aux plus difficiles
 const FAMILLES = {
   1: [['Traits droits', 'LTIFEH'], ['Traits penchés', 'VAXNMWKYZ'], ['Ronds et courbes', 'OCQGSUJ'], ['Trait et rond', 'DPBR']],
-  2: [['Traits et crochets', 'litfj'], ['Ronds et courbes', 'coadqges'], ['Ponts', 'nmhru'], ['Trait et rond', 'bp'], ['Traits penchés', 'vwxyzk']]
+  2: [['Traits et crochets', 'litfj'], ['Ronds et courbes', 'coadqges'], ['Ponts', 'nmhru'], ['Trait et rond', 'bp'], ['Traits penchés', 'vwxyzk']],
+  3: [['Traits et crochets', 'iutjy'], ['Boucles', 'elbhkf'], ['Ronds et courbes', 'coadqgsxz'], ['Ponts', 'nmprvw']]
 };
 const enFamilles = items => !L().revision && items.length > 1 && items.every(x => x.mot.lettre);
 function itemsEcrire() {
@@ -1454,11 +1461,11 @@ function rendreEcrire() {
 }
 function afficherLettre() {
   const it = itemEcrire, c = it.lettres[posLettre];
-  document.getElementById('info-car').innerHTML = `<div class="mot-ecrit">${it.lettres.map((x, k) => `<span class="${k === posLettre ? 'cur' : k < posLettre ? 'ok' : ''}">${x}</span>`).join(it.mot.lettre ? ' ' : '')}</div>${it.mot.lettre ? `<span class="fr" translate="no">${it.mot.en} · </span>` : ''}<span class="fr">${trad(it.mot)}</span>`;
+  document.getElementById('info-car').innerHTML = `<div class="mot-ecrit">${niveauEcrire === 3 ? it.texte : it.lettres.map((x, k) => `<span class="${k === posLettre ? 'cur' : k < posLettre ? 'ok' : ''}">${x}</span>`).join(it.mot.lettre ? ' ' : '')}</div>${it.mot.lettre ? `<span class="fr" translate="no">${it.mot.en} · </span>` : ''}<span class="fr">${trad(it.mot)}</span>`;
   const t = document.getElementById('tableau'), taille = Math.min(280, window.innerWidth - 90);
   t.style.width = taille + 'px'; t.style.height = Math.round(taille * 1.25) + 'px';
   if (trace) trace.arreterAnimation();
-  trace = Trace.creer(t, c);
+  trace = Trace.creer(t, c, niveauEcrire === 3);
 }
 function choisirCar(cle, sansVoix) {
   stopTout(); demoEcrire++;
@@ -1471,10 +1478,10 @@ function choisirCar(cle, sansVoix) {
   const moi = demoEcrire;
   jouerAvecFr(itemEcrire.mot, () => setTimeout(() => moi === demoEcrire && montrerPuisAToi(moi, true), blanc(300)));
 }
-// Niveau 1 : lettres bâtons, les traits dans l'ordre que l'enfant veut (et dans n'importe quel sens) ; niveau 2 : lettres script, l'ordre de l'école
+// Niveau 1 : lettres bâtons, les traits dans l'ordre que l'enfant veut (et dans n'importe quel sens) ; niveau 2 : lettres script, l'ordre de l'école ; niveau 3 : écriture attachée
 let niveauEcrire = store.get('niveauEcrire', 1), demoEcrire = 0;
 const ecritureVisible = () => document.getElementById('ecrire').classList.contains('visible');
-function majNiveauEcrire() { document.getElementById('ecrire').classList.toggle('niv-script', niveauEcrire === 2); document.querySelectorAll('#niveaux-ecrire button').forEach(b => b.classList.toggle('on', +b.dataset.n === niveauEcrire)); }
+function majNiveauEcrire() { document.getElementById('ecrire').classList.toggle('niv-script', niveauEcrire === 2); document.getElementById('ecrire').classList.toggle('niv-attache', niveauEcrire === 3); document.querySelectorAll('#niveaux-ecrire button').forEach(b => b.classList.toggle('on', +b.dataset.n === niveauEcrire)); }
 function choisirNiveauEcrire(n) {
   niveauEcrire = n; store.set('niveauEcrire', n); majNiveauEcrire();
   if (trace) rendreEcrire(); // les lettres changent : bâtons ou script
